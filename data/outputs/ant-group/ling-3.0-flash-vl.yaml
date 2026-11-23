@@ -53,5 +53,10 @@ model:
   openness_index: 44.4
   openness_index_version: "AA Openness Index v1.0"
   license: MIT
+  variants:
+    - name: LingSante-3.1-air-VL
+      parameters: 124B
+      active_parameters: 5.5B
+      notes: "Healthcare build on Ling-3.0-flash-VL (text + image, 256K context per card), MIT weights 2026-11-19 at huggingface.co/inclusionAI/LingSante-3.1-air-VL; targets imaging reports, skin/diet/report assessment, medical search and medical GUI agents. Ant's healthcare team calls it its first open-source multimodal medical model; research model, not a medical device."
 related:
   - ling-3.0

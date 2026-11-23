@@ -34,10 +34,11 @@ description: >
   consulting published traces; the authors published a response to Epoch AI's
   independent review of v1.1. v1.2 (30 September 2026) dropped BFCL,
   reweighting six benchmarks (AIME 2025, Arena-Hard writing, GPQA Main,
-  GSM8K, HealthBench, HumanEval). On v1.2 Claude Fable 5.1 leads at
-  <strong>44.6%</strong>, ahead of Claude Opus 5.5 at max effort (43.8%) and
-  GPT-6 Astra (41.9%), against 48.4% for the official instruct models, so
-  the gap that was 28 points in March is now under 4.
+  GSM8K, HealthBench, HumanEval). On v1.2 (as updated 20 November 2026)
+  Claude Fable 5.1 and Claude Fable 5.2 tie at <strong>44.6%</strong>, ahead
+  of Claude Opus 5.5 at max effort (43.8%) and GPT-6.2 Astra in Codex CLI
+  (43.5%), against 48.4% for the official instruct models, so the gap that
+  was 28 points in March is now under 4.
   <strong>Epoch AI includes PostTrainBench v1.1 in the Epoch Capabilities
   Index</strong>, and Google reports it for
   <a href="/outputs/google/gemini-4-argon">Gemini 4 Argon</a>. The authors are
@@ -81,8 +82,10 @@ eval:
   top_scores:
     - model: Claude Fable 5.1 (v1.2)
       score: "44.6%"
+    - model: Claude Fable 5.2 (max; v1.2)
+      score: "44.6%"
     - model: Claude Opus 5.5 (max; v1.2)
       score: "43.8%"
-    - model: GPT-6 Astra (v1.2)
-      score: "41.9%"
+    - model: GPT-6.2 Astra (max; v1.2)
+      score: "43.5%"
   leaderboard_url: https://posttrainbench.com/

@@ -19,6 +19,8 @@ sources:
     url: https://artificialanalysis.ai/models/ling-3-1-flash-1019
   - label: OpenRouter
     url: https://openrouter.ai/inclusionai/ling-3.1-flash
+  - label: HuggingFace (LingSante-3.1-flash)
+    url: https://huggingface.co/inclusionAI/LingSante-3.1-flash
   - label: TechNode
     url: https://technode.com/2026/09/30/ant-group-launches-ling-3-1-flash-with-560-billion-parameters/
 description: >
@@ -79,6 +81,19 @@ description: >
   Ling-3.1-flash-base checkpoint. It has its own entry as <a
   href="/outputs/ant-group/ling-3.1-flash-1019">Ling-3.1-flash-1019</a>; the
   top-level score here stays on the original checkpoint this file names.</p>
+
+  <p>On November 19 inclusionAI's healthcare team published
+  <strong>LingSante-3.1-flash</strong> (MIT), a medical build that "retains
+  the architecture of Ling-3.1-flash" (560B total, 25B active, 63 KDA + 9
+  gated MLA layers). The card says general and medical data were mixed
+  through pretraining, mid-training and SFT, followed by RL for medical
+  reasoning, tool use and search, then multi-teacher on-policy distillation;
+  it does not say from which Ling-3.1-flash checkpoint training started or how
+  many medical tokens were added. Like
+  <a href="/outputs/ant-group/ling-3.0">Ling-3.0-flash-Sante</a>, it is
+  described as a research model, not a medical device. AA lists it
+  (<code>lingsante-3-1-flash-1119</code>) but had not scored it as of
+  2026-11-23.</p>
 tags:
   - moe
   - open-weight
@@ -106,6 +121,10 @@ model:
       notes: "open weights 2026-10-13 (MIT, FP8, MTP head); 63 KDA + 9 gated MLA layers; native 262,144 context, 1M via YaRN"
     - name: Ling-3.1-flash-1019
       notes: "post-training upgrade, API from 2026-10-22, MIT weights 2026-10-27; own entry at /outputs/ant-group/ling-3.1-flash-1019 (AA v5.0 29)"
+    - name: LingSante-3.1-flash
+      parameters: 560B
+      active_parameters: 25B
+      notes: "Healthcare build on Ling-3.1-flash (same architecture), medical-mixed pretraining/mid-training/SFT, medical RL and multi-teacher OPD; MIT weights 2026-11-19 plus an MXFP4 (routed experts, RTN) checkpoint 2026-11-22; config max_position_embeddings 262,144, card claims 1M. Listed but unscored on AA (lingsante-3-1-flash-1119) as of 2026-11-23."
 related:
   - ling-3.1-flash-1019
   - ling-3.0

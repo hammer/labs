@@ -7,6 +7,14 @@ flagship: true
 sources:
   - label: Announcement (Tencent)
     url: https://www.tencent.com/tencent-launches-hy4-joining-the-ranks-of-the-worlds-leading-open-source-ai-models/
+  - label: HuggingFace (model card)
+    url: https://huggingface.co/tencent/Hy4
+  - label: HuggingFace (base)
+    url: https://huggingface.co/tencent/Hy4-base
+  - label: GitHub
+    url: https://github.com/Tencent-Hunyuan/Hy4
+  - label: SCMP (system card and external safety evaluations)
+    url: https://www.scmp.com/tech/tech-trends/article/3375374/tencent-touts-latest-ai-model-hy4s-performance-independent-safety-assessment
   - label: Bloomberg
     url: https://www.bloomberg.com/news/articles/2026-11-04/tencent-declares-latest-ai-model-ranks-among-china-s-best
   - label: Tencent Technology report (via ChainCatcher)
@@ -54,15 +62,31 @@ description: >
   ima and the WeCom assistant, and through the OpenRouter, Hermes and OpenCode
   APIs. List prices are unchanged from the preview at &yen;6/&yen;18 per M
   input/output tokens (&yen;0.3 for cache hits), with TokenHub at 50% off
-  through December 31. <strong>The weights are not yet released</strong>.
-  Tencent says they "will be open-sourced soon" but gives no date; its English
-  announcement says it "plans to release model weights and system cards in the
-  coming days". As of 2026-11-19 the <code>tencent</code> HuggingFace org still holds
-  no Hy4 repository beyond the preview. The cheaper
+  through December 31. Tencent said at launch that the weights "will be
+  open-sourced soon"; they were public on HuggingFace, ModelScope and GitCode
+  by 2026-11-20 (instruct, FP8 and a pre-trained <strong>Hy4 base</strong>) under
+  the Tencent Hy License, an Apache-2.0 derivative with extra commercial terms
+  for large Model-as-a-Service businesses. The model card gives the full
+  specification: <strong>770B total / 49B active</strong> in the language
+  backbone (plus a 1.23B ViT and a 3.3B five-layer DFly2 drafter), 78 layers
+  (one dense, 77 MoE), 256 routed experts plus one shared with top-8 routing,
+  a 1M-token context (<code>max_position_embeddings</code> 1,048,576), and
+  attention built on Gated DeepSeek Sparse Attention with IndexCache
+  cross-layer index reuse over MLA, with identity Hyper-Connections (four
+  residual streams). DFly2 shares Hy4's KV cache and indexer-selected top-2,048
+  positions, so drafting cost stays constant with context length. On Tencent's
+  few-shot base-model table Hy4 base scores 91.6 MMLU, 73.9 MMLU-Pro and 57.2
+  SimpleQA, against 91.1, 73.4 and 52.1 for DeepSeek-V4-Pro-Base; Tencent warns
+  that heavy synthetic instruction data in mid-training sometimes breaks the
+  few-shot answer format. SCMP reported on November 22 that Tencent's
+  82-page Hy4 safety report includes assessments by external evaluators,
+  who found improved cyber-defence capability with offensive capability
+  still "limited"; the biological-safety findings rest on Tencent's own
+  benchmarks. The cheaper
   <a href="/outputs/tencent/hy4-flash">Hy4 flash</a> (220B total / 12B active,
   a new hybrid-attention, LatentMoE and Engram architecture) shipped on
-  2026-11-17 with open weights, including a base checkpoint. Artificial Analysis has since
-  scored it <strong>35</strong> on the Intelligence Index (AA v5.0.1), just
+  2026-11-17 with open weights, including a base checkpoint. Artificial Analysis scores Hy4
+  <strong>35</strong> on the Intelligence Index (AA v5.0.1), just
   above <a href="/outputs/thinking-machines/inkling-2-small">Inkling 2
   Small</a>'s 31.</p>
 tags:
@@ -72,12 +96,42 @@ tags:
   - coding
   - multimodal
   - computer-use
+  - open-weight
+  - long-context
 model:
-  open_weights: false
+  open_weights: true
   architecture: moe
   parameters: 770B
+  active_parameters: 49B
+  num_experts: 256
+  top_k: 8
+  context_window: 1048576
+  license: Tencent Hy License
   intelligence_index: 35
   intelligence_index_version: "AA v5.0.1"
+  benchmark_scores:
+    - benchmark: MMLU-Pro
+      score: "73.9"
+      mode: base model, 5-shot
+    - benchmark: SimpleQA
+      score: "57.2"
+      mode: base model, 5-shot
+    - benchmark: SuperGPQA
+      score: "62.7"
+      mode: base model, 5-shot
+  variants:
+    - name: Hy4
+      parameters: 770B
+      active_parameters: 49B
+      notes: "BF16 instruct checkpoint"
+    - name: Hy4-FP8
+      parameters: 770B
+      active_parameters: 49B
+      notes: "FP8-quantized instruct checkpoint"
+    - name: Hy4-base
+      parameters: 770B
+      active_parameters: 49B
+      notes: "Pre-trained base model"
 related:
   - hy4-flash
   - hy4-preview

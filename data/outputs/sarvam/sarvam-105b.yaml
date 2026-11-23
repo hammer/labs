@@ -15,6 +15,8 @@ sources:
     url: https://huggingface.co/sarvamai/sarvam-105b-1711
   - label: HuggingFace (Sarvam-105B-1711, BF16)
     url: https://huggingface.co/sarvamai/sarvam-105b-1711-bf16
+  - label: Sarvam-105B-1711 blog
+    url: https://www.sarvam.ai/blogs/sarvam-105b-1711
   - label: Sarvam-Prism blog
     url: https://www.sarvam.ai/blogs/sarvam-prism
   - label: Sarvam-Prism (HuggingFace)
@@ -48,6 +50,14 @@ description: >
   instruction following and &tau;&sup2;-Bench but behind it on GPQA, HLE (12.3
   against 22.1) and coding. Not separately scored on Artificial Analysis at
   filing.</p>
+  <p>Sarvam's launch post (2026-11-22) calls 1711 "a Flash-Lite model built
+  for high-volume work such as customer support, voice agents and agentic
+  tasks", trained on upgraded B200 infrastructure. Long-context training on
+  330B tokens extends it to 160K tokens (<code>max_position_embeddings</code>
+  163,840 in the released config). Its average over eight conversational-agent
+  benchmarks rises from 42.6 for the February release to 73.9, and inference
+  work cut the blended API price "from $0.44 to $0.15 per million tokens". The
+  65 GB NVFP4 build fits on one RTX PRO 6000 Blackwell GPU.</p>
 tags:
   - moe
   - open-weight
@@ -72,7 +82,7 @@ model:
       until: "2026-06-16"
   variants:
     - name: Sarvam-105B-1711
-      notes: "2026-11-15 post-training update on the same base; BF16 and NVFP4/MXFP8 builds. IFBench 82.5, tau2-Bench 85.5 (self-reported)."
+      notes: "2026-11-15 weights, launched 2026-11-22; post-training update on the same base with 160K context; BF16 and NVFP4/MXFP8 builds. IFBench 82.5, tau2-Bench 85.5 (self-reported)."
   openness_index: 38.9
   openness_index_version: "AA Openness Index v1.0"
 related:

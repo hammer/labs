@@ -1,0 +1,129 @@
+name: Inkling 2 Mini
+slug: inkling-2-mini
+lab: thinking-machines
+type: model
+date: 2026-11-20
+flagship: true
+sources:
+  - label: Announcement
+    url: https://thinkingmachines.ai/news/inkling-2-mini/
+  - label: Model card
+    url: https://thinkingmachines.ai/model-card/inkling-2-mini/
+  - label: HuggingFace
+    url: https://huggingface.co/thinkingmachines/Inkling-2-Mini
+  - label: HuggingFace (TML-d24-varloop-research)
+    url: https://huggingface.co/thinkingmachines/TML-d24-varloop-research
+  - label: HuggingFace blog
+    url: https://huggingface.co/blog/inkling2mini
+  - label: Goodfire (Interpreting Inkling 2 Mini)
+    url: https://www.goodfire.com/research/interpreting-inkling-2-mini/
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/inkling-2-mini
+description: >
+  <p>Thinking Machines' small open-weight model, released November 20, 2026,
+  and the first <strong>looped transformer</strong> from a frontier lab
+  shipped as a production model. It is a <strong>26.4B total / 3.4B active
+  MoE</strong>: 24 layers in four blocks of six, where the two middle blocks
+  (layers 7&ndash;18) share weights and run <strong>three times</strong> per
+  token, giving 48 layer applications from 24 stored layers and 5.4B
+  "weight activations" per token. Each layer routes tokens to 8 of 128
+  experts; attention is hybrid local (1,024-token sliding window) and global.
+  It accepts text and images, has a 1M-token context, and ships under
+  <strong>Apache 2.0</strong>. The released <code>config.json</code> gives
+  hidden size 2,304, 24 query and 8 KV heads, a 201,024-token vocabulary and a
+  3-layer MTP module.</p>
+
+  <p>The post describes it as derived from Thinking Machines' mainline
+  predictive scaling ladder, with two changes:</p>
+  <ul>
+    <li><strong>Looping.</strong> Passes are connected through
+    <a href="/outputs/moonshot-ai/attention-residuals">attention residuals</a> (Kimi):
+    every pass reads the prelude block's output, and later passes also read the
+    previous pass's "message" through a learned gate initialised closed, so
+    looping can be switched on mid-training stably. Looping the middle 12
+    layers beat looping the last 12 on 27 of 28 evaluations (an estimated
+    1.51&ndash;1.91&times; compute-equivalent gain versus 1.24&ndash;1.36&times;).
+    On the scaling ladder an unlooped model cost 7.5% less to train but needed
+    140% more inference compute to match the looped model's loss on 512K-token
+    agentic traces.</li>
+    <li><strong>Pruning and healing.</strong> Training began with 8 of 384
+    experts per token; at one point in midtraining two-thirds of the experts
+    were pruned, keeping the 128 most used per layer, and the model was healed
+    on 1T tokens distilled from a larger internal Inkling.</li>
+  </ul>
+  <p>Expert layers ran in <strong>NVFP4</strong> on every forward pass from
+  pretraining through RL (last four layers in MXFP8), and the weights ship at
+  that native precision, about 20GB, so the model runs on a 32GB Mac or a DGX
+  Spark. Post-training was SFT, then RL totalling 2.2T tokens over 2,000
+  steps, with on-policy distillation for alignment as in
+  <a href="/outputs/thinking-machines/inkling-2-small">Inkling 2 Small</a>.</p>
+
+  <p>Artificial Analysis scores it <strong>20</strong> (AA v5.0.1), level with
+  Qwen3.8-27B. Self-reported: DeepSWE v1.1 48.2%, SWE-Bench Pro v2 (Hard)
+  77.9%, SWE-bench Verified 79.2% (bash only), Terminal Bench v2.1 71.6%,
+  BrowseComp 79.0%, MCP Atlas 82.7%, ARC-AGI v2 49.3%, HLE-Diamond 15.2%.
+  Listed limitations are multi-turn chat and many-constraint instructions
+  (MultiChallenge 50.0%, ComplexConstraints 33.4%, both behind Qwen3.8-27B),
+  and factual recall (AA-Omniscience), which the post says looping does not
+  improve.</p>
+
+  <p>Released alongside it is <strong>TML-d24-varloop-research</strong>
+  (Apache 2.0), a research variant with the same shape whose pass count can be
+  chosen at inference time. It shares pretraining and the first midtraining
+  stage with Inkling 2 Mini, then saw 1&ndash;5 passes (sampled 1:2:6:2:1)
+  and was post-trained at 3. Using it, the post reports that the no-CoT time
+  horizon on Think Fast rises from 16 seconds at one pass to 37 at three and is
+  then flat, that N-Hop Lookup accuracy keeps improving out to ten passes
+  (twice the training maximum), and that GPQA Diamond reasoning at five passes
+  is less than half as long as at one (1,661 vs 3,703 tokens) with unchanged
+  legibility. CoT controllability stays at or below 0.1%, and LinuxArena stealth
+  rates show no trend with pass count. Goodfire had early access and published
+  an interpretability write-up; Thinking Machines is working with NDIF to make
+  the looped models accessible to interpretability researchers.</p>
+tags:
+  - moe
+  - multimodal
+  - reasoning
+  - agentic
+  - coding
+  - looped-transformer
+  - low-precision
+  - on-device
+  - safety
+model:
+  open_weights: true
+  architecture: moe
+  parameters: "26.4B"
+  active_parameters: "3.4B"
+  num_experts: 128
+  top_k: 8
+  context_window: 1000000
+  license: Apache 2.0
+  intelligence_index: 20
+  intelligence_index_version: "AA v5.0.1"
+  benchmark_scores:
+    - benchmark: DeepSWE v1.1
+      score: "48.2%"
+    - benchmark: SWE-Bench Pro v2 (Hard)
+      score: "77.9%"
+    - benchmark: SWE-bench Verified
+      score: "79.2%"
+      mode: bash only
+    - benchmark: BrowseComp
+      score: "79.0%"
+    - benchmark: ARC-AGI-2
+      score: "49.3%"
+    - benchmark: HLE-Diamond
+      score: "15.2%"
+  variants:
+    - name: Inkling 2 Mini
+      parameters: 26.4B
+      notes: "3.4B active, fixed 3 passes through the looped middle layers"
+    - name: TML-d24-varloop-research
+      parameters: 26.4B
+      notes: "Research variant, 1–5 passes chosen at inference; 3.4B active at 1 pass, 7.4B at 5"
+related:
+  - inkling-2-small
+  - inkling-small
+  - inkling
+  - tinker

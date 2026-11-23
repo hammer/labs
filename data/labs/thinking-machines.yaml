@@ -39,7 +39,12 @@ description: >
   href="https://artificialanalysis.ai/articles/thinking-machines-has-released-inkling-the-new-leading-u-s-open-weights-model">the
   leading U.S. open-weights model on the AA Intelligence Index</a> at
   release, with a controllable thinking-effort dial that reaches peer
-  scores at roughly a third of the tokens.</p>
+  scores at roughly a third of the tokens. A second generation followed in
+  November 2026: <a href="/outputs/thinking-machines/inkling-2-small">Inkling
+  2 Small</a> (594B-A17B, trained largely in NVFP4) and
+  <a href="/outputs/thinking-machines/inkling-2-mini">Inkling 2 Mini</a>
+  (26.4B-A3.4B), a looped transformer that runs its middle layers three
+  times per token.</p>
 
   <p>Its <strong>Connectionism</strong> research blog punches above its
   weight: posts on <a
@@ -79,10 +84,18 @@ people:
     role: Former Co-Founder & CTO (2025-2026; returned to OpenAI)
     formerly: OpenAI (VP of Research)
 news:
+  - title: "Thinking Machines Releases Inkling 2 Mini: 26.4B-A3.4B Looped MoE That Runs Its Middle Layers Three Times, ~20GB Native NVFP4, Apache 2.0, AA Intelligence Index 20; Variable-Loop Research Variant Released Alongside"
+    url: https://thinkingmachines.ai/news/inkling-2-mini/
+    source: Thinking Machines
+    date: 2026-11-20
   - title: "Thinking Machines Releases Inkling 2 Small Weights on HuggingFace Under Apache 2.0 (NVFP4 and MXFP8), a Week After Its Tinker-Only Launch"
     url: https://huggingface.co/thinkingmachines/Inkling-2-Small
     source: Thinking Machines
     date: 2026-11-12
+  - title: "Thinking Machines Reportedly Raising $5B Led by Accel at a $40B Valuation (Business Insider; Not Yet Closed)"
+    url: https://siliconangle.com/2026/11/06/thinking-machines-debuts-inkling-2-small-amid-reported-5b-fundraising-push/
+    source: SiliconANGLE
+    date: 2026-11-06
   - title: "Thinking Machines Releases Inkling 2 Small: 594B-A17B MoE, AA Intelligence Index 31, Tinker-First With Apache 2.0 Weights Promised Next Week"
     url: https://thinkingmachines.ai/news/inkling-2-small/
     source: Thinking Machines

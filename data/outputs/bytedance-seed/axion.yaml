@@ -6,12 +6,16 @@ date: 2026-10-29
 sources:
   - label: Technical Report (PDF)
     url: https://axion1-0.github.io/paper/axion.pdf
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2611.03233
   - label: Project Page
     url: https://axion1-0.github.io/
   - label: GitHub
     url: https://github.com/bytedance/axion1_0
   - label: Training data (HuggingFace)
     url: https://huggingface.co/datasets/Axion1-0/axion-training-data
+  - label: HuggingFace (Axion 1.0-35B reproduction checkpoint)
+    url: https://huggingface.co/Axion1-0/Axion-1.0-35B
 description: >
   <p>A ByteDance-led recipe (with a Duke intern as first author, plus UMD
   and Buffalo) arguing that a strong agent model needs only
@@ -36,11 +40,19 @@ description: >
   Qwen3.6-35B-A3B) scores 62.2 on SEAL-0, and 4B and 9B variants were
   trained with SFT only. The release is Apache 2.0 code for data generation,
   filtering, prompts, both SFT stages, asynchronous RL and grading, plus the
-  training data on HuggingFace. The report calls the models fully open, but
-  no weights were on HuggingFace at filing.</p>
+  training data on HuggingFace. The report calls the models fully open; no
+  weights were on HuggingFace at filing, but a BF16 <strong>Axion
+  1.0-35B</strong> (35B total, 3B active MoE, Apache 2.0) has since appeared
+  there, labelled a "reproduction checkpoint" of the recipe (about 18K SFT
+  examples plus RL). The 122B, 9B and 4B weights were still not public as of
+  2026-11-23. The arXiv version is
+  <a href="https://arxiv.org/abs/2611.03233">2611.03233</a>.</p>
 tags:
   - post-training
   - rl
   - agentic
   - reasoning
   - research
+paper:
+  arxiv: "2611.03233"
+  code_url: https://github.com/bytedance/axion1_0

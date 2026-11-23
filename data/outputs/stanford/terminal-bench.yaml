@@ -13,6 +13,8 @@ sources:
     url: https://www.tbench.ai/news/terminal-bench-3-0
   - label: "Blog: Terminal-Bench 4.0 (Aug 2026)"
     url: https://www.tbench.ai/news/terminal-bench-4-0
+  - label: "Blog: Terminal-Bench 4.1 (Nov 2026)"
+    url: https://www.tbench.ai/news/terminal-bench-4-1
   - label: "Blog: Terminal-Bench-Science 0.1 (Aug 2026)"
     url: https://www.tbench.ai/news/terminal-bench-science-0-1
   - label: Paper (arXiv, Terminal-Bench 2.0)
@@ -25,8 +27,8 @@ sources:
     url: https://github.com/harbor-framework/terminal-bench-science
   - label: GitHub (Harbor)
     url: https://github.com/harbor-framework/harbor
-  - label: Leaderboard (Terminal-Bench 4.0)
-    url: https://www.tbench.ai/
+  - label: Leaderboard (Terminal-Bench 4.1)
+    url: https://www.tbench.ai/leaderboard
   - label: Artificial Analysis Leaderboard (Terminal-Bench 4.0)
     url: https://artificialanalysis.ai/evaluations/terminalbench-4-0
   - label: Artificial Analysis Leaderboard (Terminal-Bench-Science 0.1)
@@ -76,18 +78,28 @@ description: >
   4.0</strong> (28 August 2026) calibrated time, CPU and memory budgets (a
   flat 8-hour agent timeout), fixed 19 tasks and removed 8 (2 saturated, 2
   prone to refusals, 2 with public solutions, 2 with unresolved quality
-  issues), leaving 66.</p>
+  issues), leaving 66. <strong>Terminal-Bench 4.1</strong> (9 November 2026)
+  left the 66 agent-facing environments unchanged and hardened the verifiers
+  against reward hacking: agent-authored code, which 44 of the 4.0 tasks run
+  during verification, now executes as an untrusted user in a separate
+  process, and Harbor strips dangerous symlinks and permissions before
+  artifacts reach the verifier. Regrading the saved 4.0 artifacts changed
+  162 of 11,550 trials (about 1.2%; 89 false negatives, 45 false positives,
+  28 discrepancies left at their original score), and all 35 agents' 4.1
+  scores fell within the 95% confidence intervals of their 4.0
+  submissions.</p>
 
   <p>Artificial Analysis added the hard subset of Terminal-Bench-Core to its
   Intelligence Index in v3.0 (September 2025), switched to Terminal-Bench 2.1
   in v4.1 (June 2026), and since v4.3 (September 2026) has weighted
   <strong>Terminal-Bench 4.0 at 10%</strong> of the index, unchanged in
-  v5.0 (27 October 2026). AA runs all 66 tasks with mini-swe-agent and three repeats
+  v5.0 (27 October 2026) and v5.0.1. AA runs all 66 tasks with mini-swe-agent and three repeats
   per task; Claude Sonnet 5.5 at max effort leads its run at 63.6%. Epoch AI's
   Capabilities Index also includes Terminal-Bench, using the 2.0 leaderboard.
-  On the public 4.0 leaderboard (five trials per task), GPT-6 Astra in Codex
-  leads at 58.2%, ahead of Claude Fable 5.1 in Claude Code at 57.9%, both at
-  max effort; in their own setups Anthropic reports Claude Sonnet 5.5 at 70.6%
+  On the public leaderboard, which now defaults to 4.1 (five trials per task),
+  GitHub Copilot Fusion (max), a router that orchestrates several vendors' models, leads at 71.2% as of 23 November
+  2026, ahead of Claude Opus 5.5 and Claude Fable 5.2 in Claude Code (both
+  65.8%, max effort); in their own setups Anthropic reports Claude Sonnet 5.5 at 70.6%
   and Claude Opus 5.5 at 66.4% at xhigh effort (standard error 2.6 points),
   results not on the public board as of 30 September 2026. A science spin-off, <strong>Terminal-Bench-Science
   0.1</strong> (27 August 2026), led by Stanford researchers, holds 70
@@ -132,16 +144,16 @@ eval:
     - media
   scoring_method: "Outcome-based: each task's own test suite checks the final container state, and a
     task passes only if every test passes; reported as the resolution rate averaged over trials (five
-    per task on the public 4.0 leaderboard; Artificial Analysis reports pass@1 averaged over three
+    per task on the public 4.1 leaderboard; Artificial Analysis reports pass@1 averaged over three
     repeats with the mini-swe-agent harness)"
   used_in:
     - AA Intelligence Index v3.0 through v4.0.4 (as Terminal-Bench Hard)
     - AA Intelligence Index v4.1 through v4.2 (as Terminal-Bench 2.1)
-    - AA Intelligence Index v4.3 through v5.0 (as Terminal-Bench 4.0, 10%)
-    - AA Intelligence Index v5.0 (Terminal-Bench-Science 0.1, 15%)
+    - AA Intelligence Index v4.3 through v5.0.1 (as Terminal-Bench 4.0, 10%)
+    - AA Intelligence Index v5.0 through v5.0.1 (Terminal-Bench-Science 0.1, 15%)
     - Epoch Capabilities Index (Terminal-Bench 2.0)
-  saturation: "Not saturated on 4.0 (public leaderboard best 58.2%, AA's best 63.6%, Anthropic-reported
-    70.6%). The 2.x task sets passed 80% by mid-2026 (Claude Fable 5 83.8% on 2.1), which prompted the
+  saturation: "Not saturated on 4.0/4.1 (public 4.1 leaderboard best 71.2%, AA's best 63.6% on 4.0,
+    Anthropic-reported 70.6%). The 2.x task sets passed 80% by mid-2026 (Claude Fable 5 83.8% on 2.1), which prompted the
     3.0 reset (best about 34%)."
   top_scores:
     - model: Claude Sonnet 5.5 (Anthropic-reported, not on the public leaderboard)
@@ -152,13 +164,16 @@ eval:
       date: "2026-09-22"
     - model: Claude Sonnet 5.5 (max effort; Artificial Analysis run, mini-swe-agent)
       score: "63.6%"
-    - model: GPT-6 Astra (Codex, max effort; public 4.0 leaderboard)
-      score: "58.2%"
-      date: "2026-09-03"
-    - model: Claude Fable 5.1 (Claude Code, max effort; public 4.0 leaderboard)
-      score: "57.9%"
-      date: "2026-09-01"
-  leaderboard_url: https://www.tbench.ai/
+    - model: Copilot Fusion (GitHub multi-model router, max effort; public 4.1 leaderboard)
+      score: "71.2%"
+      date: "2026-11-17"
+    - model: Claude Opus 5.5 (Claude Code, max effort; public 4.1 leaderboard)
+      score: "65.8%"
+      date: "2026-09-22"
+    - model: Claude Fable 5.2 (Claude Code, max effort; public 4.1 leaderboard)
+      score: "65.8%"
+      date: "2026-11-09"
+  leaderboard_url: https://www.tbench.ai/leaderboard
 related:
   - terminus-kira
   - swe-bench

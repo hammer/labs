@@ -12,6 +12,8 @@ sources:
     url: https://huggingface.co/allenai/HiRO-ACEv2
   - label: HiRO-ACEv2 paper (arXiv 2610.17693)
     url: https://arxiv.org/abs/2610.17693
+  - label: ACE2.5-ERA5 (HuggingFace)
+    url: https://huggingface.co/allenai/ACE2.5-ERA5
 description: >
   <p>The newest member of the <strong>Ai2 Climate Emulator (ACE)</strong>
   family, and the first ACE model filed here: a stochastic spherical Fourier
@@ -35,6 +37,18 @@ description: >
   than 300 times lower inference cost than the numerical model. The card notes
   that the emulator saw only nine years of X-SHiELD output and is not
   expected to generalize beyond those forcings.</p>
+
+  <p>On November 19 Ai2 released <strong>ACE2.5-ERA5</strong> (Apache 2.0),
+  a stochastic successor to ACE2-ERA5 trained on ERA5 reanalysis. The card
+  credits noise-conditioned layer normalization trained with CRPS plus a
+  spectral energy score for calibrated ensembles (spread matches error to
+  within 4% from day 3), and spectral bottlenecking for a 10&times; smaller
+  model: <strong>46M parameters</strong> against ACE2-ERA5's 456M, with
+  3.2&times; faster inference. Three configurations ship: 1&deg; daily (46M),
+  4&deg; daily (14M) and 1&deg; 6-hourly (46M). The card reports that it
+  retains 86% of ERA5's precipitation spectral power at wavenumbers
+  100&ndash;179, against 36% for ACE2-ERA5. It refers to an accompanying
+  paper that was not yet public at release.</p>
 tags:
   - science
   - open-weight

@@ -1,0 +1,86 @@
+name: GLM-5.4
+slug: glm-5.4
+lab: zai
+type: model
+date: 2026-11-23
+flagship: true
+sources:
+  - label: "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer (Z.ai blog)"
+    url: https://z.ai/blog/glm-5.4
+  - label: GLM Coding Plan docs (supported models and quota multipliers)
+    url: https://docs.z.ai/devpack/overview
+  - label: "智谱 GLM-5.4 模型发布，已上线 Coding Plan (IT Home)"
+    url: https://www.ithome.com/1/030/809.htm
+  - label: Zhipu rolls out GLM-5.4 with vision and million-token context (TechNode)
+    url: https://technode.com/2026/11/23/zhipu-rolls-out-glm-5-4-with-vision-and-million-token-context/
+description: >
+  <p>Z.ai's first flagship built on a <strong>Loop Transformer</strong>, released
+  on November 23, 2026 to GLM Coding Plan subscribers, ZCode and Z.ai Chat. It
+  succeeds <a href="/outputs/zai/glm-5.3">GLM-5.3</a> and adds vision input.
+  Z.ai frames it as the start of "Generalized Coding": using code to make
+  videos, games, CAD models and 3D scenes, not only software. The API is
+  "coming soon", after a safety evaluation, and Z.ai says it will
+  "open-source the model weights responsibly after completing necessary safety
+  hardening". Z.ai claims it reaches "intelligence levels comparable to 2T-3T
+  parameter models". It has published no benchmark scores for GLM-5.4 itself,
+  and there is no Artificial Analysis score yet.</p>
+
+  <p>Rather than pretraining a looped model from scratch, which the blog says
+  still lags unshared models at equal compute, Z.ai converted the
+  <a href="/outputs/zai/glm-5">GLM-5</a> base (about 750B, sparse attention)
+  into a looped model by continued training. The architecture diagram shows 78
+  layers: a 26-layer prelude, a <strong>28-layer block (layers 27&ndash;54) run
+  twice with shared weights</strong>, and a 24-layer coda. Input embeddings
+  combine text with projected features from a 24-layer ViT. Three changes make
+  the loop work at this scale:</p>
+  <ul>
+    <li><strong>Gated progressive updates:</strong> per-token gates for each
+    pass decide how much of the new hidden state to write back to the residual
+    stream, because overwriting it made activation norms blow up. After
+    training, the first pass writes conservatively and the second writes
+    nearly full updates. On harder tokens the first pass writes more.</li>
+    <li><strong>Hybrid KV cache:</strong> the second pass reuses the sparse KV
+    selected in the first and keeps only its own 128-token sliding window, so
+    the extra loop costs one window of cache rather than a second full-context
+    cache. Z.ai says this keeps the deployment-cost increase over GLM-5.3 small
+    at 1M context.</li>
+    <li><strong>Sparse-attention index reuse:</strong> the second pass reuses
+    the first pass's indexer top-k (k = 2,048), which Z.ai reports performs
+    nearly the same as recomputing it.</li>
+  </ul>
+
+  <p>Z.ai validated looping at 1B, 4B, 30B and 750B. In an iso-parameter
+  ablation on a 30B model with the same architecture as the 750B base, looping
+  cost about 10% more training compute. Scores rose on AIME25 (19.17 to
+  30.42), GPQA-Diamond (47.58 to 56.26), AA-LCR (40.33 to 47.67), MMLU-Pro
+  (71.65 to 75.05) and IFBench (50.20 to 53.47). Average output length fell
+  10&ndash;14% on most benchmarks, which Z.ai reads as reasoning moving from
+  output tokens into loop depth. Serving speed is up to 200 tokens/s off-peak
+  and 70&ndash;80 at peak. The Coding Plan charges GLM-5.4 at quota
+  multipliers of 4.6 (input) and 16 (output), against 6.9 and 24 for GLM-5.3,
+  which is the 50% larger allowance in the launch posts. The blog notes a
+  tendency toward overly long "marathon thinking", and says a "significantly
+  larger" next model will follow soon.</p>
+tags:
+  - moe
+  - frontier
+  - multimodal
+  - coding
+  - agentic
+  - reasoning
+  - architecture
+model:
+  open_weights: false
+  architecture: moe
+  parameters: 750B
+  base_model: glm-5
+  context_window: 1000000
+  license: "Unreleased (open weights promised after safety hardening)"
+related:
+  - glm-5.3
+  - glm-5
+  - glm-5.3-flash
+  - sensenova-loop
+  - nanbeige4.2-3b
+  - ouro
+  - inkling-2-mini
