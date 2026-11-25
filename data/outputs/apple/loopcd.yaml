@@ -1,0 +1,57 @@
+name: "LoopCD: Decoding Looped Transformers Better for (Almost) Free"
+slug: loopcd
+lab: apple
+type: paper
+date: 2026-10-01
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2610.02185
+description: >
+  <p>A training-free decoding method for <strong>looped Transformers</strong>,
+  models that run a shared block of layers several times per token. Each pass
+  produces a state that can be decoded into a prediction for the same next
+  token, and standard decoding throws the earlier ones away. Because an earlier
+  pass has done less computation, the paper treats it as a built-in "weak"
+  model to contrast against the final "strong" one, as in contrastive
+  decoding, without training or loading a separate amateur model. There are
+  two forms:</p>
+  <ul>
+    <li><strong>LoopCD-Logits</strong> runs the earlier state through the coda
+    layers and output head once more and contrasts the two sets of
+    logits.</li>
+    <li><strong>LoopCD-Hidden</strong> combines the two states before the coda
+    layers, so it adds no output-pass overhead.</li>
+  </ul>
+
+  <p>It is tested on four looped families: Ouro (1.4B and 2.6B, which loop the
+  whole stack), Huginn-0125 (3.5B), Parcae (0.37B and 1.3B) and Looped-Qwen3
+  (4B, built from Qwen3-4B); the last three loop a middle block between fixed
+  prelude and coda layers. At full depth, LoopCD-Logits raises
+  Ouro-2.6B-Thinking's AIME 2024 pass@1 from 61.88% to 73.33%, and
+  LoopCD-Hidden raises Huginn's HumanEval pass@1 from 22.56% to 31.71%. Gains
+  hold across AIME, OlympiadBench, HumanEval, MBPP and multiple-choice suites,
+  and concentrate on close, uncertain token decisions. The authors' headline
+  claim is that guidance lets a model run <strong>half its loops</strong> and
+  still match or beat unguided full-depth decoding, cutting forward FLOPs by
+  22.5&ndash;48.2%.</p>
+
+  <p>All evaluated models are 4B or smaller. The relevance is that looping has
+  since reached frontier scale: <a href="/outputs/zai/glm-5.4">GLM-5.4</a> (about
+  750B) runs a 28-layer block twice, and
+  <a href="/outputs/thinking-machines/inkling-2-mini">Inkling 2 Mini</a> runs its
+  middle layers three times. The paper does not test models of that size. By
+  Weihao Liu (an Apple intern, University of Illinois Chicago), Huangjie Zheng,
+  Tianrong Chen, Rohit Dilip, Richard He Bai, Yizhu Jiao, Yuyang Wang and
+  Ruixiang Zhang (corresponding author) at Apple.</p>
+tags:
+  - inference
+  - architecture
+  - reasoning
+  - research
+paper:
+  arxiv: "2610.02185"
+related:
+  - ouro
+  - huginn
+  - glm-5.4
+  - inkling-2-mini
