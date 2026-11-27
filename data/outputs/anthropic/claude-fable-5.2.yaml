@@ -99,7 +99,7 @@ model:
   context_window: 1000000
   license: Proprietary
   intelligence_index: 65
-  intelligence_index_version: "AA v5.0.1"
+  intelligence_index_version: "AA v5.0.2"
   variants:
     - name: Claude Fable 5.2
       notes: "claude-fable-5-2; $8/$40 per MTok; 1M context, 128K output; adaptive thinking, high default effort"

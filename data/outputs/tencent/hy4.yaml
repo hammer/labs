@@ -108,7 +108,7 @@ model:
   context_window: 1048576
   license: Tencent Hy License
   intelligence_index: 35
-  intelligence_index_version: "AA v5.0.1"
+  intelligence_index_version: "AA v5.0.2"
   benchmark_scores:
     - benchmark: MMLU-Pro
       score: "73.9"

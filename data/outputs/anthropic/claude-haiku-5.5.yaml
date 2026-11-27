@@ -44,7 +44,8 @@ description: >
 
   <p>Artificial Analysis scored it a week after launch: 43 on AA Intelligence
   Index v4.3.2 at max effort, anchored to that page per the mode rule. On
-  <strong>v5.0</strong> (October 27) it reads <strong>36</strong> at max. The
+  <strong>v5.0</strong> (October 27) it read <strong>36</strong> at max, rising
+  to <strong>37 on v5.0.2</strong>. The
   new adjustable effort setting shows up directly in the index &mdash;
   <strong>34 at xhigh, 30 high, 25 medium, 19 low</strong> on v5.0 (41/38/34/29
   on v4.3.2), a 17-point spread on a single checkpoint, which is the clearest
@@ -63,9 +64,12 @@ tags:
 model:
   open_weights: false
   context_window: 1000000
-  intelligence_index: 36
-  intelligence_index_version: "AA v5.0.1"
+  intelligence_index: 37
+  intelligence_index_version: "AA v5.0.2"
   intelligence_index_history:
+    - score: 36
+      version: "AA v5.0.1"
+      until: "2026-11-27"
     - score: 43
       version: "AA v4.3.2"
       until: "2026-10-28"

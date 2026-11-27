@@ -25,9 +25,10 @@ description: >
   32-head indexer selecting the top 2,048 tokens, alongside the unchanged 69
   KDA layers. What moved is the score: 55 on AA Intelligence Index
   v4.3.2 against K3's 44 on the same version, bought entirely in
-  post-training. On <strong>v5.0</strong> (October 27) it reads
-  <strong>46</strong>, which AA reports as the top open-weights score even
-  though the weights were not yet released at launch. Moonshot's own framing is breadth rather than a single win
+  post-training. On <strong>v5.0</strong> (October 27) it scored
+  <strong>46</strong> (rising to <strong>47 on v5.0.2</strong>), which AA
+  reported as the top open-weights score at launch (weights shipped on
+  November 2). Moonshot's own framing is breadth rather than a single win
   &mdash; "consistent gains in every domain", with coding, 3D creation,
   financial research and agentic use called out.</p>
 
@@ -43,8 +44,8 @@ description: >
   MIT-style with two conditions. A Model-as-a-Service operator with more than
   $20M in trailing-12-month revenue needs a separate agreement with Moonshot
   for commercial use. A product with more than 100M MAU or more than $20M in
-  monthly revenue must display "Kimi K3.1-Pro". It now tops the open-weights
-  intelligence column at AA v5.0's 46.</p>
+  monthly revenue must display "Kimi K3.1-Pro". It tops the open-weights
+  intelligence column at AA v5.0.2's <strong>47</strong> (46 on v5.0).</p>
 
   <p><strong>The cyber-capability ablation is the most unusual thing in the
   post</strong>, because Moonshot measured its own safety intervention and
@@ -100,9 +101,12 @@ model:
   active_parameters: "104B"
   context_window: 1000000
   license: "Kimi K3.1 Pro License (modified MIT)"
-  intelligence_index: 46
-  intelligence_index_version: "AA v5.0.1"
+  intelligence_index: 47
+  intelligence_index_version: "AA v5.0.2"
   intelligence_index_history:
+    - score: 46
+      version: "AA v5.0.1"
+      until: "2026-11-27"
     - score: 55
       version: "AA v4.3.2"
       until: "2026-10-28"

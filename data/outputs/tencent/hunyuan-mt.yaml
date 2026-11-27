@@ -10,6 +10,12 @@ sources:
     url: https://arxiv.org/abs/2512.24092
   - label: Paper (Hy-MT2, arXiv)
     url: https://arxiv.org/abs/2605.22064
+  - label: Paper (Hy-MT3, arXiv)
+    url: https://arxiv.org/abs/2611.27673
+  - label: GitHub (Hy-MT3)
+    url: https://github.com/Tencent-Hunyuan/Hy-MT3
+  - label: HuggingFace (Hy-MT3 collection)
+    url: https://huggingface.co/collections/tencent/hy-mt3
   - label: GitHub
     url: https://github.com/Tencent-Hunyuan/Hunyuan-MT
   - label: HuggingFace (MT-7B)
@@ -49,6 +55,20 @@ description: >
   interpreters while usually responding sooner, a result Tencent says
   applies only to that sample. The release includes the SimulInfer serving
   stack and SimulTrain training tools.</p>
+
+  <p><strong>Hy-MT3</strong> (November 23&ndash;24, 2026;
+  <a href="https://arxiv.org/abs/2611.27673">arXiv 2611.27673</a>, Apache 2.0)
+  expands the text-translation line (1.8B, 7B, and 30B-A3B MoE in HY V3
+  architecture, 262K context, with FP8 and GGUF builds) from 38 to
+  <strong>102 languages</strong>. Against Hy-MT2 on real-world data, Tencent
+  reports 43% fewer mistranslations, 74% fewer omissions/additions and 40%
+  fewer instruction-following errors, with Hy-MT3-30B-A3B outperforming
+  non-thinking flagships (Qwen3.8-Max, Kimi K3.1 Pro, DeepSeek-V4.1-Flash) and
+  approaching GPT-6.1-Sol and Gemini 4 Argon. It also adds Honor-of-Kings
+  game-localization optimization, OCR-tolerant image translation, and
+  <strong>TransRubric</strong>, an open-source rubric-based automatic
+  translation evaluator that leads the WMT26 metrics shared task test set
+  (0.744 PDP, 0.832 Avg Corr).</p>
 tags:
   - nlp
   - open-weight
@@ -82,3 +102,13 @@ model:
       parameters: 30B
       active_parameters: 3B
       notes: "Released Oct 26 2026; simultaneous zh<->en speech-to-speech translation with voice cloning; StreamLAAL ~3 s on RealSI; FP8, GGUF and Interleave builds"
+    - name: Hy-MT3-1.8B
+      parameters: 1.8B
+      notes: "Released Nov 23-24 2026 (Apache 2.0, arXiv 2611.27673); 102 languages; FP8 and GGUF builds"
+    - name: Hy-MT3-7B
+      parameters: 7B
+      notes: "Released Nov 23-24 2026 (Apache 2.0, arXiv 2611.27673); 102 languages; FP8 and GGUF builds"
+    - name: Hy-MT3-30B-A3B
+      parameters: 30B
+      active_parameters: 3B
+      notes: "Released Nov 23-24 2026 (Apache 2.0, arXiv 2611.27673); HY V3 MoE (48 layers, 128 experts, top-8, 256K context), 102 languages; ships with TransRubric evaluator"

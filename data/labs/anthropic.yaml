@@ -114,6 +114,10 @@ people:
     description: >
       <p>PhD in Physics from Johns Hopkins University (advised by Jared Kaplan). Researcher at OpenAI. Co-authored the scaling laws paper with Kaplan. Co-founded Anthropic in 2021, serving as CTO.</p>
 news:
+  - title: "Anthropic Publishes a Claude-Authored 70-Page Paper and Lean 4 Formalization Claiming VP ≠ VNP Over Every Field (Quasipolynomial Arithmetic Circuit Lower Bounds); Verified by Lean 4 and Nanoda, Not Yet Audited by Human Mathematicians, and Does Not Settle P vs NP"
+    url: https://github.com/anthropics/formal-math/tree/main/vp-vnp
+    source: Anthropic (GitHub)
+    date: 2026-11-23
   - title: "Anthropic Closes Its IPO With the Underwriters' Option Fully Exercised: 1.127B Class A Shares at $83, ~$93.5B Gross (~$91.6B to Anthropic), Plus a ~$26B Concurrent Class N Private Placement to AMD, Broadcom, Google, Micron, Microsoft, NVIDIA and TSMC"
     url: https://www.anthropic.com/news/ipo-close
     source: Anthropic

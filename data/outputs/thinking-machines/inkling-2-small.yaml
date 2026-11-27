@@ -113,7 +113,7 @@ model:
   license: Apache 2.0
   training_hardware: NVIDIA GB300 NVL72
   intelligence_index: 31
-  intelligence_index_version: "AA v5.0.1"
+  intelligence_index_version: "AA v5.0.2"
   benchmark_scores:
     - benchmark: DeepSWE v1.1
       score: "72.1%"

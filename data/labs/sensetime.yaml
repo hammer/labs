@@ -71,6 +71,10 @@ people:
     role: Co-founder (1968-2023)
     formerly: Professor at CUHK; Founder of CUHK Multimedia Lab
 news:
+  - title: "SenseTime Open-Sources SenseNova-U1.6-8B-MoT (Apache 2.0), Adding Native Interleaved Text-Image Self-Correction (+7% on UltraTextBench) and 4/8-Step LoRAs"
+    url: https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT
+    source: SenseTime (HuggingFace)
+    date: 2026-11-19
   - title: "SenseTime Releases the Official SenseNova-Loop-9B (Apache 2.0): Looped 32-to-56-Layer Multimodal Model With mHC, 512K Context, and Launch-Day AWQ and GGUF Builds"
     url: https://github.com/OpenSenseNova/SenseNova-Loop
     source: GitHub

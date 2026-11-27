@@ -13,10 +13,8 @@ sources:
     url: https://docs.sglang.io/cookbook/autoregressive/InclusionAI/Ling-3.1-flash
   - label: ModelScope
     url: https://modelscope.cn/models/inclusionAI/Ling-3.1-flash
-  - label: Artificial Analysis
-    url: https://artificialanalysis.ai/models/ling-3-1-flash
-  - label: Artificial Analysis (Ling-3.1-flash-1019)
-    url: https://artificialanalysis.ai/models/ling-3-1-flash-1019
+  - label: Artificial Analysis (provider; original checkpoint delisted after AA merged ling-3-1-flash onto 1019)
+    url: https://artificialanalysis.ai/providers/ant-group
   - label: OpenRouter
     url: https://openrouter.ai/inclusionai/ling-3.1-flash
   - label: HuggingFace (LingSante-3.1-flash)
@@ -80,7 +78,9 @@ description: >
   followed on HuggingFace on October 27, two days after a
   Ling-3.1-flash-base checkpoint. It has its own entry as <a
   href="/outputs/ant-group/ling-3.1-flash-1019">Ling-3.1-flash-1019</a>; the
-  top-level score here stays on the original checkpoint this file names.</p>
+  top-level score here stays on the original checkpoint this file names (AA
+  later merged the <code>ling-3-1-flash</code> page onto the 1019 checkpoint
+  and delisted the original September 30 checkpoint).</p>
 
   <p>On November 19 inclusionAI's healthcare team published
   <strong>LingSante-3.1-flash</strong> (MIT), a medical build that "retains
@@ -110,7 +110,7 @@ model:
   top_k: 8
   context_window: 262144
   intelligence_index: 41
-  intelligence_index_version: "AA v4.3.2"
+  intelligence_index_version: "AA v4.3.2 (delisted from AA leaderboard as of 2026-11-27)"
   openness_index: 38.9
   openness_index_version: "AA Openness Index v1.0"
   license: MIT

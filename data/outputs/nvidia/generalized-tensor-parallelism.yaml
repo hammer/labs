@@ -1,0 +1,63 @@
+name: "Generalized Tensor Parallelism: Powering Trillion-Parameter LLM Training at 10+ EFLOP/s"
+slug: generalized-tensor-parallelism
+lab: nvidia
+type: paper
+date: 2026-11-24
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2611.32057
+  - label: GitHub (Megatron-LM)
+    url: https://github.com/NVIDIA/Megatron-LM
+description: >
+  <p>Distributed pretraining framework from NVIDIA (including
+  <a href="/people/mohammad-shoeybi">Mohammad Shoeybi</a> and
+  <a href="/people/bryan-catanzaro">Bryan Catanzaro</a>, open-sourced in
+  <a href="/outputs/nvidia/megatron-lm">Megatron-LM</a>) that unifies five
+  standard linear-layer parallelisms &mdash; data, tensor, sequence, context
+  parallelism, and FSDP &mdash; into a single formulation,
+  <strong>Generalized Tensor Parallelism (GTP)</strong>. In GTP, each layer's
+  parameters and activations are partitioned and either can be re-materialized
+  via an all-gather before use. Treating a parameter all-gather as an optional
+  preprocessing step on one input of a GEMM &mdash; rather than before an
+  entire Transformer block as in FSDP &mdash; lets the runtime schedule
+  all-gathers per GEMM, issuing each early enough to overlap communication
+  while limiting peak memory.</p>
+
+  <p>On an internal <strong>2T-parameter MoE</strong> model, GTP reaches
+  <strong>13.0 model EFLOP/s on 12,288 GB300 GPUs</strong> with
+  <strong>98% weak-scaling efficiency</strong>, and supports <strong>1M-token
+  sequences</strong> on 512 GPUs. Across 256&ndash;1,024 GPUs, the
+  Megatron-LM implementation achieves <strong>1.05&ndash;1.55&times;</strong>
+  the throughput of Megatron-FSDP across three MoE models and
+  <strong>1.27&ndash;1.31&times;</strong> a tuned 3D-parallel recipe with
+  pipeline parallelism on a <a href="/outputs/deepseek/deepseek-v4">DeepSeek-V4-Pro</a>
+  proxy model.</p>
+tags:
+  - infrastructure
+  - pretraining
+  - distributed-training
+  - moe
+  - efficiency
+  - scaling
+paper:
+  arxiv: "2611.32057"
+  code_url: https://github.com/NVIDIA/Megatron-LM
+  authors:
+    - Shiqing Fan
+    - Deepak Narayanan
+    - Jimmy Zhang
+    - Jiangfei Duan
+    - Prajwal Singhania
+    - Haoran Zhang
+    - Wanying Wang
+    - Philip Monk
+    - Xuwen Chen
+    - Jared Casper
+    - Jun Yang
+    - Mohammad Shoeybi
+    - Bryan Catanzaro
+    - Vijay Anand Korthikanti
+related:
+  - megatron-lm
+  - megatron-moe
+  - deepseek-v4

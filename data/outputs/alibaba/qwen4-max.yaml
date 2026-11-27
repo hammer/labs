@@ -110,7 +110,7 @@ model:
   context_window: 1000000
   license: Proprietary (API)
   intelligence_index: 43
-  intelligence_index_version: "AA v5.0.1"
+  intelligence_index_version: "AA v5.0.2"
   benchmark_scores:
     - benchmark: DeepSWE v1.1
       score: "75.7"

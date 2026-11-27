@@ -43,7 +43,8 @@ description: >
   <a href="/outputs/openai/gpt-6.1-sol">GPT-6.1 Sol</a> (55) and Sonnet 5.5
   (54). Its successor <a href="/outputs/google/gemini-4-carbon">Gemini 4
   Carbon</a> (October 28) passed all of them at 59. On v5.0.1, after
-  November's CritPt v2 regrade, Argon is unchanged at 50, while Carbon reads 60,
+  November's CritPt v2 regrade, Argon was unchanged at 50, rising to <strong>51
+  on v5.0.2</strong> (Terminal-Bench 4.1 / FrontierCode 2.0 regrade), while Carbon reads 60,
   Opus 5.5 59 and Sonnet 5.5 55. Introductory pricing is $2 per million input tokens and $10
   per million output, with cached input 95% off, rising to $4 and $20 when the
   introductory period ends on November 30, 2026. The GA post describes the
@@ -105,9 +106,12 @@ tags:
 model:
   open_weights: false
   context_window: 1000000
-  intelligence_index: 50
-  intelligence_index_version: "AA v5.0.1"
+  intelligence_index: 51
+  intelligence_index_version: "AA v5.0.2"
   intelligence_index_history:
+    - score: 50
+      version: "AA v5.0.1"
+      until: "2026-11-27"
     - score: 53
       version: "AA v4.3.2"
       until: "2026-10-28"

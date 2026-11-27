@@ -9,6 +9,10 @@ sources:
     url: https://arxiv.org/abs/2608.13505
   - label: HuggingFace
     url: https://huggingface.co/internlm/Intern-S2-Preview
+  - label: HuggingFace (Sage-Med-Preview)
+    url: https://huggingface.co/internlm/Sage-Med-Preview
+  - label: Paper (Sage-Med, arXiv 2611.34575)
+    url: https://arxiv.org/abs/2611.34575
   - label: GitHub
     url: https://github.com/InternLM/Intern-S1
   - label: Chat demo
@@ -43,6 +47,15 @@ description: >
   centring on the 397B sibling: scientific multimodal pre-training over
   rendered documents, then SFT, multi-task RL, black- and white-box agentic RL
   and on-policy distillation.</p>
+
+  <p>On November 25&ndash;27, 2026 Shanghai AI Lab released
+  <strong>Sage-Med-Preview</strong> (<a href="https://arxiv.org/abs/2611.34575">arXiv
+  2611.34575</a>, <a href="https://huggingface.co/internlm/Sage-Med-Preview">weights</a>),
+  a 35B-A3B medical multimodal derivative built on Intern-S2-Preview using a
+  322.7M-record medical corpus and progressive pretraining, staged SFT and
+  adaptive RL. Evaluated across 238 clinical tasks (61 public and 13 private
+  multi-center benchmarks in 40+ modalities), it averages <strong>58.26%</strong>
+  across 31 public multimodal benchmarks against 50.99% for Hulu-Med-235B-A22B.</p>
 tags:
   - frontier
   - science

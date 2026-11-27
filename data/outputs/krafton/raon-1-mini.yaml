@@ -1,16 +1,22 @@
-name: Raon-1 mini (preview)
+name: Raon-1 mini
 slug: raon-1-mini
 lab: krafton
 type: model
 date: 2026-10-21
 flagship: true
 sources:
-  - label: HuggingFace
+  - label: HuggingFace (GA release)
+    url: https://huggingface.co/KRAFTON/Raon-1-mini
+  - label: HuggingFace (NVFP4)
+    url: https://huggingface.co/KRAFTON/Raon-1-mini-nvfp4
+  - label: HuggingFace (DFlash2 drafter)
+    url: https://huggingface.co/KRAFTON/Raon-1-mini-dflash2
+  - label: HuggingFace (preview)
     url: https://huggingface.co/KRAFTON/Raon-1-mini-preview
-  - label: GitHub
+  - label: GitHub (preview)
     url: https://github.com/krafton-ai/Raon-1-mini-preview
   - label: Playground
-    url: https://raon-mini.krafton.ai/en
+    url: https://raon-console.krafton.ai/playground/guest
 description: >
   <p>KRAFTON AI's first Raon language model, after the <a
   href="/outputs/krafton/raon-speech">Raon-Speech</a>, <a
@@ -32,24 +38,29 @@ description: >
   Japanese, Chinese, Spanish, French and Thai. Training tokens, data and
   compute are not disclosed.</p>
 
-  <p>This is explicitly <strong>a preview, "not a final model"</strong>, with
-  the final release and a technical report still to come. It is designed for
-  thinking mode only. Weights are Apache 2.0 behind an auto-approved access
-  gate, in BF16, MXFP8 and NVFP4 (the NVFP4 build fits a single 32 GB RTX 5090)
-  plus GGUF and MLX. A DFlash2 speculative-decoding draft model is included,
-  claimed at up to 2.18&times; output throughput on a B300.</p>
+  <p>Originally released as a thinking-only preview on October 21, 2026,
+  the <strong>full general-availability Raon-1 mini shipped November
+  24&ndash;25, 2026</strong> under <strong>Apache 2.0</strong> (ungated on
+  HuggingFace in BF16/MXFP8, NVFP4, GGUF, MLX, plus a DFlash2 speculative-decoding
+  draft model). The NVFP4 build runs the full 256K context in <strong>20 GiB
+  of VRAM</strong>. The GA release adds six selectable <strong>reasoning effort
+  levels</strong> (<code>none</code>, <code>low</code>, <code>medium</code>,
+  <code>high</code>, <code>xhigh</code>, <code>max</code>) and tool-calling
+  support for Hermes Agent, Pi and OpenCode. KRAFTON reports GA gains across
+  the board: <strong>AIME 2026 96.7</strong> (up from 93.3 in preview),
+  <strong>HMMT Feb 2026 87.1</strong> (up from 84.1), <strong>GPQA Diamond
+  86.0</strong> (up from 84.3), <strong>MultiChallenge 64.9</strong> (+5.9
+  over preview), <strong>BrowseComp Plus 55.9</strong> (up from 55.7) and
+  <strong>GDPVal 72.3</strong> (judge score). Still no technical report or
+  Artificial Analysis score as of November 27, 2026.</p>
 
-  <p>The self-reported table compares against Qwen3.6-35B-A3B and <a
-  href="/outputs/google/gemma-4">Gemma 4</a> 26B-A4B, all judged by
-  gpt-5.6-luna, and the result is mixed rather than a clean sweep. Raon leads
-  on IFBench <strong>84.2</strong> (66.6 / 80.9), SWE-bench Verified
-  <strong>70.8</strong> with mini-SWE-agent (63.2 / 61.6), BrowseComp-Plus
-  <strong>55.7</strong> (34.8 / 32.2), GPQA Diamond 84.3 and AIME 2026 93.3.
-  It trails clearly on MMLU-Pro <strong>76.5</strong> (85.9 / 82.9),
-  Terminal-Bench Lite 47.0 (63.3 / 52.0) and BFCL v4 59.8, which is typical of
-  a 4B-active model trained without a large external base. KRAFTON's own
-  Korean chatbot benchmark (92.9) is internal and unreleased. Not on
-  Artificial Analysis at filing.</p>
+  <p>In the October preview table (compared against Qwen3.6-35B-A3B and
+  <a href="/outputs/google/gemma-4">Gemma 4</a> 26B-A4B, judged by gpt-5.6-luna),
+  Raon led on IFBench <strong>84.2</strong> (66.6 / 80.9), SWE-bench Verified
+  <strong>70.8</strong> with mini-SWE-agent (63.2 / 61.6) and BrowseComp-Plus
+  55.7, while trailing on MMLU-Pro <strong>76.5</strong> (85.9 / 82.9),
+  Terminal-Bench Lite 47.0 (63.3 / 52.0) and BFCL v4 59.8, typical of a
+  4B-active model trained without a large external base.</p>
 tags:
   - moe
   - open-weight
@@ -66,30 +77,49 @@ model:
   context_window: 262144
   license: Apache 2.0
   benchmark_scores:
+    - benchmark: AIME 2026
+      score: "96.7"
+      mode: GA release
+    - benchmark: HMMT Feb 2026
+      score: "87.1"
+      mode: GA release
+    - benchmark: GPQA Diamond
+      score: "86.0"
+      mode: GA release
+    - benchmark: MultiChallenge
+      score: "64.9"
+      mode: GA release
+    - benchmark: BrowseComp-Plus
+      score: "55.9"
+      mode: GA release
+    - benchmark: GDPVal (judge score)
+      score: "72.3"
+      mode: GA release
     - benchmark: MMLU-Pro
       score: "76.5"
-    - benchmark: GPQA Diamond
-      score: "84.3"
-    - benchmark: AIME 2026
-      score: "93.3"
-    - benchmark: HMMT Feb 2026
-      score: "84.1"
+      mode: preview
     - benchmark: IFBench
       score: "84.2"
+      mode: preview
     - benchmark: LiveCodeBench v6
       score: "81.6"
+      mode: preview
     - benchmark: SWE-bench Verified
       score: "70.8"
-      mode: mini-SWE-agent
+      mode: preview, mini-SWE-agent
     - benchmark: Terminal-Bench Lite
       score: "47.0"
-    - benchmark: BrowseComp-Plus
-      score: "55.7"
+      mode: preview
     - benchmark: AA-LCR
       score: "67.3"
+      mode: preview
   variants:
+    - name: Raon-1-mini
+      parameters: 28.8B
+      active_parameters: 4.3B
+      notes: "GA release (2026-11-24/25, Apache 2.0); 6 reasoning effort levels (none..max); NVFP4 fits 256K context in 20 GiB VRAM; MXFP8, GGUF, MLX, DFlash2 draft model"
     - name: Raon-1-mini-preview
-      notes: "28.8B total / 4.3B active; 25 layers (18 RDA + 7 gated MLA), hidden 2,560; BF16, MXFP8, NVFP4, GGUF, MLX; DFlash2 draft model"
+      notes: "Preview release (2026-10-21); thinking-only; 25 layers (18 RDA + 7 gated MLA), hidden 2,560"
 related:
   - raon-speech
   - raon-visionencoder

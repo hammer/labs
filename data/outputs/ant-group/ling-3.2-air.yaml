@@ -1,0 +1,74 @@
+name: Ling-3.2-air
+slug: ling-3.2-air
+lab: ant-group
+type: model
+date: 2026-11-23
+flagship: false
+sources:
+  - label: HuggingFace
+    url: https://huggingface.co/inclusionAI/Ling-3.2-air
+  - label: ModelScope
+    url: https://www.modelscope.cn/models/inclusionAI/Ling-3.2-air
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/ling-3-2-air
+description: >
+  <p>Open-weight native multimodal model in Ant Group's Ling 3.2 line, released
+  November 23, 2026 under the <strong>MIT license</strong>. Unlike the API-only
+  560B <a href="/outputs/ant-group/ling-3.2-flash">Ling-3.2-flash</a>,
+  Ling-3.2-air ships full weights in the smaller <strong>124B total / 5.5B
+  active</strong> hybrid-linear MoE tier, sharing the same native multimodal
+  architecture as <a href="/outputs/ant-group/ling-3.0-flash-vl">Ling-3.0-flash-VL</a>:
+  42 layers (35 <a href="/outputs/moonshot-ai/kimi-linear">KDA</a> linear-attention
+  layers and 7 gated MLA layers in a 5:1 ratio, first 2 dense), 512 routed
+  experts plus 1 shared with 8 active per token, hidden size 2,560, 32 heads,
+  a 157,184-token vocabulary, and a 27-layer ViT vision branch (1,152 hidden
+  size). <code>config.json</code> sets <code>max_position_embeddings</code> to
+  <strong>262,144</strong> (Artificial Analysis lists 1M context via extension),
+  with an MTP (NEXTN) speculative-decoding layer and day-0 SGLang support on
+  4&times; H200/B300 or 8&times; H100/H800 GPUs. Thinking mode is enabled by
+  default. No technical report or training-token count is published.</p>
+
+  <p>Artificial Analysis scores it <strong>23 on Intelligence Index
+  v5.0.2</strong> (23.44 unrounded; the model card quotes 23 on v5.0.1).
+  Compared against Ling-3.0-flash-VL, inclusionAI highlights large agentic and
+  document-reasoning gains: <strong>AutomationBench-AA</strong> jumps from
+  15.7% to <strong>61%</strong>, <strong>GDP.pdf</strong> all-pass rate from
+  8.4% to <strong>16%</strong>, <strong>AA-Briefcase v1.1</strong> from 987
+  to <strong>1340 Elo</strong> (+353), and <strong>Terminal-Bench 4.0</strong>
+  from 0% to <strong>27%</strong>. On Harvey LAB-AA v1.1 legal evaluation it
+  reaches an 87.7% criterion pass rate (8.3% all-pass before material
+  hallucination checks, 0.8% after).</p>
+tags:
+  - moe
+  - open-weight
+  - multimodal
+  - reasoning
+  - agentic
+  - linear-attention
+  - long-context
+model:
+  open_weights: true
+  architecture: moe
+  parameters: 124B
+  active_parameters: 5.5B
+  num_experts: 512
+  top_k: 8
+  context_window: 262144
+  intelligence_index: 23
+  intelligence_index_version: "AA v5.0.2"
+  license: MIT
+  benchmark_scores:
+    - benchmark: AutomationBench-AA
+      score: "61%"
+    - benchmark: GDP.pdf (all-pass)
+      score: "16%"
+    - benchmark: AA-Briefcase v1.1
+      score: "1340 Elo"
+    - benchmark: Terminal-Bench 4.0
+      score: "27%"
+    - benchmark: Harvey LAB-AA v1.1 (criterion pass)
+      score: "87.7%"
+related:
+  - ling-3.2-flash
+  - ling-3.0-flash-vl
+  - ling-3.1-flash-1019

@@ -1,0 +1,59 @@
+name: "cmHC: Balancing Stream Mixing in Hyper-Connections via Geometric Contraction"
+slug: cmhc
+lab:
+  - hkust
+  - huawei
+type: paper
+date: 2026-11-20
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2611.27193
+  - label: GitHub
+    url: https://github.com/Newiz430/cmHC
+description: >
+  <p>Pretraining architecture analysis and method led by China Telecom's
+  Xingchen AGI Lab with co-first author HKUST(GZ), Harbin Institute of
+  Technology (Shenzhen), and Huawei Technologies. Analyzing
+  <strong>Manifold-Constrained Hyper-Connections (mHC)</strong>, which project
+  multi-stream residual matrices onto the Birkhoff polytope of doubly
+  stochastic matrices, the authors identify a mixing trade-off: matrices near
+  polytope vertices under-mix into nearly independent streams, while matrices
+  concentrated near the uniform barycenter over-mix and collapse stream
+  distinctness.</p>
+
+  <p><strong>cmHC (Contraction for mHC)</strong> geometrically contracts the
+  Birkhoff polytope toward its interior with a contraction factor
+  &lambda; (&lambda;=0.97 at 6B, &lambda;=0.96 at 300B), requiring no extra
+  parameters, and applies moderate contraction in shallow layers to stabilize
+  gradient propagation. Evaluated from nanoGPT (45M&ndash;360M) up to
+  DeepSeek-style <strong>6B-MoE and 300B-MoE</strong> pretraining on
+  FineWeb-Edu (the largest published research mHC scaling test, versus 28B in
+  prior work), cmHC improves loss and gradient stability over mHC and mHC-lite.
+  The authors also implement fused cmHC operators for <strong>Huawei Ascend
+  NPUs</strong>, cutting hyper-connection execution latency by up to
+  <strong>44.8%</strong>. Code under Apache 2.0.</p>
+tags:
+  - architecture
+  - pretraining
+  - training-stability
+  - moe
+  - efficiency
+paper:
+  arxiv: "2611.27193"
+  code_url: https://github.com/Newiz430/cmHC
+  authors:
+    - Haowei He
+    - Ziwen Zhao
+    - Chenshuo Pan
+    - Gang Lin
+    - Zhihao Yang
+    - Chao Wang
+    - Xinzhang Liu
+    - Kaidong Yu
+    - Han Gao
+    - Dongfang Li
+    - Menglin Yang
+    - Shuangyong Song
+    - Yongxiang Li
+related:
+  - deepseek-v4

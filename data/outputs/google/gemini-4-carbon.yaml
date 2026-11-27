@@ -98,7 +98,7 @@ model:
   open_weights: false
   context_window: 1000000
   intelligence_index: 60
-  intelligence_index_version: "AA v5.0.1"
+  intelligence_index_version: "AA v5.0.2"
   intelligence_index_history:
     - score: 59
       version: "AA v5.0"

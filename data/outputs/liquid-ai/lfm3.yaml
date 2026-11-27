@@ -19,6 +19,10 @@ sources:
     url: https://huggingface.co/LiquidAI/LFM3-Audio-2B
   - label: HuggingFace (LFM3 collection)
     url: https://huggingface.co/collections/LiquidAI/lfm3
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/lfm3-1-7b
+  - label: Artificial Analysis (LFM3-VL-2B)
+    url: https://artificialanalysis.ai/models/lfm3-vl-2b
 description: >
   <p>Liquid AI's third model generation, released October 27, 2026 as a
   family of roughly 2B-parameter open-weight models that all branch from one
@@ -44,8 +48,10 @@ description: >
   larger Qwen models on knowledge and long context: GPQA Diamond 63.37
   against 80.40, RULER 128K 65.56 against 87.11. It needs about 1 GB at 4-bit
   and, on Liquid's llama.cpp runs at 32K context, decodes 1.8&ndash;2.8&times;
-  faster than the next model compared. All numbers are self-reported, and
-  Artificial Analysis had not listed it at filing.</p>
+  faster than the next model compared. Artificial Analysis scores
+  <strong>LFM3-1.7B at 6 on Intelligence Index v5.0.2</strong> (5.99 unrounded;
+  LFM3-VL-2B reads 2, 1.71 unrounded); the other benchmark figures are
+  self-reported.</p>
 
   <p>The rest of the family shares the backbone. <strong>LFM3-VL-2B</strong>
   (1.92B) adds a new 164M in-house vision encoder and is the first Liquid
@@ -69,6 +75,8 @@ model:
   parameters: 1.73B
   context_window: 262144
   training_tokens: 22T
+  intelligence_index: 6
+  intelligence_index_version: "AA v5.0.2"
   license: LFM Open License v1.0
   variants:
     - name: LFM3-1.7B-Base
@@ -79,7 +87,7 @@ model:
       notes: "Post-trained text model for agent harnesses; 256K context"
     - name: LFM3-VL-2B
       parameters: 1.92B
-      notes: "1.73B LM + 164M vision encoder + 25M projector; text, images and video; 128K context"
+      notes: "1.73B LM + 164M vision encoder + 25M projector; text, images and video; 128K context; AA Intelligence Index v5.0.2 = 2"
     - name: LFM3-Audio-2B
       parameters: 2B
       notes: "Causal audio encoder + LiquidCodec tokenizer; text or speech in, text and/or 24 kHz speech out; 32K context"

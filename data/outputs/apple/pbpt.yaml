@@ -1,0 +1,48 @@
+name: "PBPT: Population-Based Post-Training for Large Language Models"
+slug: pbpt
+lab:
+  - apple
+  - cmu
+type: paper
+date: 2026-11-21
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2611.29014
+description: >
+  <p>RLVR post-training framework from Apple and Carnegie Mellon University
+  (work performed during an internship at Apple, with Philipp Kr&auml;henb&uuml;hl
+  and J. Zico Kolter) that replaces sequential manual hyperparameter sweeps
+  with decentralized <strong>Population-Based Post-Training (PBPT)</strong>.
+  A population of parallel RLVR learners (8 learners in the main runs) trains
+  concurrently, periodically evaluating on a validation split; learners lagging
+  significantly behind compute-matched peers have their hyperparameters
+  mutated (learning rate, loss type such as GSPO/RLOO, rollout collection,
+  clipping, task sampling, replay) or copy weights and cross over configs from
+  a top-30% donor pool.</p>
+
+  <p>Evaluated against compute-matched independent RLVR runs on
+  <strong>Qwen3.5-4B</strong> (Enigmata, Nemotron, AppWorld) and
+  <strong>Qwen3.5-9B</strong> (Gaia2) using LoRA (rank 8), PBPT achieves higher
+  mean validation and test accuracy/goal-completion across all four reasoning
+  and tool-use suites and recovers from deliberately suboptimal initial RL
+  configurations where independent RLVR collapses or loses early gains. Note
+  that all reported runs use LoRA rather than full-parameter RLVR, and no code
+  was released at filing.</p>
+tags:
+  - rl
+  - post-training
+  - agentic
+  - reasoning
+paper:
+  arxiv: "2611.29014"
+  authors:
+    - Yixuan Even Xu
+    - Aleksei Petrenko
+    - Raja Giryes
+    - Jackson Hamburger
+    - Kevin Chen
+    - Fei Fang
+    - J. Zico Kolter
+    - Philipp Krähenbühl
+related:
+  - qwen3.5

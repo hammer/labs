@@ -6,6 +6,8 @@ lab:
 type: model
 date: 2026-09-30
 sources:
+  - label: Technical Report (arXiv)
+    url: https://arxiv.org/abs/2611.25651
   - label: Shanghai AI Lab announcement (Chinese)
     url: https://www.shlab.org.cn/news/5444312
   - label: "Launch coverage (Guangming Online, 新天工开物 AI session)"
@@ -55,11 +57,25 @@ description: >
   checkpoints on HuggingFace or ModelScope, so no scale fields are recorded here;
   the model is to be integrated into the lab's 书生·端砚 (Sage) scientific-discovery
   platform.</p>
+
+  <p>The companion technical report (<a href="https://arxiv.org/abs/2611.25651">arXiv
+  2611.25651</a>, November 19, 2026; Suzhou Laboratory, Shanghai AI Lab, SJTU,
+  USTC, Fudan, and Nanjing University) confirms that MatVerse is built upon
+  <a href="/outputs/shanghai-ai-lab/intern-s2-preview">Intern-S2-Preview</a> via
+  large-scale materials-domain post-training (teacher-guided reasoning
+  distillation, problem synthesis, consistency filtering, and retrieval-based
+  multimodal data construction), reporting consistent gains over the base model
+  on OmniMatBench, MatSciBench, and MaCBench.</p>
 tags:
   - science
   - multimodal
   - materials
   - agents
+model:
+  base_model: intern-s2-preview
+paper:
+  arxiv: "2611.25651"
 related:
+  - intern-s2-preview
   - intern-s2-397b
   - opencompass

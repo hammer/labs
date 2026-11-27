@@ -108,3 +108,18 @@ outputs:
     model:
       open_weights: true
       license: Qwen Research License
+
+  - name: Qwen-Image-HD
+    type: paper
+    date: 2026-11-24
+    sources:
+      - label: Paper (arXiv)
+        url: https://arxiv.org/abs/2611.32736
+    description: >
+      Adapts Qwen-Image 2.0 to 4K high-definition synthesis via local 1K-tile
+      training and blockwise autoregressive generation conditioned on adjacent
+      high-resolution neighbors and a compressed historical thumbnail mapped to
+      a shared canvas coordinate system. Beats full-image 4K SFT and
+      FLUX-3-Image-Klein on 4K Qwen-Image-Bench at lower training compute.
+    paper:
+      arxiv: "2611.32736"

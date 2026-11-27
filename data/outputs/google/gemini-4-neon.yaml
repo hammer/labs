@@ -31,8 +31,8 @@ description: >
   Gemini app (Pro and Ultra). A cyber variant is rolling out to trusted
   defenders through the Fairwind Program.</p>
 
-  <p>Artificial Analysis scores it <strong>61 on Intelligence Index
-  v5.0.1</strong> at xhigh. That is one point above Carbon (high) and third
+  <p>Artificial Analysis scores it <strong>62 on Intelligence Index
+  v5.0.2</strong> at xhigh (61 on v5.0.1 at launch). That is two points above Carbon (high) and third
   overall, behind <a href="/outputs/openai/gpt-6.2-astra">GPT-6.2 Astra</a> and
   <a href="/outputs/anthropic/claude-fable-5.2">Claude Fable 5.2</a>. AA puts
   its cost at $6.44 per index task against Carbon's $7.76 at standard pricing,
@@ -68,8 +68,12 @@ model:
   open_weights: false
   base_model: gemini-4-carbon
   context_window: 1000000
-  intelligence_index: 61
-  intelligence_index_version: "AA v5.0.1"
+  intelligence_index: 62
+  intelligence_index_version: "AA v5.0.2"
+  intelligence_index_history:
+    - score: 61
+      version: "AA v5.0.1"
+      until: "2026-11-27"
   license: Proprietary (API)
   benchmark_scores:
     - benchmark: Terminal-Bench Science

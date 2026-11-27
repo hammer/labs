@@ -8,6 +8,8 @@ sources:
     url: https://arxiv.org/abs/2609.11929
   - label: HuggingFace (8B-MoT)
     url: https://huggingface.co/sensenova/SenseNova-U1.5-8B-MoT
+  - label: HuggingFace (U1.6-8B-MoT)
+    url: https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT
   - label: GitHub
     url: https://github.com/OpenSenseNova/SenseNova-U1
 description: >
@@ -22,6 +24,15 @@ description: >
   SFT, and LoRA siblings and a promise of open SFT, RL, and distillation code;
   the 65-author report is dated 10 September 2026 and the GitHub repository has
   passed 6,600 stars.</p>
+
+  <p>On November 19, 2026 SenseTime followed with
+  <strong>SenseNova-U1.6-8B-MoT</strong> (Apache 2.0, on the same 8B-MoT
+  NEO-unify architecture), adding native interleaved text-and-image
+  <strong>self-correction</strong> (generating an infographic, inspecting it
+  against the prompt, and fixing lettering/layout errors, yielding a 7%
+  average relative gain on UltraTextBench dense infographics) and a 10%
+  subjective aesthetic preference improvement over U1.5. Ships with 4/8-step
+  LoRAs, native FP8/INT8 W8A8 checkpoints, and GGUF builds.</p>
 tags:
   - multimodal
   - vision

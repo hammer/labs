@@ -69,7 +69,7 @@ model:
   context_window: 524288
   license: Apache 2.0
   intelligence_index: 20
-  intelligence_index_version: "AA v5.0.1"
+  intelligence_index_version: "AA v5.0.2"
   variants:
     - name: Nanbeige4.3-33B-Base
       notes: "Base model, 128K context"

@@ -51,7 +51,7 @@ import { parseAaScores, checkAaPayload } from "./aa-payload";
 import { modeRoot, findPromotionCandidates } from "./aa-promotion";
 
 const LEADERBOARD_URL = 'https://artificialanalysis.ai/leaderboards/models';
-const AAII_VERSION = 'AA v5.0.1';
+const AAII_VERSION = 'AA v5.0.2';
 const TODAY = new Date().toISOString().slice(0, 10);
 const dryRun = process.argv.includes('--dry-run');
 const discover = process.argv.includes('--discover');

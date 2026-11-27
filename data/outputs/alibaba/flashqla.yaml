@@ -1,0 +1,66 @@
+name: FlashQLA
+slug: flashqla
+lab:
+  - alibaba
+  - zhejiang
+type: library
+date: 2026-11-24
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2611.32039
+  - label: GitHub
+    url: https://github.com/QwenLM/FlashQLA
+description: >
+  <p>Context-parallel training and long-context execution library for
+  <strong>Gated DeltaNet (GDN)</strong> linear attention from Alibaba Token
+  Hub (Qwen team) and Zhejiang University, built on TileLang under the
+  <strong>MIT license</strong> (776 GitHub stars). Because GDN's recurrent
+  chunk-to-chunk state dependency limits sequence parallelism on long contexts
+  with small batch sizes or few heads per GPU, existing kernels such as Flash
+  Linear Attention (FLA) underutilize hardware at 1M-token sequences.</p>
+
+  <p>FlashQLA combines three techniques: <strong>decay-aware
+  preparation</strong> exploiting head-wise gate decay to shrink boundary-state
+  preprocessing overhead; <strong>Dual CP</strong>, which computes intra-card
+  partition summaries once and aggregates them into inter-card summaries for
+  shared hierarchical boundary-state correction (cutting 8-GPU 1M-token
+  preprocessing latency 4.52&times;, from 8.62 ms to 1.91 ms); and
+  workload-adaptive <strong>Auto CP</strong> with CP-aware kernel co-design.
+  Against FLA (v0.5.1), FlashQLA achieves <strong>1.7&times;&ndash;3.1&times;
+  forward</strong> and up to <strong>4.4&times; backward</strong> speedup on a
+  single GPU, and up to <strong>4.8&times; forward</strong> and
+  <strong>4.4&times; combined forward+backward</strong> speedup across 8 GPUs
+  at contexts up to 1M tokens.</p>
+tags:
+  - infrastructure
+  - linear-attention
+  - long-context
+  - efficiency
+  - open-source
+library:
+  github: https://github.com/QwenLM/FlashQLA
+  language: Python
+  framework: TileLang
+  license: MIT
+paper:
+  arxiv: "2611.32039"
+  code_url: https://github.com/QwenLM/FlashQLA
+  authors:
+    - Xi Lin
+    - Chengruidong Zhang
+    - Huiqiang Jiang
+    - Xiao Li
+    - Zekun Wang
+    - Junda Feng
+    - Yunfei Mao
+    - Siqi Zhang
+    - Siyu Wang
+    - Man Yuan
+    - Rui Men
+    - Bo Zheng
+    - Dayiheng Liu
+    - Bohan Zhuang
+    - Jianwei Zhang
+related:
+  - qwen3.8-flash-next
+  - qwen4-max

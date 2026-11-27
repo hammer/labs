@@ -1,0 +1,57 @@
+name: "LoopRes: Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals"
+slug: loopres
+lab: nus
+type: paper
+date: 2026-11-23
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2611.31094
+  - label: GitHub
+    url: https://github.com/NUS-HPC-AI-Lab/LoopRes
+description: >
+  <p>Method from NUS HPC-AI Lab (<a href="/people/yang-you">Yang You</a>'s group) for retrofitting standard
+  pretrained LLMs into <strong>looped Transformers</strong> without training
+  from scratch. Building on <a href="/outputs/moonshot-ai/attention-residuals">Attention
+  Residuals</a>, <strong>LoopRes</strong> lets each looped layer attend directly
+  to outputs from earlier loop iterations, adds a trainable <strong>loop-aware
+  key</strong> so iterates of the same weights remain distinguishable, and
+  constrains attention to a sliding <strong>residual window of the latest
+  <em>W</em> loops</strong> so layers build incrementally rather than skipping
+  intermediate passes. With a fused kernel, training overhead at 16K sequence
+  length is +4.8% step time and +0.7% peak activation memory over plain
+  residuals.</p>
+
+  <p>Evaluated across 6 pretrained LLMs from 3 families (Qwen3-1.7B, 4B, 8B and
+  <strong>Qwen3-30B-A3B-Base</strong>, plus Qwen3.5-2B-Base and Llama-3.2-1B)
+  and 9 math and code benchmarks: at 2&times; compute on Qwen3-1.7B-Base,
+  LoopRes lifts the 7-benchmark average from 43.2 to <strong>55.8 (+29.1%
+  relative to SFT)</strong>, more than doubling the best prior looping baseline
+  (BRT at +13.9%), and reaches 57.8 (+33.7%) at 4&times; compute. Relative
+  gains of <strong>+10.0% to +37.7%</strong> hold on the larger 4B, 8B and
+  30B-A3B backbones, with steeper test-time compute scaling from 1.7B to 8B
+  than SFT. Code released under MIT.</p>
+tags:
+  - looped-transformer
+  - architecture
+  - post-training
+  - reasoning
+  - efficiency
+paper:
+  arxiv: "2611.31094"
+  code_url: https://github.com/NUS-HPC-AI-Lab/LoopRes
+  authors:
+    - Xuanlei Zhao
+    - Hailun Xu
+    - Kai Wang
+    - Yang Luo
+    - Yingxuan Ren
+    - Zirui Zhu
+    - Yuxuan Lou
+    - Kun Xu
+    - Yan Wang
+    - Kanchan Sarkar
+    - Yang You
+related:
+  - attention-residuals
+  - glm-5.4
+  - inkling-2-mini

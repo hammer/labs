@@ -28,8 +28,9 @@ description: >
   peer scores at roughly a third of the tokens (AA measures ~25K output
   tokens per Intelligence Index task vs 37&ndash;43K for peers). AA Intelligence Index 25 (v4.3, measured at xhigh effort)
   &mdash; the leading U.S. open-weights model at release, ahead of
-  Nemotron 3 Ultra (23). On <strong>v5.0</strong> (October 27) it reads
-  <strong>12</strong>, level with Nemotron 3 Ultra. Apache 2.0; fine-tunable on Tinker day one;
+  Nemotron 3 Ultra (23). On <strong>v5.0</strong> (October 27) it read
+  <strong>12</strong>, level with Nemotron 3 Ultra, rising to <strong>13 on
+  v5.0.2</strong>. Apache 2.0; fine-tunable on Tinker day one;
   served by Together, Fireworks, Modal, Databricks, and Baseten. The
   companion <a
   href="/outputs/thinking-machines/inkling-small">Inkling-Small</a>
@@ -48,9 +49,12 @@ model:
   active_parameters: "41B"
   context_window: 1000000
   training_tokens: "45T"
-  intelligence_index: 12
-  intelligence_index_version: "AA v5.0.1"
+  intelligence_index: 13
+  intelligence_index_version: "AA v5.0.2"
   intelligence_index_history:
+    - score: 12
+      version: "AA v5.0.1"
+      until: "2026-11-27"
     - score: 25
       version: "AA v4.3.2"
       until: "2026-10-28"

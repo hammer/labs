@@ -40,7 +40,7 @@ model:
   context_window: 256000
   num_experts: 256
   intelligence_index: 9
-  intelligence_index_version: "AA v5.0.1"
+  intelligence_index_version: "AA v5.0.2"
   intelligence_index_history:
     - score: 21
       version: "AA v4.3.2"

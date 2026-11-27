@@ -55,7 +55,7 @@ model:
   context_window: 1000000
   pretrained_from_scratch: false
   intelligence_index: 24
-  intelligence_index_version: "AA v5.0.1"
+  intelligence_index_version: "AA v5.0.2"
 related:
   - agnes-2.5-pro
   - agnes-3.0-flash
