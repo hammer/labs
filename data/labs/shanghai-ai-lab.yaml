@@ -134,6 +134,10 @@ people:
       - label: OpenReview
         url: https://openreview.net/profile?id=~Xizhou_Zhu1
 news:
+  - title: "Shanghai AI Lab Releases Sage-Med-Preview: 35B-A3B Medical Multimodal Foundation Model Built on Intern-S2-Preview, Trained on ~164M Curated Records / 226B Tokens Across 40+ Modalities"
+    url: https://huggingface.co/papers/2611.34575
+    source: Shanghai AI Laboratory
+    date: 2026-11-25
   - title: "Shanghai AI Lab Releases Sage S2.1 Flash (书生 S2.1 Flash, MIT): a 320B MoE Scientific Multimodal Agent Model Post-Trained From GLM-5.3-Flash, With SciPerception Projectors for 10+ Scientific Input Types"
     url: https://internlm.github.io/Sage-S2.1-Flash/
     source: Shanghai AI Laboratory

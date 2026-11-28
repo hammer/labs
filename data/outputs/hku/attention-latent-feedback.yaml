@@ -1,0 +1,56 @@
+name: Attention Latent Feedback (ALF)
+slug: attention-latent-feedback
+lab: hku
+type: paper
+date: 2026-11-23
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2611.31154
+  - label: GitHub
+    url: https://github.com/xjxyys/ALF
+description: >
+  <p>Architecture paper from The University of Hong Kong (led by
+  <a href="/people/ping-luo">Ping Luo</a> and
+  <a href="/people/xihui-liu">Xihui Liu</a>) and Yale University introducing
+  <strong>Attention Latent Feedback (ALF)</strong>. During autoregressive
+  decoding, deeper-layer representations of the previous token are already
+  computed, yet standard self-attention restricts each sublayer to reading
+  states at the same depth. ALF lets every sublayer attend directly to outputs
+  from deeper layers at the previous token position.</p>
+
+  <p>Training unrolls this cross-position recurrence into two parallel passes,
+  while decoding remains single-pass using cached previous-token states with
+  only <strong>~1.1% decoding FLOP overhead</strong>. Across mixture-of-experts
+  models up to <strong>4.0B parameters</strong>, ALF reduces held-out loss by
+  <strong>0.022&ndash;0.024 nats</strong> over standard residuals and
+  consistently outperforms prior final-state latent feedback on both standard
+  and attention-residual backbones. On MoE-1.6B, ALF matches a
+  <strong>1.38&times; larger baseline token budget</strong>; on MoE-4.0B, it
+  raises average accuracy across 17 downstream benchmarks from
+  <strong>45.1% to 47.0%</strong>.</p>
+
+  <p>Depth-weight analyses and interventions show that intermediate and nearby
+  deeper layers supply most of the gain beyond final-state feedback: a fixed
+  nearest-window variant retains <strong>89%&ndash;94%</strong> of the
+  improvement at linear read cost, while learned attention widens its advantage
+  as model scale grows.</p>
+tags:
+  - architecture
+  - pretraining
+  - efficiency
+  - moe
+  - research
+paper:
+  arxiv: "2611.31154"
+  authors:
+    - Xuyuan Xiong
+    - Siyu Chen
+    - Mengzhao Chen
+    - Yue Su
+    - Zhuoran Yang
+    - Ping Luo
+    - Xihui Liu
+related:
+  - latent-feedback-amplifier
+  - feedback-shortcut
+  - ouro

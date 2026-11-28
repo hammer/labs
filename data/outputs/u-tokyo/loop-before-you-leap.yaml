@@ -1,0 +1,49 @@
+name: Loop Before You Leap
+slug: loop-before-you-leap
+lab: u-tokyo
+type: paper
+date: 2026-11-04
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2611.06206
+description: >
+  <p>Controlled pretraining study of recurrent depth from Aoyama Gakuin
+  University and The University of Tokyo (with
+  <a href="/people/yusuke-iwasawa">Yusuke Iwasawa</a> and
+  <a href="/people/yutaka-matsuo">Yutaka Matsuo</a>), investigating what looped
+  Transformers buy in data-limited text and multimodal pretraining (100M-word
+  BabyLM budget, three seeds per condition, single shared implementation).</p>
+
+  <p>In a pre-registered text-only comparison at matched inference compute, a
+  <strong>12-layer looped Transformer repeated four times</strong> outperforms
+  a standard 48-layer Transformer by <strong>+5.4 BLiMP percentage
+  points</strong>, confirming strong parameter-sharing gains in data-scarce
+  language modeling. However, when adding single-vector frozen DINOv2 image
+  prefixes under the same word budget, multimodal training lowers BLiMP
+  accuracy by ~<strong>3.8 points</strong> in both standard and looped
+  architectures, showing recurrence does not close the BabyLM multimodal
+  grammatical-generalization gap.</p>
+
+  <p>An exploratory no-image looped control trained with the multimodal
+  caption/text distribution and batching schedule scores <strong>5.7 points
+  below</strong> the text-only baseline (with the visual prefix recovering
+  +1.85 points on average across three seeds), isolating data-mixture shifts
+  from caption substitution rather than visual interference as a primary driver
+  of the multimodal drop.</p>
+tags:
+  - architecture
+  - pretraining
+  - multimodal
+  - research
+paper:
+  arxiv: "2611.06206"
+  authors:
+    - Daichi Hotta
+    - Yohei Kobashi
+    - Takeshi Kojima
+    - Yusuke Iwasawa
+    - Yutaka Matsuo
+related:
+  - looped-models-done-right-part-ii
+  - ouro
+  - mixture-of-loops-transformer

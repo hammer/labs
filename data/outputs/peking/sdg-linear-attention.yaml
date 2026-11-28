@@ -1,0 +1,55 @@
+name: "SDG: State-Dependent Gating at Chunk Boundaries for Linear Attention"
+slug: sdg-linear-attention
+lab:
+  - peking
+  - meituan
+type: paper
+date: 2026-10-16
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2611.26637
+  - label: GitHub
+    url: https://github.com/lovekdl/SDG
+description: >
+  <p>Linear-attention gating mechanism and fused kernel library from Peking
+  University and Meituan. Modern gated linear-attention architectures compute
+  forgetting gates solely from token representations so sequences can be
+  processed in parallel within chunks, meaning identical tokens trigger the
+  same decay regardless of what is currently stored in recurrent memory.
+  <strong>State-Dependent Gating (SDG)</strong> computes element-wise decay
+  gates from the change in recurrent memory across each chunk and applies them
+  at chunk boundaries, introducing state-aware forgetting while keeping
+  within-chunk parallelization intact.</p>
+
+  <p>The authors provide a signal&ndash;noise reconstruction analysis showing
+  when state-dependent element-wise gating improves memory retention, show that
+  boundary decay corresponds to an element-wise ridge proximal step for a fixed
+  gate, and release fused GPU kernels covering four major recurrent backbones:
+  Gated DeltaNet, <a href="/outputs/moonshot-ai/kimi-linear">Kimi Delta
+  Attention</a>, Gated DeltaNet-2, and Mamba-3.</p>
+
+  <p>In <strong>1.3B-parameter</strong> linear-attention and sliding-window
+  hybrid models trained on <strong>100B tokens</strong>, SDG improves WikiText
+  perplexity and average real-world retrieval across all four recurrent
+  backbones, with average retrieval gains carrying over to three
+  sliding-window hybrid configurations (while zero-shot accuracy and broader
+  long-context tasks are mixed).</p>
+tags:
+  - architecture
+  - linear-attention
+  - efficiency
+  - kernels
+  - research
+paper:
+  arxiv: "2611.26637"
+  authors:
+    - Renjia Deng
+    - Yuxi Liu
+    - Yutong He
+    - Xue Wang
+    - Kun Yuan
+related:
+  - stable-gated-deltanet-2
+  - flash-linear-attention
+  - kimi-linear
+  - mamba-2

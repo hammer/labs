@@ -138,10 +138,11 @@ Use `type: eval` for benchmarks, evaluation suites, and leaderboards that became
 ### For Scientific Foundation Models
 
 We track scientific models that demonstrate frontier-level capabilities in scientific domains:
-- **Large-scale scientific foundation models** with evidence of transfer learning across tasks (e.g., protein structure, materials discovery, weather prediction, genomics)
-- **Sci-LLMs** that augment general LLMs with domain-specific tokenizers (e.g., SMILES for chemistry, amino acid sequences), additional modalities (molecular graphs, crystal structures, genomic sequences), specialized scientific knowledge, scientific reasoning chains, or agentic scientific workflows
-- Note the scientific domain, any specialized tokenization/encoding, training data sources (PubMed, patents, experimental data), and whether the model demonstrates transfer to new tasks
-- Examples: PanGu-Weather (Huawei), Matlantis/PFP (PFN), EXAONE Path (LG), BioNeMo (NVIDIA), AlphaFold (DeepMind)
+- **Large-scale scientific foundation models** with evidence of transfer learning across tasks (e.g., protein structure, materials discovery, weather prediction, genomics, and multi-modality medical/clinical foundation models spanning dozens of modalities and clinical tasks)
+- **Sci-LLMs** that augment general LLMs with domain-specific tokenizers (e.g., SMILES for chemistry, amino acid sequences), additional modalities (molecular graphs, crystal structures, genomic sequences, medical imaging), specialized scientific knowledge, scientific reasoning chains, or agentic scientific workflows
+- **Standalone entry rule:** when a scientific or medical multimodal foundation model ships with its own dedicated technical report, open weights, and multi-benchmark scaling study (e.g., Sage-Med-Preview, `arXiv:2611.34575`), file it as its own output rather than folding it into its base model's file (set `model.base_model` and omit `model.parameters` if it continues from an existing base)
+- Note the scientific domain, any specialized tokenization/encoding, training data sources (PubMed, clinical/hospital cohorts, patents, experimental data), and whether the model demonstrates transfer to new tasks
+- Examples: PanGu-Weather (Huawei), Matlantis/PFP (PFN), EXAONE Path (LG), BioNeMo (NVIDIA), AlphaFold (DeepMind), Sage-Med-Preview (Shanghai AI Lab)
 
 ## 2. Create Output YAML
 
@@ -393,7 +394,7 @@ npm run build
 Before creating an output, verify it belongs. Do **not** create outputs for:
 - **Business-specific applications** — delivery logistics, recommendation systems, e-commerce search, customer service tools, mobile infrastructure
 - **Narrow benchmarks/datasets** — unless they became industry standards (MMLU, HumanEval, SWE-Bench)
-- **Low-impact minor papers** — <500 GitHub stars and no notable citations, unless science-related or first-in-series
+- **Low-impact minor papers** — routine ablations or incremental tweaks (<500 GitHub stars and no notable citations, or sub-7B without architectural novelty), unless science-related, first-in-series, or a **novel methods paper from a tracked lab** (new architecture, recurrence/looping, latent-feedback, linear-attention, optimizer, scaling-law, or pretraining mechanism, which qualifies even at <7B proof-of-concept scale)
 
 **When in doubt, check GitHub stars.** Outputs with 1K+ stars have demonstrated community adoption. First-in-series outputs (the original in a model lineage) and science-related outputs (biology, chemistry, physics, materials, protein design) get more leeway.
 

@@ -1,0 +1,48 @@
+name: Learning from Recurrence
+slug: learning-from-recurrence
+lab: microsoft
+type: paper
+date: 2026-11-24
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2611.33468
+description: >
+  <p>Self-distillation and recurrent-depth training method from the University
+  of Wisconsin&ndash;Madison and Microsoft (<em>"Learning from Recurrence:
+  Internalizing Depth-Induced Preferences in Looped Language Models"</em>).
+  Retrofitting a pretrained <a href="/outputs/ai2/olmo-2">OLMo-2-1B</a> model
+  with a shared recurrent block and mid-training across varying recurrent
+  depths, the authors observe that deeper passes primarily re-rank tokens that
+  already rank highly after a single pass.</p>
+
+  <p>They introduce <strong>preference write-back</strong>: generating
+  continuations at greater recurrent depth and using them to update only the
+  shared block through a <em>single</em> pass, with no ground-truth labels or
+  correctness filtering. Preference write-back improves both one-pass and
+  multi-pass performance across most tasks; at target depths, updated models
+  beat a non-recurrent control matched on mid-training data and token budget on
+  all six mathematical reasoning benchmarks with a mean relative accuracy gain
+  of up to <strong>46.2%</strong>.</p>
+
+  <p>At four-pass inference, single-pass write-back training outperforms
+  full-depth training on the same targets when input injection is enabled (an
+  advantage that vanishes without input injection), and applying the updated
+  block only on passes two through four recovers nearly the full four-pass
+  GSM8K gain &mdash; showing that updates learned in one pass transfer to
+  deeper recurrent executions of the same shared block.</p>
+tags:
+  - architecture
+  - reasoning
+  - post-training
+  - research
+paper:
+  arxiv: "2611.33468"
+  authors:
+    - Hui Chen
+    - Joshua Elsdon
+    - Can Goksen
+related:
+  - olmo-2
+  - looped-models-done-right-part-ii
+  - ouro
+  - mixture-of-loops-transformer

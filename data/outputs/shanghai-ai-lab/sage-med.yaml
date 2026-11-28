@@ -1,0 +1,88 @@
+name: Sage-Med-Preview
+slug: sage-med
+lab: shanghai-ai-lab
+type: model
+date: 2026-11-25
+sources:
+  - label: Website
+    url: https://sage-med-preview.github.io/
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2611.34575
+  - label: Paper (HuggingFace)
+    url: https://huggingface.co/papers/2611.34575
+  - label: HuggingFace
+    url: https://huggingface.co/internlm/Sage-Med-Preview
+  - label: GitHub
+    url: https://github.com/Sage-Med/Sage-Med-Preview
+  - label: Leaderboard
+    url: https://sage-med-preview.github.io/leaderboard.html
+description: >
+  <p><strong>Sage-Med-Preview</strong> is a medical multimodal foundation model
+  from Shanghai Artificial Intelligence Laboratory, released with a technical
+  report (<em>"Sage-Med: Scaling Medical Multimodal Intelligence"</em>,
+  <a href="https://arxiv.org/abs/2611.34575">arXiv 2611.34575</a>) and open
+  weights on HuggingFace. Built on
+  <a href="/outputs/shanghai-ai-lab/intern-s2-preview">Intern-S2-Preview</a>
+  (35B total / 3B active parameters, 40-layer hybrid 3:1 linear/full-attention
+  Qwen3.5-MoE text backbone, 262,144 native context window), it unifies medical
+  knowledge, multimodal image understanding, clinical report generation, and
+  visual grounding in a single model. Because it continues training from
+  Intern-S2-Preview rather than pretraining from scratch, its parameter count
+  is tracked in prose rather than the structured scale column. No separate
+  license file is declared on the model repository (its Intern-S2-Preview base
+  is Apache 2.0).</p>
+
+  <p>The technical report investigates why prior medical MLLMs trail general
+  frontier models: scaling model size primarily boosts medical text rather than
+  visual perception, and enabling test-time reasoning alone does not close the
+  visual gap. To address this, the team builds a stage-specific data curation
+  pipeline over <strong>322.7 million candidate records</strong>, retaining
+  roughly <strong>164M records and 226B tokens</strong> across 40+ medical
+  modalities, and trains through continual pretraining, task-oriented
+  mid-training, three-stage supervised fine-tuning, and difficulty-adaptive
+  reinforcement learning with task-specific rewards and reference replay.</p>
+
+  <p>Evaluated against <strong>77 models across 238 clinical tasks and 74
+  benchmarks</strong> (61 public plus 13 private multi-center benchmarks from
+  14 hospitals and institutions), Sage-Med-Preview averages
+  <strong>58.26%</strong> across 31 public medical multimodal benchmarks &mdash;
+  ahead of Hulu-Med-235B-A22B (50.99%), its Intern-S2-Preview base (52.24%),
+  GPT-5.4 (52.78%), and Claude Opus 4.6 (49.18%). Against GPT-6.2-Sol, it leads
+  on comprehensive multimodal understanding (<strong>80.05 vs 76.81</strong>),
+  MIMIC-CXR report generation (<strong>33.37 vs 30.31</strong> ROUGE-L),
+  MedFrameQA (<strong>65.52 vs 62.78</strong>), and ranks first across 11
+  scores from nine held-out private understanding tasks (<strong>57.72 vs
+  51.24</strong>).</p>
+tags:
+  - science
+  - medical
+  - multimodal
+  - moe
+  - open-weight
+  - reasoning
+model:
+  open_weights: true
+  architecture: moe
+  # Derivative: config.json declares InternS2PreviewForConditionalGeneration and
+  # README sets base_model: internlm/Intern-S2-Preview (35B total / 3B active);
+  # omit `parameters` so the Scale column does not double-count base pretraining.
+  base_model: intern-s2-preview
+  context_window: 262144
+  benchmark_scores:
+    - benchmark: 31 Public Medical Multimodal Avg
+      score: "58.26"
+    - benchmark: Comprehensive Medical Multimodal Understanding
+      score: "80.05"
+    - benchmark: MIMIC-CXR (ROUGE-L)
+      score: "33.37"
+    - benchmark: MedFrameQA
+      score: "65.52"
+    - benchmark: Private Clinical Understanding (9 held-out tasks)
+      score: "57.72"
+paper:
+  arxiv: "2611.34575"
+related:
+  - intern-s2-preview
+  - sage-s2.1-flash
+  - intern-s1-pro
+  - medxpertqa

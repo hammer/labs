@@ -1,0 +1,64 @@
+name: Mixture-of-Loops Transformer (MoLT)
+slug: mixture-of-loops-transformer
+lab:
+  - bytedance-seed
+  - toronto
+type: paper
+date: 2026-11-25
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2611.34923
+  - label: GitHub
+    url: https://github.com/hustvl/MoLT
+description: >
+  <p>Architectural redesign of looped Transformers from Huazhong University of
+  Science &amp; Technology (HUST Vision Lab), ByteDance Seed, and the
+  University of Toronto. Standard looped models pass hidden states strictly
+  through the residual stream across loops, improving expressivity at heavy
+  inference latency cost. <strong>Mixture-of-Loops Transformer (MoLT)</strong>
+  introduces <strong>Mixture-of-Loops Attention (MoLA)</strong>, which treats
+  keys and values (KV) as memory that layers selectively read across depths and
+  loops.</p>
+
+  <p>The paper defines three variants along the expressivity&ndash;efficiency
+  frontier: <strong>MoLT-R</strong> keeps the cross-loop residual stream while
+  reading current- and preceding-loop local KV for peak expressivity;
+  <strong>MoLT-KV</strong> restarts each loop from token embeddings and reads
+  preceding-loop memory KV only at strictly earlier positions (<code>j &lt; t</code>),
+  removing same-position cross-loop dependence so loop forcing enables parallel
+  training and single-traversal Mixture-of-Loops (MoL) decoding beyond the
+  training loop horizon; and <strong>U-MoLT</strong> pairs a loop-KV MoLT
+  encoder with a causal, cross-only MoLT decoder that skips unused decoder
+  traversals without altering predictions.</p>
+
+  <p>In 400B-token pretraining against <a href="/outputs/ai2/olmo-3">OLMo 3</a>
+  across 700M and 1.5B dense models plus 3B MoE models, U-MoLT achieves
+  <strong>1.7&times; validation cross-entropy token efficiency</strong> at 700M
+  and improves 3B MoE 10-domain perplexity by <strong>0.75</strong> and 10-task
+  accuracy by <strong>2.1 percentage points</strong>. In 100B-token continued
+  pretraining of <a href="/outputs/alibaba/qwen3.5">Qwen3.5-0.8B-Base</a>,
+  U-MoLT lowers cross-entropy on all 11 evaluated domains with
+  <strong>1.4&times; mean token efficiency</strong>. With MoL-Hybrid-2 decoding
+  on ~113M models, U-MoLT matches non-looped OLMo 3 inference latency
+  (<strong>996.6 vs 1,000.6 ms</strong>).</p>
+tags:
+  - architecture
+  - pretraining
+  - efficiency
+  - moe
+  - research
+paper:
+  arxiv: "2611.34923"
+  authors:
+    - Lianghui Zhu
+    - Shijie Wang
+    - Xinggang Wang
+    - Jinze Bai
+    - Bo Wang
+    - Xiang Bai
+related:
+  - ouro
+  - parallel-loop-transformer
+  - looped-models-done-right-part-ii
+  - olmo-3
+  - qwen3.5

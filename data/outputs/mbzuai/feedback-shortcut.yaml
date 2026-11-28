@@ -1,0 +1,53 @@
+name: Feedback Shortcut
+slug: feedback-shortcut
+lab:
+  - mbzuai
+  - cmu
+type: paper
+date: 2026-11-20
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2611.28227
+  - label: GitHub
+    url: https://github.com/ifm-ai/LoRM
+description: >
+  <p>Inference and decoding paper from MBZUAI's Institute of Foundation Models
+  (IFM), USC, and Carnegie Mellon University solving the speculative-decoding
+  bottleneck in latent feedback Transformers. Feeding each token's top-layer
+  hidden state back into the next token's input improves language modeling
+  efficiency (see
+  <a href="/outputs/mbzuai/latent-feedback-amplifier">Latent Feedback Is a
+  Compute and Data Amplifier</a>), but breaks parallel draft verification
+  because verifying a drafted token requires the top-layer state of its
+  predecessor &mdash; forcing drafts to rely on an approximate stand-in.</p>
+
+  <p><strong>Feedback Shortcut</strong> resolves both training-ceiling and
+  inference-approximation bottlenecks with two mechanisms: <strong>state
+  alignment</strong> trains a lightweight projection from multi-token
+  prediction (MTP) head states into feedback stand-ins without modifying base
+  model training, and <strong>pipelined correction</strong> re-evaluates each
+  draft using its predecessor's newly computed state inside the verification
+  pass of subsequent drafts at zero extra forward calls.</p>
+
+  <p>Evaluated at 135M and 780M parameter scales, Feedback Shortcut stays
+  within <strong>10<sup>&minus;4</sup> bits per byte</strong> of the
+  exact-decoding ceiling on Paloma while accelerating decoding by
+  <strong>2.4&times;&ndash;2.8&times;</strong> for roughly <strong>2% extra
+  training compute</strong>. At large batch sizes, skipping pipelined
+  correction still retains standard Transformer speed alongside more than
+  <strong>80%</strong> of latent feedback's quality gains.</p>
+tags:
+  - architecture
+  - inference
+  - efficiency
+  - research
+paper:
+  arxiv: "2611.28227"
+  authors:
+    - Benhao Huang
+    - Xuezhe Ma
+    - Hector Liu
+related:
+  - latent-feedback-amplifier
+  - looped-models-done-right-part-ii
+  - attention-latent-feedback

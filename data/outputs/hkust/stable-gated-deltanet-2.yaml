@@ -1,0 +1,63 @@
+name: Stable Gated DeltaNet-2
+slug: stable-gated-deltanet-2
+lab:
+  - hkust
+  - sjtu
+type: paper
+date: 2026-11-25
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2611.34051
+description: >
+  <p>Training-stability analysis and architectural fix for Gated DeltaNet-2
+  (GDN-2) linear attention from MemTensor, SUSTech, HKUST(GZ), USTC, Shanghai
+  Jiao Tong University, HKUST, and Jianlin Su (kexue.fm). While GDN-2 improves
+  state-update expressiveness and in-context retrieval over Gated DeltaNet and
+  <a href="/outputs/moonshot-ai/kimi-linear">Kimi Delta Attention</a> via
+  independent channel-wise erase and write gates, it suffers training failures
+  during long-context runs.</p>
+
+  <p>The authors trace these failures to asymmetry between the reading and
+  modification directions during erasure, which creates non-normal erase
+  operators whose directional gains compound across tokens and trigger
+  exponential recurrent-state growth even without new writes.
+  <strong>Stable GDN-2</strong> replaces asymmetric erasure with
+  <strong>symmetric erasure</strong> (guaranteeing non-expansive state
+  propagation) paired with <strong>decay-regulated residual writing</strong> to
+  preserve update flexibility, proving an <strong>O(&radic;T)</strong> upper
+  bound on recurrent state growth while retaining chunkwise parallel
+  computation.</p>
+
+  <p>In ~<strong>1.6B-parameter</strong> recurrent and hybrid experiments,
+  Stable GDN-2 eliminates long-context training instability while improving
+  retrieval and downstream accuracy over GDN-2: it lifts 128K average RULER
+  scores by <strong>+6.80 points</strong> in the pure recurrent setting and
+  average accuracy across nine downstream benchmarks by <strong>+0.62
+  points</strong> in the hybrid setting.</p>
+tags:
+  - architecture
+  - linear-attention
+  - long-context
+  - stability
+  - research
+paper:
+  arxiv: "2611.34051"
+  authors:
+    - Xichong Zhang
+    - Xixuan Hao
+    - Zhichen Liu
+    - Le Zhou
+    - Zeyu Zhang
+    - Boyu Chen
+    - Mingfei Lu
+    - Zehao Lin
+    - Bo Tang
+    - Yonggang Zhang
+    - Linyun Liu
+    - Feiyu Xiong
+    - Jianlin Su
+    - Zhiyu Li
+related:
+  - sdg-linear-attention
+  - flash-linear-attention
+  - kimi-linear

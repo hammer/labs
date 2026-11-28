@@ -1,0 +1,58 @@
+name: QueryLM (Search-Native Pretraining)
+slug: querylm
+lab:
+  - epfl
+  - toronto
+type: paper
+date: 2026-11-19
+sources:
+  - label: Project Page
+    url: https://kaustubhp11.github.io/querylm/
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2611.26809
+  - label: GitHub
+    url: https://github.com/KaustubhP11/QueryLM
+  - label: HuggingFace (Models & Data)
+    url: https://huggingface.co/collections/Kausp11/search-native-pretraining
+description: >
+  <p>Pretraining paradigm from EPFL and the University of Toronto (with
+  <a href="/people/colin-raffel">Colin Raffel</a> and
+  <a href="/people/martin-jaggi">Martin Jaggi</a>) arguing that web-search tool
+  use should be learned during pretraining rather than bolted on exclusively in
+  post-training. <strong>Search-Native Pretraining</strong> augments ordinary
+  pretraining text corpora at scale with web-search queries and responses
+  retrieved from a local index, teaching base models (<strong>QueryLM</strong>)
+  to emit search calls and condition next-token prediction on retrieved
+  evidence.</p>
+
+  <p>Evaluated across Wikipedia and DCLM-Edu corpora at <strong>360M to
+  3.3B</strong> parameter scales, QueryLM models substantially outperform
+  FLOP-matched conventionally pretrained baselines on knowledge-intensive QA and
+  exhibit stronger steerability toward supplied evidence (including under
+  counterfactual contexts). Crucially, the gap persists even after both
+  search-pretrained and standard models undergo supervised fine-tuning for
+  search, indicating that standard post-training does not fully recover
+  search-native pretraining capabilities.</p>
+
+  <p>Across all knowledge-intensive QA benchmarks tested, a
+  <strong>1.4B QueryLM</strong> consistently matches or beats a FLOP-matched
+  <strong>3.3B baseline</strong>. The authors release code, model checkpoints,
+  and search-augmented pretraining data on GitHub and HuggingFace.</p>
+tags:
+  - pretraining
+  - retrieval
+  - search
+  - tool-use
+  - open-weight
+  - research
+paper:
+  arxiv: "2611.26809"
+  authors:
+    - Kaustubh Ponkshe
+    - Gyung Hyun Je
+    - Stefan Taga
+    - Colin Raffel
+    - Martin Jaggi
+related:
+  - fineweb-hq
+  - synthetic-persona-pretraining

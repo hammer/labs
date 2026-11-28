@@ -1,0 +1,56 @@
+name: Latent Feedback Is a Compute and Data Amplifier
+slug: latent-feedback-amplifier
+lab:
+  - mbzuai
+  - cmu
+type: paper
+date: 2026-11-16
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2611.20404
+  - label: GitHub
+    url: https://github.com/ifm-ai/LoRM
+description: >
+  <p>Scaling-law study from MBZUAI's Institute of Foundation Models (IFM), USC,
+  and Carnegie Mellon University testing latent feedback Transformers &mdash;
+  which pass each token's top-layer hidden state into the next token's input
+  &mdash; against vanilla Transformers in the data-constrained, multi-epoch
+  pretraining regime. Rather than comparing at equal token count alone, the
+  authors match both models on unique data and total FLOPs across a tuned grid
+  of model sizes, unique token budgets, and training epochs.</p>
+
+  <p>Across the grid, latent feedback acts as both a compute and data
+  amplifier once unique tokens per parameter exceed the extreme data-scarcity
+  regime: at fixed unique data it reaches a vanilla Transformer's loss with
+  fewer FLOPs, and at fixed epochs it reaches the same loss with less unique
+  data, with savings growing in both unique tokens per parameter and repetition
+  count (and corroborated across 37 downstream task suites). At peak regimes in
+  the study, latent feedback saves up to <strong>48% of compute</strong> and
+  <strong>47% of unique data</strong>.</p>
+
+  <p>A single joint scaling law &mdash; in which latent feedback enters as an
+  effective parameter multiplier on a vanilla Transformer &mdash; fitted to
+  models from <strong>60M to 271M parameters</strong> predicts held-out
+  <strong>778M</strong> losses to within <strong>0.3%</strong> and the gap
+  between the two architectures to within <strong>0.05%</strong>, projecting
+  widening savings at larger token-to-parameter ratios. Companion work
+  <a href="/outputs/mbzuai/feedback-shortcut">Feedback Shortcut</a> addresses
+  speculative decoding for the same architecture.</p>
+tags:
+  - architecture
+  - scaling-laws
+  - pretraining
+  - efficiency
+  - research
+paper:
+  arxiv: "2611.20404"
+  authors:
+    - Benhao Huang
+    - Chaitanya Dwivedi
+    - Xuezhe Ma
+    - Alexander Moreno
+    - Hector Liu
+related:
+  - feedback-shortcut
+  - looped-models-done-right-part-ii
+  - attention-latent-feedback
