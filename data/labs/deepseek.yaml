@@ -9,9 +9,9 @@ region: china
 founded: "2023"
 type: private
 valuation:
-  amount: "$56B"
+  amount: "$86B"
   type: private
-  date: "2026-06"
+  date: "2026-11"
 description: >
   <p>DeepSeek is a dominant force in the open-source AI community, founded in 2023
   by <a href="https://en.wikipedia.org/wiki/Liang_Wenfeng">Liang Wenfeng</a>, who
@@ -57,8 +57,10 @@ people:
       <p>Founded DeepSeek in May 2023 to pursue AGI "with curiosity." Also
       co-founded and runs <a href="https://en.wikipedia.org/wiki/High-Flyer_(company)">High-Flyer</a>,
       one of China's largest quantitative hedge funds (AUM peaked at ~100B yuan /
-      $13.9B). High-Flyer owns 99% of DeepSeek and provides all funding &mdash;
-      no external VC. Acquired 10,000 NVIDIA A100 GPUs before US export
+      $13.9B). Initially funded entirely by High-Flyer without external VC,
+      DeepSeek later raised two outside rounds in 2026 (June and November),
+      leaving Liang with an estimated 67.4% stake per corporate registry filings.
+      Acquired 10,000 NVIDIA A100 GPUs before US export
       restrictions took full effect. Released DeepSeek-R1 (671B) in January 2025
       for $5.6M training cost, triggering $1T+ in US stock market losses and
       forcing Chinese competitors to cut API prices by 95%+.</p>
@@ -68,7 +70,8 @@ people:
       from DJI's Wang Tao during university. Runs DeepSeek with a bottom-up,
       no-KPI culture: <em>"Innovation requires minimal intervention. It needs space
       to experiment and the freedom to make mistakes."</em> Time 100 Most
-      Influential People in AI (2025). Net worth ~$11B (Nov 2025).</p>
+      Influential People in AI (2025). Estimated net worth ~$55B (Bloomberg
+      Billionaires Index, Nov 2026).</p>
   - name: Chong Ruan
     role: Co-founder (departed early 2025; joined DeepRoute.ai Jan 2026)
     urls:
@@ -152,6 +155,10 @@ people:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=1s79Z5cAAAAJ
 news:
+  - title: "Bloomberg Billionaires Index Values DeepSeek at ~$86B Implied Post-Money Following Registry Close of Its ~¥100B (~$15B) Round, Lifting Liang Wenfeng's Net Worth to ~$55B (67.4% Stake)"
+    url: https://pressinsider.com/business/deepseek-liang-wenfeng-fortune-55-billion/
+    source: Bloomberg via PressInsider
+    date: 2026-11-24
   - title: "DeepSeek's Registry Adds a 31-Partner Investment Vehicle (Tencent and CATL Funds Largest at ~9.57% Each; China Mobile, CITIC, Meituan, Xiaohongshu Among Partners) as Registered Capital Rises 21% (DeepSeek千亿融资落地？31家出资方浮出水面); Round Size Unconfirmed"
     url: https://www.yicai.com/news/103446689.html
     source: Yicai
