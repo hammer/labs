@@ -56,7 +56,21 @@ people:
     urls:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=wjBD1dkAAAAJ
+  - name: Mohammad Yaqub
+    url: https://mbzuai.ac.ae/study/faculty/mohammad-yaqub/
+    role: Associate Professor of Computer Vision & Head of BioMedIA Lab
+    urls:
+      - label: MBZUAI Faculty
+        url: https://mbzuai.ac.ae/study/faculty/mohammad-yaqub/
+      - label: BioMedIA Lab
+        url: https://mbzuai-biomedia.com/
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=9dfn5GkAAAAJ
 news:
+  - title: "MBZUAI BioMedIA Lab Releases EchoAlign: Open-Weight Echocardiography Vision-Language Foundation Model Trained on 2.87M Videos Across 159 Clinical Centers"
+    url: https://biomedia-mbzuai.github.io/EchoAlign/
+    source: MBZUAI BioMedIA Lab
+    date: 2026-11-20
   - title: "K2-Horizon: A Frontier Fleet of Open Source Language Models (technical report; 380 checkpoints, 21.6 TB of data, 17 code repositories)"
     url: https://arxiv.org/abs/2611.21003
     source: arXiv

@@ -1,0 +1,94 @@
+name: EchoAlign
+slug: echoalign
+lab: mbzuai
+type: model
+date: 2026-11-20
+sources:
+  - label: Website
+    url: https://biomedia-mbzuai.github.io/EchoAlign/
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2611.27517
+  - label: GitHub
+    url: https://github.com/BioMedIA-MBZUAI/EchoAlign
+  - label: HuggingFace
+    url: https://huggingface.co/EchoAlign/EchoAlign
+description: >
+  <p><strong>EchoAlign</strong> is an open-weight echocardiography
+  vision-language foundation model from MBZUAI's
+  <a href="https://mbzuai-biomedia.com/">BioMedIA Lab</a> (led by
+  <a href="/people/mohammad-yaqub">Mohammad Yaqub</a> and Numan Saeed),
+  developed with iCardio.ai and the German Cancer Research Center (DKFZ).
+  Prior echocardiography foundation models pair each video with the entire
+  clinical study report even though any single ultrasound view depicts only a
+  subset of cardiac structures, encouraging spurious correlations. EchoAlign
+  introduces <strong>multilevel report alignment</strong> with a
+  66-view&nbsp;&times;&nbsp;12-structure visibility matrix that restricts
+  supervision to the views actually depicting each structure, aligning video,
+  cardiac-structure, and study representations across four contrastive
+  objectives.</p>
+
+  <p>The model totals <strong>240.7M parameters</strong> in a single checkpoint
+  (<code>EchoAlign.pt</code>, CC BY-NC 4.0): a 124.4M TimeSformer video
+  encoder (initialized from Kinetics-400 weights) with 12 learned
+  concept-query pooling slots, a 109.9M PubMedBERT text encoder, a 5.5M
+  two-layer study Transformer producing 13 embeddings of 512 dimensions (one
+  global plus 12 anatomical structures), and 0.9M post-training PCA bases
+  projecting into an 832-dimensional study representation. It was developed on
+  <strong>2.87 million echocardiographic videos and images from 159 clinical
+  centers</strong> (60,782 studies / 2.65M videos and images in the pretraining
+  split).</p>
+
+  <p>Evaluated on <strong>0.47 million test videos across 10 unseen external
+  datasets</strong> from 25+ clinical centers against five public baselines
+  (EchoPrime, PanEcho, EchoCLIP, EchoJEPA, and EchoFM), EchoAlign achieves the
+  highest linear-probe classification accuracy at <strong>0.890 mean AUROC</strong>
+  across 68 tasks (95% CI 0.881&ndash;0.897; P&nbsp;&lt;&nbsp;0.01 vs every
+  baseline; #1 on 32/68 tasks and all 8 regurgitation detection tasks; 0.918
+  Private 34 tasks, 0.869 MIMIC-IV-Echo 29 tasks, 0.826 CardioBench 5 tasks)
+  and the highest severity-grading performance at <strong>0.530 mean QWK</strong>
+  across 31 ordinal tasks (#1 on all 6 regurgitation grading tasks). Zero-shot
+  from text alone, it reaches <strong>0.796 mean AUROC</strong> across all 68
+  tasks (vs 0.692 for EchoPrime and EchoCLIP) and 0.830 vs 0.828 for PanEcho's
+  trained heads on the 39 shared tasks. It also reaches 0.880 mean Dice on
+  CAMUS (0.917 LV cavity Dice on EchoNet-Dynamic) and 0.888 AUROC across 32
+  private tasks using only 1% of linear-probe labels.</p>
+tags:
+  - science
+  - medical
+  - multimodal
+  - vision
+  - open-weight
+model:
+  open_weights: true
+  architecture: dense
+  # Video and text encoders initialize from Kinetics-400 TimeSformer (124.4M)
+  # and PubMedBERT (109.9M); omit `parameters` per derivative provenance rules
+  # and document the 240.7M total breakdown in prose.
+  pretrained_from_scratch: false
+  license: CC BY-NC 4.0
+  benchmark_scores:
+    - benchmark: Linear Probe Classification (68 tasks, mean AUROC)
+      score: "0.890"
+    - benchmark: Severity Grading (31 tasks, mean QWK)
+      score: "0.530"
+    - benchmark: Zero-Shot Classification (68 tasks, mean AUROC)
+      score: "0.796"
+    - benchmark: CAMUS Segmentation (mean Dice)
+      score: "0.880"
+    - benchmark: EchoNet-Dynamic LV Segmentation (Dice)
+      score: "0.917"
+paper:
+  arxiv: "2611.27517"
+  authors:
+    - Ahmed Aly
+    - Darya Taratynova
+    - Lotfi Abdelkrim Mecharbat
+    - Roman A. Sandler
+    - Joseph Z. Sokol
+    - Joshua Penn
+    - Klaus H. Maier-Hein
+    - Numan Saeed
+    - Mohammad Yaqub
+related:
+  - sage-med
+  - exaone-path

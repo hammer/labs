@@ -138,11 +138,11 @@ Use `type: eval` for benchmarks, evaluation suites, and leaderboards that became
 ### For Scientific Foundation Models
 
 We track scientific models that demonstrate frontier-level capabilities in scientific domains:
-- **Large-scale scientific foundation models** with evidence of transfer learning across tasks (e.g., protein structure, materials discovery, weather prediction, genomics, and multi-modality medical/clinical foundation models spanning dozens of modalities and clinical tasks)
+- **Large-scale scientific foundation models** with evidence of transfer learning across tasks (e.g., protein structure, materials discovery, weather prediction, genomics, multi-modality medical/clinical foundation models spanning dozens of modalities and tasks, and large-scale single-modality clinical/biomedical imaging foundation models trained on multi-center cohorts such as echocardiography, ultrasound, pathology, and radiology)
 - **Sci-LLMs** that augment general LLMs with domain-specific tokenizers (e.g., SMILES for chemistry, amino acid sequences), additional modalities (molecular graphs, crystal structures, genomic sequences, medical imaging), specialized scientific knowledge, scientific reasoning chains, or agentic scientific workflows
-- **Standalone entry rule:** when a scientific or medical multimodal foundation model ships with its own dedicated technical report, open weights, and multi-benchmark scaling study (e.g., Sage-Med-Preview, `arXiv:2611.34575`), file it as its own output rather than folding it into its base model's file (set `model.base_model` and omit `model.parameters` if it continues from an existing base)
+- **Standalone entry rule:** when a scientific or medical foundation model ships with its own dedicated technical report, open weights, and multi-benchmark scaling study (e.g., Sage-Med-Preview `arXiv:2611.34575`, EchoAlign `arXiv:2611.27517`), file it as its own output rather than folding it into its base model's file (set `model.base_model` or `pretrained_from_scratch: false` and omit `model.parameters` if it initializes from pretrained weights)
 - Note the scientific domain, any specialized tokenization/encoding, training data sources (PubMed, clinical/hospital cohorts, patents, experimental data), and whether the model demonstrates transfer to new tasks
-- Examples: PanGu-Weather (Huawei), Matlantis/PFP (PFN), EXAONE Path (LG), BioNeMo (NVIDIA), AlphaFold (DeepMind), Sage-Med-Preview (Shanghai AI Lab)
+- Examples: PanGu-Weather (Huawei), Matlantis/PFP (PFN), EXAONE Path (LG), BioNeMo (NVIDIA), AlphaFold (DeepMind), Sage-Med-Preview (Shanghai AI Lab), EchoAlign (MBZUAI)
 
 ## 2. Create Output YAML
 
