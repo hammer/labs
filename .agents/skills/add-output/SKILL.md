@@ -394,7 +394,7 @@ npm run build
 Before creating an output, verify it belongs. Do **not** create outputs for:
 - **Business-specific applications** — delivery logistics, recommendation systems, e-commerce search, customer service tools, mobile infrastructure
 - **Narrow benchmarks/datasets** — unless they became industry standards (MMLU, HumanEval, SWE-Bench)
-- **Low-impact minor papers** — routine ablations or incremental tweaks (<500 GitHub stars and no notable citations, or sub-7B without architectural novelty), unless science-related, first-in-series, or a **novel methods paper from a tracked lab** (new architecture, recurrence/looping, latent-feedback, linear-attention, optimizer, scaling-law, or pretraining mechanism, which qualifies even at <7B proof-of-concept scale)
+- **Low-impact minor papers** — routine ablations or incremental tweaks (<500 GitHub stars and no notable citations, or sub-7B without architectural novelty), unless science-related, first-in-series, a **novel methods paper from a tracked lab** (new architecture, recurrence/looping, latent-feedback, linear-attention, optimizer, scaling-law, or pretraining mechanism, which qualifies even at <7B proof-of-concept scale), or a **model–harness–inference co-design technical report from a tracked lab** addressing model training or serving-engine primitives (e.g., model-driven context management and KV-cache suffix reuse, NVIDIA `arXiv:2611.34147`, which should be filed standalone rather than folded into a generic harness cluster)
 
 **When in doubt, check GitHub stars.** Outputs with 1K+ stars have demonstrated community adoption. First-in-series outputs (the original in a model lineage) and science-related outputs (biology, chemistry, physics, materials, protein design) get more leeway.
 

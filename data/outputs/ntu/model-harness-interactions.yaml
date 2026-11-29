@@ -74,14 +74,12 @@ description: >
   harnesses better than training through one complex black-box
   harness.</p>
 
-  <p>In November 2026 NVIDIA's <em>Letting Models Manage Their Own Context:
-  Where We Stand</em> (<a href="https://arxiv.org/abs/2611.34147">arXiv:2611.34147</a>,
-  25 Nov) tested moving context compaction out of the harness into a
-  model-driven context API inside NVIDIA's NOOA harness across 8K&ndash;512K
-  budgets: GPT-6.1 nearly triples its 32K OfficeQA Pro v2 score (21% &rarr;
-  56%) and Kimi improves with up to 41% fewer input tokens, while reusing
-  unchanged suffix KV caches after edits cuts prefill compute by up to 15%
-  without accuracy loss.</p>
+  <p>For the model&ndash;inference co-design side of context compaction &mdash;
+  moving compaction from the harness into a model-driven context API paired
+  with inference-engine suffix KV cache reuse &mdash; see NVIDIA's standalone
+  report <a href="/outputs/nvidia/model-driven-context-management">Letting
+  Models Manage Their Own Context: Where We Stand</a>
+  (<a href="https://arxiv.org/abs/2611.34147">arXiv:2611.34147</a>, Nov 2026).</p>
 tags:
   - agents
   - evaluation
@@ -103,3 +101,4 @@ related:
   - harness-bench
   - openhands
   - deepseek-harness
+  - model-driven-context-management

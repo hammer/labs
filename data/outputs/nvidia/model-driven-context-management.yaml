@@ -1,0 +1,69 @@
+name: "Letting Models Manage Their Own Context: Where We Stand"
+slug: model-driven-context-management
+lab: nvidia
+type: paper
+date: 2026-11-25
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2611.34147
+  - label: Blog (NVIDIA NOOA)
+    url: https://developer.nvidia.com/blog/six-agent-harness-capabilities-for-higher-model-performance/
+description: >
+  <p>NVIDIA technical report comparing standard <strong>harness-driven</strong>
+  context compaction (heuristic summarization triggered when the window fills)
+  against <strong>model-driven context management</strong>, where the model
+  explicitly decides when and what to compact and retrieve via a context API
+  (<code>events.collapse()</code> and tag-based archive lookup) inside NVIDIA's
+  open-source <strong>NOOA</strong> agent harness. Evaluated across four
+  frontier models &mdash; <a href="/outputs/openai/gpt-6.1-sol">GPT-6.1 Sol</a>,
+  <a href="/outputs/moonshot-ai/kimi-k3">Kimi K3</a>,
+  <a href="/outputs/deepseek/deepseek-v4-pro">DeepSeek V4 Pro</a>, and
+  <a href="/outputs/anthropic/claude-opus-5.5">Claude Opus 5.5</a> &mdash; on
+  <strong>OfficeQA Pro v2</strong> (90 document-research tasks) and
+  <strong>MLE-bench Lite</strong> (22 Kaggle tasks) across context budgets from
+  <strong>8K to 512K tokens</strong>.</p>
+
+  <p>Model-driven compaction shifts the accuracy&ndash;efficiency frontier
+  substantially at tight context budgets without extra training:
+  <strong>GPT-6.1 Sol nearly triples its score at a 32K budget on OfficeQA Pro
+  v2 (21% &rarr; 56%)</strong>, and <strong>Kimi K3 improves accuracy while
+  using up to 41% fewer input tokens</strong>. Gains shrink as context budgets
+  widen (and are modest on MLE-bench Lite, which requires less context), and
+  models diverge sharply in native API adoption: tasks with at least one
+  compaction reach <strong>53%</strong> for DeepSeek V4 Pro, <strong>45%</strong>
+  for Kimi K3, <strong>42%</strong> for GPT-6.1 Sol, and just <strong>4%</strong>
+  for Claude Opus 5.5, with prompt wording shifting compaction timing.</p>
+
+  <p>On the serving side, standard prefix-only KV caching forces engines to
+  re-prefill everything after a mid-prompt edit. Pairing NOOA's context API
+  with <strong>Suffix KV Cache Reuse</strong> (building on
+  <a href="/outputs/uw/context-language-models">Context Language Models</a>) on
+  Qwen3.6-27B at 32K context cuts prefill compute per request by
+  <strong>4&ndash;15%</strong> (<strong>+15.1%&nbsp;&plusmn;&nbsp;0.8</strong>
+  on OfficeQA Pro, <strong>+5.6%&nbsp;&plusmn;&nbsp;1.1</strong> on MLE-bench
+  Lite, and <strong>+4.3%&nbsp;&plusmn;&nbsp;0.3</strong> on DeepSWE) with no
+  measurable accuracy loss &mdash; framing a co-design frontier of models
+  trained for native context management paired with inference engines that
+  support KV-cache editing.</p>
+tags:
+  - agents
+  - inference
+  - kv-cache
+  - long-context
+  - efficiency
+  - harness
+  - research
+paper:
+  arxiv: "2611.34147"
+  authors:
+    - Alessio Devoto
+    - Avinash Vem
+    - Tara Safavi
+    - Sanjay Kariyappa
+    - Yu-Hsuan Tseng
+    - Paul Furgale
+    - Ricardo Silveira Cabral
+related:
+  - context-language-models
+  - cross-model-kv-transfer
+  - model-harness-interactions

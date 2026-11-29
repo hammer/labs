@@ -32,8 +32,8 @@ The categories below describe what passing the gate usually looks like. They do 
 
 What that means in practice:
 
-- **File individually:** a widely adopted harness *framework* with real traction (OpenHands, SWE-agent, mini-swe-agent — `type: library`, and the 1K+ stars rule in *What to Exclude* applies), and a harness-diagnostic *benchmark* that clears the `type: eval` bar in (4) above (Harness-Bench, TheAgentCompany).
-- **Do not file individually:** harness *technique* papers — scaffold variants, execution-alignment results, agent middleware, recursive-improvement recipes, sandboxed runtimes. These go into the relevant cluster entry's prose with an arXiv link, per *Method families* below.
+- **File individually:** a widely adopted harness *framework* with real traction (OpenHands, SWE-agent, mini-swe-agent — `type: library`, and the 1K+ stars rule in *What to Exclude* applies), a harness-diagnostic *benchmark* that clears the `type: eval` bar in (4) above (Harness-Bench, TheAgentCompany), **and model–harness–inference co-design papers from tracked labs** that change how models are trained or served (e.g., model-driven context management / self-compaction APIs paired with inference-engine KV-cache editing or suffix cache reuse, such as NVIDIA's *Letting Models Manage Their Own Context*, `arXiv:2611.34147`, or *Context Language Models*).
+- **Do not file individually:** pure external harness *technique* papers — prompt/scaffold variants, third-party tool-wrapper middleware, execution-alignment tweaks, or sandboxed runtimes that leave model training and inference-engine design untouched. These go into the relevant cluster entry's prose with an arXiv link, per *Method families* below.
 
 Rationale: the family reached **128 entries**, and **54 of September 2026's 182** entries mentioned a harness. That is a method literature we were cataloguing exhaustively, not a frontier-model signal. `data/outputs/ntu/model-harness-interactions.yaml` is the pattern to follow — it carries four mutually contesting harness papers in one description rather than four files, and is more useful for it.
 
