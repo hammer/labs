@@ -1,0 +1,48 @@
+name: Solar Mini 4.5 (Preview)
+slug: solar-mini-4.5
+lab: upstage
+type: model
+date: 2026-11-24
+sources:
+  - label: API Docs
+    url: https://console.upstage.ai/docs/models/solar-mini-4-5-preview
+  - label: OpenRouter
+    url: https://openrouter.ai/upstage/solar-mini-4-5
+description: >
+  <p>Early-access preview of Upstage's next compact proprietary model, succeeding
+  <a href="/outputs/upstage/solar-mini-4">Solar Mini 4</a> ahead of scheduled
+  general availability on December 3, 2026 (when requests to
+  <code>solar-mini-4-5-preview</code> automatically route to
+  <code>solar-mini-4-5</code>). It retains the <strong>35B total / 3B active</strong>
+  mixture-of-experts footprint, <strong>512K-token context window</strong>
+  (524,288 tokens), 128K max output, reasoning mode, structured outputs, tool
+  calling, and English/Korean/Japanese support, while updating the training
+  cutoff to August 2026.</p>
+
+  <p>Upstage says Solar Mini 4.5 is trained with an in-house method delivering
+  a substantial jump in agentic performance at the same list price ($0.10/M
+  input, $0.40/M output, $0.01/M cached; discounted 90% to $0.01/$0.04 during
+  preview). No open weights, technical report, or benchmark table have been
+  published; as with Solar Mini 4, base-checkpoint provenance is undisclosed,
+  so the 35B/3B figures are kept in prose and the model is marked as not
+  established from scratch.</p>
+tags:
+  - enterprise
+  - agentic
+  - reasoning
+  - multilingual
+  - efficiency
+  - moe
+model:
+  open_weights: false
+  # Upstage documents 35B total / 3B active MoE without disclosing whether it
+  # was pretrained from scratch or derived from an external checkpoint (matching
+  # solar-mini-4.yaml policy).
+  architecture: moe
+  pretrained_from_scratch: false
+  context_window: 524288
+  license: Proprietary
+related:
+  - solar-mini-4
+  - solar-pro-4
+  - solar-open-2

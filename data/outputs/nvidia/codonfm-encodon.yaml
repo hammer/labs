@@ -1,0 +1,62 @@
+name: CodonFM (Encodon-5B)
+slug: codonfm-encodon
+lab: nvidia
+type: model
+date: 2026-11-24
+sources:
+  - label: Preprint (PDF)
+    url: https://research.nvidia.com/labs/dbr/assets/data/manuscripts/nv-codonfm-preprint.pdf
+  - label: HuggingFace (5B)
+    url: https://huggingface.co/nvidia/CodonFM-Encodon-5B-v1
+  - label: HuggingFace (5B CDWT)
+    url: https://huggingface.co/nvidia/CodonFM-Encodon-5B-CDWT-v1
+  - label: HuggingFace Collection
+    url: https://huggingface.co/collections/nvidia/codonfm
+  - label: GitHub (BioNeMo)
+    url: https://github.com/NVIDIA-BioNeMo/CodonFM
+description: >
+  <p>NVIDIA Biological Sciences' family of open-weight RNA foundation models
+  pretrained from scratch at <strong>codon resolution</strong> (69-token codon
+  vocabulary, 2,048-codon context window) under the NVIDIA Open Model License.
+  Unlike amino-acid protein language models that collapse synonymous codons into
+  a single residue token, CodonFM preserves codon-level grammar shaped by GC
+  content, tRNA availability, RNA secondary structure, and host/tissue context,
+  enabling zero-shot synonymous variant effect prediction, missense
+  pathogenicity scoring, translation-efficiency modeling, and mRNA sequence
+  optimization.</p>
+
+  <p><strong>CodonFM-Encodon-5B</strong> (24 layers, 4,096 hidden dimension, 32
+  attention heads, RoPE) is the flagship model, released alongside
+  <strong>CodonFM-5B-CDWT</strong>, which replaces uniform random masking with
+  codon-frequency-weighted masking so rarer codons within each taxonomic group
+  are masked more frequently to improve species-specific codon selection and
+  germline variant scoring. Smaller open checkpoints span 80M (77M), 600M
+  (609M), and 1B (911M, both uniform and CDWT) through BioNeMo.</p>
+tags:
+  - scientific
+  - biology
+  - open-weight
+  - foundational
+model:
+  open_weights: true
+  architecture: dense
+  parameters: 5B
+  context_window: 2048
+  license: NVIDIA Open Model License
+  variants:
+    - name: CodonFM-Encodon-5B-v1
+      parameters: 5B
+      notes: "Uniform random codon masking; codon optimization, mRNA design, expression & somatic variants"
+    - name: CodonFM-Encodon-5B-CDWT-v1
+      parameters: 5B
+      notes: "Codon-frequency-weighted masking; species-specific usage & germline variants"
+    - name: NV-CodonFM-Encodon-1B (Uniform & CDWT)
+      parameters: 911M
+    - name: NV-CodonFM-Encodon-600M
+      parameters: 609M
+    - name: NV-CodonFM-Encodon-80M
+      parameters: 77M
+paper:
+  code_url: https://github.com/NVIDIA-BioNeMo/CodonFM
+related:
+  - rfd4-proteina

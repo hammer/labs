@@ -1,0 +1,50 @@
+name: LingSante 3.1
+slug: lingsante-3.1
+lab: ant-group
+type: model
+date: 2026-11-19
+sources:
+  - label: HuggingFace (LingSante-3.1-flash)
+    url: https://huggingface.co/inclusionAI/LingSante-3.1-flash
+  - label: HuggingFace (MXFP4)
+    url: https://huggingface.co/inclusionAI/LingSante-3.1-flash-MXFP4
+  - label: ModelScope
+    url: https://www.modelscope.cn/models/inclusionAI/LingSante-3.1-flash
+  - label: OpenRouter (LingSante-3.1-air-vl)
+    url: https://openrouter.ai/inclusionai/lingsante-3.1-air-vl
+description: >
+  <p>Ant Group / inclusionAI's open-weight medical foundation model family,
+  combining a 560B-parameter sparse MoE language model with a compact medical
+  vision-language sibling. The flagship <strong>LingSante-3.1-flash</strong>
+  (released November 19, 2026 under the MIT license, with an accompanying MXFP4
+  quantized release) builds on
+  <a href="/outputs/ant-group/ling-3.1-flash">Ling-3.1-flash</a> (560B total /
+  25B active parameters, 1M-token context) using native medical-mixed
+  pretraining, domain mid-training, supervised fine-tuning, reinforcement
+  learning, and multi-teacher on-policy distillation.</p>
+
+  <p>On November 26, 2026, inclusionAI also deployed
+  <strong>LingSante-3.1-air-vl</strong> via API on OpenRouter ($0.06/M input,
+  $0.18/M output): a 124B total / 5.5B active medical vision-language MoE
+  supporting a 128K context window and up to 16 clinical images alongside text
+  for medical visual analysis and consultation.</p>
+tags:
+  - medical
+  - scientific
+  - moe
+  - open-weight
+  - multimodal
+model:
+  open_weights: true
+  architecture: moe
+  base_model: ling-3.1-flash
+  context_window: 1000000
+  license: MIT
+  variants:
+    - name: LingSante-3.1-flash
+      notes: "560B total / 25B active medical MoE (MIT open weights + MXFP4), 1M context"
+    - name: LingSante-3.1-air-vl
+      notes: "124B total / 5.5B active medical VLM (API on OpenRouter, 2026-11-26), 128K context, up to 16 images"
+related:
+  - ling-3.1-flash
+  - ling-3.2-air

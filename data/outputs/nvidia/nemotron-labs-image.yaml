@@ -1,0 +1,80 @@
+name: Nemotron-Labs-Image-30B-A3B (VisualCreation)
+slug: nemotron-labs-image
+lab: nvidia
+type: model
+date: 2026-11-23
+sources:
+  - label: Technical Report (arXiv)
+    url: https://arxiv.org/abs/2611.31358
+  - label: HuggingFace
+    url: https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B
+  - label: Paper PDF (HuggingFace)
+    url: https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B/resolve/main/paper.pdf
+description: >
+  <p>NVIDIA's open-weight autoregressive raster image generator and agentic
+  visual-creation framework (<strong>Nemotron-Labs-VisualCreation</strong>,
+  "Pixel as Code"). <strong>Nemotron-Labs-Image-30B-A3B</strong> is a 30B total
+  / 3B active hybrid Mamba-MoE generator initialized from
+  <a href="/outputs/nvidia/nemotron-3-nano">Nemotron 3 Nano</a>, trained with
+  progressive mid-training and GRPO for semantic alignment and image quality,
+  and released alongside its bundled <strong>Nemotron-Labs-Image-Tokenizer</strong>
+  (<code>l24sq_vit</code>) under the NVIDIA OneWay Noncommercial License. On
+  ~178K images across six domains, the tokenizer improves reconstruction PSNR
+  from 26.08 to <strong>29.57 dB</strong> over Emu3.5 IBQ while running
+  7.13&times; faster to encode and 10.93&times; faster to decode (batch size 1,
+  A100).</p>
+
+  <p>The full VisualCreation system unifies discrete visual tokens for raster
+  images with explicit programs (SVG, HTML/CSS, plotting code, document markup)
+  via a Nemotron-native planning and visual-audit harness plus the upcoming
+  <strong>Nemotron-Labs-VisionCode</strong> models (30B and 120B, initialized
+  from Nemotron-3-Nano-Omni and
+  <a href="/outputs/nvidia/nemotron-3.5-super-vl">Nemotron-3.5-Super-VL</a>).
+  In system evaluation, VisualCreation raises GenEval2 Soft-TIFA GM from 31.71
+  to 52.56 (best config 65.43) and scores 92.86 on GenEval, 97.98 on
+  LongTextBench, 92.53 on CVTG-2K, and 91.50 on WISE Verified, competitive with
+  GPT Image 2 and Nano Banana Pro.</p>
+tags:
+  - multimodal
+  - image-generation
+  - moe
+  - open-weight
+  - agentic
+model:
+  open_weights: true
+  architecture: moe
+  base_model: nemotron-3-nano
+  license: NVIDIA OneWay Noncommercial License
+  benchmark_scores:
+    - benchmark: GenEval
+      score: "92.86"
+    - benchmark: LongTextBench
+      score: "97.98"
+    - benchmark: CVTG-2K
+      score: "92.53"
+    - benchmark: WISE Verified
+      score: "91.50"
+  variants:
+    - name: Nemotron-Labs-Image-30B-A3B
+      notes: "30B total / 3B active hybrid Mamba-MoE autoregressive raster image generator + Nemotron-Labs-Image-Tokenizer"
+    - name: Nemotron-Labs-VisionCode (30B / 120B)
+      notes: "Structured visual-coding sibling models (planned release pending legal clearance)"
+paper:
+  arxiv: "2611.31358"
+  authors:
+    - Guo Chen
+    - Fuxiao Liu
+    - Haoqin Tu
+    - Yiyang Zhou
+    - Andrew Tao
+    - Bryan Catanzaro
+    - Cihang Xie
+    - Yuyin Zhou
+    - Huaxiu Yao
+    - Didong Lu
+    - Zongxia Li
+    - Guilin Liu
+related:
+  - nemotron-3-nano
+  - nemotron-3.5-super-vl
+  - nemotron-labs-diffusion

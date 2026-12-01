@@ -35,9 +35,9 @@ description: >
   ~$2B valuation by mid-2024; a ~$2.5B pre-IPO round led by existing investors
   in May 2026 took it to ~$10B ahead of a planned Hong Kong IPO. The
   <strong>Step model series</strong> has iterated
-  rapidly from Step-1 through Step-3.7-Flash to
-  <a href="/outputs/stepfun/step-5-preview">Step 5 Preview</a> (September 2026, a
-  600B/27B MoE at AA Intelligence Index v5.0: 29; 44 on v4.3.2), spanning language, vision, video,
+  rapidly from Step-1 through Step-3.7-Flash and Step 5 Preview to
+  <a href="/outputs/stepfun/step-5">Step 5</a> (November 2026, a
+  600B/27B MoE at AA Intelligence Index v5.0.2: 40), spanning language, vision, video,
   and audio modalities.</p>
 
   <p>Strategically, StepFun leads a <strong>Model-Chip Alliance</strong> with
@@ -81,6 +81,10 @@ people:
       - label: OpenReview
         url: https://openreview.net/profile?id=~Heung-Yeung_Shum1
 news:
+  - title: "StepFun Releases Step 5 (600B/27B MoE, 1M Context, $1/$2.70 API): AA Intelligence Index v5.0.2 40 (+11 Over Preview With ~53% Fewer Output Tokens per Task)"
+    url: https://www.stepfun.com/step-5
+    source: StepFun
+    date: 2026-11-30
   - title: "StepFun Launches Step 5 Preview: 600B/27B MoE, 1M Context, $1/$2.70 API, AAII v4.3 44; Open Weights Promised for October 15"
     url: https://www.stepfun.com/step-5-preview
     source: StepFun

@@ -1,0 +1,59 @@
+name: Mistral Multimodal Embed 1B (Clipstral)
+slug: mistral-multimodal-embed
+lab: mistral
+type: model
+date: 2026-11-30
+sources:
+  - label: Blog Post
+    url: https://mistral.ai/news/mistral-multimodal-embed
+  - label: Technical Report (alphaXiv)
+    url: https://www.alphaxiv.org/abs/2611.clipstral-mistral-multimodal-embed-1b
+  - label: HuggingFace
+    url: https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B
+  - label: GitHub
+    url: https://github.com/mistralai/mistral-multimodal-embed
+description: >
+  <p>Mistral's <strong>1.24B-parameter</strong> open-weight (Apache 2.0)
+  multimodal dual encoder, codenamed <strong>Clipstral</strong>, embedding
+  native-resolution images, 16-frame video clips, and arbitrarily long
+  multilingual text (131k-entry tokenizer, no fixed context cap) into a shared
+  1,024-dimensional embedding space. Videos add a lightweight 4-layer temporal
+  encoder atop the per-frame vision transformer so large collections can be
+  indexed on a single H100 GPU.</p>
+
+  <p>Evaluated across 37 zero-shot benchmarks (6 image retrieval, 18 image
+  classification, 5 video retrieval, 8 video classification) at resolutions from
+  224 to 1036 px against 13 open-weight encoders up to 4B parameters, Clipstral
+  delivers the strongest image and video retrieval performance in the &le;4B
+  class and pushes the accuracy&ndash;size Pareto frontier. The paper also
+  introduces <strong>V*-classification</strong>, a zero-shot high-resolution
+  small-detail benchmark on which every tested full-image encoder scores within
+  10 points of chance.</p>
+tags:
+  - multimodal
+  - retrieval
+  - open-weight
+  - efficiency
+  - multilingual
+model:
+  open_weights: true
+  architecture: dense
+  parameters: 1.24B
+  license: Apache-2.0
+paper:
+  authors:
+    - Umberto Tomasini
+    - Federico Baldassarre
+    - Rupert Menneer
+    - Matthieu Futeral
+    - Josselin Somerville Roberts
+    - Matthieu Andre
+    - Hugo Thimonier
+    - Sean Cha
+    - Kilian Tep
+    - Emmanuel Gottlob
+    - Tomáš Hodaň
+    - Sagar Vaze
+  code_url: https://github.com/mistralai/mistral-multimodal-embed
+related:
+  - mistral-large-4

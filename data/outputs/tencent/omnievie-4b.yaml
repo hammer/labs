@@ -1,0 +1,53 @@
+name: OmniEVIE-4B
+slug: omnievie-4b
+lab: tencent
+type: model
+date: 2026-11-24
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2611.32203
+  - label: HuggingFace
+    url: https://huggingface.co/tencent/OmniEVIE-4B
+  - label: GitHub
+    url: https://github.com/Tencent/OmniEVIE
+description: >
+  <p>Unified multimodal, multi-vector retrieval model by Tencent IMA Product
+  Center and Tencent Youtu Lab, extending
+  <a href="/outputs/tencent/evie">EVIE</a> from visual document retrieval to
+  text, images, visual documents, ordered video, and agent tools/memory on a
+  4.5B-parameter backbone derived from
+  <a href="/outputs/alibaba/qwen3.5">Qwen3.5-4B</a> (Apache 2.0). At release,
+  OmniEVIE-4B ranks <strong>#1 on the MMEB-V2 leaderboard (excluding
+  audio)</strong> and tops ViDoRe V3 among open multi-vector retrievers.</p>
+
+  <p>Training, merging, indexing, and retrieval are co-designed around a single
+  compressed late-interaction index: each record stores at most 128 int8
+  vectors of dimension 64 (9,472 bytes, or 8.82 GiB per million records),
+  supplying a mean vector, 1-bit signs, and int8 multi-vectors for three-stage
+  coarse-to-fine search while localizing each hit to a specific page region or
+  video interval.</p>
+tags:
+  - retrieval
+  - multimodal
+  - open-weight
+  - efficiency
+model:
+  open_weights: true
+  architecture: dense
+  base_model: qwen3.5
+  license: Apache-2.0
+paper:
+  arxiv: "2611.32203"
+  authors:
+    - Zifei Wang
+    - Wei Wen
+    - Qiang Ji
+    - Qian-Wen Zhang
+    - Ruizhi Qiao
+    - He Liu
+    - Xing Sun
+    - Qiang Lin
+  code_url: https://github.com/Tencent/OmniEVIE
+related:
+  - evie
+  - qwen3.5

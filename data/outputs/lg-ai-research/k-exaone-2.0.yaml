@@ -14,7 +14,7 @@ sources:
   - label: GitHub
     url: https://github.com/LG-AI-EXAONE/K-EXAONE-2.0
   - label: Artificial Analysis
-    url: https://artificialanalysis.ai/models/k-exaone-2-0-0803
+    url: https://artificialanalysis.ai/models/k-exaone-2-0
   - label: "K-EXAONE 2.5 free API (Digital Today, 2026-11-09)"
     url: https://www.digitaltoday.co.kr/en/view/122771/lg-ai-research-opens-k-exaone-2-5-api-free-says-performance-up-70-percent
   - label: "K-EXAONE 2.5 (NVIDIA blog)"
@@ -52,9 +52,12 @@ model:
   parameters: "750B"
   active_parameters: "37B"
   base_model: k-exaone
-  intelligence_index: 20
-  intelligence_index_version: "AA v4.3.2"
+  intelligence_index: 8
+  intelligence_index_version: "AA v5.0.2"
   intelligence_index_history:
+    - score: 20
+      version: "AA v4.3.2"
+      until: "2026-12-01"
     - score: 23
       version: "AA v4.2"
       until: "2026-09-08"

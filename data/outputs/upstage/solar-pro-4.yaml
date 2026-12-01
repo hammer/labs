@@ -10,7 +10,7 @@ sources:
   - label: API Docs
     url: https://console.upstage.ai/docs/models/solar-pro-4
   - label: Artificial Analysis
-    url: https://artificialanalysis.ai/models/solar-pro4
+    url: https://artificialanalysis.ai/models/solar-pro-4
   - label: OpenRouter
     url: https://openrouter.ai/upstage/solar-pro4
 description: >
@@ -35,9 +35,12 @@ tags:
 model:
   open_weights: false
   context_window: 524288
-  intelligence_index: 27
-  intelligence_index_version: "AA v4.3.2"
+  intelligence_index: 14
+  intelligence_index_version: "AA v5.0.2"
   intelligence_index_history:
+    - score: 27
+      version: "AA v4.3.2"
+      until: "2026-12-01"
     - score: 28
       version: "AA v4.3.2"
       until: "2026-10-24"

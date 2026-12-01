@@ -1,0 +1,59 @@
+name: Step 5
+slug: step-5
+lab: stepfun
+type: model
+date: 2026-11-30
+flagship: true
+sources:
+  - label: Announcement
+    url: https://www.stepfun.com/step-5
+  - label: API documentation
+    url: https://platform.stepfun.ai/docs/en/guides/models/step-5
+  - label: OpenRouter
+    url: https://openrouter.ai/stepfun/step-5
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/step-5
+description: >
+  <p>Production general-availability release of StepFun's flagship agentic and
+  multimodal model, succeeding
+  <a href="/outputs/stepfun/step-5-preview">Step 5 Preview</a> on the same
+  <strong>600B total / 27B active sparse MoE</strong> architecture with a
+  <strong>1M-token context window</strong>, 64K max output, and text, image,
+  and video inputs. Served API-only at launch as <code>step-5</code> at
+  $1.00/M input tokens ($0.10/M cached, 90% cache discount) and $2.70/M output
+  tokens, with no open weights released yet.</p>
+
+  <p>Independent evaluation on Artificial Analysis places Step 5 at
+  <strong>40 on Intelligence Index v5.0.2</strong> (40.40 raw), an 11-point
+  jump over Step 5 Preview's 29 while using roughly 53% fewer output tokens per
+  task (79.8M output tokens across the suite, cutting per-task cost from $3.94
+  to $2.53 at 107 tokens/s). Reported gains over Preview concentrate in
+  autonomous software, security, and research workflows: AutomationBench-AA
+  rises from 51.0% to <strong>65.5%</strong>, SEC-bench Pro from 19.67% to
+  <strong>64.48%</strong>, and StepFun's internal Frontier AI R&amp;D suite from
+  33.3% to <strong>49.4%</strong>.</p>
+tags:
+  - frontier
+  - moe
+  - agentic
+  - reasoning
+  - multimodal
+  - proprietary
+model:
+  open_weights: false
+  architecture: moe
+  base_model: step-5-preview
+  context_window: 1000000
+  intelligence_index: 40
+  intelligence_index_version: "AA v5.0.2"
+  license: Proprietary
+  benchmark_scores:
+    - benchmark: AutomationBench-AA
+      score: "65.5%"
+    - benchmark: SEC-bench Pro
+      score: "64.48%"
+    - benchmark: Frontier AI R&D (internal)
+      score: "49.4%"
+related:
+  - step-5-preview
+  - step-3.7-flash

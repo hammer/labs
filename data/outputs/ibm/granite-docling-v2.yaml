@@ -1,0 +1,71 @@
+name: Granite Docling V2
+slug: granite-docling-v2
+lab: ibm
+type: model
+date: 2026-11-27
+sources:
+  - label: Technical Report (arXiv)
+    url: https://arxiv.org/abs/2611.37727
+  - label: HuggingFace (2B)
+    url: https://huggingface.co/ibm-granite/granite-docling-v2-2b
+  - label: HuggingFace (500M)
+    url: https://huggingface.co/ibm-granite/granite-docling-v2-500m
+  - label: GitHub (Docling)
+    url: https://github.com/docling-project/docling
+  - label: Benchmark Explorer
+    url: https://docling.ai/benchmarks
+description: >
+  <p>IBM Research's second-generation open-weight (Apache 2.0) document-parsing
+  vision-language model family, released in <strong>500M</strong> and
+  <strong>2B</strong> sizes built on the
+  <a href="/outputs/ibm/granite-4.0">Granite 4.0</a> backbone (the 2B model
+  fine-tunes <code>granite-4.0-1b</code>). Both models convert page images
+  directly into <strong>DocLang</strong>, a compact structured markup language
+  encoding element types, single-token bounding-box coordinates, reading order,
+  full table cell structure, LaTeX formulas, code, nested lists, and picture
+  captions or detailed descriptions across 12 languages, exportable to Markdown,
+  HTML, or JSON via <code>docling-core</code>.</p>
+
+  <p>Succeeding SmolDocling and Granite-Docling 258M, Granite Docling V2 2B
+  reaches <strong>96.5% content 1&minus;NED</strong> pooled across 16,205 pages
+  spanning nine document benchmarks&mdash;cutting edit distance sixfold from
+  Granite-Docling 258M's 20.6% to 3.5% and outperforming compared parsers up to
+  2.1&times; its parameter count. Targeted prompts allow decoding only tables,
+  formulas, or bounding-boxed text without full-page generation.</p>
+tags:
+  - multimodal
+  - open-weight
+  - efficiency
+  - enterprise
+  - multilingual
+model:
+  open_weights: true
+  architecture: dense
+  base_model: granite-4.0
+  license: Apache-2.0
+  variants:
+    - name: Granite Docling V2 2B
+      notes: "Fine-tuned from granite-4.0-1b; 96.5% 1-NED across 9 benchmarks (16,205 pages)"
+    - name: Granite Docling V2 500M
+      notes: "Compact sibling for edge and high-throughput document conversion"
+paper:
+  arxiv: "2611.37727"
+  authors:
+    - Ahmed Nassar
+    - Matteo Omenetti
+    - Christoph Auer
+    - Cesar Berrospi Ramis
+    - Michele Dolfi
+    - Said Gürbüz
+    - Viktor Kuropiatnyk
+    - Nikolaos Livathinos
+    - Maksym Lysak
+    - Ingmar Meijer
+    - Tim Strohmeyer
+    - Panos Vagenas
+    - Valery Weber
+    - Ahmetcan Yavuz
+    - Daniel DeAlcala
+  code_url: https://github.com/docling-project/docling
+related:
+  - granite-4.0
