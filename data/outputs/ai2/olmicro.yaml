@@ -1,0 +1,114 @@
+name: Olmicro
+slug: olmicro
+lab: ai2
+type: model
+date: 2026-11-30
+sources:
+  - label: Blog Post
+    url: https://allenai.org/blog/olmicro
+  - label: Technical Report (PDF)
+    url: https://allenai.org/papers/olmicro
+  - label: GitHub
+    url: https://github.com/allenai/olmicro
+  - label: HuggingFace Collection
+    url: https://huggingface.co/collections/allenai/olmicro-6afa148b120d5e7cae0286e1
+  - label: HuggingFace (2.7B Base)
+    url: https://huggingface.co/allenai/olmicro-2.7b-base
+  - label: Evaluations (HuggingFace Bucket)
+    url: https://huggingface.co/buckets/allenai/olmicro-evaluations
+description: >
+  <p>Fully open, controlled suite of five hybrid base language models from Ai2
+  (with <a href="/people/noah-a-smith">Noah A. Smith</a> and William Merrill
+  among the authors), spanning <strong>275M to 2.7B parameters</strong> and
+  designed as a modern, accessible successor to Pythia for studying scaling,
+  training dynamics, interpretability, and post-training. All five models share
+  one architecture, one public Dolma 3 data mix, and one three-stage recipe,
+  released under <strong>Apache 2.0</strong> with <strong>1,707 intermediate
+  checkpoints</strong> (every checkpoint as both a HuggingFace branch and an
+  Olmo-core checkpoint with full optimizer and data-loader state), training
+  code, evaluation outputs, and training logs.</p>
+
+  <p><strong>Architecture</strong> (extending
+  <a href="/outputs/ai2/olmo-hybrid">OLMo Hybrid</a>): interleaves recurrent
+  <strong>Gated DeltaNet</strong> layers with full-attention layers at a
+  <strong>4:1 ratio</strong> (80% recurrent, 20% attention; 30 layers = 24 GDN
+  + 6 full attention at 2.7B), with <strong>no positional encoding</strong>,
+  elementwise sigmoid attention output gating, RMSNorm on token embeddings,
+  per-head QK-norm with shared scale, <code>8&times;d<sub>model</sub></code>
+  feed-forward width, head dim 128, and a <strong>65,536-token</strong>
+  context window (24 KiB/token 16-bit KV cache at 2.7B).</p>
+
+  <p><strong>Training &amp; evaluations:</strong> Each size is pretrained from
+  scratch (no distillation) on <strong>2,000 tokens per non-embedding
+  parameter</strong> (~100&times; Chinchilla) on Dolma 3, followed by 100B
+  tokens of mid-training (Dolmino) and 100B tokens of long-context extension
+  to 64K (Longmino) &mdash; totaling <strong>623B tokens at 275M up to 5.27T
+  tokens at 2.7B</strong>. On OlmoBaseEval (35 benchmarks across 5 clusters),
+  28 of 35 benchmarks are already non-trivial (&ge;5 pts above chance) at 275M
+  and all 35 at 2.7B; <strong>Olmicro 2.7B</strong> averages
+  <strong>56.6%</strong> (MC STEM 65.7, MC non-STEM 76.1, Gen QA 68.6, Math
+  45.2, Code 27.2), matching SmolLM3 3B (56.9% on 11.2T tokens) and beating
+  Llama 3.2 3B (47.4%) and Gemma 4 E2B (46.0%) on far less compute. In
+  post-training experiments, RL-Zero on math at least doubles MATH-500 within
+  400 steps at every size &mdash; reaching <strong>77% on MATH-500</strong>
+  and <strong>14.5% on AIME 2026</strong> at 2.7B in an overnight 1&ndash;2
+  node run with 32K rollouts &mdash; while SFT lifts 2.7B to <strong>35% on
+  AIME 2026</strong>.</p>
+tags:
+  - open-source
+  - open-weight
+  - architecture
+  - linear-attention
+  - pretraining
+  - efficiency
+  - long-context
+  - research
+model:
+  open_weights: true
+  architecture: dense
+  parameters: 2.7B
+  context_window: 65536
+  training_tokens: 5.27T
+  license: Apache 2.0
+  variants:
+    - name: Olmicro 275M Base
+      parameters: 275M
+      notes: "211.3M non-embedding, 10 layers (8 GDN + 2 attn), 623B total tokens, 8 KiB/tok KV cache"
+    - name: Olmicro 450M Base
+      parameters: 454M
+      notes: "377.1M non-embedding, 15 layers (12 GDN + 3 attn), 954B total tokens, 12 KiB/tok KV cache"
+    - name: Olmicro 810M Base
+      parameters: 810M
+      notes: "707.6M non-embedding, 15 layers (12 GDN + 3 attn), 1.62T total tokens, 12 KiB/tok KV cache"
+    - name: Olmicro 1.4B Base
+      parameters: 1.42B
+      notes: "1.29B non-embedding, 20 layers (16 GDN + 4 attn), 2.79T total tokens, 16 KiB/tok KV cache"
+    - name: Olmicro 2.7B Base
+      parameters: 2.69B
+      notes: "2.53B non-embedding, 30 layers (24 GDN + 6 attn), 5.27T total tokens, 24 KiB/tok KV cache"
+  benchmark_scores:
+    - benchmark: OlmoBaseEval (5-cluster avg, 2.7B base)
+      score: "56.6"
+    - benchmark: MATH-500 (2.7B RL-Zero, 400 steps)
+      score: "77"
+    - benchmark: AIME 2026 (2.7B RL-Zero)
+      score: "14.5"
+    - benchmark: AIME 2026 (2.7B SFT)
+      score: "35"
+paper:
+  authors:
+    - Yashas Samaga
+    - Saumya Malik
+    - Malia Morgan
+    - Jacob Morrison
+    - Tyler Murray
+    - Michael Noukhovitch
+    - Jackson Petty
+    - Noah A. Smith
+    - William Merrill
+related:
+  - olmo-hybrid
+  - olmo-3
+  - olmo-core-3
+  - olmo-eval
+  - dolma
