@@ -1,0 +1,34 @@
+name: Instella-VL-1B
+slug: instella-vl-1b
+lab: amd
+type: model
+date: 2025-03-07
+sources:
+  - label: Blog Post (ROCm)
+    url: https://rocm.blogs.amd.com/artificial-intelligence/Instella-BL-1B-VLM/README.html
+  - label: HuggingFace
+    url: https://huggingface.co/amd/Instella-VL-1B
+  - label: GitHub
+    url: https://github.com/AMD-AGI/InstellaVL
+description: >
+  <p>AMD-AGI's compact open vision-language model (~1.5B total parameters)
+  combining a 300M CLIP ViT-L/14-336 vision encoder with AnyRes dynamic
+  resolution and AMD's <a href="/outputs/amd/amd-olmo-1b">AMD-OLMo-1B</a>
+  language backbone. Trained end-to-end across three stages (projector
+  alignment, multimodal pretraining, and visual instruction tuning) on AMD
+  Instinct MI300X GPUs under the Research-Only RAIL-MS license.</p>
+tags:
+  - multimodal
+  - open-weight
+  - efficiency
+model:
+  open_weights: true
+  architecture: dense
+  base_model: amd-olmo-1b
+  training_hardware: "AMD Instinct MI300X"
+  license: Research-Only RAIL-MS
+paper:
+  code_url: https://github.com/AMD-AGI/InstellaVL
+related:
+  - amd-olmo-1b
+  - instella-3b

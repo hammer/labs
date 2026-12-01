@@ -1,0 +1,57 @@
+name: Mi:dm 2.0
+slug: midm-2.0
+lab: kt
+type: model
+date: 2025-07-04
+flagship: true
+sources:
+  - label: Technical Report (arXiv)
+    url: https://arxiv.org/abs/2601.09066
+  - label: HuggingFace (Base 11.5B)
+    url: https://huggingface.co/K-intelligence/Midm-2.0-Base-Instruct
+  - label: HuggingFace (Mini 2.3B)
+    url: https://huggingface.co/K-intelligence/Midm-2.0-Mini-Instruct
+  - label: GitHub
+    url: https://github.com/K-intelligence-Midm/Midm-2.0
+  - label: KT Tech Blog
+    url: https://kode.kt.com/blog/article/3935
+description: >
+  <p>KT's open-weight, Korea-centric bilingual (Korean/English) LLM family
+  released under the <strong>MIT license</strong> on July 4, 2025 under the
+  <code>K-intelligence</code> HuggingFace organization (technical report
+  <code>arXiv:2601.09066</code>, January 2026). Both models were developed
+  entirely in-house from scratch without external open-source base weights:
+  KT first pretrained an 8B 32-layer dense Transformer from scratch with a
+  custom 131K Korean-optimized tokenizer, expanded it via Depth-up Scaling
+  (DuS) to the 48-layer <strong>11.5B Base</strong> model (32,768 context,
+  GQA), and pruned/distilled Base to create the <strong>2.3B Mini</strong>
+  sibling.</p>
+tags:
+  - korean
+  - open-weight
+  - efficiency
+  - enterprise
+model:
+  open_weights: true
+  architecture: dense
+  parameters: 11.5B
+  context_window: 32768
+  license: MIT
+  variants:
+    - name: Mi:dm 2.0 Base (Instruct)
+      parameters: 11.5B
+      notes: "48 layers, 32K context, scaled from KT's from-scratch 8B base via DuS"
+    - name: Mi:dm 2.0 Mini (Instruct)
+      parameters: 2.3B
+      notes: "Pruned and distilled from Mi:dm 2.0 Base"
+paper:
+  arxiv: "2601.09066"
+  authors:
+    - Donghoon Shin
+    - Sejung Lee
+    - Soonmin Bae
+  code_url: https://github.com/K-intelligence-Midm/Midm-2.0
+related:
+  - midm-1.0
+  - midm-k-2.5-pro
+  - midm-k-3.0-pro

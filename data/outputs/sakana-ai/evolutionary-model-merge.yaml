@@ -1,0 +1,47 @@
+name: Evolutionary Model Merge
+slug: evolutionary-model-merge
+lab: sakana-ai
+type: paper
+date: 2024-03-19
+flagship: true
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2403.13187
+  - label: Blog Post
+    url: https://sakana.ai/evolutionary-model-merge/
+  - label: GitHub
+    url: https://github.com/SakanaAI/evolutionary-model-merge
+  - label: HuggingFace (EvoLLM-JP-v1-7B)
+    url: https://huggingface.co/SakanaAI/EvoLLM-JP-v1-7B
+description: >
+  <p>Sakana AI's breakout foundational paper introducing automated evolutionary
+  discovery of cross-domain model merging recipes across both
+  <strong>parameter space</strong> (weight interpolation) and
+  <strong>data-flow space</strong> (layer routing and stacking) without
+  gradient-based training. By searching over open-weight source models, the
+  method automatically synthesized state-of-the-art Japanese math LLMs
+  (<code>EvoLLM-JP</code>, 7B and 10B), a Japanese VLM
+  (<code>EvoVLM-JP</code>), and a Japanese image generator
+  (<code>EvoSDXL-JP</code>) from models that individually lacked either
+  Japanese fluency or mathematical reasoning.</p>
+
+  <p>The accompanying open-source library (1.4K+ GitHub stars, Apache-2.0)
+  popularized evolutionary model merging as a low-compute post-training
+  alternative to fine-tuning.</p>
+tags:
+  - evolutionary
+  - model-merging
+  - foundational
+  - open-weight
+paper:
+  arxiv: "2403.13187"
+  authors:
+    - Takuya Akiba
+    - Makoto Shing
+    - Yujin Tang
+    - Qi Sun
+    - David Ha
+  code_url: https://github.com/SakanaAI/evolutionary-model-merge
+related:
+  - the-ai-scientist
+  - transformer-squared

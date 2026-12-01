@@ -1,0 +1,60 @@
+name: Moshi & Mimi
+slug: moshi
+lab: kyutai
+type: model
+date: 2024-09-18
+flagship: true
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2410.00037
+  - label: Blog Post
+    url: https://kyutai.org/blog/2024-09-18-moshi-release/
+  - label: GitHub
+    url: https://github.com/kyutai-labs/moshi
+  - label: HuggingFace (Moshiko)
+    url: https://huggingface.co/kyutai/moshiko-pytorch-bf16
+  - label: HuggingFace (Mimi Codec)
+    url: https://huggingface.co/kyutai/mimi
+description: >
+  <p>The first open-weight real-time <strong>full-duplex speech-text
+  foundation model</strong> (11.6K+ GitHub stars; weights CC-BY-4.0, code
+  Apache-2.0), trained from scratch by Kyutai on its custom <strong>Helium
+  7B</strong> English text backbone (pretrained from scratch on 2.1T tokens)
+  plus a hierarchical Depth/RQ-Transformer (~<strong>7.7B total
+  parameters</strong>). Using "Inner Monologue" interleaved text-audio
+  prediction, Moshi listens and speaks simultaneously with 160 ms theoretical
+  (200 ms practical) end-to-end latency.</p>
+
+  <p>Shipped alongside <strong>Mimi</strong>, a causal streaming neural audio
+  codec operating at 12.5 Hz and 1.1 kbps that distills semantic and acoustic
+  information into a single residual vector quantizer &mdash; becoming one of
+  the most widely reused open audio tokenizers across speech foundation
+  models.</p>
+tags:
+  - audio
+  - speech
+  - multimodal
+  - open-weight
+  - foundational
+model:
+  open_weights: true
+  architecture: dense
+  parameters: 7.7B
+  training_tokens: 2.1T
+  license: CC-BY-4.0
+paper:
+  arxiv: "2410.00037"
+  authors:
+    - Alexandre Défossez
+    - Laurent Mazaré
+    - Manu Orsini
+    - Amélie Royer
+    - Patrick Pérez
+    - Hervé Jégou
+    - Edouard Grave
+    - Neil Zeghidour
+  code_url: https://github.com/kyutai-labs/moshi
+related:
+  - hibiki
+  - kyutai-stt-tts
+  - pocket-tts

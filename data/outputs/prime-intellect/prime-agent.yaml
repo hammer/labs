@@ -1,0 +1,44 @@
+name: Prime Agent
+slug: prime-agent
+lab: prime-intellect
+type: library
+date: 2026-08-05
+flagship: true
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2608.23552
+  - label: Blog Post
+    url: https://www.primeintellect.ai/blog/prime-agent
+  - label: Rust Rewrite Blog Post
+    url: https://www.primeintellect.ai/blog/prime-agent-rust
+  - label: GitHub
+    url: https://github.com/PrimeIntellect-ai/prime-agent
+description: >
+  <p>Open-source (<strong>MIT</strong>, ~23K GitHub stars) self-improving
+  long-horizon coding and research agent harness built around Recursive
+  Language Models (persistent IPython REPL) and a Continual Harness loop,
+  rewritten in Rust in October 2026 (v0.10.0). Accompanied by
+  <code>arXiv:2608.23552</code> (<em>Prime Agent: A Self-Improving RLM
+  Harness</em>), reporting gains on ARC-AGI-3 RHAE Best@1 from 30% to
+  95.5%.</p>
+tags:
+  - agentic
+  - harness
+  - coding
+  - rl
+paper:
+  arxiv: "2608.23552"
+  authors:
+    - Seth Karten
+    - Alex L. Zhang
+    - Kevin Thomas
+    - Johannes Hagemann
+    - Sami Jaghouar
+  code_url: https://github.com/PrimeIntellect-ai/prime-agent
+library:
+  github: https://github.com/PrimeIntellect-ai/prime-agent
+  language: Rust / Python
+  license: MIT
+related:
+  - verifiers
+  - prime-rl

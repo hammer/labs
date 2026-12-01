@@ -1,0 +1,72 @@
+name: Kyutai STT & TTS (Delayed Streams Modeling)
+slug: kyutai-stt-tts
+lab: kyutai
+type: model
+date: 2025-06-19
+flagship: true
+sources:
+  - label: Paper (DSM, arXiv)
+    url: https://arxiv.org/abs/2509.08753
+  - label: Blog Post (STT)
+    url: https://kyutai.org/blog/2025-06-19-stt-open-source/
+  - label: Blog Post (TTS & Unmute)
+    url: https://kyutai.org/blog/2025-07-03-tts-unmute-open-source/
+  - label: GitHub (delayed-streams-modeling)
+    url: https://github.com/kyutai-labs/delayed-streams-modeling
+  - label: GitHub (Unmute)
+    url: https://github.com/kyutai-labs/unmute
+  - label: HuggingFace (TTS 1.6B)
+    url: https://huggingface.co/kyutai/tts-1.6b-en_fr
+  - label: HuggingFace (STT 2.6B)
+    url: https://huggingface.co/kyutai/stt-2.6b-en
+description: >
+  <p>Kyutai's open-weight streaming speech-to-text and text-to-speech
+  foundation model suite (3K+ GitHub stars for
+  <code>delayed-streams-modeling</code>; 1.5K+ for the accompanying
+  <code>Unmute</code> voice-agent stack; weights CC-BY-4.0, code Apache-2.0),
+  unified under <strong>Delayed Streams Modeling (DSM)</strong>
+  (<code>arXiv:2509.08753</code>) over 12.5 Hz Mimi tokens.</p>
+
+  <p>Includes <strong>Kyutai STT 1B</strong> (EN/FR, 0.5 s delay + semantic
+  VAD), <strong>Kyutai STT 2.6B</strong> (EN, 2.5 s delay, serving 400
+  concurrent real-time streams on a single H100), and <strong>Kyutai TTS
+  1.6B</strong> (~1.8B total with Mimi; EN/FR, 350 ms streaming latency, 32
+  concurrent streams on L40S), natively integrated into HuggingFace
+  <code>transformers</code>.</p>
+tags:
+  - speech
+  - audio
+  - open-weight
+  - efficiency
+model:
+  open_weights: true
+  architecture: dense
+  parameters: 2.6B
+  license: CC-BY-4.0
+  variants:
+    - name: Kyutai STT 2.6B (EN)
+      parameters: 2.6B
+      notes: "2.5s delay; 400 concurrent real-time streams on 1x H100"
+    - name: Kyutai STT 1B (EN/FR)
+      parameters: 1B
+      notes: "0.5s delay + built-in semantic voice activity detection"
+    - name: Kyutai TTS 1.6B (EN/FR)
+      parameters: 1.8B
+      notes: "350ms streaming latency; 1B backbone + 600M depth transformer + Mimi"
+paper:
+  arxiv: "2509.08753"
+  authors:
+    - Neil Zeghidour
+    - Eugene Kharitonov
+    - Manu Orsini
+    - Václav Volhejn
+    - Gabriel de Marmiesse
+    - Edouard Grave
+    - Patrick Pérez
+    - Laurent Mazaré
+    - Alexandre Défossez
+  code_url: https://github.com/kyutai-labs/delayed-streams-modeling
+related:
+  - moshi
+  - pocket-tts
+  - hibiki

@@ -1,0 +1,38 @@
+name: METAGENE-1
+slug: metagene-1
+lab: prime-intellect
+type: model
+date: 2025-01-03
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2501.02045
+  - label: Blog Post
+    url: https://www.primeintellect.ai/blog/metagene
+  - label: HuggingFace
+    url: https://huggingface.co/metagene-ai/METAGENE-1
+description: >
+  <p>Open-weight (<strong>Apache-2.0</strong>) <strong>7B-parameter</strong>
+  (6.48B exact) autoregressive metagenomic foundation model pretrained from
+  scratch on over <strong>1.5 trillion base pairs</strong> of diverse human
+  wastewater DNA and RNA sequencing reads, co-developed by Prime Intellect,
+  USC, and the Nucleic Acid Observatory for pandemic monitoring, novel
+  pathogen detection, and metagenomic representation learning.</p>
+tags:
+  - scientific
+  - biology
+  - open-weight
+  - foundational
+model:
+  open_weights: true
+  architecture: dense
+  parameters: 7B
+  context_window: 512
+  training_tokens: 1.5T
+  license: Apache-2.0
+paper:
+  arxiv: "2501.02045"
+  authors:
+    - Johannes Hagemann
+    - Sami Jaghouar
+related:
+  - intellect-1

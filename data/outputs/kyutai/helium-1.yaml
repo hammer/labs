@@ -1,0 +1,37 @@
+name: Helium 1 (2B)
+slug: helium-1
+lab: kyutai
+type: model
+date: 2025-04-30
+sources:
+  - label: Blog Post
+    url: https://kyutai.org/blog/2025-04-30-helium/
+  - label: HuggingFace (Helium 1 2B)
+    url: https://huggingface.co/kyutai/helium-1-2b
+  - label: HuggingFace (Preview 2B)
+    url: https://huggingface.co/kyutai/helium-1-preview-2b
+  - label: GitHub (dactory)
+    url: https://github.com/kyutai-labs/dactory
+description: >
+  <p>Kyutai's compact <strong>2B-parameter</strong> multilingual edge LLM
+  covering all <strong>24 official European Union languages</strong>, trained
+  from fresh initialization on a reproducible 2TB (~400M-document) Common Crawl
+  corpus built with Kyutai's open-sourced <code>dactory</code> data curation
+  pipeline (Apache-2.0) and combined via domain model soups. As noted on its
+  model card, Helium 1 2B incorporates distillation from Gemma 2 9B and is
+  released under CC-BY-SA-4.0 subject to the Gemma Terms of Use (following the
+  earlier 6-language CC-BY-4.0 preview in January 2025).</p>
+tags:
+  - multilingual
+  - efficiency
+  - open-weight
+  - european
+model:
+  open_weights: true
+  architecture: dense
+  parameters: 2B
+  license: CC-BY-SA-4.0 (Gemma Terms of Use)
+paper:
+  code_url: https://github.com/kyutai-labs/dactory
+related:
+  - moshi

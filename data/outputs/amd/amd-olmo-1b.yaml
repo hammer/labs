@@ -1,0 +1,40 @@
+name: AMD-OLMo-1B
+slug: amd-olmo-1b
+lab: amd
+type: model
+date: 2024-10-31
+flagship: true
+sources:
+  - label: Technical Article (AMD)
+    url: https://www.amd.com/en/developer/resources/technical-articles/introducing-the-first-amd-1b-language-model.html
+  - label: HuggingFace (Hub)
+    url: https://huggingface.co/amd/AMD-OLMo
+  - label: HuggingFace (1B Base)
+    url: https://huggingface.co/amd/AMD-OLMo-1B
+  - label: HuggingFace (1B SFT-DPO)
+    url: https://huggingface.co/amd/AMD-OLMo-1B-SFT-DPO
+description: >
+  <p>AMD's first fully open-source language model family, pretrained from
+  scratch on <strong>64 AMD Instinct MI250 GPUs</strong> (16 nodes &times; 4
+  GPUs) over <strong>1.3 trillion tokens</strong> of Dolma v1.7 using Ai2's
+  open OLMo architecture and codebase under the <strong>Apache-2.0</strong>
+  license. The <strong>1.2B-parameter</strong> dense Transformer (16 layers,
+  2,048 hidden dimension, 2,048 context) shipped with base, SFT, and SFT-DPO
+  checkpoints, establishing AMD's internal foundation-model training pipeline
+  on ROCm.</p>
+tags:
+  - open-weight
+  - efficiency
+  - hardware
+model:
+  open_weights: true
+  architecture: dense
+  parameters: 1.2B
+  context_window: 2048
+  training_tokens: 1.3T
+  training_hardware: "64x AMD Instinct MI250"
+  license: Apache-2.0
+related:
+  - instella-3b
+  - instella-vl-1b
+  - rocm

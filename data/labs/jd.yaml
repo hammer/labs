@@ -1,0 +1,119 @@
+name: JD.com
+slug: jd
+url: https://joyai.com
+wikipedia: https://en.wikipedia.org/wiki/JD.com
+huggingface: https://huggingface.co/jdopensource
+github: https://github.com/jd-opensource
+artificialanalysis: https://artificialanalysis.ai/models/creators/joy-ai
+region: china
+founded: "1998"
+type: public
+valuation:
+  amount: "$35.92B"
+  type: market-cap
+  ticker: "NASDAQ: JD"
+  date: "2026-12"
+description: >
+  <p><a href="https://en.wikipedia.org/wiki/JD.com">JD.com</a> is one of
+  China's largest e-commerce, supply-chain, and logistics technology groups,
+  founded in 1998 in Beijing and dual-listed on NASDAQ (JD) and HKEX (9618).
+  Its AI research arm &mdash; originally founded as <strong>JD Explore
+  Academy</strong> in 2021 under inaugural director Dacheng Tao and elevated
+  in 2025 into <strong>Joy Future Academy</strong>
+  (<a href="https://research.joyai.com/">research.joyai.com</a>) under the
+  <strong>JoyAI</strong> model umbrella &mdash; builds general-purpose
+  language, multimodal, video, and world-model foundation models alongside
+  open-source releases on HuggingFace (<code>jdopensource</code> and
+  <code>Echo-Team</code>) and GitHub (<code>jd-opensource</code>).</p>
+
+  <p>After debuting its proprietary 100B industrial LLM <strong>ChatRhino
+  (Yanxi)</strong> in July 2023, JD.com accelerated open and frontier model
+  releases in 2026: the from-scratch 48B/3B MoE
+  <a href="/outputs/jd/joyai-llm-flash">JoyAI-LLM Flash</a> (Feb 2026, trained
+  on 20T tokens with Muon and FiberPO RL), unified spatial image model
+  <a href="/outputs/jd/joyai-image">JoyAI-Image</a> (Mar 2026, 16B MMDiT + 8B
+  MLLM), streaming vision-language interaction model
+  <a href="/outputs/jd/joyai-vl-interaction">JoyAI-VL-Interaction</a> (Jun
+  2026), real-time 30 FPS video editor
+  <a href="/outputs/jd/joyai-video-edit">JoyAI-Video-Edit</a> (Aug 2026, 16B),
+  long-horizon audio-visual and world-model suite
+  <a href="/outputs/jd/joyai-echo">JoyAI-Echo 1.5 &amp; EchoWM</a> (Aug
+  2026), and the proprietary 284B/13B multimodal reasoning flagship
+  <a href="/outputs/jd/joyai-vl-preview">JoyAI-VL-Preview</a> (Nov 2026, 1M
+  context, <strong>AA Intelligence Index v5.0.2: 28</strong>).</p>
+
+  <p>JD.com also invests heavily in agentic and embodied AI ecosystems,
+  open-sourcing the widely adopted multi-agent framework
+  <a href="/outputs/jd/joyagent-jdgenie">JoyAgent-JDGenie</a> (~12K GitHub
+  stars) and OxyGent, while deploying JoyInside across consumer hardware and
+  robotics.</p>
+people:
+  - name: Nan Duan
+    url: https://nanduan.github.io/
+    role: Vice President, JD.com & Managing Director, Joy Future Academy
+    formerly: StepFun (Technical Fellow & VP); Microsoft Research Asia (Senior Principal Researcher, CodeBERT / Visual ChatGPT)
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=Qaa6OxIAAAAJ
+    description: >
+      <p>Leads foundation model research at Joy Future Academy across language,
+      multimodal, audio-visual generation, and world models (senior author on
+      JoyAI-Image, JoyAI-VL-Interaction, JoyAI-Video-Edit, JoyAI-Echo 1.5, and
+      EchoWM).</p>
+  - name: Xiaodong He
+    role: Corporate VP, JD Group & Executive Director, Joy Future Academy
+    formerly: Microsoft Research Redmond (Principal Researcher & Research Manager; Bottom-Up/Top-Down Attention, AttnGAN); PhD University of Missouri
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=W5WbqgoAAAAJ
+    description: >
+      <p>IEEE and CAAI Fellow; joined JD.com in 2018 after 15 years at
+      Microsoft Research Redmond. Project leader and corresponding author of
+      JoyAI-LLM Flash and FiberPO.</p>
+  - name: Chao Xue
+    role: Head of Foundation Models and Systems
+    formerly: IBM Research (Staff Research Member)
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=QRfonsEAAAAJ
+    description: >
+      <p>Leads foundation model training and ML systems at JD.com; co-project
+      leader on JoyAI-LLM Flash and FiberPO.</p>
+  - name: Dacheng Tao
+    role: Former SVP & Inaugural Director, JD Explore Academy (2021–2024; now Distinguished University Professor, NTU)
+    formerly: University of Sydney; UTS
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=RwlJNLcAAAAJ
+    description: >
+      <p>ACM, IEEE, and AAS Fellow who established JD Explore Academy in March
+      2021 before transitioning to Nanyang Technological University in
+      Singapore as Inaugural Director of its Generative AI Lab.</p>
+news:
+  - title: "From Tokens to AI-Powered Shopping: How JD.com Brings JoyAI Into Singles' Day 2026"
+    url: https://jdcorporateblog.com/from-tokens-to-ai-powered-shopping-how-jd-com-brings-ai-into-singles-day-2026/
+    source: JD Corporate Blog
+    date: 2026-11-12
+  - title: "From AI Models to the Physical World: Highlights from JDDiscovery 2026 (JoyAI-Echo WM & JoyInside)"
+    url: https://jdcorporateblog.com/from-ai-models-to-the-physical-world-highlights-from-jddiscovery-2026/
+    source: JD Corporate Blog
+    date: 2026-09-09
+  - title: "JD.com Launches Intelligent Robotics Division Following JoyAI Rebrand and JoyAgent-JDGenie Release"
+    url: https://technode.com/2025/07/28/jd-com-reportedly-launches-intelligent-robotics-division/
+    source: TechNode
+    date: 2025-07-28
+  - title: "JD.com Introduces ChatRhino (Yanxi), a 100B Industrial Large Language Model"
+    url: https://jdcorporateblog.com/jd-com-introduces-chatrhino-empowering-industry-innovations-with-an-advanced-large-language-model/
+    source: JD Corporate Blog
+    date: 2023-07-13
+  - title: "Top AI Scholar Dacheng Tao Appointed Inaugural Head of JD Explore Academy"
+    url: https://jdcorporateblog.com/top-ai-scholar-heads-jd-explore-academy/
+    source: JD Corporate Blog
+    date: 2021-03-10
+tags:
+  - multimodal
+  - moe
+  - open-weight
+  - video
+  - agentic
+  - reasoning

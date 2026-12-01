@@ -1,0 +1,44 @@
+name: Continuous Thought Machines (CTM)
+slug: continuous-thought-machines
+lab: sakana-ai
+type: paper
+date: 2025-05-08
+flagship: true
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2505.05522
+  - label: Blog Post
+    url: https://sakana.ai/ctm/
+  - label: GitHub
+    url: https://github.com/SakanaAI/continuous-thought-machines
+  - label: HuggingFace (ImageNet)
+    url: https://huggingface.co/SakanaAI/ctm-imagenet
+description: >
+  <p>Post-Transformer neural architecture led by
+  <a href="/people/llion-jones">Llion Jones</a> introducing an internal
+  decoupled temporal axis for iterative "thought" ticks independent of input
+  sequence steps. Each neuron processes its own activation history through
+  unique temporal weights, and pairwise <strong>neural synchronization</strong>
+  across neurons forms the latent representation used for attention and
+  output decoding.</p>
+
+  <p>Evaluated across ImageNet classification, 2D maze navigation, sorting,
+  parity, question answering, and reinforcement learning, CTM exhibits emergent
+  adaptive test-time compute and interpretable sequential visual attention
+  (2K+ GitHub stars, Apache-2.0).</p>
+tags:
+  - architecture
+  - reasoning
+  - foundational
+paper:
+  arxiv: "2505.05522"
+  authors:
+    - Luke Darlow
+    - Ciaran Regan
+    - Sebastian Risi
+    - Jeffrey Seely
+    - Llion Jones
+  code_url: https://github.com/SakanaAI/continuous-thought-machines
+related:
+  - transformer-squared
+  - darwin-godel-machine

@@ -1,0 +1,48 @@
+name: JoyAI-Image
+slug: joyai-image
+lab: jd
+type: model
+date: 2026-03-31
+flagship: true
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2605.04128
+  - label: GitHub
+    url: https://github.com/jd-opensource/JoyAI-Image
+  - label: HuggingFace (JoyAI-Image-Edit)
+    url: https://huggingface.co/jdopensource/JoyAI-Image-Edit
+  - label: HuggingFace (Diffusers)
+    url: https://huggingface.co/jdopensource/JoyAI-Image-Edit-Diffusers
+description: >
+  <p>Unified open-weight (Apache-2.0, 2.2K+ GitHub stars) multimodal
+  understanding, generation, and geometry-aware spatial editing foundation
+  model from JD.com's Joy Future Academy. Pairs a <strong>16B-parameter
+  MMDiT</strong> generative core trained from scratch with an 8B spatially
+  enhanced MLLM comprehension backbone (initialized from Qwen3-VL-8B-Instruct
+  and full-parameter fine-tuned) and Wan-2.1-VAE latent compression.</p>
+
+  <p>Supports high-fidelity text-to-image synthesis, long-form bilingual
+  (English/Chinese) text rendering, and 3D-consistent spatial editing
+  (<code>JoyAI-Image-Edit</code> and <code>JoyAI-Image-Edit-Plus</code>),
+  shipped alongside open spatial datasets
+  (<code>JoyAI-Image-OpenSpatial</code>, <code>JoyAI-Image-SpatialEdit</code>)
+  and evaluation suite <code>JoyAI-Image-SpatialEdit-Bench</code>.</p>
+tags:
+  - multimodal
+  - image-generation
+  - open-weight
+model:
+  open_weights: true
+  architecture: dense
+  parameters: 16B
+  license: Apache-2.0
+paper:
+  arxiv: "2605.04128"
+  authors:
+    - Lin Song
+    - Haoyang Huang
+    - Nan Duan
+  code_url: https://github.com/jd-opensource/JoyAI-Image
+related:
+  - joyai-video-edit
+  - joyai-vl-preview

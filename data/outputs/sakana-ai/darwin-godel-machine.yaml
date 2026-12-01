@@ -1,0 +1,44 @@
+name: Darwin Gödel Machine (DGM)
+slug: darwin-godel-machine
+lab: sakana-ai
+type: paper
+date: 2025-05-29
+flagship: true
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2505.22954
+  - label: Blog Post
+    url: https://sakana.ai/dgm/
+  - label: GitHub
+    url: https://github.com/jennyzzt/dgm
+description: >
+  <p>Joint Sakana AI and UBC research demonstrating an open-ended,
+  self-improving coding agent inspired by
+  <a href="/people/jurgen-schmidhuber">J&uuml;rgen Schmidhuber</a>'s
+  G&ouml;del Machine. Instead of requiring formal mathematical proofs of
+  improvement, DGM maintains a growing evolutionary archive of agent
+  implementations, iteratively proposing edits to its own Python codebase and
+  validating modifications empirically on coding benchmarks.</p>
+
+  <p>Through autonomous self-modification, DGM improved its own
+  <strong>SWE-bench</strong> score from <strong>20.0% to 50.0%</strong> and
+  <strong>Polyglot</strong> from <strong>14.2% to 30.7%</strong>, surpassing
+  hand-engineered baselines while transferring improvements across foundation
+  models (2.5K+ GitHub stars, Apache-2.0).</p>
+tags:
+  - evolutionary
+  - agentic
+  - coding
+  - foundational
+paper:
+  arxiv: "2505.22954"
+  authors:
+    - Jenny Zhang
+    - Shengran Hu
+    - Cong Lu
+    - Robert Tjarko Lange
+    - Jeff Clune
+  code_url: https://github.com/jennyzzt/dgm
+related:
+  - the-ai-scientist
+  - shinkaevolve

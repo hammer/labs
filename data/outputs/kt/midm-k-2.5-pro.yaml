@@ -1,0 +1,39 @@
+name: Mi:dm K 2.5 Pro
+slug: midm-k-2.5-pro
+lab: kt
+type: model
+date: 2026-03-19
+flagship: true
+sources:
+  - label: Technical Report (arXiv)
+    url: https://arxiv.org/abs/2603.18788
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/mi-dm-k-2-5-pro-dec28
+description: >
+  <p>KT's <strong>32B-parameter dense</strong> enterprise reasoning model
+  (128K context window across Korean, English, Japanese, and Chinese),
+  initially previewed in December 2025, showcased at MWC Barcelona in February
+  2026, and documented in its March 19, 2026 technical report
+  (<code>arXiv:2603.18788</code>). Built by scaling KT's in-house
+  <a href="/outputs/kt/midm-2.0">Mi:dm 2.0</a> architecture roughly 3&times;
+  via layer-predictor-based Depth Upscaling (DuS), followed by progressive
+  context extension (4K to 128K), reasoning-centric continued pretraining,
+  reasoning SFT, model merging, asynchronous RL, and "Fusion Training."
+  Proprietary with no open weights released.</p>
+tags:
+  - korean
+  - reasoning
+  - enterprise
+  - proprietary
+model:
+  open_weights: false
+  architecture: dense
+  parameters: 32B
+  base_model: midm-2.0
+  context_window: 128000
+  license: Proprietary
+paper:
+  arxiv: "2603.18788"
+related:
+  - midm-2.0
+  - midm-k-3.0-pro

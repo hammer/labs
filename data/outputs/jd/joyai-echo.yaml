@@ -1,0 +1,57 @@
+name: JoyAI-Echo 1.5 & EchoWM
+slug: joyai-echo
+lab: jd
+type: model
+date: 2026-06-22
+flagship: true
+sources:
+  - label: Paper (Echo 1.5, arXiv)
+    url: https://arxiv.org/abs/2608.23383
+  - label: Paper (EchoWM, arXiv)
+    url: https://arxiv.org/abs/2608.23189
+  - label: GitHub
+    url: https://github.com/jd-opensource/JoyAI-Echo
+  - label: HuggingFace (JoyAI-Echo)
+    url: https://huggingface.co/jdopensource/JoyAI-Echo
+  - label: HuggingFace (EchoWM)
+    url: https://huggingface.co/Echo-Team/Echo-WM
+  - label: Project Page
+    url: https://echo-team-joy-future-academy-jd.github.io/Echo-1.5-Page/
+description: >
+  <p>Joy Future Academy's open-weight audio-visual long-video and interactive
+  world-model family (2K+ GitHub stars), built by adapting Lightricks'
+  bidirectional <code>LTX-2.3</code> audio-visual diffusion backbone into
+  causal 8-step distilled generators (Self-Gradient Forcing / DMD) under the
+  inherited LTX-2 Community License Agreement.</p>
+
+  <p><strong>JoyAI-Echo 1.5</strong> (<code>arXiv:2608.23383</code>, Aug
+  2026, following Echo 1.0 in June 2026) adds a 7-slot composable cross-shot
+  audio-visual memory bank for persistent multi-minute storytelling.
+  <strong>EchoWM</strong> (<code>arXiv:2608.23189</code>, Aug 2026, hosted
+  under <code>Echo-Team/Echo-WM</code>) extends the framework into an
+  enterable omnimodal world model controlled by 6-DoF camera trajectories,
+  jointly generating 720p video, environmental audio, music, and speech.</p>
+tags:
+  - video
+  - audio
+  - world-models
+  - multimodal
+  - open-weight
+model:
+  open_weights: true
+  pretrained_from_scratch: false
+  license: LTX-2 Community License
+  variants:
+    - name: JoyAI-Echo 1.5
+      notes: "Long-horizon causal audio-visual story generator with 7-slot cross-shot memory"
+    - name: EchoWM
+      notes: "6-DoF camera-controlled omnimodal 720p audio-visual world model (Echo-Team/Echo-WM)"
+paper:
+  arxiv: "2608.23383"
+  authors:
+    - Nan Duan
+    - Haoyang Huang
+  code_url: https://github.com/jd-opensource/JoyAI-Echo
+related:
+  - joyai-video-edit
+  - joyai-image

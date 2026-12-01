@@ -1,0 +1,42 @@
+name: CADRE (Video Autoencoders for World Models)
+slug: cadre
+lab: kyutai
+type: paper
+date: 2026-10-22
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2610.30129
+  - label: Blog Post
+    url: https://kyutai.org/blog/2026-10-22-cadre/
+  - label: GitHub
+    url: https://github.com/kyutai-labs/cadre-autoencoders-and-world-models
+  - label: HuggingFace (CADRE 2x16x16)
+    url: https://huggingface.co/kyutai/cadre-2x16x16
+description: >
+  <p>Causal diffusion representation autoencoders systematically studying the
+  spatio-temporal compression tradeoff for interactive video world models
+  (Kyutai, LIGM/ENPC, and UC Berkeley; <code>arXiv:2610.30129</code>). Pairs a
+  frozen DINOv3 ViT-B/16 feature extractor with a trained 3D-convolutional
+  bottleneck and self-distilled 1&ndash;2 step causal flow-matching diffusion
+  decoder across <code>1&times;16&times;16</code> through
+  <code>8&times;16&times;16</code> and <code>2&times;32&times;32</code>
+  compressions, validated via open 1.2B-parameter causal diffusion-forcing
+  world models across four manipulation and navigation environments (weights
+  CC-BY-NC-4.0, code MIT).</p>
+tags:
+  - world-models
+  - video
+  - architecture
+  - open-weight
+paper:
+  arxiv: "2610.30129"
+  authors:
+    - Adrien Ramanana Rahary
+    - Yutong Bai
+    - Nicolas Dufour
+    - Patrick Pérez
+    - David Picard
+  code_url: https://github.com/kyutai-labs/cadre-autoencoders-and-world-models
+  huggingface_url: https://huggingface.co/kyutai/cadre-2x16x16
+related:
+  - mira-world-model

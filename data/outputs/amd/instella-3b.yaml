@@ -1,0 +1,67 @@
+name: Instella-3B
+slug: instella-3b
+lab: amd
+type: model
+date: 2025-03-05
+flagship: true
+sources:
+  - label: Technical Report (arXiv)
+    url: https://arxiv.org/abs/2511.10628
+  - label: Blog Post (ROCm)
+    url: https://rocm.blogs.amd.com/artificial-intelligence/introducing-instella-3B/README.html
+  - label: HuggingFace (Instruct)
+    url: https://huggingface.co/amd/Instella-3B-Instruct
+  - label: HuggingFace (Base)
+    url: https://huggingface.co/amd/Instella-3B
+  - label: GitHub
+    url: https://github.com/AMD-AGI/Instella
+  - label: Blog Post (Instella-Math)
+    url: https://rocm.blogs.amd.com/artificial-intelligence/instella-math-language/README.html
+description: >
+  <p>AMD-AGI's fully open <strong>3B-parameter dense</strong> language model
+  family trained from scratch on <strong>128 AMD Instinct MI300X GPUs</strong>
+  over <strong>4.15 trillion tokens</strong> (4.065T Stage 1 + 57.6B Stage 2 +
+  SFT + DPO) using ROCm, FlashAttention-2, <code>torch.compile</code>, and FSDP
+  hybrid sharding. Releases full weights, intermediate checkpoints, training
+  code, and data recipes under the non-commercial Research-Only RAIL-MS
+  license (technical report <code>arXiv:2511.10628</code>, Nov 2025).</p>
+
+  <p>Extended across two continual-trained siblings on MI300X:
+  <strong>Instella-3B-Long-Instruct</strong> (May 2025, 128K context) and
+  <strong>Instella-3B-Math</strong> (Aug 2025, 32K context, 3-stage GRPO RL
+  via VERL &mdash; the first long-CoT RL model trained end-to-end on AMD
+  GPUs).</p>
+tags:
+  - open-weight
+  - reasoning
+  - efficiency
+  - hardware
+model:
+  open_weights: true
+  architecture: dense
+  parameters: 3B
+  context_window: 131072
+  training_tokens: 4.15T
+  training_hardware: "128x AMD Instinct MI300X"
+  license: Research-Only RAIL-MS
+  variants:
+    - name: Instella-3B / Instella-3B-Instruct
+      parameters: 3B
+      notes: "4K context base & instruct trained from scratch on 4.15T tokens"
+    - name: Instella-3B-Long-Instruct
+      parameters: 3B
+      notes: "128K long-context extension (May 2025)"
+    - name: Instella-3B-Math
+      parameters: 3B
+      notes: "32K context, 3-stage GRPO RL reasoning model on MI300X (Aug 2025)"
+paper:
+  arxiv: "2511.10628"
+  authors:
+    - Jiang Liu
+    - Zicheng Liu
+    - Emad Barsoum
+  code_url: https://github.com/AMD-AGI/Instella
+related:
+  - instella-moe
+  - amd-olmo-1b
+  - rocm

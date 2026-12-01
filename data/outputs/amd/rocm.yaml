@@ -1,0 +1,44 @@
+name: ROCm (and Primus / Quark AI Stack)
+slug: rocm
+lab: amd
+type: library
+date: 2016-11-14
+flagship: true
+sources:
+  - label: GitHub (ROCm Org)
+    url: https://github.com/ROCm
+  - label: GitHub (HIP)
+    url: https://github.com/ROCm/hip
+  - label: GitHub (Primus)
+    url: https://github.com/AMD-AGI/Primus
+  - label: GitHub (Quark)
+    url: https://github.com/amd/Quark
+  - label: GitHub (GEAK)
+    url: https://github.com/AMD-AGI/GEAK
+description: >
+  <p>AMD's open-source GPU compute and AI training software stack (HIP 4.4K+
+  stars, TheRock 1.5K+ stars, FastFlowLM 2.1K+ stars), serving as the primary
+  open alternative to NVIDIA CUDA for large-scale foundation-model pretraining
+  and inference on Instinct MI250/MI300X/MI325X/MI355X/MI400 accelerators.</p>
+
+  <p>For frontier model development, AMD-AGI layers three specialized open
+  toolchains atop ROCm: <strong>Primus</strong> (multi-backend YAML-driven
+  distributed training uniting Megatron-LM, TorchTitan, and MaxText, used for
+  <a href="/outputs/amd/instella-moe">Instella-MoE</a> and Zyphra/AMD MoE
+  scaling studies), <strong>Quark</strong> (MIT-licensed FP8/INT4/MXFP4/MXFP8
+  quantization powering widely downloaded open frontier checkpoints), and
+  <strong>GEAK</strong> (<code>arXiv:2507.23194</code>, autonomous multi-agent
+  Triton/HIP/FlyDSL kernel optimization).</p>
+tags:
+  - infrastructure
+  - hardware
+  - quantization
+  - training
+library:
+  github: https://github.com/ROCm/hip
+  language: C++ / Python
+  license: MIT / Open Source
+related:
+  - instella-moe
+  - instella-3b
+  - amd-olmo-1b

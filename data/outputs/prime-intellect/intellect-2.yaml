@@ -1,0 +1,64 @@
+name: INTELLECT-2
+slug: intellect-2
+lab: prime-intellect
+type: model
+date: 2025-05-11
+flagship: true
+sources:
+  - label: Technical Report (arXiv)
+    url: https://arxiv.org/abs/2505.07291
+  - label: Blog Post
+    url: https://www.primeintellect.ai/blog/intellect-2-release
+  - label: HuggingFace
+    url: https://huggingface.co/PrimeIntellect/INTELLECT-2
+  - label: HuggingFace (RL Dataset)
+    url: https://huggingface.co/datasets/PrimeIntellect/INTELLECT-2-RL-Dataset
+  - label: TOPLOC Paper (arXiv)
+    url: https://arxiv.org/abs/2501.16007
+description: >
+  <p>The first <strong>32B-parameter</strong> reasoning model trained through
+  <strong>globally decentralized, permissionless asynchronous reinforcement
+  learning</strong> across a dynamic swarm of community GPUs. Post-trained via
+  GRPO with verifiable rewards from Alibaba's
+  <a href="/outputs/alibaba/qwq-32b">QwQ-32B</a> using Prime Intellect's
+  <a href="/outputs/prime-intellect/prime-rl">prime-rl</a>,
+  <strong>TOPLOC</strong> (<code>arXiv:2501.16007</code>, ICML 2025, trustless
+  LSH rollout verification), and SHARDCAST weight distribution under
+  <strong>Apache-2.0</strong>.</p>
+
+  <p>Improves over QwQ-32B on reasoning and coding benchmarks: AIME24
+  <strong>78.8</strong> (vs 76.6), AIME25 <strong>64.9</strong> (vs 64.8),
+  LiveCodeBench v5 <strong>67.8</strong> (vs 66.1), and GPQA-Diamond
+  <strong>66.8</strong> (vs 66.3).</p>
+tags:
+  - decentralized
+  - rl
+  - reasoning
+  - open-weight
+model:
+  open_weights: true
+  architecture: dense
+  base_model: qwq-32b
+  context_window: 40960
+  license: Apache-2.0
+  benchmark_scores:
+    - benchmark: AIME 2024
+      score: "78.8"
+    - benchmark: AIME 2025
+      score: "64.9"
+    - benchmark: LiveCodeBench v5
+      score: "67.8"
+    - benchmark: GPQA Diamond
+      score: "66.8"
+paper:
+  arxiv: "2505.07291"
+  authors:
+    - Sami Jaghouar
+    - Justus Mattern
+    - Jack Min Ong
+    - Johannes Hagemann
+related:
+  - intellect-1
+  - intellect-3
+  - qwq-32b
+  - prime-rl

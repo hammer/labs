@@ -1,0 +1,54 @@
+name: JoyAI-LLM Flash
+slug: joyai-llm-flash
+lab: jd
+type: model
+date: 2026-02-14
+flagship: true
+sources:
+  - label: Technical Report (arXiv)
+    url: https://arxiv.org/abs/2604.03044
+  - label: FiberPO RL Paper (arXiv)
+    url: https://arxiv.org/abs/2603.08239
+  - label: HuggingFace (Instruct)
+    url: https://huggingface.co/jdopensource/JoyAI-LLM-Flash
+  - label: HuggingFace (Base)
+    url: https://huggingface.co/jdopensource/JoyAI-LLM-Flash-Base
+description: >
+  <p>JD.com / Joy Future Academy's from-scratch open-weight sparse MoE
+  language model (<strong>48B total / ~3B active parameters</strong>; 2.7B
+  active per forward pass across 40 layers, 256 routed experts with top-8 + 1
+  shared expert, Multi-head Latent Attention, and <strong>128K context</strong>).
+  Pretrained from scratch on <strong>20 trillion tokens</strong> using the
+  <strong>Muon</strong> optimizer and dense Multi-Token Prediction (MTP,
+  yielding 1.3&times;&ndash;1.7&times; serving speedup), then post-trained via
+  SFT, DPO, and large-scale RL with JD's companion
+  <strong>Fibration Policy Optimization (FiberPO)</strong>
+  (<code>arXiv:2603.08239</code>) to unify thinking and non-thinking modes.</p>
+
+  <p>Released in Base, Instruct, FP8, INT8, INT4, and GGUF checkpoints under a
+  Modified MIT license (requiring UI attribution for services exceeding 100M
+  MAU or $20M monthly revenue).</p>
+tags:
+  - moe
+  - open-weight
+  - reasoning
+  - efficiency
+model:
+  open_weights: true
+  architecture: moe
+  parameters: 48B
+  active_parameters: 3B
+  context_window: 131072
+  training_tokens: 20T
+  optimizer: Muon
+  num_experts: 256
+  top_k: 8
+  license: Modified MIT
+paper:
+  arxiv: "2604.03044"
+  authors:
+    - Chao Xue
+    - Xiaodong He
+related:
+  - joyai-vl-preview
+  - joyai-vl-interaction

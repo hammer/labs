@@ -1,0 +1,159 @@
+name: Prime Intellect
+slug: prime-intellect
+url: https://www.primeintellect.ai
+wikipedia: https://en.wikipedia.org/wiki/Prime_Intellect
+huggingface: https://huggingface.co/PrimeIntellect
+github: https://github.com/PrimeIntellect-ai
+artificialanalysis: https://artificialanalysis.ai/models/creators/prime-intellect
+openrouter: https://openrouter.ai/prime-intellect
+region: usa
+founded: "2024"
+type: private
+valuation:
+  amount: "$1B"
+  type: private
+  date: "2026-07"
+description: >
+  <p><a href="https://en.wikipedia.org/wiki/Prime_Intellect">Prime Intellect</a>
+  is a San Francisco AI research lab and infrastructure company founded in
+  January 2024 by <a href="/people/vincent-weisser">Vincent Weisser</a> (CEO)
+  and <a href="/people/johannes-hagemann">Johannes Hagemann</a> (CTO, formerly
+  distributed-training engineer at Aleph Alpha). Built to decentralize and
+  commoditize frontier training and reinforcement learning, the company raised
+  a $5.5M seed (Apr 2024), a $15M round led by Founders Fund (Feb 2025), and a
+  <strong>$130M Series A in July 2026 led by Radical Ventures at a $1B
+  valuation</strong>, disclosing over $100M in ARR and 6,000+ customers before
+  launching its unified <em>Model Factory</em> training control plane in
+  November 2026.</p>
+
+  <p>Prime Intellect pioneered globally distributed foundation-model training
+  over public internet links with
+  <a href="/outputs/prime-intellect/intellect-1">INTELLECT-1</a> (Nov 2024,
+  10.2B pretrained from scratch on 1T tokens across three continents via
+  OpenDiLoCo) and
+  <a href="/outputs/prime-intellect/metagene-1">METAGENE-1</a> (Jan 2025, 7B
+  from-scratch metagenomic foundation model with USC &amp; NAO). It then
+  shifted heavily into large-scale asynchronous reinforcement learning with
+  <a href="/outputs/prime-intellect/intellect-2">INTELLECT-2</a> (May 2025,
+  first globally distributed RL on a 32B model, derived from QwQ-32B) and
+  <a href="/outputs/prime-intellect/intellect-3">INTELLECT-3</a> (Nov 2025,
+  106B/12B MoE RL post-trained on GLM-4.5-Air with AA Openness Index 72.2,
+  updated via INTELLECT-3.1 in early 2026).</p>
+
+  <p>Its open-source training and agent stack has gained wide adoption across
+  the open-weights community:
+  <a href="/outputs/prime-intellect/prime-rl">prime-rl</a> (2.3K+ stars, async
+  distributed RL up to 1T MoEs),
+  <a href="/outputs/prime-intellect/verifiers">verifiers</a> (4.8K+ stars,
+  composable RL environments and Environments Hub),
+  <a href="/outputs/prime-intellect/prime-agent">Prime Agent</a> (~23K stars,
+  self-improving RLM coding harness), and the
+  <a href="/outputs/prime-intellect/synthetic-1">SYNTHETIC-1 &amp;
+  SYNTHETIC-2</a> verified reasoning trace datasets (~6M traces total), along
+  with TOPLOC verifiable inference and PCCL internet-scale collectives.</p>
+people:
+  - name: Vincent Weisser
+    url: https://www.vincentweisser.com/
+    role: Co-founder & CEO
+    formerly: Molecule (Chief Ecosystem & AI Officer); VitaDAO (Co-founder); Zuzalu (Co-creator)
+    description: >
+      <p>Co-founded Prime Intellect in 2024 after building decentralized
+      science organizations VitaDAO and Molecule.</p>
+  - name: Johannes Hagemann
+    url: https://hagemann.ai
+    role: Co-founder & CTO
+    formerly: Aleph Alpha (AI Research Engineer, Luminous distributed training); MSc Hasso Plattner Institute
+    urls:
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~Johannes_Hagemann1
+      - label: GitHub
+        url: https://github.com/JohannesHa
+    description: >
+      <p>Architect of Prime Intellect's distributed training and RL stack;
+      co-author of OpenDiLoCo, INTELLECT-1/2/3, METAGENE-1, TOPLOC, PCCL, and
+      Prime Agent.</p>
+  - name: Sami Jaghouar
+    role: Head of Research
+    formerly: University of Technology of Compiègne (UTC)
+    urls:
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~Sami_Jaghouar1
+      - label: GitHub
+        url: https://github.com/samsja
+    description: >
+      <p>Leads research at Prime Intellect; first author of OpenDiLoCo,
+      INTELLECT-1, and INTELLECT-2, senior author on Prime Agent, and top
+      contributor to prime-rl.</p>
+  - name: Will Brown
+    url: https://willcb.com
+    role: Head of Applied Research
+    formerly: Morgan Stanley ML Research; PhD Columbia University (Algorithmic Game Theory)
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=JUJdJMoAAAAJ
+      - label: GitHub
+        url: https://github.com/willccbb
+    description: >
+      <p>Creator of the <code>verifiers</code> library and Environments Hub;
+      co-author of INTELLECT-3.</p>
+  - name: Mika Senghaas
+    url: https://www.mikasenghaas.de/
+    role: Research Engineer
+    formerly: EPFL (MSc)
+    urls:
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~Mika_Senghaas1
+      - label: GitHub
+        url: https://github.com/mikasenghaas
+    description: >
+      <p>First author of the INTELLECT-3 technical report (arXiv 2512.16144),
+      PRIME-RL, and SYNTHETIC-2; core contributor to prime-rl and verifiers.</p>
+  - name: Jack Min Ong
+    url: https://jackminong.com
+    role: Former Founding Research Engineer (departed 2026)
+    formerly: YTL AI Cloud; Jina AI; Universiti Malaya
+    urls:
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~Jack_Min_Ong1
+    description: >
+      <p>First author of TOPLOC (ICML 2025) and core author on OpenDiLoCo,
+      INTELLECT-1/2/3, and PCCL.</p>
+  - name: Justus Mattern
+    url: https://www.justusmattern.com/
+    role: Former Founding Research Engineer (departed 2026; Co-founder, Proximal)
+    formerly: Revideo (Co-founder, YC S23); Dynamo AI; RWTH Aachen
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=tnimPrsAAAAJ
+news:
+  - title: "Prime Intellect Introduces Model Factory: Unified Control Plane for RL, SFT, Pre-Training, and Inference"
+    url: https://www.primeintellect.ai/blog/introducing-model-factory
+    source: Prime Intellect
+    date: 2026-11-18
+  - title: "Prime Intellect Raises $130M Series A Led by Radical Ventures at $1B Valuation, Surpassing $100M ARR"
+    url: https://techcrunch.com/2026/07/08/prime-intellect-raises-130m-series-a-to-help-enterprises-build-their-own-ai-agents/
+    source: TechCrunch
+    date: 2026-07-08
+  - title: "Prime Intellect Releases INTELLECT-3, a 106B-A12B MoE Trained With Large-Scale Open RL"
+    url: https://www.primeintellect.ai/blog/intellect-3
+    source: Prime Intellect
+    date: 2025-11-26
+  - title: "Prime Intellect Releases INTELLECT-2: First 32B Reasoning Model Trained Through Globally Distributed RL"
+    url: https://www.primeintellect.ai/blog/intellect-2-release
+    source: Prime Intellect
+    date: 2025-05-11
+  - title: "Prime Intellect Raises $15M Led by Founders Fund With Menlo Ventures, Andrej Karpathy, and Tri Dao"
+    url: https://www.primeintellect.ai/blog/fundraise
+    source: Prime Intellect
+    date: 2025-02-28
+  - title: "Prime Intellect Releases INTELLECT-1, the First Globally Trained 10B Parameter Model Across Three Continents"
+    url: https://www.primeintellect.ai/blog/intellect-1-release
+    source: Prime Intellect
+    date: 2024-11-29
+tags:
+  - decentralized
+  - rl
+  - infrastructure
+  - open-weight
+  - agentic
+  - reasoning

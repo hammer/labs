@@ -1,0 +1,39 @@
+name: Transformer² (Self-Adaptive LLMs)
+slug: transformer-squared
+lab: sakana-ai
+type: paper
+date: 2025-01-09
+flagship: true
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2501.06252
+  - label: Blog Post
+    url: https://sakana.ai/transformer-squared/
+  - label: GitHub
+    url: https://github.com/SakanaAI/self-adaptive-llms
+description: >
+  <p>Novel test-time weight-adaptation architecture introducing
+  <strong>Singular Value Fine-Tuning (SVF)</strong>: instead of training full
+  LoRA adapters, Transformer&sup2; trains compact RL-optimized "expert"
+  vectors that selectively rescale the singular components of a model's weight
+  matrices. At inference time, a two-pass dispatch mechanism identifies the
+  incoming task and dynamically composes the expert vectors on the fly.</p>
+
+  <p>Demonstrated across Llama-3-8B, Mistral-7B, and vision-language models,
+  Transformer&sup2; outperforms standard LoRA with substantially fewer
+  trainable parameters (1.2K+ GitHub stars, Apache-2.0).</p>
+tags:
+  - architecture
+  - efficiency
+  - post-training
+  - foundational
+paper:
+  arxiv: "2501.06252"
+  authors:
+    - Qi Sun
+    - Edoardo Cetin
+    - Yujin Tang
+  code_url: https://github.com/SakanaAI/self-adaptive-llms
+related:
+  - continuous-thought-machines
+  - evolutionary-model-merge

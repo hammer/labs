@@ -1,0 +1,53 @@
+name: Nitro-E & Instella-T2I
+slug: nitro-e
+lab: amd
+type: model
+date: 2025-10-16
+sources:
+  - label: Blog Post (Nitro-E, ROCm)
+    url: https://rocm.blogs.amd.com/artificial-intelligence/nitro-e/README.html
+  - label: HuggingFace (Nitro-E)
+    url: https://huggingface.co/amd/Nitro-E
+  - label: GitHub (Nitro-E)
+    url: https://github.com/AMD-AGI/Nitro-E
+  - label: Paper (Instella-T2I, arXiv)
+    url: https://arxiv.org/abs/2506.21022
+  - label: HuggingFace (Instella-T2I)
+    url: https://huggingface.co/amd/Instella-T2I
+description: >
+  <p>AMD-AGI's open text-to-image foundation model lineage trained from scratch
+  on Instinct MI300X GPUs. <strong>Nitro-E</strong> (Oct 2025, MIT license) is
+  a <strong>304M-parameter</strong> Efficient Multimodal Diffusion Transformer
+  (E-MMDiT) trained from scratch in 1.5 days on a single 8&times; MI300X node,
+  shipping 20-step base, 4-step distilled (39.3 images/s on MI300X), and
+  GRPO-aligned checkpoints (later extended with pixel-space
+  <code>Nitro-P</code> in Nov 2026).</p>
+
+  <p>Built on AMD's earlier <strong>Instella-T2I</strong>
+  (<code>arXiv:2506.21022</code>, Jun 2025), which introduced a 1D discrete
+  binary latent tokenizer (128 binary tokens per 512&times;512 image, an
+  8&times; token reduction vs 2D VQ-VAE) paired with frozen
+  <a href="/outputs/amd/amd-olmo-1b">AMD-OLMo-1B</a> text conditioning.</p>
+tags:
+  - image-generation
+  - diffusion
+  - open-weight
+  - efficiency
+model:
+  open_weights: true
+  architecture: dense
+  parameters: 304M
+  training_hardware: "8x AMD Instinct MI300X"
+  license: MIT
+  variants:
+    - name: Nitro-E (Base / Distilled / GRPO)
+      parameters: 304M
+      notes: "MIT-licensed E-MMDiT trained from scratch in 1.5 days on 8x MI300X (39.3 img/s distilled)"
+    - name: Instella-T2I
+      notes: "1D discrete binary latent T2I model (arXiv 2506.21022, Jun 2025)"
+paper:
+  arxiv: "2506.21022"
+  code_url: https://github.com/AMD-AGI/Nitro-E
+related:
+  - amd-olmo-1b
+  - instella-3b

@@ -1,0 +1,34 @@
+name: SYNTHETIC-1 & SYNTHETIC-2
+slug: synthetic-1
+lab: prime-intellect
+type: dataset
+date: 2025-02-20
+sources:
+  - label: Blog Post (SYNTHETIC-1)
+    url: https://www.primeintellect.ai/blog/synthetic-1-release
+  - label: Blog Post (SYNTHETIC-2)
+    url: https://www.primeintellect.ai/blog/synthetic-2-release
+  - label: HuggingFace (SYNTHETIC-1)
+    url: https://huggingface.co/datasets/PrimeIntellect/SYNTHETIC-1
+  - label: HuggingFace (SYNTHETIC-2)
+    url: https://huggingface.co/datasets/PrimeIntellect/SYNTHETIC-2
+description: >
+  <p>Large-scale open (<strong>Apache-2.0</strong>) collections of
+  verifier-checked reasoning traces collaboratively generated over
+  decentralized community GPU networks. <strong>SYNTHETIC-1</strong> (Feb
+  2025) provides ~2M verified DeepSeek-R1 reasoning traces (plus a 900K curated
+  SFT subset) spanning math, coding, and science; <strong>SYNTHETIC-2</strong>
+  (Jul 2025) adds 4M verified reasoning traces from DeepSeek-R1-0528 and Qwen3
+  generated across 1,250+ community GPUs in three days.</p>
+tags:
+  - reasoning
+  - synthetic-data
+  - decentralized
+  - open-weight
+dataset:
+  huggingface_url: https://huggingface.co/datasets/PrimeIntellect/SYNTHETIC-1
+  size: "6M verified reasoning traces (2M SYNTHETIC-1 + 4M SYNTHETIC-2)"
+  license: Apache-2.0
+related:
+  - intellect-2
+  - intellect-3

@@ -1,0 +1,59 @@
+name: Sakana Fugu (Ultra & Max)
+slug: sakana-fugu
+lab: sakana-ai
+type: model
+date: 2026-06-22
+flagship: true
+sources:
+  - label: GA Announcement (Fugu Ultra)
+    url: https://sakana.ai/fugu-release/
+  - label: Fugu Max & Ultra v2 Announcement
+    url: https://sakana.ai/fugu-max-release/
+  - label: Technical Report (PDF)
+    url: https://raw.githubusercontent.com/SakanaAI/fugu/main/Fugu_technical_report.pdf
+  - label: GitHub
+    url: https://github.com/SakanaAI/fugu
+  - label: OpenRouter (Fugu Ultra v2)
+    url: https://openrouter.ai/sakana/fugu-ultra-v2
+  - label: OpenRouter (Fugu Max)
+    url: https://openrouter.ai/sakana/fugu-max
+description: >
+  <p>Sakana AI's flagship commercial multi-agent orchestration system exposed
+  as a single <strong>1M-context</strong> multimodal API model
+  (<code>Fugu Ultra</code>, <code>Fugu Max</code>, and
+  <code>Fugu Ultra v2</code>). Rather than a monolithic pretrained checkpoint,
+  Fugu trains a small learned orchestrator (building on Sakana's ICLR 2026
+  <em>Trinity</em> and <em>Conductor</em> papers) to dynamically route,
+  delegate, verify, synthesize, and recursively self-invoke across a swappable
+  pool of frontier closed and open-weight models (including NVIDIA Nemotron
+  checkpoints).</p>
+
+  <p>Launched in beta in April 2026 and GA in June 2026, followed by
+  <code>Fugu Max</code> and <code>Fugu Ultra v2</code> on September 11, 2026
+  (1,000,000-token context, text/image/file input on OpenRouter).
+  <code>Fugu Ultra v2</code> targets peak capability across coding, science,
+  and long-horizon reasoning without single-vendor lock-in, while
+  <code>Fugu Max</code> shifts routing toward open-weight models for 2&ndash;6&times;
+  lower API cost. Because Fugu orchestrates external foundation models rather
+  than running a single from-scratch base, it is marked
+  <code>pretrained_from_scratch: false</code>.</p>
+tags:
+  - agentic
+  - reasoning
+  - multimodal
+  - proprietary
+model:
+  open_weights: false
+  pretrained_from_scratch: false
+  context_window: 1000000
+  license: Proprietary
+  variants:
+    - name: Fugu Ultra v2
+      notes: "Flagship multimodal orchestrator (2026-09-11), 1M context on OpenRouter"
+    - name: Fugu Max
+      notes: "Cost-optimized Pareto tier (2026-09-11), 2–6x lower cost using expanded open-weight pool"
+    - name: Fugu Ultra (v1)
+      notes: "Initial GA release (2026-06-22)"
+related:
+  - sakana-namazu
+  - the-ai-scientist

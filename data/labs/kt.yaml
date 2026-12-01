@@ -1,0 +1,106 @@
+name: KT
+slug: kt
+url: https://ax.kt.com
+wikipedia: https://en.wikipedia.org/wiki/KT_Corporation
+huggingface: https://huggingface.co/K-intelligence
+github: https://github.com/K-intelligence-Midm
+artificialanalysis: https://artificialanalysis.ai/models/creators/korea-telecom
+openrouter: https://openrouter.ai/kt
+region: korea
+founded: "1981"
+type: public
+valuation:
+  amount: "$7.82B"
+  type: market-cap
+  ticker: "KRX: 030200"
+  date: "2026-12"
+description: >
+  <p><a href="https://en.wikipedia.org/wiki/KT_Corporation">KT Corporation</a>
+  (formerly Korea Telecom) is one of South Korea's largest telecommunications
+  and cloud-infrastructure providers, founded in 1981 and privatized in 2002
+  (listed on KRX: 030200 and NYSE: KT). Alongside a five-year KRW 2.4 trillion
+  (~$1.8B) strategic AI and sovereign-cloud partnership signed with
+  <a href="/labs/microsoft">Microsoft</a> in September 2024, KT builds its own
+  sovereign Korean foundation model line under the <strong>Mi:dm</strong>
+  ("belief/trust") brand, operated through its AX Future Technology Lab
+  following a March 2026 executive and R&amp;D restructuring under CEO
+  Park Yoon-young.</p>
+
+  <p>KT debuted <a href="/outputs/kt/midm-1.0">Mi:dm 1.0</a> in October 2023 as
+  a four-tier proprietary B2B LLM family spanning 7B to 200B+ parameters, then
+  shifted to open-weight Korean AI with
+  <a href="/outputs/kt/midm-2.0">Mi:dm 2.0</a> (July 2025; Base 11.5B and Mini
+  2.3B, trained from scratch in-house under the MIT license and published on
+  HuggingFace under <code>K-intelligence</code>). KT subsequently scaled into
+  enterprise reasoning with the 32B dense
+  <a href="/outputs/kt/midm-k-2.5-pro">Mi:dm K 2.5 Pro</a> (technical report
+  March 2026) and the 120B total / 12B active hybrid Mamba&ndash;MoE&ndash;Attention
+  flagship <a href="/outputs/kt/midm-k-3.0-pro">Mi:dm K 3.0 Pro</a> (November
+  2026, 262K context, AA Intelligence Index v5.0.2: 11, engineered to run on a
+  single NVIDIA B200 GPU).</p>
+
+  <p>KT pairs its Mi:dm models with enterprise AX tooling (Agentic On, Token
+  Factory, Mi:dm Studio, and Korean safety classifiers under
+  <code>K-intelligence</code>), positioning itself as a domestic Korean
+  alternative alongside <a href="/labs/skt">SK Telecom</a>,
+  <a href="/labs/lg-ai-research">LG AI Research</a>,
+  <a href="/labs/naver">Naver</a>, <a href="/labs/kakao">Kakao</a>, and
+  <a href="/labs/upstage">Upstage</a>.</p>
+people:
+  - name: Park Yoon-young
+    role: Chief Executive Officer (appointed Mar 2026)
+    formerly: KT Corporation (Head of Enterprise B2B Business Division)
+    description: >
+      <p>30-year KT veteran appointed CEO in March 2026, leading KT's pivot
+      into an "AX Platform Company" and reorganizing R&amp;D around the AX
+      Future Technology Lab.</p>
+  - name: Park Jae-hyung
+    role: SVP & Head of AX Future Technology Lab (AX미래기술원장)
+    formerly: KT Corporation (Head of Frontier AI Lab)
+    description: >
+      <p>Leads KT's core Mi:dm K foundation-model research and enterprise AX
+      model strategy, contributing to Mi:dm K 2.5 Pro and Mi:dm K 3.0 Pro.</p>
+  - name: Kim Young-shub
+    role: Former CEO (Aug 2023 – Mar 2026)
+    formerly: LG CNS (CEO)
+    description: >
+      <p>Oversaw the Mi:dm 1.0 launch, the KRW 2.4T Microsoft AI/sovereign-cloud
+      alliance, and the open-weight Mi:dm 2.0 release.</p>
+  - name: Shin Dong-hoon
+    role: Former CAIO & Head of Generative AI Lab (departed Jan 2026; now at NC AI)
+    description: >
+      <p>First author of the Mi:dm 2.0 technical report (arXiv 2601.09066) and
+      contributor to Mi:dm K 2.5 Pro before departing for NC AI in January 2026.</p>
+  - name: Bae Soon-min
+    role: Former Head of AI Future Lab / AI2XL Research Center (departed 2026; now at Samsung SDS)
+    description: >
+      <p>Led KT's early hyperscale Mi:dm initiatives and Vector Institute
+      collaboration; co-authored Mi:dm 2.0 and Mi:dm K 2.5 Pro before joining
+      Samsung SDS in 2026.</p>
+news:
+  - title: "KT Releases Full Version of Mi:dm K 3.0 Pro (120B-A12B Hybrid Mamba-MoE Reasoning Model Runnable on a Single B200 GPU)"
+    url: https://www.thelec.net/news/articleView.html?idxno=16006
+    source: TheElec
+    date: 2026-11-30
+  - title: "KT Appoints Park Yoon-young as CEO, Launches AI-Driven Restructuring Around AX Future Technology Lab"
+    url: https://www.koreatimes.co.kr/business/tech-science/20260331/kt-appoints-new-ceo-eyes-ai-driven-reshuffle
+    source: The Korea Times
+    date: 2026-03-31
+  - title: "KT Open-Sources Homegrown Korean LLM Mi:dm 2.0 (11.5B Base and 2.3B Mini) Under MIT License"
+    url: https://www.koreatimes.co.kr/business/tech-science/20250703/kt-to-release-homegrown-ai-model-midm-20-as-open-source
+    source: The Korea Times
+    date: 2025-07-03
+  - title: "KT Corporation and Microsoft Announce Five-Year KRW 2.4T (~$1.8B) Strategic AI and Sovereign Cloud Partnership"
+    url: https://news.microsoft.com/source/2024/09/29/kt-corporation-and-microsoft-take-giant-step-to-accelerate-ai-innovation-in-korea/
+    source: Microsoft Source
+    date: 2024-09-29
+  - title: "KT Launches Hyperscale Commercial B2B AI Platform Mi:dm (7B to 200B+ Parameters)"
+    url: https://www.koreatimes.co.kr/business/tech-science/20231031/kt-launches-hyperscale-ai-platform-midm
+    source: The Korea Times
+    date: 2023-10-31
+tags:
+  - enterprise
+  - korean
+  - moe
+  - open-weight
+  - reasoning

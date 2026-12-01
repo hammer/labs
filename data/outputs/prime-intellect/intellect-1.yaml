@@ -1,0 +1,55 @@
+name: INTELLECT-1
+slug: intellect-1
+lab: prime-intellect
+type: model
+date: 2024-11-29
+flagship: true
+sources:
+  - label: Technical Report (arXiv)
+    url: https://arxiv.org/abs/2412.01152
+  - label: OpenDiLoCo Paper (arXiv)
+    url: https://arxiv.org/abs/2407.07852
+  - label: Blog Post
+    url: https://www.primeintellect.ai/blog/intellect-1-release
+  - label: HuggingFace (Base)
+    url: https://huggingface.co/PrimeIntellect/INTELLECT-1
+  - label: HuggingFace (Instruct)
+    url: https://huggingface.co/PrimeIntellect/INTELLECT-1-Instruct
+  - label: GitHub (prime-diloco)
+    url: https://github.com/PrimeIntellect-ai/prime-diloco
+description: >
+  <p>The first <strong>10B-parameter</strong> language model pretrained from
+  scratch across globally distributed compute over public internet links.
+  Trained on <strong>1 trillion tokens</strong> (FineWeb-Edu, Stack v1,
+  FineWeb, DCLM-Baseline, OpenWebMath) across up to 14 concurrent nodes spanning
+  three continents from 30 community contributors using Prime Intellect's
+  <strong>OpenDiLoCo</strong> framework (100 local inner steps with custom int8
+  all-reduce for a 400&times; communication reduction, sustaining 83&ndash;96%
+  compute utilization and 36.2&ndash;41.4% MFU).</p>
+
+  <p>Released fully open under <strong>Apache-2.0</strong> (10.2B exact
+  parameters, 42-layer Llama-style dense Transformer, 8K context) in Base and
+  Instruct checkpoints alongside training code and intermediate checkpoints.</p>
+tags:
+  - decentralized
+  - open-weight
+  - infrastructure
+  - foundational
+model:
+  open_weights: true
+  architecture: dense
+  parameters: 10.2B
+  context_window: 8192
+  training_tokens: 1T
+  license: Apache-2.0
+paper:
+  arxiv: "2412.01152"
+  authors:
+    - Sami Jaghouar
+    - Jack Min Ong
+    - Johannes Hagemann
+  code_url: https://github.com/PrimeIntellect-ai/prime-diloco
+related:
+  - intellect-2
+  - intellect-3
+  - prime-rl

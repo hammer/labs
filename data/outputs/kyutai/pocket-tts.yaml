@@ -1,0 +1,51 @@
+name: Pocket TTS (CALM)
+slug: pocket-tts
+lab: kyutai
+type: model
+date: 2026-01-13
+flagship: true
+sources:
+  - label: CALM Paper (arXiv)
+    url: https://arxiv.org/abs/2509.06926
+  - label: Blog Post
+    url: https://kyutai.org/blog/2026-01-13-pocket-tts/
+  - label: GitHub
+    url: https://github.com/kyutai-labs/pocket-tts
+  - label: HuggingFace
+    url: https://huggingface.co/kyutai/pocket-tts
+description: >
+  <p>Kyutai's wildly popular (10.5K+ GitHub stars, 2.1K+ HuggingFace likes)
+  <strong>100M-parameter</strong> CPU-native streaming text-to-speech model
+  with 5-second zero-shot voice cloning, built on Kyutai's
+  <strong>Continuous Audio Language Models (CALM)</strong> architecture
+  (<code>arXiv:2509.06926</code>, flow-matching continuous latents over Mimi
+  rather than discrete acoustic codebooks).</p>
+
+  <p>Generates speech at ~6&times; faster than real time on two CPU cores with
+  ~200 ms first-chunk latency, expanded in 2026 across 7 European languages
+  (EN, FR, DE, PT, IT, ES, NL), open training code, a 1-step drifting head, and
+  ultra-compact 1.9M&ndash;18.2M English variants (weights CC-BY-4.0, code
+  MIT).</p>
+tags:
+  - speech
+  - audio
+  - efficiency
+  - open-weight
+  - architecture
+model:
+  open_weights: true
+  architecture: dense
+  parameters: 100M
+  license: CC-BY-4.0
+paper:
+  arxiv: "2509.06926"
+  authors:
+    - Simon Rouard
+    - Manu Orsini
+    - Axel Roebel
+    - Neil Zeghidour
+    - Alexandre Défossez
+  code_url: https://github.com/kyutai-labs/pocket-tts
+related:
+  - kyutai-stt-tts
+  - moshi

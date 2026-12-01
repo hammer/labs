@@ -1,0 +1,64 @@
+name: Hibiki & Hibiki-Zero
+slug: hibiki
+lab: kyutai
+type: model
+date: 2025-02-10
+flagship: true
+sources:
+  - label: Paper (Hibiki, arXiv)
+    url: https://arxiv.org/abs/2502.03382
+  - label: Paper (Hibiki-Zero, arXiv)
+    url: https://arxiv.org/abs/2602.11072
+  - label: Blog Post
+    url: https://kyutai.org/blog/2025-02-10-hibiki/
+  - label: GitHub (Hibiki)
+    url: https://github.com/kyutai-labs/hibiki
+  - label: GitHub (Hibiki-Zero)
+    url: https://github.com/kyutai-labs/hibiki-zero
+  - label: HuggingFace (Hibiki 2B)
+    url: https://huggingface.co/kyutai/hibiki-2b-pytorch-bf16
+  - label: HuggingFace (Hibiki-Zero 3B)
+    url: https://huggingface.co/kyutai/hibiki-zero-3b-pytorch-bf16
+description: >
+  <p>Kyutai's open-weight simultaneous speech-to-speech translation family
+  (1.5K+ GitHub stars), built from scratch as multistream hierarchical
+  Transformers over 12.5 Hz Mimi audio tokens. <strong>Hibiki</strong> (Feb
+  2025, 1B and 2.7B, CC-BY-4.0 weights) performs real-time French-to-English
+  voice-preserving translation on consumer devices by jointly predicting target
+  text and audio streams.</p>
+
+  <p><strong>Hibiki-Zero</strong> (<code>arXiv:2602.11072</code>, Feb 2026,
+  <strong>3B parameters</strong>) eliminates the need for word-level aligned
+  bilingual speech data via reinforcement learning, extending real-time
+  simultaneous translation across French, Spanish, Portuguese, and German into
+  English.</p>
+tags:
+  - speech
+  - audio
+  - multilingual
+  - open-weight
+model:
+  open_weights: true
+  architecture: dense
+  parameters: 3B
+  license: CC-BY-4.0
+  variants:
+    - name: Hibiki-Zero 3B
+      parameters: 3B
+      notes: "RL-trained alignment-free simultaneous S2ST (FR/ES/PT/DE -> EN, Feb 2026)"
+    - name: Hibiki 2B (2.7B) & 1B
+      parameters: 2.7B
+      notes: "On-device simultaneous FR -> EN speech-to-speech translation (Feb 2025)"
+paper:
+  arxiv: "2502.03382"
+  authors:
+    - Tom Labiausse
+    - Laurent Mazaré
+    - Edouard Grave
+    - Patrick Pérez
+    - Alexandre Défossez
+    - Neil Zeghidour
+  code_url: https://github.com/kyutai-labs/hibiki
+related:
+  - moshi
+  - kyutai-stt-tts

@@ -1,0 +1,29 @@
+name: JoyAgent-JDGenie
+slug: joyagent-jdgenie
+lab: jd
+type: library
+date: 2025-07-16
+sources:
+  - label: GitHub
+    url: https://github.com/jd-opensource/joyagent-jdgenie
+  - label: OxyGent Companion Framework (GitHub)
+    url: https://github.com/jd-opensource/OxyGent
+description: >
+  <p>JD.com's flagship open-source end-to-end general multi-agent execution
+  framework (~12K GitHub stars, Apache-2.0), released alongside JD's July 2025
+  JoyAI rebrand. Provides pluggable multi-agent planning, tool orchestration,
+  code execution, and deliverable generation (reporting 75.15% on GAIA
+  Validation and 65.12% on GAIA Test), complemented by JD's modular
+  <code>OxyGent</code> framework (2K+ stars, ACL 2026,
+  <code>arXiv:2604.25602</code>).</p>
+tags:
+  - agentic
+  - harness
+  - open-weight
+library:
+  github: https://github.com/jd-opensource/joyagent-jdgenie
+  language: Java / Python
+  license: Apache-2.0
+related:
+  - joyai-llm-flash
+  - joyai-vl-preview

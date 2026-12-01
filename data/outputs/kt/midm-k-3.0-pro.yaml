@@ -1,0 +1,48 @@
+name: Mi:dm K 3.0 Pro
+slug: midm-k-3.0-pro
+lab: kt
+type: model
+date: 2026-11-30
+flagship: true
+sources:
+  - label: Launch Coverage (TheElec)
+    url: https://www.thelec.net/news/articleView.html?idxno=16006
+  - label: OpenRouter
+    url: https://openrouter.ai/kt/midm-k-3.0-pro
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/midm-k-3-0-pro
+description: >
+  <p>KT Corporation's flagship enterprise reasoning and agentic model,
+  previewed on OpenRouter in November 2026 and officially unveiled in full
+  form on November 30, 2026. A <strong>120B total / 12B active</strong> hybrid
+  <strong>Mamba&ndash;MoE&ndash;Attention</strong> model with a
+  <strong>262K-token context window</strong> engineered to serve on a single
+  NVIDIA B200 GPU (up to 80% compute reduction per KT), trained in-house with
+  proprietary data curation, SFT, and Multi-Teacher On-Policy Distillation
+  (MOPD). Proprietary and served API-only via OpenRouter ($0.20/M input,
+  $0.80/M output, $0.04/M cached), KT Token Factory, and Agentic On; a full
+  technical report is planned by year-end.</p>
+
+  <p>On independent evaluation, Artificial Analysis scores Mi:dm K 3.0 Pro at
+  <strong>11 on Intelligence Index v5.0.2</strong> (10.58 raw; high reasoning
+  effort), with domain sub-scores of 22.8 in Finance &amp; Accounting, 21.6 in
+  Legal and Economics, and 21.0 in Engineering.</p>
+tags:
+  - korean
+  - moe
+  - reasoning
+  - agentic
+  - enterprise
+  - proprietary
+model:
+  open_weights: false
+  architecture: moe
+  parameters: 120B
+  active_parameters: 12B
+  context_window: 262144
+  intelligence_index: 11
+  intelligence_index_version: "AA v5.0.2"
+  license: Proprietary
+related:
+  - midm-k-2.5-pro
+  - midm-2.0

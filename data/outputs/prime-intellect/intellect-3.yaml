@@ -1,0 +1,80 @@
+name: INTELLECT-3
+slug: intellect-3
+lab: prime-intellect
+type: model
+date: 2025-11-26
+flagship: true
+sources:
+  - label: Technical Report (arXiv)
+    url: https://arxiv.org/abs/2512.16144
+  - label: Blog Post
+    url: https://www.primeintellect.ai/blog/intellect-3
+  - label: HuggingFace
+    url: https://huggingface.co/PrimeIntellect/INTELLECT-3
+  - label: HuggingFace (INTELLECT-3.1)
+    url: https://huggingface.co/PrimeIntellect/INTELLECT-3.1
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/intellect-3
+  - label: OpenRouter
+    url: https://openrouter.ai/prime-intellect/intellect-3
+description: >
+  <p>Prime Intellect's flagship <strong>106B total / 12B active sparse MoE</strong>
+  open reasoning model (131K context, <strong>MIT license</strong>), built by
+  applying SFT and large-scale asynchronous reinforcement learning (scaled up
+  to 512 H200 GPUs via
+  <a href="/outputs/prime-intellect/prime-rl">prime-rl</a>,
+  <a href="/outputs/prime-intellect/verifiers">verifiers</a>, and Environments
+  Hub) to Z.ai's <a href="/outputs/zai/glm-4.5">GLM-4.5-Air-Base</a>, alongside
+  open SFT/RL datasets and a continued-RL follow-up checkpoint
+  <strong>INTELLECT-3.1</strong> (Feb 2026).</p>
+
+  <p>Self-reported gains over GLM-4.5-Air span AIME24 <strong>90.8</strong>
+  (vs 84.6), AIME25 <strong>88.0</strong> (vs 82.0), LiveCodeBench
+  <strong>69.3</strong> (vs 61.5), MATH-500 <strong>98.1</strong>, GPQA
+  <strong>74.4</strong>, and MMLU-Pro <strong>81.9</strong> (vs 73.9).
+  Artificial Analysis assigns it an <strong>Openness Index of 72.2</strong>
+  (not yet scored on AAII v5.0.2).</p>
+tags:
+  - rl
+  - moe
+  - reasoning
+  - open-weight
+  - rl-scaling
+model:
+  open_weights: true
+  architecture: moe
+  base_model: glm-4.5
+  context_window: 131072
+  openness_index: 72.2
+  openness_index_version: "AA Openness Index v1.0"
+  license: MIT
+  benchmark_scores:
+    - benchmark: AIME 2024
+      score: "90.8"
+    - benchmark: AIME 2025
+      score: "88.0"
+    - benchmark: MATH-500
+      score: "98.1"
+    - benchmark: LiveCodeBench
+      score: "69.3"
+    - benchmark: MMLU-Pro
+      score: "81.9"
+  variants:
+    - name: INTELLECT-3
+      notes: "106B-A12B MoE SFT + RL on GLM-4.5-Air-Base (MIT, 2025-11-26); AA Openness Index 72.2"
+    - name: INTELLECT-3.1
+      notes: "Continued RL checkpoint (Feb 2026)"
+paper:
+  arxiv: "2512.16144"
+  authors:
+    - Mika Senghaas
+    - Fares Obeid
+    - Sami Jaghouar
+    - Will Brown
+    - Jack Min Ong
+    - Johannes Hagemann
+related:
+  - intellect-2
+  - glm-4.5
+  - prime-rl
+  - verifiers

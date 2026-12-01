@@ -1,0 +1,34 @@
+name: Mi:dm 1.0
+slug: midm-1.0
+lab: kt
+type: model
+date: 2023-10-31
+flagship: true
+sources:
+  - label: Launch Coverage (The Korea Times)
+    url: https://www.koreatimes.co.kr/business/tech-science/20231031/kt-launches-hyperscale-ai-platform-midm
+description: >
+  <p>KT Corporation's inaugural hyperscale commercial Korean large language
+  model family ("Mi:dm" / belief), launched October 31, 2023 for enterprise
+  B2B deployments across four model tiers spanning <strong>7B (Basic)</strong>
+  to <strong>200B+ (Expert)</strong> parameters. Paired with KT's Mi:dm
+  Studio, Document AI, Search AI, and FactGuard hallucination-reduction
+  tooling; proprietary with no open weights or technical report released.</p>
+tags:
+  - enterprise
+  - korean
+  - proprietary
+model:
+  open_weights: false
+  architecture: dense
+  parameters: 200B
+  license: Proprietary
+  variants:
+    - name: Mi:dm Expert
+      parameters: 200B
+      notes: "Flagship enterprise tier (>200B parameters)"
+    - name: Mi:dm Basic
+      parameters: 7B
+      notes: "Lightweight commercial tier"
+related:
+  - midm-2.0

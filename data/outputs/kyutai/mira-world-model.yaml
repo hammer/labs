@@ -1,0 +1,42 @@
+name: MIRA World Model
+slug: mira-world-model
+lab: kyutai
+type: model
+date: 2026-07-06
+flagship: true
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2607.05352
+  - label: Blog Post
+    url: https://mira-wm.com/blog-post/
+  - label: HuggingFace (Rocket Science Dataset)
+    url: https://huggingface.co/datasets/kyutai/rocket-science
+description: >
+  <p>Multiplayer interactive video world model developed jointly by General
+  Intuition and Kyutai in collaboration with Epic Games
+  (<code>arXiv:2607.05352</code>). Pairs a <strong>5B-parameter</strong>
+  latent diffusion Transformer with a 600M representation autoencoder to
+  simulate 4-player interactive Rocket League gameplay at 576p and 20 FPS on a
+  single NVIDIA B200 GPU, accompanied by an open 10,000-hour gameplay dataset
+  (<code>kyutai/rocket-science</code>) and open training/inference code.</p>
+tags:
+  - world-models
+  - video
+  - multimodal
+  - diffusion
+model:
+  open_weights: false
+  architecture: dense
+  parameters: 5B
+paper:
+  arxiv: "2607.05352"
+  authors:
+    - Anthony Hu
+    - Václav Volhejn
+    - Adrien Ramanana Rahary
+    - Moritz Böhle
+    - Gabriel de Marmiesse
+    - Michael Black
+    - Patrick Pérez
+related:
+  - cadre

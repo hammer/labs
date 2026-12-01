@@ -1,0 +1,164 @@
+name: Sakana AI
+slug: sakana-ai
+url: https://sakana.ai
+wikipedia: https://en.wikipedia.org/wiki/Sakana_AI
+huggingface: https://huggingface.co/SakanaAI
+github: https://github.com/SakanaAI
+openrouter: https://openrouter.ai/sakana
+region: japan
+founded: 2023-07
+type: private
+valuation:
+  amount: "$2.7B"
+  type: private
+  date: "2026-04"
+description: >
+  <p><a href="https://en.wikipedia.org/wiki/Sakana_AI">Sakana AI</a> is a
+  Tokyo-based AI research lab founded in July 2023 by
+  <a href="/people/david-ha">David Ha</a> (ex-Google Brain Tokyo lead and
+  Stability AI), <a href="/people/llion-jones">Llion Jones</a> (co-author of
+  the Transformer paper at Google Research), and
+  <a href="/people/ren-ito">Ren Ito</a> (former Japanese diplomat and Mercari
+  executive). Named after the Japanese word for fish (inspired by collective
+  intelligence and evolutionary principles), the company raised a $30M seed
+  (Jan 2024), a ~$200M Series A at ~$1.5B valuation (Sep 2024, backed by
+  NVIDIA and Japan's major financial and industrial groups), and closed a
+  &yen;32B (~$200M) Series B in April 2026 at a
+  <strong>&yen;432B (~$2.7B) post-money valuation</strong> alongside a
+  strategic partnership and investment from <a href="/labs/google">Google</a>.
+  In September 2026, AI pioneer
+  <a href="/people/jurgen-schmidhuber">J&uuml;rgen Schmidhuber</a> joined as
+  Chief Scientific Advisor to help guide its Recursive Self-Improvement (RSI)
+  Lab.</p>
+
+  <p>Rather than initially competing on brute-force frontier pretraining,
+  Sakana AI built its reputation on high-impact evolutionary, adaptive, and
+  post-Transformer methods:
+  <a href="/outputs/sakana-ai/evolutionary-model-merge">Evolutionary Model
+  Merge</a> (Mar 2024),
+  <a href="/outputs/sakana-ai/the-ai-scientist">The AI Scientist</a> (Aug 2024,
+  15K+ GitHub stars, published in <em>Nature</em> in March 2026, followed by
+  v2 and The Agentic Scientist),
+  <a href="/outputs/sakana-ai/transformer-squared">Transformer&sup2;</a> (Jan
+  2025, test-time weight adaptation via singular value fine-tuning),
+  <a href="/outputs/sakana-ai/continuous-thought-machines">Continuous Thought
+  Machines</a> (May 2025),
+  <a href="/outputs/sakana-ai/darwin-godel-machine">Darwin G&ouml;del
+  Machine</a> (May 2025, self-modifying coding agents), and
+  <a href="/outputs/sakana-ai/shinkaevolve">ShinkaEvolve</a> (Sep 2025).</p>
+
+  <p>Commercially, Sakana AI ships two distinct model lines on its API and
+  OpenRouter: <a href="/outputs/sakana-ai/sakana-fugu">Sakana Fugu</a>
+  (Fugu Ultra, Fugu Max, and Fugu Ultra v2 &mdash; a learned multi-agent
+  orchestrator exposed as a single 1M-context model API) and
+  <a href="/outputs/sakana-ai/sakana-namazu">Sakana Namazu</a> (Japanese
+  reasoning models post-trained on Moonshot AI's
+  <a href="/outputs/moonshot-ai/kimi-k2.6">Kimi K2.6</a> and NVIDIA's
+  <a href="/outputs/nvidia/nemotron-3-nano">Nemotron 3 Nano</a> under METI/NEDO
+  GENIAC). In late 2026, Sakana AI also began pretraining its first
+  from-scratch model series, <strong>Sawara</strong>, targeting a 2027 release.</p>
+people:
+  - name: David Ha
+    url: https://otoro.net/
+    role: Co-Founder & CEO
+    formerly: Google Brain (Tokyo Lead); Stability AI (Head of Research / Strategy); Goldman Sachs Japan
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=N7X-kbUAAAAJ
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~David_Ha1
+    description: >
+      <p>Co-founded Sakana AI in Tokyo in July 2023. Previously led Google
+      Brain's Tokyo research team, authoring influential work on World Models,
+      HyperNetworks, and evolutionary reinforcement learning, and served as
+      Head of Research at Stability AI.</p>
+  - name: Llion Jones
+    role: Co-Founder & CTO
+    formerly: Google Research (Attention Is All You Need co-author)
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=_3_P5VwAAAAJ
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~Llion_Jones1
+    description: >
+      <p>Co-author of the seminal Transformer paper (<em>Attention Is All You
+      Need</em>, NeurIPS 2017) during his decade at Google Research. Leads
+      post-Transformer architecture research at Sakana AI, including Continuous
+      Thought Machines (CTM).</p>
+  - name: Ren Ito
+    role: Co-Founder & Chairman
+    formerly: Mercari (Executive); Stability AI; Japanese Ministry of Foreign Affairs (Diplomat)
+    description: >
+      <p>Former Japanese diplomat (MOFA) and technology executive at Mercari
+      and Stability AI; leads corporate strategy, enterprise partnerships, and
+      public-sector engagement in Japan.</p>
+  - name: Jürgen Schmidhuber
+    url: https://people.idsia.ch/~juergen/
+    role: Chief Scientific Advisor (joined Sep 2026; also Director, KAUST AI Initiative & Scientific Director, IDSIA)
+    formerly: IDSIA (Scientific Director); NNAISENSE (Co-founder & Chief Scientist)
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=gLnCTgIAAAAJ
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~J%C3%BCrgen_Schmidhuber1
+  - name: Takuya Akiba
+    url: https://takiba.net/
+    role: Chief Scientist
+    formerly: Stability AI (Japanese StableLM); Preferred Networks (VP ML Infrastructure, Optuna creator); PhD UTokyo
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=WW-22F8AAAAJ
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~Takuya_Akiba2
+    description: >
+      <p>Creator of Optuna and ChainerMN at Preferred Networks and lead author
+      of Sakana AI's Evolutionary Model Merge.</p>
+  - name: Yujin Tang
+    url: https://lerrytang.github.io/
+    role: Chief Scientist
+    formerly: Google DeepMind / Google Brain Tokyo; PhD UTokyo
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=3czUzRYAAAAJ
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~Yujin_Tang2
+  - name: Robert Tjarko Lange
+    url: https://roberttlange.com/
+    role: Founding Member & Staff Research Scientist
+    formerly: Google DeepMind (Discovery); PhD TU Berlin
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=cTrc3x4AAAAJ
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~Robert_Tjarko_Lange1
+news:
+  - title: "Sakana AI Begins Pretraining Sawara, Its First From-Scratch Foundation Model Series, Ahead of Planned 2027 Launch"
+    url: https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/
+    source: TechCrunch
+    date: 2026-11-28
+  - title: "The Next Frontier: Welcoming AI Pioneer Jürgen Schmidhuber to Sakana AI as Chief Scientific Advisor"
+    url: https://sakana.ai/schmidhuber/
+    source: Sakana AI
+    date: 2026-09-24
+  - title: "Sakana AI Closes Expanded ¥32B (~$200M) Series B at ¥432B (~$2.7B) Post-Money Valuation"
+    url: https://sakana.ai/series-b/
+    source: Sakana AI
+    date: 2026-04-09
+  - title: "The AI Scientist: Towards Fully Automated AI Research, Published in Nature"
+    url: https://sakana.ai/ai-scientist-nature/
+    source: Sakana AI
+    date: 2026-03-26
+  - title: "Sakana AI Announces Strategic Partnership and Investment from Google"
+    url: https://sakana.ai/google/
+    source: Sakana AI
+    date: 2026-01-23
+  - title: "Sakana AI Raises ~$200M Series A at ~$1.5B Valuation Backed by NVIDIA and Major Japanese Financial & Industrial Groups"
+    url: https://sakana.ai/series-a/
+    source: Sakana AI
+    date: 2024-09-04
+tags:
+  - evolutionary
+  - agentic
+  - architecture
+  - open-weight
+  - reasoning

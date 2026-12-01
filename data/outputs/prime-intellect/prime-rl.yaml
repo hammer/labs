@@ -1,0 +1,33 @@
+name: prime-rl
+slug: prime-rl
+lab: prime-intellect
+type: library
+date: 2025-02-18
+flagship: true
+sources:
+  - label: GitHub
+    url: https://github.com/PrimeIntellect-ai/prime-rl
+  - label: Model Factory Announcement
+    url: https://www.primeintellect.ai/blog/introducing-model-factory
+description: >
+  <p>Prime Intellect's open-source (<strong>Apache-2.0</strong>, 2.3K+ GitHub
+  stars) asynchronous, distributed reinforcement-learning training framework,
+  scaling from a single node to trillion-parameter MoEs (demonstrated on
+  1T-scale GLM-5 at 131K context across 28 H200 nodes in v0.6.0, with the
+  asynchronous IPO loss added in v0.10.0). Powered the training of
+  <a href="/outputs/prime-intellect/intellect-2">INTELLECT-2</a> and
+  <a href="/outputs/prime-intellect/intellect-3">INTELLECT-3</a> and underpins
+  Prime Intellect's hosted Model Factory platform.</p>
+tags:
+  - rl
+  - infrastructure
+  - decentralized
+  - rl-scaling
+library:
+  github: https://github.com/PrimeIntellect-ai/prime-rl
+  language: Python
+  license: Apache-2.0
+related:
+  - verifiers
+  - intellect-2
+  - intellect-3

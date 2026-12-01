@@ -1,0 +1,125 @@
+name: Kyutai
+slug: kyutai
+url: https://kyutai.org
+huggingface: https://huggingface.co/kyutai
+github: https://github.com/kyutai-labs
+region: france
+founded: 2023-11
+type: nonprofit
+description: >
+  <p><strong>Kyutai</strong> is an independent, non-profit AI open-science
+  research laboratory launched in November 2023 in Paris with a
+  <strong>&euro;300M (~$330M) private endowment</strong> from Xavier Niel's
+  Iliad Group (&euro;100M + Scaleway compute), Rodolphe Saad&eacute;'s CMA CGM
+  Group (&euro;100M), and Schmidt Sciences (Eric and Wendy Schmidt). Founded
+  by a team of prominent <a href="/labs/meta">Meta FAIR</a> and
+  <a href="/labs/google">Google DeepMind</a> alumni led by CEO Patrick
+  P&eacute;rez, Kyutai publishes open-weight models, code, and papers across
+  real-time speech, multilingual LLMs, and interactive video world models. In
+  late 2025 several co-founders spun out commercial voice-AI startup
+  <strong>Gradium</strong>, and in May 2026 Kyutai co-launched the non-profit
+  physical-AI lab <strong>KE:SAI</strong> with
+  <a href="/labs/tuebingen">ELLIS Institute T&uuml;bingen</a>.</p>
+
+  <p>Kyutai's breakout release was <a href="/outputs/kyutai/moshi">Moshi &amp;
+  Mimi</a> (Sep 2024, 11.6K+ GitHub stars), the first open real-time
+  full-duplex speech-text foundation model (7.7B, built on its from-scratch
+  Helium 7B LM and the 12.5 Hz Mimi neural audio codec). It followed with
+  simultaneous speech-to-speech translation
+  (<a href="/outputs/kyutai/hibiki">Hibiki &amp; Hibiki-Zero</a>, 2025&ndash;2026),
+  the 24-EU-language edge LLM <a href="/outputs/kyutai/helium-1">Helium 1</a>
+  (Apr 2025, paired with the open <code>dactory</code> corpus pipeline),
+  streaming <a href="/outputs/kyutai/kyutai-stt-tts">Kyutai STT &amp; TTS
+  1.6B</a> via Delayed Streams Modeling (Jun&ndash;Sep 2025), and
+  <a href="/outputs/kyutai/pocket-tts">Pocket TTS</a> (Jan 2026, 100M
+  CPU-native continuous audio LM, 10.5K+ GitHub stars and 2.1K+ HF likes).</p>
+
+  <p>In 2026 Kyutai expanded into interactive video world models with the 5B
+  multiplayer <a href="/outputs/kyutai/mira-world-model">MIRA World Model</a>
+  (Jul 2026, joint with General Intuition and Epic Games, open-sourcing a
+  10,000-hour dataset) and <a href="/outputs/kyutai/cadre">CADRE</a> (Oct 2026,
+  causal diffusion representation autoencoders for world models), alongside
+  early physical-AI and avatar work (REKI, AURA).</p>
+people:
+  - name: Patrick Pérez
+    url: https://ptrckprz.github.io/
+    role: Co-founding CEO (2023–2026; now Research Director, Google DeepMind Paris)
+    formerly: valeo.ai (VP of AI & Scientific Director); Technicolor; Inria; Microsoft Research Cambridge
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=8Cph5uQAAAAJ
+    description: >
+      <p>Co-founding CEO of Kyutai from its 2023 launch through 2026, overseeing
+      Moshi, Hibiki, Helium, Kyutai STT/TTS, MIRA, and CADRE before joining
+      Google DeepMind Paris as Research Director.</p>
+  - name: Alexandre Défossez
+    role: Co-founder & Head of Research (also Co-founder & Chief Scientist, Gradium)
+    formerly: Meta FAIR Paris (EnCodec, AudioCraft / MusicGen, Demucs)
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=DubNUU0AAAAJ
+    description: >
+      <p>Audio and speech pioneer behind EnCodec and AudioCraft at Meta FAIR;
+      first author of Moshi and core architect of Mimi, Hibiki, Delayed Streams
+      Modeling, and Pocket TTS/CALM. Co-founded Kyutai spin-off Gradium in
+      late 2025.</p>
+  - name: Neil Zeghidour
+    role: Co-founder & Audio Research Advisor (Co-founder & CEO, Gradium)
+    formerly: Google DeepMind / Google Research (SoundStream, AudioLM / AudioPaLM); Meta FAIR
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=fiJamZ0AAAAJ
+    description: >
+      <p>Creator of SoundStream at Google Research and co-architect of Moshi,
+      Hibiki, and Delayed Streams Modeling; co-founded and leads Kyutai
+      voice-AI spin-off Gradium as CEO.</p>
+  - name: Laurent Mazaré
+    role: Co-founder & Head of Engineering (also Co-founder, Gradium)
+    formerly: Google DeepMind (Staff Research Engineer); Jane Street (candle / tch-rs)
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=gAiu7WIAAAAJ
+  - name: Edouard Grave
+    role: Co-founder & Former Chief Language Officer (2023–2025; now Research Scientist, Google DeepMind)
+    formerly: Meta FAIR Paris (LLaMA, fastText); Apple
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=7UV4ET4AAAAJ
+  - name: Hervé Jégou
+    role: Co-founder & Former Chief Vision Officer (2023–2024; returned to Meta FAIR as Senior Research Director)
+    formerly: Meta FAIR Paris (FAISS, DeiT, DINO / DINOv2); Inria
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=1lcY2z4AAAAJ
+news:
+  - title: "Kyutai Releases CADRE: Causal Diffusion Representation Autoencoders for Interactive Video World Models"
+    url: https://kyutai.org/blog/2026-10-22-cadre/
+    source: Kyutai
+    date: 2026-10-22
+  - title: "Kyutai and ELLIS Institute Tübingen Co-Launch Non-Profit Physical AI Lab KE:SAI"
+    url: https://kyutai.org/blog/2026-05-20-kesai-launch/
+    source: Kyutai
+    date: 2026-05-20
+  - title: "Kyutai Open-Sources Pocket TTS: 100M CPU-Native Continuous Audio LM With Zero-Shot Voice Cloning"
+    url: https://kyutai.org/blog/2026-01-13-pocket-tts/
+    source: Kyutai
+    date: 2026-01-13
+  - title: "Kyutai Unveils Hibiki for On-Device Simultaneous Speech-to-Speech Translation"
+    url: https://kyutai.org/blog/2025-02-10-hibiki/
+    source: Kyutai
+    date: 2025-02-10
+  - title: "Kyutai Open-Sources Moshi (7.7B Full-Duplex Speech-Text Foundation Model) and Mimi Audio Codec"
+    url: https://kyutai.org/blog/2024-09-18-moshi-release/
+    source: Kyutai
+    date: 2024-09-18
+  - title: "Iliad, CMA CGM, and Schmidt Sciences Launch Kyutai in Paris With €300M Endowment for Open-Science AI"
+    url: https://www.cmacgm-group.com/en/news-media/launch-kyutai-europes-first-independent-research-lab-dedicated-ai-open-science
+    source: CMA CGM
+    date: 2023-11-17
+tags:
+  - audio
+  - speech
+  - multimodal
+  - open-weight
+  - world-models
+  - nonprofit

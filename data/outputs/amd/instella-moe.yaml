@@ -1,0 +1,62 @@
+name: Instella-MoE-16B-A3B
+slug: instella-moe
+lab: amd
+type: model
+date: 2026-07-23
+flagship: true
+sources:
+  - label: Technical Report (arXiv)
+    url: https://arxiv.org/abs/2609.00791
+  - label: Blog Post (ROCm)
+    url: https://rocm.blogs.amd.com/artificial-intelligence/instella-moe/README.html
+  - label: HuggingFace (Think)
+    url: https://huggingface.co/amd/Instella-MoE-16B-A3B-Think
+  - label: HuggingFace Collection
+    url: https://huggingface.co/collections/amd/instella-moe
+  - label: GitHub
+    url: https://github.com/AMD-AGI/Instella-MoE
+description: >
+  <p>AMD-AGI's flagship fully open sparse Mixture-of-Experts foundation model
+  (<strong>16B total / 2.8B active parameters</strong>; 27 layers, 64 routed
+  experts with top-6 + 2 shared experts, 64K context on Base), trained from
+  scratch on AMD Instinct MI300X and MI325X GPUs over
+  <strong>~7.3 trillion tokens</strong> (7.1T pretraining + ~100B Dolmino
+  mid-training + ~100B Longmino long-context) using AMD's
+  <code>Primus</code> distributed training framework and <code>Miles</code> RL
+  stack.</p>
+
+  <p>Introduces <strong>Gated Multi-head Latent Attention (Gated MLA)</strong>
+  and <strong>FarSkip-Collective</strong> connectivity (delivering a 12.7%
+  pretraining speedup via forward/backward expert-parallelism
+  communication-compute overlap) plus Multi-Token Prediction, followed by
+  feedback-driven SFT, router-frozen DPO, IF-RLVR (GRPO+R3), and Multi-Teacher
+  On-Policy Distillation (MOPD). All six stage checkpoints (Pretrain, Midtrain,
+  Base, SFT, DPO, Think) are published under Research-Only RAIL; Think reaches
+  73.2 average across instruction, reasoning, math, and coding benchmarks.</p>
+tags:
+  - moe
+  - open-weight
+  - reasoning
+  - architecture
+  - hardware
+model:
+  open_weights: true
+  architecture: moe
+  parameters: 16B
+  active_parameters: 2.8B
+  context_window: 65536
+  training_tokens: 7.3T
+  training_hardware: "AMD Instinct MI300X / MI325X"
+  num_experts: 64
+  top_k: 6
+  license: Research-Only RAIL
+paper:
+  arxiv: "2609.00791"
+  authors:
+    - Jiang Liu
+    - Zicheng Liu
+    - Emad Barsoum
+  code_url: https://github.com/AMD-AGI/Instella-MoE
+related:
+  - instella-3b
+  - rocm

@@ -1,0 +1,45 @@
+name: JoyAI-VL-Preview
+slug: joyai-vl-preview
+lab: jd
+type: model
+date: 2026-11-17
+flagship: true
+sources:
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/joyai-vl
+  - label: JoyAI Portal
+    url: https://joyai.com
+description: >
+  <p>JD.com / Joy Future Academy's flagship proprietary multimodal reasoning
+  model, released November 17, 2026 (June 2026 knowledge cutoff). A
+  <strong>284B total / 13B active sparse MoE</strong> with a
+  <strong>1M-token context window</strong> (1,048,576 tokens) supporting text,
+  image, and video inputs with extended reasoning. Distinct from JD's earlier
+  8B open-weight streaming model
+  <a href="/outputs/jd/joyai-vl-interaction">JoyAI-VL-Interaction</a>;
+  proprietary with no public weights released.</p>
+
+  <p>On independent evaluation, Artificial Analysis scores JoyAI-VL-Preview at
+  <strong>28 on Intelligence Index v5.0.2</strong> (27.92 raw, max effort),
+  with sub-scores of 26.7% on HLE Diamond, 32.0% on CritPt Agentic Hard,
+  23.2% on Terminal-Bench 4.0, 20.6% on GDP-PDF All-Pass, 61.7% on
+  AutomationBench Partial, and 1462 Elo on Briefcase.</p>
+tags:
+  - frontier
+  - multimodal
+  - moe
+  - reasoning
+  - proprietary
+model:
+  open_weights: false
+  architecture: moe
+  parameters: 284B
+  active_parameters: 13B
+  context_window: 1048576
+  intelligence_index: 28
+  intelligence_index_version: "AA v5.0.2"
+  license: Proprietary
+related:
+  - joyai-llm-flash
+  - joyai-vl-interaction
+  - joyai-image

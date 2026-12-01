@@ -1,0 +1,42 @@
+name: JoyAI-Video-Edit
+slug: joyai-video-edit
+lab: jd
+type: model
+date: 2026-08-04
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2608.03974
+  - label: GitHub
+    url: https://github.com/jd-opensource/JoyAI-Video-Edit
+  - label: HuggingFace
+    url: https://huggingface.co/jdopensource/JoyAI-Video-Edit
+description: >
+  <p>Open-weight (Apache-2.0, 2.2K+ GitHub stars) <strong>16B-parameter</strong>
+  causal autoregressive diffusion model for real-time open-ended video editing
+  from Joy Future Academy. Combines a custom 16B causal 3D MM-DiT and causal
+  video VAE with chunk-wise autoregressive adaptation, Source-Anchored DMD
+  (SA-DMD), and Long-Horizon Autoregressive Distillation to edit 720&times;1248
+  video in 2 steps at <strong>~30 FPS</strong> (226 ms latency) on a single
+  NVIDIA B200 GPU (paired with an external MLLM prompt conditioner).</p>
+tags:
+  - video
+  - multimodal
+  - open-weight
+  - efficiency
+model:
+  open_weights: true
+  architecture: dense
+  parameters: 16B
+  license: Apache-2.0
+paper:
+  arxiv: "2608.03974"
+  authors:
+    - Yicheng Xiao
+    - Wenxun Dai
+    - Xinran Qin
+    - Lin Song
+    - Nan Duan
+  code_url: https://github.com/jd-opensource/JoyAI-Video-Edit
+related:
+  - joyai-image
+  - joyai-echo

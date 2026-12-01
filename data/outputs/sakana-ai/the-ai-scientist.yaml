@@ -1,0 +1,55 @@
+name: The AI Scientist
+slug: the-ai-scientist
+lab: sakana-ai
+type: paper
+date: 2024-08-12
+flagship: true
+sources:
+  - label: Paper (arXiv, v1)
+    url: https://arxiv.org/abs/2408.06292
+  - label: Nature Publication (Mar 2026)
+    url: https://www.nature.com/articles/s41586-026-10265-5
+  - label: Paper (arXiv, v2)
+    url: https://arxiv.org/abs/2504.08066
+  - label: Paper (arXiv, v3 Agentic Scientist)
+    url: https://arxiv.org/abs/2610.18933
+  - label: GitHub (v1)
+    url: https://github.com/SakanaAI/AI-Scientist
+  - label: GitHub (v2)
+    url: https://github.com/SakanaAI/AI-Scientist-v2
+  - label: GitHub (v3)
+    url: https://github.com/SakanaAI/AI-Scientist-v3
+description: >
+  <p>Landmark open-source framework (15K+ GitHub stars for v1; 7.5K+ for v2)
+  demonstrating end-to-end automated machine learning research: idea
+  generation, experimental code execution, plotting, LaTeX manuscript writing,
+  and automated peer review. Originally preprinted in August 2024
+  (<code>arXiv:2408.06292</code>), the v1 work was published in
+  <em>Nature</em> in March 2026 (Vol. 651, pp. 914&ndash;919).</p>
+
+  <p><strong>The AI Scientist-v2</strong> (<code>arXiv:2504.08066</code>, Apr
+  2025) removed human code templates using agentic experiment-manager tree
+  search and produced the first fully AI-generated paper accepted through peer
+  review at an ICLR 2025 workshop. <strong>The Agentic Scientist</strong> (v3,
+  <code>arXiv:2610.18933</code>, Oct 2026) extended the pipeline to
+  orchestrate autonomous coding agents for open-ended scientific
+  co-discovery.</p>
+tags:
+  - agentic
+  - scientific
+  - evolutionary
+  - foundational
+paper:
+  arxiv: "2408.06292"
+  venue: "Nature (2026)"
+  authors:
+    - Chris Lu
+    - Cong Lu
+    - Robert Tjarko Lange
+    - Jakob Foerster
+    - Jeff Clune
+    - David Ha
+  code_url: https://github.com/SakanaAI/AI-Scientist
+related:
+  - darwin-godel-machine
+  - shinkaevolve

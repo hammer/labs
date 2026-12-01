@@ -1,0 +1,29 @@
+name: Zebra-Llama
+slug: zebra-llama
+lab: amd
+type: paper
+date: 2025-05-22
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2505.17272
+  - label: HuggingFace
+    url: https://huggingface.co/amd/Zebra-Llama-8B-8MLA-24Mamba-SFT
+description: >
+  <p>AMD GenAI architecture-distillation paper and open checkpoints
+  demonstrating how to convert a standard Transformer
+  (<a href="/outputs/meta/llama-3.1">Llama 3 8B</a>) into a memory-efficient
+  <strong>hybrid Multi-head Latent Attention (MLA) + Mamba-2</strong>
+  architecture (e.g., 8 MLA layers interleaved with 24 Mamba-2 layers) with
+  minimal accuracy loss and sharply reduced KV-cache footprint on long
+  contexts.</p>
+tags:
+  - architecture
+  - efficiency
+  - distillation
+  - open-weight
+paper:
+  arxiv: "2505.17272"
+  huggingface_url: https://huggingface.co/amd/Zebra-Llama-8B-8MLA-24Mamba-SFT
+related:
+  - llama-3.1
+  - instella-moe

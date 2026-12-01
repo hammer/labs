@@ -1,0 +1,53 @@
+name: Sakana Namazu
+slug: sakana-namazu
+lab: sakana-ai
+type: model
+date: 2026-08-03
+sources:
+  - label: Announcement (Namazu API)
+    url: https://sakana.ai/namazu-api/
+  - label: Announcement (Namazu Small)
+    url: https://sakana.ai/namazu-small/
+  - label: Announcement (Namazu Alpha)
+    url: https://sakana.ai/namazu-alpha/
+  - label: OpenRouter (Sakana Namazu)
+    url: https://openrouter.ai/sakana/sakana-namazu
+description: >
+  <p>Sakana AI's Japanese-specialized reasoning model family built via
+  continued pretraining and post-training on external open-weight bases to
+  improve Japanese business/cultural accuracy while removing ideological
+  refusal biases. Following March 2026 <strong>Namazu Alpha</strong>
+  prototypes (post-trained on DeepSeek-V3.1-Terminus, Llama-3.1-405B, and
+  gpt-oss-120B), <strong>Sakana Namazu</strong> launched via API on August 3,
+  2026 (262K context, text/image/file input, built-in web search and code
+  execution on OpenRouter), derived from Moonshot AI's
+  <a href="/outputs/moonshot-ai/kimi-k2.6">Kimi K2.6</a>.</p>
+
+  <p>On November 25, 2026, Sakana AI released <strong>Namazu Small</strong>
+  (supported by Japan's METI/NEDO GENIAC program), continually pretrained and
+  post-trained from NVIDIA's 30B/3B MoE
+  <a href="/outputs/nvidia/nemotron-3-nano">Nemotron 3 Nano</a> (262K context,
+  32K max output). Sakana reports Namazu Small outperforms both Nemotron 3
+  Nano and 4&times;-larger Nemotron 3 Super on a 25-benchmark average,
+  including 73.5 on BrowseComp (vs 29.3 Nano / 36.1 Super), 84.3 on
+  DeepSearchQA, and 86.0 on LLM-jp LongBench.</p>
+tags:
+  - reasoning
+  - japanese
+  - agentic
+  - proprietary
+model:
+  open_weights: false
+  architecture: moe
+  base_model: kimi-k2.6
+  context_window: 262144
+  license: Proprietary
+  variants:
+    - name: Sakana Namazu
+      notes: "API flagship derived from Kimi K2.6 (2026-08-03), 262K context on OpenRouter"
+    - name: Sakana Namazu Small
+      notes: "Derived from NVIDIA Nemotron 3 Nano (30B-A3B, 2026-11-25) under METI/NEDO GENIAC; BrowseComp 73.5"
+related:
+  - sakana-fugu
+  - kimi-k2.6
+  - nemotron-3-nano

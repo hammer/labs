@@ -1,0 +1,46 @@
+name: JoyAI-VL-Interaction
+slug: joyai-vl-interaction
+lab: jd
+type: model
+date: 2026-06-10
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2606.14777
+  - label: GitHub
+    url: https://github.com/jd-opensource/JoyAI-VL-Interaction
+  - label: HuggingFace
+    url: https://huggingface.co/jdopensource/JoyAI-VL-Interaction
+  - label: Project Page
+    url: https://joyai-vl-video-future-academy-jd.github.io/JoyAI-VL-Interaction/
+description: >
+  <p>Open-weight (Apache-2.0, 2K+ GitHub stars) 8B-scale real-time
+  vision-driven streaming interaction VLM from Joy Future Academy. Derived from
+  <a href="/outputs/alibaba/qwen3">Qwen3-8B</a> and the Qwen3-VL vision
+  encoder with a from-scratch connector, three-stage alignment, and GRPO RL
+  over second-by-second streaming video, the model continuously watches live
+  video and autonomously decides every second whether to speak, stay silent,
+  or delegate work to a background agent.</p>
+
+  <p>Ships with BF16, FP8, INT8, INT4, and NVFP4 checkpoints, the open
+  <code>jdopensource/JoyAI-VL-Interaction</code> dataset, and a deployable
+  vLLM streaming stack.</p>
+tags:
+  - multimodal
+  - video
+  - agentic
+  - open-weight
+model:
+  open_weights: true
+  architecture: dense
+  base_model: qwen3
+  license: Apache-2.0
+paper:
+  arxiv: "2606.14777"
+  authors:
+    - Dingyu Yao
+    - Jiaqi Wang
+    - Nan Duan
+  code_url: https://github.com/jd-opensource/JoyAI-VL-Interaction
+related:
+  - joyai-vl-preview
+  - qwen3

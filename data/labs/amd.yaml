@@ -1,0 +1,125 @@
+name: AMD
+slug: amd
+url: https://www.amd.com
+wikipedia: https://en.wikipedia.org/wiki/AMD
+huggingface: https://huggingface.co/amd
+github: https://github.com/AMD-AGI
+region: usa
+founded: "1969"
+type: public
+valuation:
+  amount: "$708.00B"
+  type: market-cap
+  ticker: "NASDAQ: AMD"
+  date: "2026-12"
+description: >
+  <p><a href="https://en.wikipedia.org/wiki/AMD">AMD</a> (Advanced Micro
+  Devices, founded 1969 in Santa Clara, California; NASDAQ: AMD) is a major
+  semiconductor designer behind the <strong>Instinct</strong> data-center AI
+  GPUs (MI250, MI300X, MI325X, MI355X, and CDNA 5 MI400 series), EPYC CPUs,
+  and the open-source <strong>ROCm</strong> software stack. In August 2024, AMD
+  acquired Helsinki-based <strong>Silo AI</strong> for ~$665M, adding ~300 AI
+  researchers and engineers to its Artificial Intelligence Group under SVP
+  Vamsi Boppana and strengthening its open-model collaborations on Europe's
+  LUMI supercomputer (<code>LumiOpen</code> / <code>Llama-Poro-2</code>).</p>
+
+  <p>Through its <strong>AMD GenAI / AMD-AGI</strong> research organization
+  (<a href="https://amdgenai.github.io/team/">amdgenai.github.io/team</a>),
+  AMD builds fully open foundation models pretrained from scratch on Instinct
+  GPUs to prove end-to-end training parity on ROCm:
+  <a href="/outputs/amd/amd-olmo-1b">AMD-OLMo-1B</a> (Oct 2024, Apache-2.0,
+  1.3T tokens on MI250),
+  <a href="/outputs/amd/instella-3b">Instella-3B</a> (Mar 2025, 4.15T tokens on
+  128 MI300X GPUs, extended with 128K Instella-Long and GRPO-trained
+  Instella-Math), <a href="/outputs/amd/instella-vl-1b">Instella-VL-1B</a>
+  (Mar 2025), and flagship sparse MoE
+  <a href="/outputs/amd/instella-moe">Instella-MoE-16B-A3B</a> (Jul 2026,
+  7.3T tokens on MI300X/MI325X with Gated MLA and FarSkip-Collective).</p>
+
+  <p>Beyond language models, AMD-AGI develops efficient diffusion models
+  (<a href="/outputs/amd/nitro-e">Nitro-E</a> and Instella-T2I), hybrid
+  attention-SSM distillation (<a href="/outputs/amd/zebra-llama">Zebra-Llama</a>),
+  and open training/numerics infrastructure spanning
+  <a href="/outputs/amd/rocm">ROCm</a>, Primus (multi-backend distributed
+  training), GEAK (autonomous GPU kernel optimization), and Quark (MXFP4/FP8
+  quantization across major open frontier weights).</p>
+people:
+  - name: Lisa Su
+    url: https://www.amd.com/en/corporate/leadership/lisa-su.html
+    role: Chair & Chief Executive Officer
+    formerly: IBM (VP Semiconductor R&D Center); Freescale Semiconductor (SVP & GM); Texas Instruments; PhD MIT
+    urls:
+      - label: Wikipedia
+        url: https://en.wikipedia.org/wiki/Lisa_Su
+    description: >
+      <p>CEO of AMD since 2014 and Chair since 2022; led AMD's turnaround,
+      the $49B Xilinx and $665M Silo AI acquisitions, and the Instinct AI GPU
+      and Helios rackscale roadmap.</p>
+  - name: Vamsi Boppana
+    url: https://www.amd.com/en/corporate/leadership/vamsi-boppana.html
+    role: Senior Vice President, Artificial Intelligence Group (AIG)
+    formerly: Xilinx (SVP Central Products Group); Open-Silicon; Zenasis Technologies (Co-founder); PhD UIUC
+    description: >
+      <p>Leads AMD's cross-company AI strategy, Instinct data-center GPUs,
+      ROCm software stack, and AI research organizations including AMD Silo AI.</p>
+  - name: Emad Barsoum
+    role: Corporate Vice President of AI and Engineering
+    formerly: Cerebras Systems (Senior Director of AI & Engineering); Microsoft (Principal Architect, ONNX / ONNX Runtime co-creator)
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=bX1YILcAAAAJ
+    description: >
+      <p>Leads AMD GenAI research and engineering, overseeing AMD-OLMo,
+      Instella-3B, Instella-MoE, Nitro, Primus, and GEAK.</p>
+  - name: Zicheng Liu
+    url: https://sites.google.com/view/zichengliu/home
+    role: Senior Director of Generative AI
+    formerly: Microsoft Research / Azure AI (Partner Research Manager); Silicon Graphics; IEEE Fellow; PhD Princeton
+    description: >
+      <p>Co-leads AMD GenAI foundation model research; senior author on
+      AMD-OLMo, Instella-3B, Instella-T2I, and Instella-MoE.</p>
+  - name: Jiang Liu
+    url: https://joellliu.github.io/
+    role: Senior Research Scientist, AMD GenAI
+    formerly: PhD Johns Hopkins University; BSE Tsinghua University
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=IbeXR9cAAAAJ
+    description: >
+      <p>First author of Instella-3B (arXiv 2511.10628) and Instella-MoE
+      (arXiv 2609.00791); core author across AMD's Instella and AMD-OLMo
+      lineage.</p>
+  - name: Peter Sarlin
+    url: https://sarlin.ai/
+    role: Co-Founder & Former CEO, AMD Silo AI (stepped down Mar 2026; Advisor)
+    formerly: Silo AI (Co-founder & CEO, acquired by AMD 2024); Aalto University (Professor of Practice)
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=IhptOYwAAAAJ
+news:
+  - title: "AMD Releases Instella-MoE-16B-A3B: Fully Open Mixture-of-Experts LLM With Gated MLA Trained From Scratch on MI300X/MI325X"
+    url: https://rocm.blogs.amd.com/artificial-intelligence/instella-moe/README.html
+    source: AMD ROCm Blogs
+    date: 2026-07-24
+  - title: "Advancing AI 2026: AMD Unveils CDNA 5 Instinct MI400 Series GPUs and Helios Rackscale AI Infrastructure"
+    url: https://newsroom.amd.com/news/aai-2026-full-stack-compute-agentic-ai/
+    source: AMD Newsroom
+    date: 2026-07-23
+  - title: "AMD Launches Instella-3B: Fully Open 3B Language Models Trained From Scratch on 128 Instinct MI300X GPUs"
+    url: https://rocm.blogs.amd.com/artificial-intelligence/introducing-instella-3B/README.html
+    source: AMD ROCm Blogs
+    date: 2025-03-05
+  - title: "AMD Releases AMD-OLMo-1B, Its First Fully Open Apache-2.0 Language Model Trained on MI250 GPUs"
+    url: https://www.amd.com/en/developer/resources/technical-articles/introducing-the-first-amd-1b-language-model.html
+    source: AMD
+    date: 2024-10-31
+  - title: "AMD Completes $665M All-Cash Acquisition of European AI Lab Silo AI"
+    url: https://www.amd.com/en/newsroom/press-releases/2024-8-12-amd-completes-acquisition-of-silo-ai-to-accelerate.html
+    source: AMD Newsroom
+    date: 2024-08-12
+tags:
+  - hardware
+  - open-weight
+  - infrastructure
+  - moe
+  - efficiency

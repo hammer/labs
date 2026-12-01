@@ -1,0 +1,32 @@
+name: verifiers
+slug: verifiers
+lab: prime-intellect
+type: library
+date: 2025-01-22
+flagship: true
+sources:
+  - label: GitHub
+    url: https://github.com/PrimeIntellect-ai/verifiers
+  - label: verifiers v1 Blog Post
+    url: https://www.primeintellect.ai/blog/verifiers-v1
+description: >
+  <p>Widely adopted open-source Python library (<strong>MIT</strong>, 4.8K+
+  GitHub stars, created by <a href="/people/will-brown">Will Brown</a>) for
+  authoring composable multi-turn reinforcement-learning environments,
+  tool-use harnesses, rubric graders, and verifiable evaluations. Powers Prime
+  Intellect's Environments Hub and large-scale agentic RL runs in
+  <a href="/outputs/prime-intellect/prime-rl">prime-rl</a> and
+  <a href="/outputs/prime-intellect/intellect-3">INTELLECT-3</a>.</p>
+tags:
+  - rl
+  - agentic
+  - infrastructure
+  - evaluation
+library:
+  github: https://github.com/PrimeIntellect-ai/verifiers
+  language: Python
+  license: MIT
+related:
+  - prime-rl
+  - intellect-3
+  - prime-agent
