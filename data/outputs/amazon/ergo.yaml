@@ -1,0 +1,98 @@
+name: Amazon Ergo
+slug: ergo
+lab: amazon
+type: model
+date: 2026-12-01
+flagship: true
+sources:
+  - label: Launch Blog (About Amazon)
+    url: https://www.aboutamazon.com/amazon-ergo
+  - label: HuggingFace (MXFP4)
+    url: https://huggingface.co/Amazon-FMR/Ergo
+  - label: HuggingFace (MXFP8)
+    url: https://huggingface.co/Amazon-FMR/Ergo-mxfp8
+  - label: HuggingFace (BF16)
+    url: https://huggingface.co/Amazon-FMR/Ergo-bf16
+  - label: Amazon Bedrock Model Card
+    url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/amazon-ergo
+  - label: OpenRouter
+    url: https://openrouter.ai/amazon/ergo-1.0
+  - label: Coverage (WIRED)
+    url: https://www.wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date/
+description: >
+  <p>Amazon Frontier Model Research's (FMR) flagship open-weight reasoning and
+  agentic software-engineering model, unveiled December 1, 2026 at AWS
+  re:Invent following the mid-2026 wind-down of the proprietary Nova line and
+  consolidation of frontier research under
+  <a href="/people/peter-desantis">Peter DeSantis</a> and
+  <a href="/people/pieter-abbeel">Pieter Abbeel</a>. Built from scratch as a
+  <strong>1.1T total / 55B active sparse MoE</strong>
+  (<code>ErgoForCausalLM</code>, 64 layers with 1 dense block + 63 MoE layers,
+  256 routed experts with top-8 active + 1 shared expert, 512-token local
+  sliding-window attention with global attention every 4 layers, 262K
+  vocabulary) with a <strong>1M-token context window</strong> (1,048,576
+  tokens) and 128K max output.</p>
+
+  <p>Weights are published openly under the <code>Amazon-FMR</code>
+  HuggingFace organization in MXFP4 (626 GB), MXFP8 (1.17 TB), and BF16 (2.22
+  TB) alongside a speculative-decoding drafter (<code>Ergo-dspark</code>) and
+  day-one vLLM/SGLang recipes under the custom <strong>Amazon Ergo Open-Weight
+  License</strong> (free commercial use, fine-tuning, and redistribution; a
+  separate agreement is required only for MaaS providers exceeding $20M in
+  12-month gross revenue). Served on Amazon Bedrock at $1.00/M input ($0.03/M
+  cached) and $3.00/M output at over <strong>400 output tokens/s</strong> on
+  AWS Trainium3, with a limited-preview <strong>Turbo mode</strong> reaching
+  <strong>2,200 output tokens/s</strong> on the SRAM-paired
+  <strong>Trainium3SR</strong> accelerator.</p>
+
+  <p>Artificial Analysis scores Amazon Ergo at <strong>38 on Intelligence
+  Index v5.0.2</strong> (37.91 raw; Terminal-Bench 4.1 49.0%, Frontier Code
+  2.0 28.5%, CritPt Agentic Hard 38.0%, AutomationBench Partial 69.0%,
+  Omniscience +19.1). Amazon's launch evaluation places Ergo at the top of
+  U.S. open-weight coding models, reporting <strong>74.2%</strong> on DeepSWE
+  pass@1 (vs Kimi K3.1 Pro 77.9%, GLM 5.3 69.5%, Inkling 2 Small 67.3%,
+  Mistral Large 4 59.1%, Muse Spark Open 56.6%), <strong>31.5%</strong> on
+  FrontierSWE v2 (leading Kimi K3.1 Pro's 29.3%), <strong>46.2%</strong> on
+  Terminal-Bench 4.0, <strong>70.0%</strong> on AutomationBench-AA, and
+  <strong>65.4%</strong> on Amazon's internal FMR-Bench AI SWE.</p>
+tags:
+  - frontier
+  - moe
+  - open-weight
+  - coding
+  - agentic
+  - reasoning
+model:
+  open_weights: true
+  architecture: moe
+  parameters: 1.1T
+  active_parameters: 55B
+  context_window: 1048576
+  num_experts: 256
+  top_k: 8
+  intelligence_index: 38
+  intelligence_index_version: "AA v5.0.2"
+  license: Amazon Ergo Open-Weight License
+  benchmark_scores:
+    - benchmark: DeepSWE (pass@1)
+      score: "74.2%"
+    - benchmark: FrontierSWE v2
+      score: "31.5%"
+    - benchmark: Terminal-Bench 4.0
+      score: "46.2%"
+    - benchmark: AutomationBench-AA
+      score: "70.0%"
+    - benchmark: FMR-Bench AI SWE (internal)
+      score: "65.4%"
+  variants:
+    - name: Amazon Ergo (MXFP4 / MXFP8 / BF16)
+      parameters: 1.1T
+      active_parameters: 55B
+      notes: "Default MXFP4 (626 GB), MXFP8 (1.17 TB), and BF16 (2.22 TB) open weights"
+    - name: Amazon Ergo-dspark
+      notes: "Speculative-decoding draft model for Ergo"
+related:
+  - nova-2
+  - trainium2

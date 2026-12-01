@@ -4,6 +4,7 @@ url: https://www.amazon.science
 wikipedia: https://en.wikipedia.org/wiki/Amazon_(company)
 huggingface: https://huggingface.co/amazon
 github: https://github.com/amazon-science
+artificialanalysis: https://artificialanalysis.ai/models/creators/aws
 openrouter: https://openrouter.ai/amazon
 region: usa
 founded: "1994"
@@ -23,15 +24,17 @@ description: >
   reorganized under <strong>Peter DeSantis</strong> in December 2025, unifying AI,
   custom silicon (Trainium/Inferentia), and quantum computing.</p>
 
-  <p>The <strong>Nova</strong> model family launched at AWS re:Invent 2024 with multimodal
+  <p>The proprietary <strong>Nova</strong> model family launched at AWS re:Invent 2024 with multimodal
   Pro, Lite, and Micro tiers, followed by <strong>Nova Premier</strong> (April 2025, 1M
-  context, AA Intelligence Index v4.3: 9). Nova 2 (December 2025) added reasoning capabilities and Nova Act
-  for browser-agent automation. Amazon also builds custom AI chips: <strong>Trainium2</strong>
-  (500K+ deployed) and Trainium3 (3nm, late 2025).</p>
-
-  <p><a href="https://en.wikipedia.org/wiki/Pieter_Abbeel">Pieter Abbeel</a> (UC Berkeley,
-  ACM Prize in Computing) joined in August 2024 via the Covariant acquisition to lead
-  frontier model research. Proprietary.</p>
+  context) and Nova 2 / Nova Act (December 2025). After winding down the Nova line in July 2026 and
+  consolidating frontier model research under <a href="/people/pieter-abbeel">Pieter Abbeel</a>
+  (UC Berkeley, joined August 2024 via the Covariant acquisition) and
+  <a href="/people/peter-desantis">Peter DeSantis</a>, Amazon Frontier Model Research (FMR;
+  HuggingFace org <code>Amazon-FMR</code>) pivoted to open weights at AWS re:Invent 2026 with
+  <a href="/outputs/amazon/ergo">Amazon Ergo</a> (December 2026, a 1.1T/55B sparse MoE with 1M
+  context at AA Intelligence Index v5.0.2: 38). Amazon also builds custom AI chips:
+  <strong>Trainium2</strong> (500K+ deployed), <strong>Trainium3</strong>, and the SRAM-paired
+  <strong>Trainium3SR</strong> inference accelerator (2,200 tok/s Turbo mode on Ergo).</p>
 people:
   - name: Pieter Abbeel
     url: https://en.wikipedia.org/wiki/Pieter_Abbeel
@@ -53,6 +56,10 @@ people:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=aPO7PVMAAAAJ
 news:
+  - title: "Amazon Unveils Open-Weight Flagship Ergo (1.1T-A55B MoE, 1M Context, AAII v5.0.2: 38) at AWS re:Invent, Running Up to 2,200 tok/s on Trainium3SR"
+    url: https://www.wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date/
+    source: WIRED
+    date: 2026-12-01
   - title: "Mitra-v2 Technical Report: Synthetic-Only Tabular Foundation Model Claims State of the Art on the Full TabArena Benchmark"
     url: https://arxiv.org/abs/2609.04540
     source: arXiv
@@ -99,5 +106,7 @@ news:
     date: 2024-11-22
 tags:
   - frontier
+  - open-weight
+  - moe
   - multimodal
   - agents
