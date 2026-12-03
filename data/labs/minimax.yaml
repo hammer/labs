@@ -5,6 +5,7 @@ wikipedia: https://en.wikipedia.org/wiki/MiniMax_Group
 huggingface: https://huggingface.co/MiniMaxAI
 github: https://github.com/MiniMax-AI
 artificialanalysis: https://artificialanalysis.ai/providers/minimax
+openrouter: https://openrouter.ai/minimax
 region: china
 founded: 2021-12
 type: public
@@ -42,9 +43,11 @@ description: >
   layers per block) reduces complexity from quadratic to linear, enabling context
   windows up to 4 million tokens. Over 70% of revenue comes from overseas through
   <a href="https://www.talkie-ai.com/">Talkie</a>, an AI companion app with 236M+
-  users globally. The model series has progressed from ABAB-5 through MiniMax-M3,
-  and <a href="https://hailuoai.video/">Hailuo</a> video generation has produced
-  600M+ creator videos.</p>
+  users globally. The model series has progressed from ABAB-5 through MiniMax-M3
+  to the 2.74T/66B <a href="/outputs/minimax/minimax-m4">MiniMax-M4</a> (December
+  2026, co-designed with MSA2 and MFlashKV for domestic chips such as Huawei
+  Ascend 950DT), and <a href="https://hailuoai.video/">Hailuo</a> video
+  generation has produced 600M+ creator videos.</p>
 people:
   - name: Yan Junjie
     url: https://en.wikipedia.org/wiki/Yan_Junjie
@@ -65,6 +68,10 @@ people:
     role: Co-founder
     formerly: Uber ATG (autonomous trucks)
 news:
+  - title: "MiniMax Unveils 2.74T-A66B MiniMax-M4 Built for Chinese Chips (Huawei Ascend 950DT, MSA2 + MFlashKV SSD Offloading, 1M Context); Shares Jump 19%"
+    url: https://www.bloomberg.com/news/articles/2026-12-03/minimax-unveils-new-ai-model-built-to-run-on-chinese-chips
+    source: Bloomberg
+    date: 2026-12-03
   - title: "MiniMax Releases H3-Image, an Open-Weight Image Generation and Editing Model Built on H3 That Produces 16 MP Images in Under 10 Seconds"
     url: https://www.minimax.io/blog/minimax-h3-image
     source: MiniMax

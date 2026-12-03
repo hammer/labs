@@ -95,5 +95,6 @@ model:
     - benchmark: MCP-Atlas
       score: "74.2"
 related:
+  - minimax-m4
   - minimax-m2.7
   - minimax-sparse-attention

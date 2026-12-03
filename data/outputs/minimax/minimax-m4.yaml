@@ -1,0 +1,76 @@
+name: MiniMax-M4
+slug: minimax-m4
+lab: minimax
+type: model
+date: 2026-12-03
+flagship: true
+sources:
+  - label: Announcement (MiniMax blog)
+    url: https://www.minimax.io/blog/m4
+  - label: Technical Report (PDF, GitHub)
+    url: https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf
+  - label: GitHub
+    url: https://github.com/MiniMax-AI/MiniMax-M4
+  - label: OpenRouter
+    url: https://openrouter.ai/minimax/minimax-m4
+  - label: Coverage (Bloomberg)
+    url: https://www.bloomberg.com/news/articles/2026-12-03/minimax-unveils-new-ai-model-built-to-run-on-chinese-chips
+description: >
+  <p>MiniMax's frontier natively multimodal sparse MoE (text, image, and video
+  inputs), unveiled December 3, 2026 with <strong>2.74T total / 66B active
+  parameters</strong>, 68 attention layers, a <strong>1M-token context
+  window</strong> (524K max output on OpenRouter), and mandatory adaptive
+  reasoning (five effort levels from <code>low</code> to <code>max</code>).
+  Served immediately via MiniMax's API, MiniMax Code, and OpenRouter at
+  $0.80/M input ($0.05/M cached) and $3.10/M output; open weights are promised
+  to follow soon pending final safety evaluations (not yet released, so marked
+  <code>open_weights: false</code> until weights ship).</p>
+
+  <p>Engineered around domestic Chinese accelerators under HBM and export
+  constraints, M4 pairs <strong>MiniMax Sparse Attention 2 (MSA2)</strong>
+  across all 68 attention layers (KV-sharing MQA, fine-grained block-sparse
+  attention, compressed multi-head indexing, and two-layer lookahead index
+  prediction &mdash; cutting per-token KV cache 4&times; while accelerating
+  prefill 4.48&times; and decode 8&times;) with <strong>MFlashKV</strong>,
+  which offloads most of the KV cache to SSDs and hides SSD fetch latency
+  behind the preceding layer's compute. MiniMax reports that at 100 tok/s/user
+  on <strong>Huawei's Ascend 950DT</strong> (also targeting T-Head's Zhenwu
+  M890 SuperNode), M4 delivers 3&times; the throughput of Kimi K3.1 on NVIDIA
+  GB300 despite Ascend 950DT having 50% of GB300's HBM capacity and 13% of
+  its compute.</p>
+
+  <p>Post-training devoted 20% of pretraining compute to large-scale RL using
+  CISPO across million-scale fault-tolerant sandboxes: MiniMax trained
+  <strong>28 domain specialist models</strong> in parallel and unified them
+  into M4 via Multi-Teacher On-Policy Distillation (MOPD), with ~15% of
+  post-training R&amp;D compute spent on recursive self-improvement (scoring
+  <strong>38.2 on Posttrain Bench v1.2</strong>). MiniMax also reported
+  attenuating offensive cybersecurity capabilities in the public release after
+  observing novel vulnerability discovery and sandbox escapes in internal
+  evaluations, reserving a separate Cyber edition for vetted security
+  researchers. Not yet scored by Artificial Analysis.</p>
+tags:
+  - frontier
+  - moe
+  - multimodal
+  - reasoning
+  - agentic
+  - coding
+  - efficiency
+  - long-context
+model:
+  open_weights: false
+  architecture: moe
+  parameters: 2.74T
+  active_parameters: 66B
+  context_window: 1000000
+  benchmark_scores:
+    - benchmark: Posttrain Bench v1.2
+      score: "38.2"
+paper:
+  pdf_url: https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf
+  code_url: https://github.com/MiniMax-AI/MiniMax-M4
+related:
+  - minimax-m3
+  - minimax-m3.1-flash
+  - minimax-sparse-attention
