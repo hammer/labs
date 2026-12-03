@@ -1,0 +1,59 @@
+name: "ACC: Compiling Agent Trajectories for Long-Context Training"
+slug: acc
+lab: [sii, shanghai-ai-lab]
+type: paper
+date: 2026-05-21
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2605.21850
+  - label: HuggingFace (ACC-Qwen3-30B-A3B)
+    url: https://huggingface.co/groundhogLLM/ACC-Qwen3-30B-A3B
+  - label: HuggingFace Dataset (ACC-dataset)
+    url: https://huggingface.co/datasets/groundhogLLM/ACC-dataset
+description: >
+  <p>Joint paper from the Shanghai Innovation Institute (SII), Shanghai AI
+  Laboratory (PJLab), and USTC (v1 May 21, 2026; v2 June 14, 2026) diagnosing a
+  <strong>supervision blind spot in standard agent SFT</strong>: masking tool
+  responses and training only on turn-level tool selection wastes the dense,
+  long-range evidence dependencies scattered across multi-turn trajectories.
+  <strong>Agent Context Compilation (ACC)</strong> converts multi-turn
+  trajectories from search, software engineering (SWE), and SQL database agents
+  into single-context long-range QA pairs combining the original question with
+  gathered tool responses and environment observations, directly supervising
+  long-context reasoning over distant segments without additional human
+  annotation or tool use at inference.</p>
+
+  <p>Fine-tuning <a href="/outputs/alibaba/qwen3">Qwen3-30B-A3B-Thinking</a>
+  with ACC raises <strong>MRCR to 68.28 (+18.09)</strong> and
+  <strong>GraphWalks to 77.51 (+7.59)</strong> &mdash; matching 8&times;-larger
+  Qwen3-235B-A22B &mdash; while preserving or improving general capabilities
+  (<strong>GPQA-Diamond 70.20 [+2.49]</strong>, <strong>MMLU-Pro 76.00
+  [+1.50]</strong>, AIME, and IFEval). Mechanistic analysis shows that
+  ACC-trained models develop task-adaptive attention restructuring across
+  context distances and specialized MoE expert routing. Both the Apache-2.0
+  checkpoint and compiled dataset are released publicly under
+  <code>groundhogLLM</code>.</p>
+tags:
+  - long-context
+  - post-training
+  - synthetic-data
+  - agentic
+  - moe
+  - open-weight
+paper:
+  arxiv: "2605.21850"
+  authors:
+    - Qisheng Su
+    - Zhen Fang
+    - Shiting Huang
+    - Yu Zeng
+    - Yiming Zhao
+    - Kou Shi
+    - Ziao Zhang
+    - Lin Chen
+    - Zehui Chen
+    - Lijun Wu
+    - Feng Zhao
+  huggingface_url: https://huggingface.co/groundhogLLM/ACC-Qwen3-30B-A3B
+related:
+  - qwen3
