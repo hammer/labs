@@ -1,0 +1,55 @@
+name: "Freehand: The Bitter Lesson Comes to Agent Harnesses"
+slug: freehand
+lab: microsoft
+type: paper
+date: 2026-12-01
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.02442
+  - label: GitHub
+    url: https://github.com/microsoft/FreeHand
+  - label: Project Page
+    url: https://microsoft.github.io/FreeHand/
+description: >
+  <p>Microsoft Research paper and MIT-licensed open-source harness arguing that
+  the Bitter Lesson now applies to agent harnesses: prescriptive prompts,
+  fixed tool suites/timeouts, and fixed-threshold compaction act as a crutch
+  for weaker models but become a cage for frontier models.
+  <strong>Freehand</strong> strips those presets down to a single design rule
+  &mdash; give the model a shell, its own editable memory/context protocol, and
+  a resource meter, leaving the host responsible only for hard boundaries
+  (permissions, sandboxing, and total budgets).</p>
+
+  <p>Evaluated across <strong>11 settings spanning five domains</strong>
+  (Terminal-Bench 4, Terminal-Bench Science, Agents' Last Exam / ALE, OSWorld
+  2.1, and AutomationBench) and three frontier model families (GPT-6 Astra,
+  Claude Opus 5.5, and Gemini 4 Carbon), Freehand outscores every model's
+  first-party harness (Codex, Claude Code, and Gemini CLI) in all 11 settings
+  by <strong>+5.1 points on average at 49% lower cost</strong>, while running
+  fastest (peer harnesses take 17&ndash;62% longer in controlled side-by-side
+  reruns). It also outperforms OpenCode, Pi, DeepSeek Harness, and bash-only
+  <code>mini-swe-agent</code>, whereas on lower-tier models prescriptive
+  first-party harnesses still win &mdash; demonstrating a capability-dependent
+  crossover as base models scale.</p>
+tags:
+  - agentic
+  - harness
+  - efficiency
+  - open-weight
+paper:
+  arxiv: "2612.02442"
+  authors:
+    - Zezi Zeng
+    - Yuke Zhao
+    - Muzhao Tian
+    - Yifan Yang
+    - Qi Dai
+    - Bei Liu
+    - Kai Qiu
+    - Bohan Zhuang
+    - Jihua Zhu
+    - Chong Luo
+  code_url: https://github.com/microsoft/FreeHand
+related:
+  - model-driven-context-management
+  - model-harness-interactions
