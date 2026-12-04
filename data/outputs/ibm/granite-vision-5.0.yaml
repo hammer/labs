@@ -1,0 +1,36 @@
+name: Granite Vision 5.0 4B
+slug: granite-vision-5.0
+lab: ibm
+type: model
+date: 2026-12-01
+sources:
+  - label: HuggingFace
+    url: https://huggingface.co/ibm-granite/granite-vision-5.0-4b
+  - label: HuggingFace (GGUF)
+    url: https://huggingface.co/ibm-granite/granite-vision-5.0-4b-GGUF
+description: >
+  <p>IBM's compact 4B open-weight (<strong>Apache-2.0</strong>) vision-language
+  model for visual document understanding, built on
+  <a href="/outputs/ibm/granite-4.1">Granite 4.1 3B</a> and SigLIP 2
+  (<code>so400m-patch16-384</code>) and released alongside
+  <a href="/outputs/ibm/granite-docling-v2">Granite Docling V2</a> and
+  <code>granite-embedding-748m-vision-r2</code> (with GGUF quantizations for
+  <code>llama.cpp</code> released December 1, 2026). Designed to complement
+  Docling page parsing by extracting underlying data from single- and
+  multi-panel charts (into CSV, summaries, or Python recreation code across 12
+  languages), converting complex cropped tables with merged cells, capturing
+  form/invoice key-value fields, and describing figures and diagrams.</p>
+tags:
+  - multimodal
+  - open-weight
+  - enterprise
+  - efficiency
+  - multilingual
+model:
+  open_weights: true
+  architecture: dense
+  base_model: granite-4.1
+  license: Apache-2.0
+related:
+  - granite-docling-v2
+  - granite-4.1

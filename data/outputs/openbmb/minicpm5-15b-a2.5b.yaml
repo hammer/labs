@@ -1,0 +1,56 @@
+name: MiniCPM5-15B-A2.5B
+slug: minicpm5-15b-a2.5b
+lab: openbmb
+type: model
+date: 2026-12-03
+flagship: true
+sources:
+  - label: HuggingFace
+    url: https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B
+  - label: HuggingFace (Base)
+    url: https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Base
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/minicpm5-15b-a2-5b
+  - label: Artificial Analysis Article
+    url: https://artificialanalysis.ai/articles/openbmb-s-minicpm5-15b-a2-5b-scores-the-highest-of-any-open-weights-model-under-4b-active-parameters
+  - label: GitHub (MiniCPM)
+    url: https://github.com/OpenBMB/MiniCPM
+description: >
+  <p>OpenBMB's flagship on-device agentic sparse MoE in the MiniCPM5 generation
+  (<strong>15B total / 2.5B active parameters</strong>; 28 layers, 160 routed
+  experts with top-16 active, <strong>512K context window</strong>), trained
+  from scratch on Ultra-FineWeb, UltraX, and UltraData corpora and released
+  under <strong>Apache-2.0</strong> alongside Base, SFT, GGUF, and MLX
+  checkpoints. Introduces native prefetch-routing training atop LES 1.0
+  (+11% average expert-prefetch prediction accuracy), reaching 52 tokens/s
+  unconstrained and 30 tokens/s within ~3 GB of RAM on an iPhone 18 Pro Max
+  while supporting coding and work-agent harnesses such as Codex, Claude Code,
+  and DeepSeek Harness.</p>
+
+  <p>Artificial Analysis scores MiniCPM5-15B-A2.5B at <strong>11 on
+  Intelligence Index v5.0.2</strong> (10.85 raw) &mdash; ranking #1 among
+  open-weight models under 20B total parameters at launch and outperforming
+  larger earlier MoEs such as Qwen3.6-35B-A3B at less than half the parameter
+  count.</p>
+tags:
+  - on-device
+  - moe
+  - open-weight
+  - agentic
+  - reasoning
+  - efficiency
+model:
+  open_weights: true
+  architecture: moe
+  parameters: 15B
+  active_parameters: 2.5B
+  num_experts: 160
+  top_k: 16
+  context_window: 524288
+  intelligence_index: 11
+  intelligence_index_version: "AA v5.0.2"
+  license: Apache-2.0
+related:
+  - minicpm5-2b
+  - minicpm5
+  - ultra-fineweb-l3

@@ -13,17 +13,23 @@ sources:
     url: https://www.ithome.com/1/030/809.htm
   - label: Zhipu rolls out GLM-5.4 with vision and million-token context (TechNode)
     url: https://technode.com/2026/11/23/zhipu-rolls-out-glm-5-4-with-vision-and-million-token-context/
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/glm-5-4
+  - label: OpenRouter
+    url: https://openrouter.ai/z-ai/glm-5.4
 description: >
   <p>Z.ai's first flagship built on a <strong>Loop Transformer</strong>, released
-  on November 23, 2026 to GLM Coding Plan subscribers, ZCode and Z.ai Chat. It
-  succeeds <a href="/outputs/zai/glm-5.3">GLM-5.3</a> and adds vision input.
+  on November 23, 2026 to GLM Coding Plan subscribers, ZCode and Z.ai Chat, with
+  public API access launching December 2, 2026 (including OpenRouter at
+  $1.40/M input and $4.40/M output, 1M context). It succeeds
+  <a href="/outputs/zai/glm-5.3">GLM-5.3</a> and adds vision input.
   Z.ai frames it as the start of "Generalized Coding": using code to make
-  videos, games, CAD models and 3D scenes, not only software. The API is
-  "coming soon", after a safety evaluation, and Z.ai says it will
+  videos, games, CAD models and 3D scenes, not only software. Z.ai says it will
   "open-source the model weights responsibly after completing necessary safety
-  hardening". Z.ai claims it reaches "intelligence levels comparable to 2T-3T
-  parameter models". It has published no benchmark scores for GLM-5.4 itself,
-  and there is no Artificial Analysis score yet.</p>
+  hardening". Artificial Analysis scores GLM-5.4 (Max) at <strong>42 on
+  Intelligence Index v5.0.2</strong> (41.68 raw; Terminal-Bench 4.1 46.5%,
+  Frontier Code 2.0 28.2%, CritPt Agentic Hard 52.0%, HLE Diamond 36.9%,
+  MMMU-Pro 79.4%, Omniscience +17.2).</p>
 
   <p>Rather than pretraining a looped model from scratch, which the blog says
   still lags unshared models at equal compute, Z.ai converted the
@@ -75,6 +81,8 @@ model:
   parameters: 750B
   base_model: glm-5
   context_window: 1000000
+  intelligence_index: 42
+  intelligence_index_version: "AA v5.0.2"
   license: "Unreleased (open weights promised after safety hardening)"
 related:
   - glm-5.3

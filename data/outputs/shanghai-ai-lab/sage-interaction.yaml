@@ -1,0 +1,67 @@
+name: Sage-Interaction
+slug: sage-interaction
+lab: shanghai-ai-lab
+type: model
+date: 2026-12-01
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.02084
+  - label: HuggingFace
+    url: https://huggingface.co/internlm/Sage-Interaction
+  - label: GitHub
+    url: https://github.com/InternLM/Sage-Interaction
+  - label: Project Page
+    url: https://internlm.github.io/Sage-Interaction/
+description: >
+  <p>Shanghai AI Laboratory's open-weight (<strong>Apache-2.0</strong>)
+  9B-parameter full-duplex omni interaction model combining real-time streaming
+  audio/video dialogue with asynchronous agentic task delegation. Built on
+  OpenBMB's <a href="/outputs/openbmb/minicpm-o4.5">MiniCPM-o 4.5</a> using an
+  asymmetric audio-video supervision objective (balancing dense audio against
+  sparser video streams) and role-playing multi-agent interaction data across
+  everyday and scientific workflows.</p>
+
+  <p>At inference, the real-time frontend handles live interruptions,
+  backchanneling, and proactive visual alerts while delegating long-running
+  reasoning or tool tasks to a backend and folding results back into ongoing
+  speech. Reports <strong>80.73 on FD-Bench v1.5</strong> (1.29 s turn-taking
+  latency on FD-Bench v1), <strong>80.47 F1 on Daily Delegation</strong>, and
+  <strong>85.96 F1 on Time Speak</strong>.</p>
+tags:
+  - multimodal
+  - audio
+  - video
+  - agentic
+  - open-weight
+model:
+  open_weights: true
+  architecture: dense
+  base_model: minicpm-o4.5
+  license: Apache-2.0
+  benchmark_scores:
+    - benchmark: FD-Bench v1.5
+      score: "80.73"
+    - benchmark: Daily Delegation
+      score: "80.47 F1"
+    - benchmark: Time Speak
+      score: "85.96 F1"
+paper:
+  arxiv: "2612.02084"
+  authors:
+    - Luxin Xu
+    - Zhiqiu Zhang
+    - Song Dai
+    - Futing Wang
+    - Yingpeng Ma
+    - Yun Luo
+    - Yansong Shi
+    - Haodi Lei
+    - Changlian Ma
+    - Yuhan Zhu
+    - Xuyang Hu
+    - Yang Yang
+  code_url: https://github.com/InternLM/Sage-Interaction
+related:
+  - minicpm-o4.5
+  - sage-s2.1-flash
+  - sage-med

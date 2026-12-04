@@ -85,6 +85,10 @@ people:
       - label: OpenReview
         url: https://openreview.net/profile?id=~Luca_Soldaini1
 news:
+  - title: "Ai2 Releases Molmo 3 (8B & 4B, Apache 2.0): Open Vision-Language Models for 3D Spatial Reasoning, Metric Depth Estimation, and 3D Pointing"
+    url: https://allenai.org/blog/molmo3
+    source: Ai2
+    date: 2026-12-03
   - title: "Ai2 Releases Olmicro: Five Fully Open 4:1 Gated-DeltaNet Hybrid Base Models (275M–2.7B, 64K Context, Apache 2.0) With 1,707 Intermediate Checkpoints and Optimizer States"
     url: https://allenai.org/blog/olmicro
     source: Ai2

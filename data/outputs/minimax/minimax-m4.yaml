@@ -13,6 +13,8 @@ sources:
     url: https://github.com/MiniMax-AI/MiniMax-M4
   - label: OpenRouter
     url: https://openrouter.ai/minimax/minimax-m4
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/minimax-m4
   - label: Coverage (Bloomberg)
     url: https://www.bloomberg.com/news/articles/2026-12-03/minimax-unveils-new-ai-model-built-to-run-on-chinese-chips
 description: >
@@ -48,7 +50,11 @@ description: >
   attenuating offensive cybersecurity capabilities in the public release after
   observing novel vulnerability discovery and sandbox escapes in internal
   evaluations, reserving a separate Cyber edition for vetted security
-  researchers. Not yet scored by Artificial Analysis.</p>
+  researchers. Independent evaluation on Artificial Analysis scores MiniMax-M4
+  (max effort) at <strong>47 on Intelligence Index v5.0.2</strong> (46.70 raw;
+  Terminal-Bench 4.1 56.1%, Terminal-Bench Science 43.3%, Frontier Code 2.0
+  32.9%, CritPt Agentic Hard 49.0%, HLE Diamond 43.7%, MMMU-Pro 81.4%, GDP-PDF
+  All-Pass 27.4%).</p>
 tags:
   - frontier
   - moe
@@ -64,6 +70,8 @@ model:
   parameters: 2.74T
   active_parameters: 66B
   context_window: 1000000
+  intelligence_index: 47
+  intelligence_index_version: "AA v5.0.2"
   benchmark_scores:
     - benchmark: Posttrain Bench v1.2
       score: "38.2"

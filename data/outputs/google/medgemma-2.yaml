@@ -1,0 +1,64 @@
+name: MedGemma 2
+slug: medgemma-2
+lab: google
+type: model
+date: 2026-12-03
+flagship: true
+sources:
+  - label: Google Research Blog
+    url: https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/
+  - label: HuggingFace (26B-A4B)
+    url: https://huggingface.co/google/medgemma-2-26B-A4B-it
+  - label: HuggingFace (E4B)
+    url: https://huggingface.co/google/medgemma-2-E4B-it
+  - label: GitHub
+    url: https://github.com/Google-Health/medgemma
+description: >
+  <p>Google's second-generation open-weight medical multimodal foundation model
+  family, built on <a href="/outputs/google/gemma-4">Gemma 4</a> and released
+  December 3, 2026 under Health AI Developer Foundations (HAI-DEF) terms.
+  Advancing beyond MedGemma 1.5's passive medical Q&amp;A, MedGemma 2 targets
+  <strong>agentic clinical workflows</strong> with native medical tool calling
+  (HL7 FHIR queries, SQL EHR lookups, Python clinical calculation code
+  generation) and grounded guideline citations across radiology, ECGs,
+  dermatology, pathology, ophthalmology, and clinical records.</p>
+
+  <p>Ships in two sizes: <strong>MedGemma 2 26B-A4B</strong> (25.2B total / 4B
+  active MoE, up to 256K context for hospital servers/private cloud) and
+  <strong>MedGemma 2 E4B</strong> (4B edge multimodal model with 128K context
+  plus native medical audio dictation for offline/mobile use). Reported gains
+  over base Gemma 4 span MedAgentBench (<strong>83.7%</strong> on 26B vs 81.3%
+  base; <strong>53.3%</strong> on E4B vs 48.7%), MedCalc-Bench Verified
+  (<strong>72.8%</strong> vs 66.2% on 26B; <strong>59.1%</strong> vs 37.9% on
+  E4B), ClinSeek-Bench (50.1 vs 47.2 F1 on 26B), and a &gt;2.5&times; relative
+  F1 lift on AgentEHR for E4B.</p>
+tags:
+  - science
+  - medical
+  - multimodal
+  - agentic
+  - open-weight
+model:
+  open_weights: true
+  architecture: moe
+  base_model: gemma-4
+  context_window: 262144
+  license: Health AI Developer Foundations (HAI-DEF)
+  benchmark_scores:
+    - benchmark: MedAgentBench
+      score: "83.7%"
+      mode: 26B-A4B
+    - benchmark: MedCalc-Bench Verified
+      score: "72.8%"
+      mode: 26B-A4B
+    - benchmark: ClinSeek-Bench
+      score: "50.1 F1"
+      mode: 26B-A4B
+  variants:
+    - name: MedGemma 2 26B-A4B
+      notes: "25.2B total / 4B active MoE on Gemma 4, up to 256K context (server/private cloud)"
+    - name: MedGemma 2 E4B
+      notes: "4B effective dense edge model on Gemma 4 E4B, 128K context + native medical audio"
+related:
+  - medgemma-1.5
+  - gemma-4

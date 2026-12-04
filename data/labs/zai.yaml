@@ -49,9 +49,9 @@ description: >
   entirely on 100,000 Huawei Ascend 910B chips</a> with zero NVIDIA dependency, a
   milestone for China's AI compute sovereignty &mdash; and on to
   <strong>GLM-5.2</strong> (June 2026), <a href="/outputs/zai/glm-5.3">GLM-5.3</a>
-  (August 2026) and <a href="/outputs/zai/glm-5.4">GLM-5.4</a> (November 2026),
-  the current flagship and Z.ai's first Loop Transformer, which runs a 28-layer
-  block of the GLM-5 base twice.</p>
+  (August 2026) and <a href="/outputs/zai/glm-5.4">GLM-5.4</a> (November 2026,
+  AA Intelligence Index v5.0.2: 42), the current flagship and Z.ai's first Loop
+  Transformer, which runs a 28-layer block of the GLM-5 base twice.</p>
 people:
   - name: Jie Tang (唐杰)
     url: https://keg.cs.tsinghua.edu.cn/jietang/
@@ -180,6 +180,10 @@ people:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=93a-9kkAAAAJ
 news:
+  - title: "GLM-5.4 Opens Public API Access on OpenRouter and Scores 42 on the Artificial Analysis Intelligence Index v5.0.2"
+    url: https://artificialanalysis.ai/models/glm-5-4
+    source: Artificial Analysis
+    date: 2026-12-02
   - title: "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer (Coding Plan first; API and open weights to follow)"
     url: https://z.ai/blog/glm-5.4
     source: Z.ai

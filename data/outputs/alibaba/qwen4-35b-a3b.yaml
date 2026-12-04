@@ -1,0 +1,65 @@
+name: Qwen4-35B-A3B
+slug: qwen4-35b-a3b
+lab: alibaba
+type: model
+date: 2026-12-04
+flagship: true
+sources:
+  - label: Announcement (Qwen blog)
+    url: https://qwen.ai/blog?id=qwen4-35b-a3b
+  - label: HuggingFace
+    url: https://huggingface.co/Qwen/Qwen4-35B-A3B
+  - label: HuggingFace (FP8)
+    url: https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/qwen4-35b-a3b
+  - label: OpenRouter
+    url: https://openrouter.ai/qwen/qwen4-35b-a3b
+  - label: Qwen Cloud Overview
+    url: https://www.qwencloud.com/models/qwen4-35b-a3b
+description: >
+  <p>The first open-weight model of Alibaba's <strong>Qwen4</strong> generation,
+  released December 4, 2026 under the <strong>Apache-2.0</strong> license (with
+  day-one BF16 and FP8 weights, plus SGLang, vLLM, and TokenSpeed support).
+  Natively multimodal (<code>image-text-to-text</code>, 27-layer vision encoder)
+  with a <strong>native 1,048,576-token (1M) context window</strong>, it scales
+  the <a href="/outputs/alibaba/qwen4-max">Qwen4-Max</a> architecture down to
+  local and consumer hardware: <strong>35B total / 3B active sparse MoE</strong>
+  (40 layers arranged as 10 blocks of 3&times; Gated DeltaNet linear attention
+  followed by 1&times; Qwen Sparse Attention; 256 routed experts with top-8 + 1
+  shared expert; 4-branch Gated Residual) augmented by a <strong>20B n-gram
+  embedding lookup table</strong> (10M bigrams/trigrams at layer 2) and 2B
+  multi-step MTP layer.</p>
+
+  <p>Independent evaluation on Artificial Analysis scores Qwen4-35B-A3B at
+  <strong>25 on Intelligence Index v5.0.2</strong> (24.71 raw, Xhigh reasoning
+  effort) &mdash; the highest-scoring open-weight model under 150B total
+  parameters at launch, with AA sub-scores of 21.2% on Terminal-Bench 4.1,
+  16.1% on Frontier Code 2.0, 15.6% on GDP-PDF All-Pass, and 43.9 on Strategy
+  &amp; Ops. Emphasizes concise token-efficient thinking with clean effort-level
+  separation across long-horizon agentic coding and visual/3D deliverables.</p>
+tags:
+  - frontier
+  - moe
+  - open-weight
+  - multimodal
+  - reasoning
+  - agentic
+  - coding
+  - efficiency
+  - long-context
+model:
+  open_weights: true
+  architecture: moe
+  parameters: 35B
+  active_parameters: 3B
+  num_experts: 256
+  top_k: 8
+  context_window: 1048576
+  intelligence_index: 25
+  intelligence_index_version: "AA v5.0.2"
+  license: Apache-2.0
+related:
+  - qwen4-max
+  - qwen3.8-flash-next
+  - qwen3.8

@@ -1,0 +1,56 @@
+name: Molmo 3
+slug: molmo-3
+lab: ai2
+type: model
+date: 2026-12-03
+flagship: true
+sources:
+  - label: Blog Post (Ai2)
+    url: https://allenai.org/blog/molmo3
+  - label: Paper (Ai2)
+    url: https://allenai.org/papers/molmo3
+  - label: HuggingFace (8B)
+    url: https://huggingface.co/allenai/Molmo3-8B
+  - label: HuggingFace (4B)
+    url: https://huggingface.co/allenai/Molmo3-4B
+  - label: GitHub
+    url: https://github.com/allenai/molmo3
+description: >
+  <p>Ai2's third-generation fully open (<strong>Apache-2.0</strong>)
+  vision-language model family, released December 3, 2026 in
+  <strong>8B</strong> and <strong>4B</strong> sizes built on
+  <a href="/outputs/alibaba/qwen3">Qwen3</a> (Qwen3-8B / Qwen3-4B) and Google's
+  SigLIP 2 (<code>so400m-patch14-384</code>) vision encoder, with open weights,
+  training code, and vLLM serving support. Unifies <strong>3D geometric
+  perception, 2D/3D grounding, spatial reasoning, and embodied
+  reasoning</strong> inside one VLM while preserving
+  <a href="/outputs/ai2/molmo-2">Molmo 2</a>'s image, video, counting,
+  tracking, and multi-image capabilities.</p>
+
+  <p>Molmo 3 natively estimates camera field of view, metric depth at queried
+  points, surface normals, and cross-view correspondences; outputs 2D points,
+  native segmentation masks (via dedicated mask tokens), and 3D bounding boxes
+  from free-form referring expressions; and predicts embodied affordances and
+  trajectories (<code>DoPoints</code>), competing with closed frontier VLMs and
+  specialist 3D vision models on Depth-Eval and Normal-Eval.</p>
+tags:
+  - multimodal
+  - open-weight
+  - spatial
+  - vision
+model:
+  open_weights: true
+  architecture: dense
+  base_model: qwen3
+  license: Apache-2.0
+  variants:
+    - name: Molmo3-8B
+      notes: "Flagship open spatial/3D VLM on Qwen3-8B + SigLIP 2 (Apache-2.0)"
+    - name: Molmo3-4B
+      notes: "Compact variant on Qwen3-4B + SigLIP 2 (Apache-2.0)"
+paper:
+  code_url: https://github.com/allenai/molmo3
+related:
+  - molmo-2
+  - molmo
+  - qwen3
