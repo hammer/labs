@@ -29,7 +29,8 @@ description: >
   <code>open_weights: false</code> until weights ship).</p>
 
   <p>Engineered around domestic Chinese accelerators under HBM and export
-  constraints, M4 pairs <strong>MiniMax Sparse Attention 2 (MSA2)</strong>
+  constraints, M4 pairs <strong><a href="/outputs/minimax/minimax-sparse-attention-2">MiniMax
+  Sparse Attention 2 (MSA2)</a></strong>
   across all 68 attention layers (KV-sharing MQA, fine-grained block-sparse
   attention, compressed multi-head indexing, and two-layer lookahead index
   prediction &mdash; cutting per-token KV cache 4&times; while accelerating
@@ -79,6 +80,7 @@ paper:
   pdf_url: https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf
   code_url: https://github.com/MiniMax-AI/MiniMax-M4
 related:
+  - minimax-sparse-attention-2
   - minimax-m3
   - minimax-m3.1-flash
   - minimax-sparse-attention

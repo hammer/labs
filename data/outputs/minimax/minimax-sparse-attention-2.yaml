@@ -1,0 +1,96 @@
+name: "MiniMax Sparse Attention 2 (MSA2)"
+slug: minimax-sparse-attention-2
+lab: minimax
+type: paper
+date: 2026-12-04
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.07395
+  - label: GitHub (MiniMax-M4)
+    url: https://github.com/MiniMax-AI/MiniMax-M4
+description: >
+  <p>The hardware-co-designed sparse attention architecture and training system
+  deployed across all 68 attention layers of
+  <a href="/outputs/minimax/minimax-m4">MiniMax-M4</a>, succeeding
+  <a href="/outputs/minimax/minimax-sparse-attention">MSA</a>. While MSA's
+  GQA-based block-sparse design reduced theoretical FLOPs, low KV reuse forced
+  coarse 128-token blocks in a KV-outer kernel, special-function unit (SFU)
+  exponentials bottlenecked low-precision attention and multi-head indexing,
+  and full-context indexing plus KV-cache fetching sat on the critical path
+  once caches were offloaded. <strong>MSA2</strong> re-architects both branches
+  around GPU matrix-unit arithmetic intensity, SFU throughput, and
+  compute/communication/memory overlap.</p>
+
+  <p>The <strong>Main Branch</strong> switches to a wide-head
+  <strong>shared-KV MQA</strong>: 128 query heads attend to a single shared
+  256-dim cached vector per token (64 rotary dims for keys plus 192 non-rotary
+  dims shared as both key tail and rotary-free value to preserve FP8 numerical
+  stability), cutting per-token, per-layer KV cache <strong>4&times;</strong>
+  versus MiniMax-M3, raising arithmetic intensity enough to restore a Q-outer
+  kernel with fine-grained <strong>16-token blocks</strong> (k=128, 2,048-token
+  budget), and amortizing softmax exponentials. The <strong>Index Branch</strong>
+  uses 16 index query heads and 1 shared 128-dim index key head with an
+  <strong>exp-free raw-logit Max-Max</strong> scorer in FP16 (aligned across
+  heads via a shared-LSE KL training objective) plus <strong>Softmax
+  Pool</strong> 4&times; index-key compression via a learned per-layer probe
+  query, cutting indexer compute and persistent HBM key storage 4&times;
+  (before compression, indexing grew from 16.6% of prefill at 64K to 66.0% at
+  1M context; switching to 4&times; compression recovers 256K&ndash;512K
+  retrieval within ~420B training tokens while keeping MRCR-512K stable). A
+  <strong>2-layer lookahead</strong> feeds layer <em>n</em>'s Index Branch from
+  the detached post-attention/pre-MoE residual stream of layer <em>n&minus;2</em>
+  through layer <em>n</em>'s own indexer weights, moving indexing and block
+  prefetch off the critical path to enable full host-RAM or SSD KV-cache
+  offloading (MiniMax-M4's MFlashKV).</p>
+
+  <p>On the systems side, MiniMax pairs custom Q-outer sparse-attention forward
+  and backward kernels (overlapping MMA with softmax, plus a fake accumulator
+  layout for vectorized 4&times;FP32 atomic KV-gradient updates) and
+  sampling-filtered 32-bit packed FP16 Top-k selection with
+  <strong>MagiSparse</strong>, a context-parallel training framework built on
+  MagiAttention that uses min-heap / topology-aware chunk dispatch and
+  <code>fragment_indices</code> prefix sharing for padding-free causal load
+  balancing while overlapping mask-clipped KV communication with projections
+  and indexing. Across respective production head configurations, MSA2 reaches
+  <strong>3.98&times;</strong> BF16 forward, <strong>1.54&times;</strong> BF16
+  backward, <strong>4.48&times;</strong> FP8 prefill, and
+  <strong>8.00&times;</strong> FP8 decoding sparse-attention TFLOP/s over MSA,
+  outperforming QSA, GLM DSA, and DeepSeek-V4-Pro CSA on all four workloads.</p>
+tags:
+  - architecture
+  - sparse-attention
+  - long-context
+  - efficiency
+  - gpu-kernels
+  - infrastructure
+  - research
+paper:
+  arxiv: "2612.07395"
+  authors:
+    - Xunhao Lai
+    - Vito Zhang
+    - Yufeng Yang
+    - Weiqi Xu
+    - Xiaoyu He
+    - Xiaolong Li
+    - Yanxi Wu
+    - Haichao Zhu
+    - Qingliang Zhang
+    - Da Chen
+    - Zihang Ma
+    - Xingyi Han
+    - Yulong Ao
+    - Songquan Zhu
+    - Jinkai Hu
+    - Zhaowu Pan
+    - Zekun Li
+    - Jiayao Li
+    - Ziyao Ren
+    - Simin Xiong
+    - Jingkai Zhou
+    - Haohai Sun
+    - Pengyu Zhao
+related:
+  - minimax-m4
+  - minimax-sparse-attention
+  - minimax-m3
