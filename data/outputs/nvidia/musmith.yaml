@@ -1,0 +1,97 @@
+name: "μSmith: An Agentic Factory for the Fastest Specialized LLM Serving Engines"
+slug: musmith
+lab:
+  - nvidia
+  - toronto
+type: paper
+date: 2026-12-01
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.02898
+description: >
+  <p>An agentic serving-engine factory from NVIDIA and the University of
+  Toronto (Yaoyao Ding and Qidong Su co-first; Zihao Ye, Junru Shao, and
+  Gennady Pekhimenko among co-authors) that replaces general-purpose,
+  layered serving engines (vLLM, SGLang, TensorRT-LLM) with autonomous coding
+  agents that build and iteratively optimize a <strong>made-to-order serving
+  engine from scratch</strong> for each model, GPU target, and workload.
+  Rather than accepting fixed operator boundaries across reusable kernel
+  libraries, &mu;Smith represents every prefill and decode step (including
+  MTP speculative drafters) as an explicit, static <strong>graph IR of kernels
+  compiled from source</strong> (CUDA C++ with inline PTX, CuTe DSL, or
+  NVIDIA's <a href="/outputs/nvidia/cake">CAKE</a> IR), where completion edges
+  and programmatic edges (PDL) control overlap and cross-GPU communication is
+  expressed directly as fuseable graph nodes. A minimal runtime compiles each
+  program into per-batch CUDA graphs with peer-mapped memory and zero host
+  synchronization between replays, supports aggregated and disaggregated (P/D)
+  deployments, and feeds kernel timings and per-CTA critical-path maps back to
+  a coordinator/subagent loop (run on Claude Code with Claude Opus 5.5) backed
+  by persistent goal/status/tactics logs and strict numerical, TTFT, and GSM8K
+  correctness gates.</p>
+
+  <p>Across six FP4 open-weight MoE LLMs ranging from 125B to 2.8T parameters
+  on NVIDIA GB300 NVL72 racks (1&ndash;56 GPUs, AgentX benchmark; 714
+  discovered Blackwell optimizations, 57&ndash;87% inside kernels or across
+  kernel boundaries), &mu;Smith's specialized engines outperform every
+  published InferenceX record from vLLM, SGLang, and TensorRT-LLM (with or
+  without Dynamo) across the entire throughput&ndash;interactivity Pareto
+  frontier. At equal per-user interactivity, &mu;Smith delivers
+  <strong>1.09&ndash;16.0&times;</strong> the best published throughput per GPU
+  on DeepSeek-V4.1-Flash (552B/16B), <strong>2.2&ndash;12.7&times;</strong> on
+  MiniMax-M3 (428B/23B), <strong>2.1&ndash;9.9&times;</strong> on
+  Qwen3.8-Flash-Next (125B/6B), <strong>1.30&ndash;3.4&times;</strong> on
+  GLM-5.3 (744B/40B vs. GLM-5.2 records), <strong>1.67&ndash;3.3&times;</strong>
+  on Muse-Spark-Open (816B/42B), and <strong>1.29&ndash;2.4&times;</strong> on
+  Kimi-K3 (2.8T/104B), with 1.48&ndash;5.2&times; gains even when holding
+  aggregated deployment topology fixed. In single-user serving at matched GPU
+  count, &mu;Smith is <strong>1.42&ndash;1.70&times; faster</strong> (1.70&times;
+  on GLM-5.3 and MiniMax-M3, 1.63&times; on Kimi-K3, 1.53&times; on
+  Qwen3.8-Flash-Next, 1.42&times; on DeepSeek-V4.1-Flash; 1.19&times; on
+  Muse-Spark-Open), cutting 13 kernels per layer vs. vLLM and 29% decode-step
+  latency on DeepSeek-V4.1-Flash via PDL fine-grained sync, cross-operator
+  fusion, and bulk shared-memory weight streaming.</p>
+
+  <p>The approach also generalizes rapidly across GPU generations, including
+  hardware unsupported by mainstream engines. On 8&times; H100 GPUs (2 days,
+  186 GPU-hours), &mu;Smith dequantizes FP4 experts in-kernel to serve
+  DeepSeek-V4.1-Flash 1.85&times; faster for a single user and at
+  <strong>3.3&ndash;5.6&times;</strong> published H100 throughput/GPU. On older
+  8&times; A100 GPUs &mdash; where TensorRT-LLM, vLLM, and SGLang cannot serve
+  DeepSeek-V4.1-Flash &mdash; agents built a working engine in 1 day and a full
+  Pareto front in 3 days (138 GPU-hours, emulating FP8 matmuls via dual FP16
+  ops) that matches single-user H100 latency and achieves
+  <strong>0.91&ndash;1.72&times;</strong> the throughput per GPU of the best
+  published vLLM results on H100. Across all 163 Pareto-front runs, GSM8K
+  accuracy stays &ge;96.7% (within 0.2 points of reference), while campaign
+  allocations range from 655 to 7,971 GPU-hours on GB300. No public code
+  release is linked in the paper. Extends NVIDIA's agentic kernel-optimization
+  line (<a href="/outputs/nvidia/avo">AVO</a>,
+  <a href="/outputs/nvidia/cake">CAKE</a>) to full-stack serving engines, and
+  complements HKUST/Alibaba's live hot-reloading engine
+  <a href="/outputs/hkust/rsinfer">RSInfer</a>.</p>
+tags:
+  - infrastructure
+  - inference
+  - serving
+  - gpu-kernels
+  - agentic
+  - coding
+  - efficiency
+  - research
+paper:
+  arxiv: "2612.02898"
+  authors:
+    - Yaoyao Ding
+    - Qidong Su
+    - Baorun Mu
+    - Yang Hu
+    - Zihao Ye
+    - Caitlin Wang
+    - Junru Shao
+    - Shang Wang
+    - Gennady Pekhimenko
+related:
+  - cake
+  - avo
+  - flashinfer
+  - rsinfer

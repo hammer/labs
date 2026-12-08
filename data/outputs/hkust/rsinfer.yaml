@@ -1,0 +1,95 @@
+name: "RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers"
+slug: rsinfer
+lab:
+  - hkust
+  - alibaba
+type: paper
+date: 2026-12-03
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.05815
+  - label: GitHub
+    url: https://github.com/open-agent-infra/RSInfer
+description: >
+  <p>An LLM serving engine re-architected for closed-loop agent-driven
+  <strong>Recursive Self-Improvement (RSI)</strong> from Wei Wang's group at
+  HKUST (Tianyuan Wu first author) and Alibaba Group (three co-authors),
+  building on the same collaboration's
+  <a href="/outputs/hkust/krex">KREX</a> kernel-benchmarking runtime. Existing
+  production engines (vLLM, SGLang, <a href="/outputs/deepseek/deepinfer">DeepInfer</a>)
+  couple mutable scheduler, cache, and kernel code to context-bound GPU
+  weights, memory pools, communicators, and captured CUDA graphs: any code
+  edit forces a 1&ndash;15.5 minute restart across 1&ndash;4 GPUs (64&ndash;104 s
+  even on one SM100 GPU from warm host RAM without CUDA graphs), while naive
+  in-place patching replays stale graphs with zero CUDA errors, deadlocks
+  lockstep collectives, leaks HBM (1.36 GiB/reload), or masks initialization
+  bugs behind residual warm state.</p>
+
+  <p>RSInfer (~64.6k lines of Python atop PyTorch/NCCL plus CUDA C++, Triton,
+  TileLang, and FlashInfer kernels; Apache 2.0) separates a stable ~10.1k-line
+  restart-only microkernel and control plane from 50 hot-reloadable units (12
+  pinned <strong>state units</strong> and 38 stateless <strong>logic units</strong>)
+  connected via reload-surviving zero-copy POSIX shared-memory rings and
+  schema-open contracts. Each <code>apply</code> runs static AST/manifest
+  admission checks (blocking undeclared imports, mutable globals, and stray
+  graph captures before touching GPUs), maps typed hardware bindings
+  (<code>live</code>, <code>by-address</code>, <code>by-value</code>) onto a
+  seven-rung action ladder (<code>r0</code>&ndash;<code>r6</code>) for minimal
+  rebuilds with O(1) replay staleness guards, and commits multi-rank updates
+  atomically through a <strong>TLA+-verified</strong> (4,743 TLC states, 17/17
+  protocol mutants, 59 replay tests) epoch-aligned two-phase commit/resume
+  barrier. Every trial is hashed into a 64-bit canonical state identity for
+  residue-free reverts, while an asynchronous out-of-process <strong>cold
+  verifier</strong> checks promoted milestones from a clean boot across five
+  batch-invariant equivalence gates.</p>
+
+  <p>On one NVIDIA SM100 GPU (Qwen3.8-27B BF16), RSInfer commits code and
+  configuration updates in <strong>1.00&ndash;2.22 s</strong> (32&ndash;72&times;
+  faster than warm SGLang 0.5.23 restarts and 44&ndash;99&times; faster than
+  vLLM 0.26.0, with 300/300 bit-exact post-update checks) at 3.41 &mu;s/step
+  host overhead (&lt;0.07% of decode); on 4-GPU DeepSeek-V4.1-Flash (DP4+EP4),
+  95 live updates commit light reloads in 2.60 s median and full 16-bucket CUDA
+  graph recaptures in <strong>5.18 s median</strong> (63&times; faster than the
+  325.9 s warm boot, saving 6.7&ndash;11.0 h in a 4.2 h campaign). Across
+  4&ndash;12 h autonomous RSI campaigns driven by Gemini 4.0 Carbon (plus
+  Alibaba's AKA kernel agent on prefill) on four architectures with only one
+  framework-core edit total, RSInfer blocks 12 silent-corrupting kernels,
+  reverts regressions with zero HBM residue, catches a warm-masked cold-start
+  bug (0/355 cold replays), and outperforms hand-tuned baselines: on 1-GPU
+  Qwen3.8 (+7.1&ndash;7.7% HTTP decode and +6.4&ndash;10.8% EAGLE/MTP
+  throughput over SGLang, 1.6&ndash;3.0&times; lower prefix-cache TTFT), 4-GPU
+  DeepSeek-V4.1-Flash (+25.6&ndash;26.5% throughput on 131K AgentX and
+  <strong>+19.0&ndash;31.8%</strong> on unseen 256K AgentX holdout with
+  1.7&ndash;4.1&times; lower median TTFT vs. prefix-cached DeepInfer), 4-GPU
+  1.0T MiMo2.6 (1.98&times; cached prefill, 5.2&ndash;12.4&times; lower P99
+  TTFT, and <strong>1.74&times; peak throughput</strong> on colocated 100K/1K
+  traffic vs. SGLang DFLASH+HiCache), and 1-GPU SM103 GLM-5.3-Flash
+  (+6.5&ndash;11.8% EAGLE decode throughput vs. SGLang). Complementary to
+  NVIDIA's made-to-order serving factory
+  <a href="/outputs/nvidia/musmith">&mu;Smith</a>.</p>
+tags:
+  - infrastructure
+  - inference
+  - serving
+  - agents
+  - gpu-kernels
+  - efficiency
+  - open-source
+  - research
+paper:
+  arxiv: "2612.05815"
+  authors:
+    - Tianyuan Wu
+    - Wei Gao
+    - Ruibo Fan
+    - Chaokun Chang
+    - Hanfeng Lu
+    - Yuechen Tao
+    - Yinghao Yu
+    - Wei Wang
+  code_url: https://github.com/open-agent-infra/RSInfer
+related:
+  - krex
+  - deepinfer
+  - musmith
+  - cake
