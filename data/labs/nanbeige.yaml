@@ -56,10 +56,14 @@ description: >
   </ul>
   <p>In October 2026 it released its first large model,
   <a href="/outputs/nanbeige/nanbeige4.3-33b">Nanbeige4.3-33B</a>, a 33B dense
-  "teacher" for distilling agentic skills into a coming Nanbeige4.3-3B. It
-  scores <strong>20 on the Artificial Analysis Intelligence Index</strong>,
-  level with Qwen3.8-27B, and drew over 1,000 HuggingFace likes in two
-  weeks.</p>
+  "teacher" model that scores <strong>20 on the Artificial Analysis Intelligence
+  Index</strong>, level with Qwen3.8-27B, and drew over 1,000 HuggingFace likes
+  in two weeks. In December 2026 it followed with the distilled student
+  <a href="/outputs/nanbeige/nanbeige4.3-3b">Nanbeige4.3-3B</a> (built on
+  Nanbeige4.2-3B's 4.17B/3B non-embedding looped transformer via on-policy
+  distillation from the 33B teacher), which scores <strong>15 on AA Intelligence
+  Index v5.0.2</strong> &mdash; the highest-scoring open-weights model under
+  20B total parameters.</p>
 
   <p>Smaller artifacts:</p>
   <ul>
@@ -109,6 +113,10 @@ people:
     role: Founder, Chairman and CEO, Kanzhun
     formerly: Zhaopin (CEO); Quickerbuy; LLB Peking University
 news:
+  - title: "Nanbeige4.3-3B Scores 15 on the Artificial Analysis Intelligence Index v5.0.2, Highest Among Open-Weights Models Under 20B Total Parameters"
+    url: https://artificialanalysis.ai/articles/nanbeige4-3-3b-is-the-highest-scoring-open-weights-model-under-20b-total-parameters
+    source: Artificial Analysis
+    date: 2026-12-09
   - title: "Nanbeige has released Nanbeige4.3-33B, scoring 20 on the Intelligence Index"
     url: https://artificialanalysis.ai/articles/nanbeige-has-released-nanbeige4-3-33b-scoring-20-on-the-intelligence-index
     source: Artificial Analysis

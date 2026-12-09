@@ -1,0 +1,115 @@
+name: Nanbeige4.3-3B
+slug: nanbeige4.3-3b
+lab: nanbeige
+type: model
+date: 2026-12-09
+flagship: true
+sources:
+  - label: HuggingFace
+    url: https://huggingface.co/Nanbeige/Nanbeige4.3-3B
+  - label: GGUF (HuggingFace)
+    url: https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF
+  - label: DFlash 2 draft model (HuggingFace)
+    url: https://huggingface.co/Nanbeige/Nanbeige4.3-3B-Dflash2
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/nanbeige4-3-3b
+  - label: Artificial Analysis article
+    url: https://artificialanalysis.ai/articles/nanbeige4-3-3b-is-the-highest-scoring-open-weights-model-under-20b-total-parameters
+description: >
+  <p>A compact open-weight agentic model (Apache 2.0) built on
+  <a href="/outputs/nanbeige/nanbeige4.2-3b">Nanbeige4.2-3B</a>'s looped
+  transformer backbone (22 physical layers looped twice for 44 effective
+  layers, hidden size 3072, 48 query heads, 8 KV heads; <strong>4.17B total /
+  3B non-embedding parameters</strong>), extending context length to
+  <strong>512K tokens</strong> and adding both a default thinking mode
+  (<code>enable_thinking=True</code>, with optional
+  <code>preserve_thinking</code> for multi-turn tool use) and a fast
+  non-thinking mode. Shipped with official BF16, FP8, INT8, INT4, and GGUF
+  weights plus an 872M <strong>DFlash 2</strong> block-diffusion speculative
+  decoding draft model (<code>Nanbeige4.3-3B-Dflash2</code>) for SGLang and
+  vLLM.</p>
+
+  <p>To transfer long-horizon agentic capability from
+  <a href="/outputs/nanbeige/nanbeige4.3-33b">Nanbeige4.3-33B</a> into a 3B
+  student, Nanbeige inserts an <strong>On-Policy Distillation (OPD)</strong>
+  stage between SFT and RL. Capability-aware curation slices multi-turn
+  trajectories at assistant-turn boundaries, mixes thinking and non-thinking
+  context formats (<em>Hybrid-Thinking Mixing</em>), upsamples failure-recovery
+  and structural turns, and filters for histories where the 33B teacher beats
+  the student. A reward-weighted OPD objective then couples dense token-level
+  reverse-KL advantages from the frozen 33B teacher with batch-normalized
+  response weights from pairwise judging against cached teacher references
+  before RL refinement.</p>
+
+  <p>Independent evaluation on Artificial Analysis scores Nanbeige4.3-3B at
+  <strong>15 on Intelligence Index v5.0.2</strong> (14.89 raw) &mdash; the
+  <strong>highest-scoring open-weights model under 20B total parameters</strong>
+  (ahead of <a href="/outputs/openbmb/minicpm5-15b-a2.5b">MiniCPM5-15B-A2.5B</a>
+  at 11 and K2 Horizon 3.7B at 8) and #1 among Tiny (&lt;4.5B) models on the AA
+  Progress Index (281). On AA-Omniscience it nets &minus;3 (19% accuracy, 27%
+  hallucination rate), edging out
+  <a href="/outputs/alibaba/qwen3.8-27b">Qwen3.8-27B</a> (xhigh, &minus;6),
+  though with higher verbosity at 121K output tokens per Intelligence Index
+  task (vs. 84K for MiniCPM5-15B-A2.5B). Across Nanbeige's 41 self-reported
+  benchmarks (thinking mode with <code>preserve_thinking=true</code>), it beats
+  every &le;4B baseline on all 41 tasks and leads 9B&ndash;15B peers overall
+  (50.67 average across 40 percentage benchmarks vs. 39.25 for Spark-X2.6-4B
+  and 39.19 for MiniCPM5-15B-A2.5B): <strong>SWE-bench Pro 67.85</strong>,
+  <strong>Terminal-Bench 2.1 68.57</strong>, <strong>Terminal-Bench 4.1
+  12.15</strong>, <strong>DeepSWE 21.24</strong>, <strong>Toolathlon-verified
+  64.80</strong>, <strong>OfficeQA-Pro v2 25.56</strong>, <strong>GDPval
+  71.37</strong>, <strong>BrowseComp 48.83</strong>, <strong>HLE w/ search
+  44.41</strong>, <strong>GPQA Diamond 89.40</strong>, <strong>AIME 2026
+  95.08</strong>, <strong>LiveCodeBench v6 80.15</strong>, and <strong>AA-LCR
+  79.12</strong>. It also ranks first across all tested agent harnesses
+  (CodeBuddy Code, DeepSeek Harness, Claude Code) and averages 32.96 in
+  non-thinking mode across 19 office/research benchmarks, ahead of thinking
+  &le;4B baselines.</p>
+tags:
+  - small-models
+  - looped-transformer
+  - agents
+  - coding
+  - reasoning
+  - long-context
+  - open-weight
+  - on-policy-distillation
+model:
+  open_weights: true
+  architecture: dense
+  base_model: nanbeige4.2-3b
+  context_window: 524288
+  license: Apache 2.0
+  intelligence_index: 15
+  intelligence_index_version: "AA v5.0.2"
+  variants:
+    - name: Nanbeige4.3-3B
+      notes: "4.17B total (3B non-embedding), 512K context; BF16, FP8, INT8, INT4, and GGUF checkpoints"
+    - name: Nanbeige4.3-3B-Dflash2
+      notes: "872M DFlash 2 block-diffusion speculative-decoding draft model for SGLang/vLLM"
+  benchmark_scores:
+    - benchmark: SWE-bench Pro
+      score: "67.85"
+    - benchmark: Terminal-Bench 2.1
+      score: "68.57"
+    - benchmark: Terminal-Bench 4.1
+      score: "12.15"
+    - benchmark: DeepSWE
+      score: "21.24"
+    - benchmark: GPQA Diamond
+      score: "89.40"
+    - benchmark: AIME 2026
+      score: "95.08"
+    - benchmark: LiveCodeBench v6
+      score: "80.15"
+    - benchmark: AA-LCR
+      score: "79.12"
+    - benchmark: BrowseComp
+      score: "48.83"
+    - benchmark: GDPval
+      score: "71.37"
+related:
+  - nanbeige4.3-33b
+  - nanbeige4.2-3b
+  - minicpm5-15b-a2.5b
+  - nanbeige4.1-3b

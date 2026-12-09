@@ -26,7 +26,8 @@ description: >
 
   <p>The card calls it the "flagship teacher model for the Nanbeige4.3 series".
   It is meant first to carry agentic coding and "cowork" skills, and then to
-  distill them into a coming Nanbeige4.3-3B.</p>
+  distill them into <a href="/outputs/nanbeige/nanbeige4.3-3b">Nanbeige4.3-3B</a>
+  (released December 2026 via on-policy distillation).</p>
 
   <p>No technical report has been published, and the cards give neither
   training tokens nor compute. The released base model and the lab's own
@@ -89,6 +90,7 @@ model:
     - benchmark: AA-LCR
       score: "84.0"
 related:
+  - nanbeige4.3-3b
   - nanbeige4.2-3b
   - qwen3.8-27b
   - muse-glimmer
