@@ -1,0 +1,88 @@
+name: Nex N3-266B-Base
+slug: nex-n3-266b-base
+lab:
+  - nex-agi
+  - sii
+type: model
+date: 2026-12-06
+flagship: true
+sources:
+  - label: HuggingFace (Post-Annealing Base)
+    url: https://huggingface.co/nex-agi/Nex-N3-266B-Base
+  - label: HuggingFace (Phase3 Pre-Annealing)
+    url: https://huggingface.co/nex-agi/Nex-N3-266B-Phase3
+  - label: Technical Report (PDF, GitHub)
+    url: https://github.com/sii-nex/Nex-N3-266B-Base/tree/main/report.pdf
+  - label: GitHub
+    url: https://github.com/sii-nex/Nex-N3-266B-Base
+  - label: Pretrain Dataset (500B+, HuggingFace)
+    url: https://huggingface.co/datasets/nex-agi/Nex-N3-266B-Base-PretrainData
+description: >
+  <p>An open-weight Apache 2.0 Mixture-of-Experts foundation base model from
+  Nex-AGI and Shanghai Innovation Institute (SII), released December 6, 2026
+  with <strong>265.4B total / 13.8B active parameters</strong> and a
+  <strong>1M-token context window</strong>, pretrained <strong>from scratch on
+  15.8T tokens</strong> in two months (7.5T at 64K + 4.9T at 256K + 3.0T at 1M
+  + 400B 1M-context cosine annealing; pre-annealing 15.4T constant-LR
+  checkpoint released alongside as <code>Nex-N3-266B-Phase3</code>, plus a
+  500B+ pretraining data release and Tiny-SFT evaluation suite). Unlike earlier
+  Nex-N1/N2 derivatives fine-tuned on Qwen/DeepSeek checkpoints, Nex
+  N3-266B-Base is an end-to-end in-house pretraining run documented in
+  <em>Scaling Human Supervision to the Full Pre-training Corpus</em>.</p>
+
+  <p>Building on the DeepSeek-V4-Flash learned-indexer sparse-attention pattern
+  (64 indexer heads, head dim 128, top-512), its 43-layer
+  <code>NexN3ForCausalLM</code> architecture replaces the first three MoE
+  layers with dense SwiGLU layers (3 dense + 40 MoE layers with 256 routed
+  experts, top-6 active + 1 shared expert, hidden size 4,096), uses 2 SWA
+  layers (window 128) followed by alternating 21 CSA and 20 HCA sparse
+  attention layers, replaces Sinkhorn mHC with <strong>Identity HC</strong>
+  (expansion rate 4), and omits MTP. Under Tiny-SFT evaluation, Nex
+  N3-266B-Base ranks <strong>#1 on 5 of 6</strong> real-environment agentic
+  benchmarks (surpassing 550B-A55B Nemotron-3-Ultra-Base on all 6, including
+  KernelBench <strong>73.6% Fast@1.2 / 2.60&times;</strong> geometric-mean
+  speedup) and outperforms fully post-trained 220B&ndash;320B baselines on
+  Lean 4.35 formal theorem proving (<strong>93% / 91%</strong> FATE-H,
+  <strong>47% / 42%</strong> FATE-X, <strong>93.6% / 91.6%</strong> Putnam
+  under DeepSeek Harness / Codex).</p>
+tags:
+  - moe
+  - base-model
+  - sparse-attention
+  - long-context
+  - pretraining
+  - formal-math
+  - open-weight
+model:
+  open_weights: true
+  architecture: moe
+  parameters: 265B
+  active_parameters: 13.8B
+  num_experts: 256
+  top_k: 6
+  context_window: 1048576
+  training_tokens: 15.8T
+  license: Apache 2.0
+  variants:
+    - name: Nex-N3-266B-Base
+      parameters: 265B
+      notes: "15.8T post-annealing 1M-context base checkpoint"
+    - name: Nex-N3-266B-Phase3
+      parameters: 265B
+      notes: "15.4T pre-annealing constant-LR checkpoint for custom continued pretraining"
+  benchmark_scores:
+    - benchmark: KernelBench (Fast@1.2, Tiny-SFT)
+      score: "73.6%"
+    - benchmark: FATE-H (Lean 4.35, Tiny-SFT)
+      score: "93%"
+    - benchmark: FATE-X (Lean 4.35, Tiny-SFT)
+      score: "47%"
+    - benchmark: Putnam (Lean 4.35, Tiny-SFT)
+      score: "93.6%"
+paper:
+  pdf_url: https://github.com/sii-nex/Nex-N3-266B-Base/tree/main/report.pdf
+  code_url: https://github.com/sii-nex/Nex-N3-266B-Base
+related:
+  - nex-n2.6
+  - nex-n2.5
+  - deepseek-v4.1-flash

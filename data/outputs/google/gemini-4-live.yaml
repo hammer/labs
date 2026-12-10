@@ -1,0 +1,46 @@
+name: Gemini 4 Live & Gemini 4 Live Translate
+slug: gemini-4-live
+lab: google
+type: model
+date: 2026-12-02
+flagship: true
+sources:
+  - label: Announcement (Google DeepMind)
+    url: https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/
+description: >
+  <p>Google DeepMind's fourth-generation native real-time multimodal audio and
+  speech-translation models, announced December 2, 2026 as the successors to
+  <a href="/outputs/google/gemini-3.8-live">Gemini 3.8 Live</a> and Gemini 3.5
+  Live Translate. <strong>Gemini 4 Live</strong> cuts real-time audio latency
+  by <strong>over 3&times;</strong> (~390 ms time-to-first-audio), adds
+  <strong>adjustable thinking levels</strong> for complex live reasoning,
+  supports proactive video understanding, and offers over <strong>2,000
+  expressive preset voices</strong> plus custom voice replication in Google AI
+  Studio.</p>
+
+  <p><strong>Gemini 4 Live Translate</strong> lowers wait times and improves
+  rhythm and accuracy for real-time speech-to-speech translation across
+  <strong>70+ languages</strong>. Both models are rolling out across Google AI
+  Studio, the Gemini app, Google Search, Google Translate, Google Meet, and
+  Android XR intelligent eyewear. Parameter count and weights are proprietary
+  and undisclosed.</p>
+tags:
+  - audio
+  - speech
+  - multimodal
+  - translation
+  - agentic
+  - proprietary
+model:
+  open_weights: false
+  license: Proprietary (API)
+  variants:
+    - name: Gemini 4 Live
+      notes: "Native real-time audio/video conversation, >3x lower latency (~390 ms TTFA), adjustable thinking levels, 2,000+ voices"
+    - name: Gemini 4 Live Translate
+      notes: "Low-latency real-time speech translation across 70+ languages"
+related:
+  - gemini-3.8-live
+  - gemini-transcribe-1
+  - gemini-4-neon
+  - gemini-4-hydrogen

@@ -1,0 +1,76 @@
+name: Cohere Transcribe 2 & Transcribe 2 Nano
+slug: cohere-transcribe-2
+lab: cohere
+type: model
+date: 2026-12-04
+flagship: true
+sources:
+  - label: HuggingFace (2B)
+    url: https://huggingface.co/CohereLabs/cohere-transcribe-2.0
+  - label: HuggingFace (450M Nano)
+    url: https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano
+  - label: Technical Report (Cohere Labs)
+    url: https://cohere.com/research/papers/cohere-transcribe-2-0-robust-speech-recognition-with-timestamps-2026-12-07
+  - label: Demo Space (HuggingFace)
+    url: https://huggingface.co/spaces/CohereLabs/cohere-transcribe-2.0
+description: >
+  <p>Cohere and Cohere Labs' second-generation open-weight ASR family (Apache
+  2.0), released December 4, 2026 with a companion technical report (December
+  7) and two checkpoints trained from scratch across <strong>14
+  languages</strong> (English, French, German, Italian, Spanish, Portuguese,
+  Greek, Dutch, Polish, Mandarin, Japanese, Korean, Vietnamese, Arabic):
+  <strong>Cohere Transcribe 2</strong> (2.15B parameters, 740 HuggingFace likes)
+  and <strong>Cohere Transcribe 2 Nano</strong> (456M parameters, 394 likes).
+  Both use a FastConformer encoder (RoPE, QK-norm, SwiGLU, RMSNorm) paired with
+  a lightweight GQA Transformer decoder and two encoder heads trained with
+  Bayes-risk CTC and BCE for <strong>word-level timestamps and forced
+  alignment</strong>, adding automatic language detection and verbatim vs. clean
+  transcript modes over <a href="/outputs/cohere/cohere-transcribe">Cohere
+  Transcribe</a> (03-2026).</p>
+
+  <p>Cohere Transcribe 2 sets the open-weight accuracy&ndash;speed Pareto
+  frontier on the HuggingFace Open ASR Leaderboard: <strong>4.97% WER</strong>
+  across all 9 English sets (<strong>4.39%</strong> on the 7 public sets),
+  <strong>8.13%</strong> Far-field ASR, <strong>7.77%</strong> long-form,
+  <strong>2.99%</strong> FLEURS 14-language average, <strong>19.96%</strong>
+  Open Universal Arabic ASR, <strong>7.05%</strong> SwitchLingua code-switching,
+  <strong>0.00%</strong> HushBench hallucination rate on non-speech clips (down
+  from 48.71% in v1), and <strong>71.0% / 83.1% F1</strong> on FA-Bench (20 ms)
+  / Nyra (50 ms) forced alignment. At a quarter the size, Transcribe 2 Nano
+  (<strong>5.77%</strong> Open ASR 9-set, <strong>4.51%</strong> FLEURS,
+  <strong>0.61%</strong> HushBench) beats the prior 2B v1 model across all 14
+  languages while reaching <strong>8,120 RTFx</strong> on 1&times; H100 under
+  vLLM (4,310 RTFx for 2B; 3,969 / 6,115 RTFx with word timestamps).</p>
+tags:
+  - audio
+  - speech
+  - asr
+  - multilingual
+  - efficiency
+  - open-weight
+model:
+  open_weights: true
+  architecture: dense
+  parameters: 2B
+  license: Apache 2.0
+  variants:
+    - name: Cohere Transcribe 2 (2B)
+      parameters: 2B
+      notes: "2.15B FastConformer + GQA decoder; 4.97% Open ASR 9-set WER, 2.99% FLEURS, 4,310 RTFx on H100 vLLM"
+    - name: Cohere Transcribe 2 Nano (450M)
+      parameters: 450M
+      notes: "456M FastConformer + GQA decoder; 5.77% Open ASR 9-set WER, 4.51% FLEURS, 8,120 RTFx on H100 vLLM"
+  benchmark_scores:
+    - benchmark: Open ASR Leaderboard (9-set WER)
+      score: "4.97%"
+    - benchmark: Open ASR Leaderboard (7-set WER)
+      score: "4.39%"
+    - benchmark: FLEURS (14 languages)
+      score: "2.99%"
+    - benchmark: Far-field ASR Leaderboard
+      score: "8.13%"
+    - benchmark: HushBench (hallucination rate)
+      score: "0.00%"
+related:
+  - cohere-transcribe
+  - gemini-transcribe-1

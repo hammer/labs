@@ -1,0 +1,47 @@
+name: CellGemma
+slug: cellgemma
+lab: google
+type: model
+date: 2026-12-01
+flagship: true
+sources:
+  - label: Announcement (Google DeepMind)
+    url: https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/
+  - label: Technical Report (PDF)
+    url: https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf
+  - label: HuggingFace
+    url: https://huggingface.co/google/cellgemma-e4b
+  - label: Demo Space (HuggingFace)
+    url: https://huggingface.co/spaces/google/cellgemma
+description: >
+  <p>Google DeepMind's open-weight single-cell perturbation foundation model,
+  announced December 1, 2026 alongside a technical report and open checkpoint
+  (<code>google/cellgemma-e4b</code>, 859 HuggingFace likes). Built on the
+  <a href="/outputs/google/gemma-4">Gemma 4</a> E4B architecture so biological
+  researchers can run large-scale virtual screens privately on a single modern
+  workstation GPU rather than a cloud cluster, CellGemma is trained on
+  <strong>more than 564 million cell states</strong>.</p>
+
+  <p>CellGemma predicts context-dependent cellular responses across four major
+  classes of biological interventions: small-molecule chemical drugs, immune
+  signaling proteins (cytokines), CRISPR genetic perturbations, and real-world
+  treatments from patient tumor datasets. In wet-lab validation with academic
+  collaborators, CellGemma identified candidate drugs that sensitize previously
+  resistant tumor cells to human CAR T immunotherapy.</p>
+tags:
+  - science
+  - biology
+  - healthcare
+  - drug-discovery
+  - open-weight
+model:
+  open_weights: true
+  base_model: gemma-4
+  license: Gemma Terms of Use
+paper:
+  pdf_url: https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf
+related:
+  - gemma-4
+  - medgemma-2
+  - alphagenome-2
+  - alphafold-kinome

@@ -1,0 +1,59 @@
+name: LongCat-AudioDiT2
+slug: longcat-audiodit2
+lab: meituan
+type: model
+date: 2026-12-09
+sources:
+  - label: HuggingFace (NAR 3.5B)
+    url: https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B
+  - label: HuggingFace (AR 2.5B)
+    url: https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-AR-2.5B
+  - label: GitHub
+    url: https://github.com/meituan-longcat/LongCat-AudioDiT2
+description: >
+  <p>Meituan LongCat's MIT-licensed second-generation diffusion text-to-speech
+  family (Chinese and English), released December 9, 2026 with both a
+  <strong>3.5B non-autoregressive (NAR)</strong> model and a new <strong>2.5B
+  block-autoregressive (AR)</strong> model alongside a unified RL + few-step
+  distillation post-training framework requiring no paired speech supervision.
+  Each model ships with two checkpoints: <code>nft/</code> (16-step
+  reward-fine-tuned with Negative-aware Fine-Tuning and APG) and
+  <code>dmdr/</code> (2-step Distribution Matching Distillation + RL, cutting
+  inference latency <strong>7&ndash;20&times;</strong>).</p>
+
+  <p>On the Seed-TTS benchmark, <strong>LongCat-AudioDiT2-NAR-3.5B-NFT</strong>
+  reaches <strong>1.08% ZH CER / 0.822 ZH SIM</strong>, <strong>1.31% EN WER /
+  0.808 EN SIM</strong>, and <strong>5.01% ZH-Hard CER</strong>, while the
+  2-step distilled <strong>NAR-3.5B-DMDR</strong> hits a leading
+  <strong>4.72% ZH-Hard CER</strong> and <strong>1.31% EN WER</strong>.
+  Meituan's ablations find that reinforcing the teacher with NFT prior to
+  distillation yields larger gains than adding RL only during student
+  distillation.</p>
+tags:
+  - audio
+  - speech
+  - tts
+  - diffusion
+  - open-weight
+  - efficiency
+model:
+  open_weights: true
+  parameters: 3.5B
+  license: MIT
+  variants:
+    - name: LongCat-AudioDiT2-NAR-3.5B
+      parameters: 3.5B
+      notes: "Non-autoregressive diffusion TTS; 16-step NFT and 2-step DMDR checkpoints"
+    - name: LongCat-AudioDiT2-AR-2.5B
+      parameters: 2.5B
+      notes: "Block-autoregressive diffusion TTS; 16-step NFT and 2-step DMDR checkpoints"
+  benchmark_scores:
+    - benchmark: Seed-TTS ZH-Hard CER (NAR-3.5B-DMDR 2-step)
+      score: "4.72%"
+    - benchmark: Seed-TTS EN WER (NAR-3.5B-NFT)
+      score: "1.31%"
+    - benchmark: Seed-TTS ZH CER (NAR-3.5B-NFT)
+      score: "1.08%"
+related:
+  - longcat-audio-codec
+  - longcat-flash-omni

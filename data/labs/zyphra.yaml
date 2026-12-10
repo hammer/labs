@@ -66,6 +66,10 @@ people:
     role: Core Researcher (training systems)
     formerly: EleutherAI
 news:
+  - title: "Zyphra Open-Sources ZAYA1.5-8B-Diffusion (Apache 2.0): Single-Forward Self-Speculative Diffusion MoE Reaching 61.1% SWE-bench Verified and 25,000+ Decode tok/s on 1x B200"
+    url: https://zyphra.com/our-work/zaya1.5-8b-diffusion
+    source: Zyphra
+    date: 2026-12-10
   - title: "PUFFER: Provenance-Aware Incremental Fuzzy Deduplication for Trillion-Token Corpora (Apache 2.0)"
     url: https://www.zyphra.com/our-work/puffer
     source: Zyphra

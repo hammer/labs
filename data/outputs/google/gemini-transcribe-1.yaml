@@ -1,0 +1,45 @@
+name: Gemini Transcribe 1 & Gemini Transcribe Live 1
+slug: gemini-transcribe-1
+lab: google
+type: model
+date: 2026-12-10
+sources:
+  - label: Announcement (Google DeepMind)
+    url: https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/
+description: >
+  <p>Google DeepMind's next-generation speech-to-text model pair, launched
+  December 10, 2026 in Google AI Studio and the Gemini API as the first models
+  under Google's new Gemini Audio naming scheme (succeeding
+  <code>gemini-3.5-transcribe</code> and <code>gemini-3.5-transcribe-live</code>).
+  Both models support up to <strong>1,000 custom vocabulary terms</strong> for
+  domain terminology and are priced ~37% lower than the prior generation at
+  <strong>$1.25 per 1M audio input tokens and $7.50 per 1M text output
+  tokens</strong>.</p>
+
+  <p><strong>Gemini Transcribe 1</strong> targets high-accuracy batch
+  transcription of pre-recorded audio up to <strong>8 continuous hours</strong>
+  in a single request across <strong>93 languages</strong>, with word-level
+  timestamps and speaker diarization (up to 8 speakers on clips under 15
+  minutes). <strong>Gemini Transcribe Live 1</strong> targets real-time
+  streaming cascaded voice agents, live phone calls, and contact centers across
+  <strong>88 languages</strong>, optimized for noisy 8 kHz / 16 kHz telephony
+  audio, short spoken replies, alphanumerics, and low turn-taking latency.
+  Also rolling out in the Gemini app and YouTube. Parameter count and weights
+  are proprietary and undisclosed.</p>
+tags:
+  - audio
+  - speech
+  - asr
+  - proprietary
+model:
+  open_weights: false
+  license: Proprietary (API)
+  variants:
+    - name: Gemini Transcribe 1
+      notes: "Batch STT up to 8 hours per request, 93 languages, word timestamps, speaker diarization, up to 1,000 custom terms"
+    - name: Gemini Transcribe Live 1
+      notes: "Real-time streaming STT across 88 languages for voice agents and 8/16 kHz telephony"
+related:
+  - gemini-4-live
+  - gemini-3.8-live
+  - gemini-3.8-flash-tts

@@ -102,10 +102,30 @@ people:
       - label: OpenReview
         url: https://openreview.net/profile?id=~Koray_Kavukcuoglu1
 news:
+  - title: "Google DeepMind Launches Gemini Transcribe 1 (8h Batch, 93 Languages) & Gemini Transcribe Live 1 (88 Languages Streaming) at 37% Lower Cost"
+    url: https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/
+    source: Google DeepMind
+    date: 2026-12-10
+  - title: "Google DeepMind Introduces AlphaFold Kinome (Built on AlphaFold 3) and Releases 150M+ Kinase Signaling Predictions Across Six Species With EMBL-EBI"
+    url: https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/
+    source: Google DeepMind
+    date: 2026-12-10
+  - title: "Google DeepMind Launches Nano Banana 3 (Precision Localized Editing, 3–6 Layer Decomposition, RGBA/SVG Export, Up to 8K) and Open-Weights Magenta RealTime 3 (2.3B Live Music Accompaniment)"
+    url: https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/
+    source: Google DeepMind
+    date: 2026-12-08
   - title: "Google Research Releases MedGemma 2 (26B-A4B MoE & E4B Edge, Built on Gemma 4): Open Multimodal Health AI Models With 256K Context and Audio Support"
     url: https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/
     source: Google Research
     date: 2026-12-03
+  - title: "Google DeepMind Introduces Gemini 4 Live (>3x Lower Latency, Adjustable Thinking, 2,000+ Voices) & Gemini 4 Live Translate (70+ Languages)"
+    url: https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/
+    source: Google DeepMind
+    date: 2026-12-02
+  - title: "Google DeepMind Open-Sources CellGemma (Built on Gemma 4 E4B, Trained on 564M+ Cell States) to Predict Cellular Perturbation Responses"
+    url: https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/
+    source: Google DeepMind
+    date: 2026-12-01
   - title: "Google DeepMind and Google Quantum AI Use Gemini 4 Carbon Agent Teams Paired With a New Open-Source Lean 4 Quantum Hoare Logic Library (arXiv 2611.09822) to Discover Formally Verified Faster Quantum Algorithms (11.8x Fusion, 8x Photochemistry, 2.5x Cytochrome P450, >290x Arcsin)"
     url: https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/
     source: Google DeepMind

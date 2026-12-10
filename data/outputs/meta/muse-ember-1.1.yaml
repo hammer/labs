@@ -1,0 +1,84 @@
+name: Muse Ember 1.1
+slug: muse-ember-1.1
+lab: meta
+type: model
+date: 2026-12-08
+flagship: true
+sources:
+  - label: Announcement (Meta AI Research Blog)
+    url: https://research.meta.ai/blog/muse-ember-1-1
+  - label: Artificial Analysis article
+    url: https://artificialanalysis.ai/articles/muse-ember-1-1
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/muse-ember-1-1
+  - label: OpenRouter
+    url: https://openrouter.ai/meta/muse-ember-1.1
+description: >
+  <p>Meta Superintelligence Labs' upgraded efficient-tier reasoning and agentic
+  multimodal model, released December 8, 2026 (model ID
+  <code>muse-ember-1.1</code>) to replace
+  <a href="/outputs/meta/muse-ember">Muse Ember</a> on the Meta Model API, in
+  <a href="/outputs/meta/muse-code">Muse Code</a>, and on OpenRouter. It takes
+  text, images, audio, video, and PDFs across a <strong>1M-token context
+  window</strong> (up to 512K output tokens) and is positioned as a high-volume
+  subagent paired with <a href="/outputs/meta/muse-wonder">Muse Wonder</a>.
+  Meta notes an improved sparse-attention architecture that sharply flattens
+  long-context decode cost &mdash; generating tokens at 256K context costs about
+  the same as Muse Ember 1.0 at 48K &mdash; allowing Meta to remove the
+  long-context surcharge and cut list pricing 30% to <strong>$0.07/M input,
+  $0.002/M cached input, and $0.35/M output</strong> (with promotional free
+  access through December 15, 2026). Parameter count and weights are
+  proprietary and undisclosed.</p>
+
+  <p>Independent evaluation on Artificial Analysis scores Muse Ember 1.1 (max
+  effort) at <strong>41 on Intelligence Index v5.0.2</strong> (40.76 raw), up
+  5 points from Muse Ember 1.0 (36) at <strong>$0.08 per task</strong> (~1.75&times;
+  cheaper per task despite rising from 84K to 96K output tokens/task), making it
+  the cheapest model scoring 30+ on the index and sitting just 3 points behind
+  Muse Wonder (44) at roughly 1/90th the cost per task. In Muse Code, it reaches
+  <strong>46 on the AA Coding Agent Index v2.1</strong> (ahead of Muse Wonder's
+  44 and Muse Ember 1.0's 40, at $0.08 vs. $7.59/task), and places 10th of 34 on
+  AA-3D (Arena-3D Elo 1,690). Knowledge remains its main weakness: AA-Omniscience
+  accuracy rises from 21.1% to 25.0%, while higher attempt rate lifts
+  hallucinations from 17.4% to 24.2%. Meta's reported evaluations (max effort)
+  also include <strong>Terminal-Bench 4.1-AA 54.0%</strong> (vs. 41.9% for Ember
+  1.0 and 33.3% for Claude Haiku 5.5), <strong>Agents' Last Exam 66.4%</strong>,
+  <strong>OSWorld 2.1 75.7% partial / 39.1% binary</strong>,
+  <strong>GDP.pdf-AA 27.4%</strong>, <strong>FrontierCode 2.0.1-AA
+  29.7%</strong>, <strong>Vals Index 61.7%</strong>, and <strong>Personal
+  Superintelligence Index 50.6%</strong>.</p>
+tags:
+  - agents
+  - coding
+  - multimodal
+  - reasoning
+  - efficiency
+  - long-context
+  - proprietary
+model:
+  open_weights: false
+  context_window: 1048576
+  license: Proprietary
+  intelligence_index: 41
+  intelligence_index_version: "AA v5.0.2"
+  benchmark_scores:
+    - benchmark: AA Coding Agent Index v2.1
+      score: "46"
+      mode: max effort, Muse Code
+    - benchmark: Terminal-Bench 4.1-AA
+      score: "54.0%"
+    - benchmark: Agents' Last Exam
+      score: "66.4%"
+    - benchmark: OSWorld 2.1 (partial)
+      score: "75.7%"
+    - benchmark: GDP.pdf-AA
+      score: "27.4%"
+    - benchmark: FrontierCode 2.0.1-AA
+      score: "29.7%"
+    - benchmark: Vals Index
+      score: "61.7%"
+related:
+  - muse-ember
+  - muse-wonder
+  - muse-code
+  - muse-spark-1.3

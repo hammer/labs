@@ -1,0 +1,53 @@
+name: d1.3-ultra
+slug: d1.3-ultra
+lab: liquid-ai
+type: model
+date: 2026-11-27
+flagship: true
+sources:
+  - label: Decision Models Docs (Liquid AI)
+    url: https://docs.liquid.ai/lfm/models/decision-models
+  - label: Artificial Analysis Decision Index v2.1 coverage
+    url: https://artificialanalysis.ai/articles/snap-1-3-scores-77-on-the-decision-index-v2-1
+  - label: Prior release blog (d1.2)
+    url: https://www.liquid.ai/blog/d1-2
+description: >
+  <p>Liquid AI's flagship hosted omnimodal <strong>decision model</strong>,
+  released November 27, 2026 as the successor to
+  <a href="/outputs/liquid-ai/d1">d1.2-ultra</a>. Like the rest of the d1
+  lineage, d1.3-ultra produces zero output tokens: it takes unstructured
+  <strong>text, images, and audio</strong> inside a <strong>64K-token context
+  window</strong> and returns typed, calibrated probability distributions in a
+  single forward pass for classification, routing, scoring, extraction, and
+  grounding. Compared with d1.2-ultra, d1.3-ultra adds <strong>Top-K
+  ranking</strong>, improved extraction of numbers, dates, and structured fields
+  from documents, receipts, and tables across languages, and <strong>audio
+  time-span localization</strong>.</p>
+
+  <p>At launch, d1.3-ultra tied for <strong>#1 on the Artificial Analysis
+  Decision Index v2.1</strong> at <strong>76</strong> (76.4 raw; 64 on headline
+  metrics ignoring confidence), matching Base Labs' Bison 31B (76) at
+  <strong>$133 per 1M Decision Index tasks</strong> (before SubQ Snap 1.3 edged
+  into first at 77 on December 7). Served via the Liquid API at
+  <strong>$0.042 per 1M input tokens</strong> with $0 output token charges.
+  Architecture, parameter count, and weights are proprietary and
+  undisclosed.</p>
+tags:
+  - efficiency
+  - multimodal
+  - audio
+  - proprietary
+  - agents
+model:
+  open_weights: false
+  context_window: 65536
+  license: Proprietary (API)
+  benchmark_scores:
+    - benchmark: AA Decision Index v2.1
+      score: "76"
+    - benchmark: AA Decision Index v2.1 (headline)
+      score: "64"
+related:
+  - d1
+  - lfm3
+  - lfm2.5

@@ -1,0 +1,70 @@
+name: ZAYA1.5-8B-Diffusion
+slug: zaya1.5-8b-diffusion
+lab: zyphra
+type: model
+date: 2026-12-10
+flagship: true
+sources:
+  - label: Announcement (Zyphra Blog)
+    url: https://zyphra.com/our-work/zaya1.5-8b-diffusion
+  - label: HuggingFace
+    url: https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion
+  - label: Prompt Packet Dataset (HuggingFace)
+    url: https://huggingface.co/datasets/Zyphra/prompt-packet
+description: >
+  <p>Zyphra's Apache 2.0 <strong>single-forward self-speculative diffusion
+  language model</strong>, released December 10, 2026 on top of the
+  <a href="/outputs/zyphra/zaya1">ZAYA1-8B</a> pretrained base checkpoint
+  (40 Compressed Convolutional Attention layers, hidden size 2,048, 16 experts
+  with top-1 routing, 128K context; <strong>8.8B total / 1.3B active
+  parameters</strong> including embeddings, 0.75B non-embedding active, plus
+  <strong>0.67B</strong> for diffusion output and rank-256 Markov draft heads
+  for 9.5B in the checkpoint). Rather than running a separate draft model or
+  two passes per cycle, a single forward pass uses a <strong>shared draft
+  canvas</strong> (8 causal verify positions + 16 bidirectional mask positions)
+  and Markov head to autoregressively verify 7 drafted tokens and draft the
+  next 7 in one pass, committing 3.2 tokens/pass while preserving the exact
+  autoregressive output distribution at any temperature.</p>
+
+  <p>Trained entirely on open and in-house synthetic data for high-volume
+  agentic subagent workloads, ZAYA1.5-8B-Diffusion scores <strong>61.1% on
+  SWE-bench Verified</strong> (ahead of LFM2.5-24B-A2B and Nemotron 3.5
+  Lightning), <strong>54.6% on WorkBuddy Coding</strong>, and <strong>60.4% on
+  WorkBuddy Office</strong>, averaging <strong>49.5% across 16 coding, agentic,
+  and reasoning benchmarks</strong> &mdash; matching 3&times; larger Nemotron
+  3.5 Lightning. With Blackwell-native kernels co-optimized with NVIDIA and
+  day-0 vLLM support on NVIDIA Blackwell/H200/DGX Spark and AMD MI355X,
+  single-forward diffusion decoding runs <strong>1.7&ndash;2.1&times; faster</strong>
+  than autoregressive decoding of the same weights, delivering
+  <strong>~1,200 decode tok/s</strong> for one request and <strong>over 25,000
+  decode tok/s</strong> across 128 concurrent requests on a single NVIDIA
+  B200.</p>
+tags:
+  - diffusion-lm
+  - speculative-decoding
+  - moe
+  - agents
+  - coding
+  - efficiency
+  - open-weight
+model:
+  open_weights: true
+  architecture: moe
+  base_model: zaya1
+  num_experts: 16
+  top_k: 1
+  context_window: 131072
+  license: Apache 2.0
+  benchmark_scores:
+    - benchmark: SWE-bench Verified
+      score: "61.1%"
+    - benchmark: WorkBuddy Coding
+      score: "54.6%"
+    - benchmark: WorkBuddy Office
+      score: "60.4%"
+    - benchmark: 16-eval coding/agentic/reasoning average
+      score: "49.5%"
+related:
+  - zaya1
+  - zaya1-74b
+  - zamba2

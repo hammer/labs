@@ -1,0 +1,43 @@
+name: Nano Banana 3
+slug: nano-banana-3
+lab: google
+type: model
+date: 2026-12-08
+flagship: true
+sources:
+  - label: Announcement (Google DeepMind)
+    url: https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/
+  - label: OpenRouter
+    url: https://openrouter.ai/google/gemini-nano-banana-3
+description: >
+  <p>Google DeepMind's natively multimodal precision image generation and
+  editing model, released December 8, 2026 across the Gemini app, Google Search,
+  Gemini Notebook, Google AI Studio, Vertex AI / Gemini API, Google Antigravity,
+  and OpenRouter (<code>google/gemini-nano-banana-3</code>, 131K context). Built
+  on the Gemini 3 architecture, Nano Banana 3 focuses on production-grade
+  creative control rather than one-shot raster generation.</p>
+
+  <p>Key capabilities include <strong>localized object-level editing</strong>
+  via text prompts, sketches, or binary masks while leaving surrounding regions
+  untouched; <strong>layer decomposition</strong> splitting flat raster images
+  into 3&ndash;6 reusable full-canvas layers (background, graphics, objects,
+  text) with auto-inpainted backgrounds; <strong>native RGBA alpha
+  transparency</strong> and <strong>layered SVG export</strong> with live
+  editable text; brand styling via exact HEX colors and named fonts; native
+  1K/2K generation with built-in upscaling up to <strong>4K and 8K</strong>;
+  and <strong>promptable dense visual perception</strong> (zero-shot 2D
+  segmentation, metric depth estimation, and 3D surface normals). All outputs
+  carry SynthID watermarking and C2PA Content Credentials. Parameter count and
+  weights are proprietary and undisclosed.</p>
+tags:
+  - multimodal
+  - image-generation
+  - vision
+  - proprietary
+model:
+  open_weights: false
+  context_window: 131072
+  license: Proprietary (API)
+related:
+  - gemini-3.6-flash
+  - genie-4

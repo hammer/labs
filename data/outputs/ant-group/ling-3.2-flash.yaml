@@ -4,6 +4,10 @@ lab: ant-group
 type: model
 date: 2026-11-05
 sources:
+  - label: HuggingFace
+    url: https://huggingface.co/inclusionAI/Ling-3.2-flash
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/ling-3-2-flash
   - label: Changelog (Ant Ling developer platform)
     url: https://developer.ant-ling.com/en/docs/getting-started/changelog
   - label: Model docs (Ant Ling)
@@ -14,41 +18,53 @@ sources:
     url: https://openrouter.ai/inclusionai/ling-3.2-flash
 description: >
   <p>The first <strong>native multimodal</strong> model in Ant Group's Ling
-  "flash" tier. It launched on <strong>5 November 2026</strong> on the Ant
-  Ling developer platform as a two-week free API trial. Ant's changelog gives
-  <strong>560B total parameters and 25B activated</strong>, the same scale as
-  <a href="/outputs/ant-group/ling-3.1-flash">Ling-3.1-flash</a>, with a
-  <strong>1M-token context</strong> and "native support for image, text, and
-  video input". The model docs say vision is fused "at the architectural
-  level ... without relying on external vision modules". Ant does not say
-  whether Ling-3.2-flash continues the Ling-3.1-flash checkpoint or what the
-  vision path looks like. It names four target areas: complex visual
-  understanding, multimodal long-horizon agents, 3D understanding and
-  interaction, and medical multimodal work. It succeeds
-  <a href="/outputs/ant-group/ling-3.0-flash-vl">Ling-3.0-flash-VL</a> as
-  Ant's multimodal Ling.</p>
+  "flash" tier, initially launched via API on <strong>5 November 2026</strong>
+  and released as <strong>MIT-licensed open weights</strong> on December 7,
+  2026 (<code>inclusionAI/Ling-3.2-flash</code>). It is a <strong>560B total /
+  25B active</strong> hybrid-linear MoE (63 Kimi Delta Attention + 9 Gated MLA
+  layers in a 7:1 ratio, 4 dense layers, 512 routed + 1 shared experts with
+  top-8 routing, hidden size 4,096, 64 attention heads, 157,184 vocab) with a
+  <strong>1M-token context</strong> and native text, image, and video input
+  fused at the architectural level. Succeeds
+  <a href="/outputs/ant-group/ling-3.0-flash-vl">Ling-3.0-flash-VL</a> and
+  <a href="/outputs/ant-group/ling-3.1-flash">Ling-3.1-flash</a>.</p>
 
-  <p>The Ant Ling platform lists ¥2 in / ¥6 out per million tokens (¥0.40
-  cache read), and OpenRouter lists $0.30 / $0.90. OpenRouter's free
-  endpoint went live on 13 November, served by Ant Digital. It lists text and
-  image input only, a 1,048,576-token context, a 262,144-token output cap and
-  up to 200 images per request, with reasoning on by default. As of 19
-  November there were no open weights. OpenRouter's listing points to an
-  <code>inclusionAI/Ling-3.2-flash</code> HuggingFace repository that is not
-  public. There is no technical report or model card. Artificial Analysis had
-  not scored it: no articles-index entry and no leaderboard slug.</p>
+  <p>Independent evaluation on Artificial Analysis scores Ling-3.2-flash at
+  <strong>33 on Intelligence Index v5.0.2</strong> (32.66 raw, up from 30 for
+  Ling-3.1-flash-1019). Ant reports <strong>72.1% on DeepSWE</strong> (up from
+  59.7%), <strong>19.1% on Terminal-Bench-Science 0.1</strong> (up from 4.3%),
+  <strong>24.8% all-pass on GDP.pdf</strong> (up from 12.6%), <strong>92.1 on
+  OmniDocBench 1.5</strong>, and <strong>1,534 Elo on AA-Briefcase v1.1</strong>
+  (ahead of GLM-5.3-Flash's 1,448). API pricing is &yen;2/&yen;6 per million
+  tokens on Ant Ling and $0.30/$0.90 on OpenRouter.</p>
 tags:
   - multimodal
   - moe
   - long-context
   - agentic
+  - open-weight
 model:
-  open_weights: false
+  open_weights: true
   architecture: moe
   parameters: 560B
   active_parameters: 25B
+  num_experts: 512
+  top_k: 8
   context_window: 1048576
-  license: Proprietary (API only at filing)
+  license: MIT
+  intelligence_index: 33
+  intelligence_index_version: "AA v5.0.2"
+  benchmark_scores:
+    - benchmark: DeepSWE
+      score: "72.1%"
+    - benchmark: Terminal-Bench-Science 0.1
+      score: "19.1%"
+    - benchmark: GDP.pdf (all-pass)
+      score: "24.8%"
+    - benchmark: OmniDocBench 1.5
+      score: "92.1"
+    - benchmark: AA-Briefcase v1.1 (Elo)
+      score: "1534"
 related:
   - ling-3.1-flash
   - ling-3.0-flash-vl

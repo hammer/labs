@@ -102,6 +102,7 @@ model:
     - benchmark: Civil Comments toxicity (d1-omni-600M)
       score: "95.8"
 related:
+  - d1.3-ultra
   - lfm3
   - lfm2.5
   - lfm2

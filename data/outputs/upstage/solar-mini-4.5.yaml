@@ -8,6 +8,8 @@ sources:
     url: https://console.upstage.ai/docs/models/solar-mini-4-5
   - label: OpenRouter
     url: https://openrouter.ai/upstage/solar-mini-4-5
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/solar-mini-4-5
 description: >
   <p>Upstage's compact proprietary model succeeding
   <a href="/outputs/upstage/solar-mini-4">Solar Mini 4</a>, opened in early
@@ -23,10 +25,11 @@ description: >
   <p>Upstage says Solar Mini 4.5 is trained with an in-house method delivering
   a substantial jump in agentic performance at the same list price ($0.10/M
   input, $0.40/M output, $0.01/M cached; 90% promotional discount active at
-  launch). No open weights, technical report, or benchmark table have been
-  published; as with Solar Mini 4, base-checkpoint provenance is undisclosed,
-  so the 34B/3B figures are kept in prose and the model is marked as not
-  established from scratch.</p>
+  launch). Independent evaluation on Artificial Analysis scores Solar Mini 4.5
+  at <strong>24 on Intelligence Index v5.0.2</strong> (24.45 raw). No open
+  weights or technical report have been published; as with Solar Mini 4,
+  base-checkpoint provenance is undisclosed, so the 34B/3B figures are kept in
+  prose and the model is marked as not established from scratch.</p>
 tags:
   - enterprise
   - agentic
@@ -43,6 +46,8 @@ model:
   pretrained_from_scratch: false
   context_window: 524288
   license: Proprietary
+  intelligence_index: 24
+  intelligence_index_version: "AA v5.0.2"
 related:
   - solar-mini-4
   - solar-pro-4

@@ -1,0 +1,38 @@
+name: Magenta RealTime 3 (MRT3)
+slug: magenta-realtime-3
+lab: google
+type: model
+date: 2026-12-08
+sources:
+  - label: Announcement (Magenta Blog)
+    url: https://magenta.withgoogle.com/magenta-realtime-3
+  - label: HuggingFace
+    url: https://huggingface.co/google/magenta-realtime-3
+  - label: GitHub
+    url: https://github.com/magenta/magenta-realtime
+description: >
+  <p>Google DeepMind's <strong>2.3B-parameter</strong> open-weight
+  <strong>full-duplex audio-to-audio live music accompaniment model</strong>,
+  released December 8, 2026 (262 HuggingFace likes; weights under CC-BY-4.0,
+  codebase under Apache 2.0). Succeeding Magenta RealTime 2 (2.4B / 230M,
+  MIDI/text-controlled), MRT3 continuously listens to any incoming live audio
+  stream &mdash; an instrument, hummed melody, or DAW output &mdash; and
+  generates responsive musical accompaniment locally on a MacBook at a
+  <strong>40 ms frame size</strong> while following style and role steering.</p>
+
+  <p>Co-developed with violinist and composer Charles Yang to balance musical
+  dialogue (leading vs. following rather than simple imitation), MRT3 ships
+  with a macOS app, HuggingFace weights, and open inference code.</p>
+tags:
+  - audio
+  - music
+  - multimodal
+  - open-weight
+  - on-device
+model:
+  open_weights: true
+  parameters: 2.3B
+  license: CC-BY-4.0 (weights) / Apache 2.0 (code)
+related:
+  - lyria-3.5
+  - gemini-4-live

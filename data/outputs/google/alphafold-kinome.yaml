@@ -1,0 +1,44 @@
+name: AlphaFold Kinome
+slug: alphafold-kinome
+lab: google
+type: model
+date: 2026-12-10
+flagship: true
+sources:
+  - label: Announcement (Google DeepMind)
+    url: https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/
+  - label: Technical Paper (PDF)
+    url: https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/Structure-based%20prediction%20of%20kinase%20signalling%20across%20evolution.pdf
+  - label: AlphaFold Database (EMBL-EBI)
+    url: https://alphafold.ebi.ac.uk/
+description: >
+  <p>Google DeepMind's molecular biology foundation model for mapping cellular
+  signaling networks, released December 10, 2026 alongside a companion paper
+  (<em>Structure-based prediction of kinase signalling across evolution</em>).
+  Built on <a href="/outputs/google/alphafold-3">AlphaFold 3</a>, AlphaFold
+  Kinome predicts how signaling enzymes (kinases) recognize and phosphorylate
+  specific sites on full-length folded target proteins in 3D space &mdash;
+  moving beyond short-peptide assays that miss structural context and slow
+  wet-lab confirmation.</p>
+
+  <p>In partnership with EMBL's European Bioinformatics Institute (EMBL-EBI),
+  DeepMind released <strong>more than 150 million kinase signaling predictions
+  across six species</strong> (humans and five model organisms) in the
+  AlphaFold Database, together with an AlphaFold Kinome Science Skill for
+  Google Antigravity to assist researchers in analyzing disease mechanisms such
+  as cancer signaling pathways.</p>
+tags:
+  - science
+  - biology
+  - protein-folding
+  - drug-discovery
+model:
+  open_weights: false
+  base_model: alphafold-3
+  license: Proprietary (predictions open via AlphaFold DB)
+paper:
+  pdf_url: https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/Structure-based%20prediction%20of%20kinase%20signalling%20across%20evolution.pdf
+related:
+  - alphafold-3
+  - alphagenome-2
+  - cellgemma
