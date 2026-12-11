@@ -1,0 +1,78 @@
+name: "ShadowSched: Optimizing LLM Scheduling Continually with In-Production Shadow Simulation"
+slug: shadowsched
+lab:
+  - sjtu
+  - alibaba
+type: paper
+date: 2026-12-09
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.14428
+description: >
+  <p>A production LLM serving characterization and continual scheduling
+  optimization framework from Shanghai Jiao Tong University's IPADS lab (Jiahao
+  Wang first author; Xingda Wei corresponding; Rong Chen senior) and Alibaba
+  Group (three co-authors), deployed on <strong>Alibaba Bailian</strong>'s
+  100,000+ GPU MaaS fleet. Analyzing 16+ weeks of operational data spanning
+  ~2,000 clusters (and a snapshot of 454 clusters across seven applications),
+  the authors show that no single intra-cluster request routing policy fits
+  production: the 454 clusters run 44 distinct policy/weight configurations
+  (the top configuration covers only 20.1% of instances), and small-scale
+  testbeds fail to reproduce cluster-scale KVCache reuse and queuing dynamics
+  as models, engines, and traffic shift.</p>
+
+  <p><strong>ShadowSched</strong> continually autotunes per-cluster scheduling
+  policies on full-scale, CPU-based simulated clusters by splitting exploration
+  from online validation. First, an offline search replays recorded gateway
+  traces on a fast <strong>Rust-based cluster simulator</strong> built atop
+  Frontier that shares per-batch operator features, reuses predicted kernel
+  durations across identical layers, and overlaps asynchronous KVCache prefix
+  lookups &mdash; reaching <strong>6.92&times; real-time replay</strong>
+  (<strong>36.4&times;</strong> faster than upstream Frontier's 0.19&times;,
+  completing a full policy search in 52 CPU-minutes vs. 126 CPU-minutes for a
+  single trial). Second, only the top-<em>K</em> candidates undergo
+  <strong>in-production shadow simulation</strong>, replicating live gateway
+  requests onto off-path CPU clusters (simulating 24&ndash;64 prefill GPUs per
+  8-vCPU / 16 GB machine) to check fidelity against live production metrics
+  before rollout. Modular error localization allows coding agents to
+  recalibrate the simulator after engine or hardware upgrades and even evolve
+  new router policies, each within a day.</p>
+
+  <p>Deployed for one month across multiple thousand-GPU PD-disaggregated
+  prefill clusters at Bailian &mdash; serving large MoE models including
+  150B-A15B Qwen-Plus (TP4), 177B-A7B Qwen3.8-Flash (linear + sparse, CP4EP4),
+  and <strong>2.4T-A95B <a href="/outputs/alibaba/qwen3.8-max">Qwen3.8-Max</a></strong>
+  (full + linear, TP8EP8) with hierarchical DRAM/SSD global KVCache &mdash;
+  ShadowSched matches production 5-minute mean TTFT within <strong>5% MAPE</strong>
+  on Qwen-Plus and Qwen3.8-Flash (and <strong>5&ndash;8%</strong> on
+  Qwen3.8-Max) over multi-day peak windows. On a long-lived Qwen-Plus cluster,
+  a ShadowSched policy searched over 212 candidates and validated via 1:1
+  canary cut production mean and P90 TTFT by <strong>13% and 27%</strong>
+  (matching production within 3% MAPE) and was rolled out across peer clusters.
+  No public code release is linked in the paper.</p>
+tags:
+  - infrastructure
+  - inference
+  - serving
+  - scheduling
+  - simulation
+  - efficiency
+  - agents
+  - research
+paper:
+  arxiv: "2612.14428"
+  authors:
+    - Jiahao Wang
+    - Kaixi Zhang
+    - Shitong Chen
+    - Xingda Wei
+    - Sijie Shen
+    - Jinyu Gu
+    - Chenguang Fang
+    - Wenyuan Yu
+    - Rong Chen
+related:
+  - rsinfer
+  - musmith
+  - qwen3.8-max
+  - qwen3.8-flash-next
