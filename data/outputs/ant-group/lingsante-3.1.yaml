@@ -4,6 +4,8 @@ lab: ant-group
 type: model
 date: 2026-11-19
 sources:
+  - label: Technical Report (arXiv, Dec 2026)
+    url: https://arxiv.org/abs/2612.16318
   - label: HuggingFace (LingSante-3.1-flash)
     url: https://huggingface.co/inclusionAI/LingSante-3.1-flash
   - label: HuggingFace (MXFP4)
@@ -17,11 +19,13 @@ description: >
   combining a 560B-parameter sparse MoE language model with a compact medical
   vision-language sibling. The flagship <strong>LingSante-3.1-flash</strong>
   (released November 19, 2026 under the MIT license, with an accompanying MXFP4
-  quantized release) builds on
+  quantized release and December 10 technical report arXiv 2612.16318) builds on
   <a href="/outputs/ant-group/ling-3.1-flash">Ling-3.1-flash</a> (560B total /
   25B active parameters, 1M-token context) using native medical-mixed
-  pretraining, domain mid-training, supervised fine-tuning, reinforcement
-  learning, and multi-teacher on-policy distillation.</p>
+  pretraining (including a curated <strong>2.4T-token medical corpus</strong>),
+  domain mid-training on diagnostic paths and tool-use trajectories, supervised
+  fine-tuning, reinforcement learning, and multi-teacher on-policy
+  distillation.</p>
 
   <p>On November 26, 2026, inclusionAI also deployed
   <strong>LingSante-3.1-air-vl</strong> via API on OpenRouter ($0.06/M input,
@@ -45,6 +49,8 @@ model:
       notes: "560B total / 25B active medical MoE (MIT open weights + MXFP4), 1M context"
     - name: LingSante-3.1-air-vl
       notes: "124B total / 5.5B active medical VLM (API on OpenRouter, 2026-11-26), 128K context, up to 16 images"
+paper:
+  arxiv: "2612.16318"
 related:
   - ling-3.1-flash
   - ling-3.2-air

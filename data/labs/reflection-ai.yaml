@@ -75,6 +75,10 @@ people:
     description: >
       <p>Led post-training on the founding team and has since departed. Sole author of <strong>LambdaNetworks</strong>, a Google Brain researcher 2016-2022, on Character.AI's founding team, and an author of the <strong>GPT-4 Technical Report</strong> during his 2023-2024 spell at OpenAI.</p>
 news:
+  - title: "Reflection AI Completes Pretraining of Beam 2.0 (839B-A39B MoE, 30.7T Tokens, MuonH, 2.03x Compute Efficiency); Pre-RL Checkpoint Scores 31 on AA Intelligence Index v5.0.2 (+13 Over Beam 1.0)"
+    url: https://reflection.ai/blog/pretraining-beam2
+    source: Reflection AI
+    date: 2026-12-08
   - title: "Reflection Publishes the Beam Model Technical Report: 501.3B-A23.4B MoE, 23.8T Tokens, Depth-Scaled Residuals, and a 100M-Rollout RL Run It Says Had Not Plateaued"
     url: https://reflection.ai/documents/beam-model-tech-report
     source: Reflection AI

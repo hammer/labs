@@ -1,0 +1,82 @@
+name: Beam 2.0
+slug: beam-2
+lab: reflection-ai
+type: model
+date: 2026-12-08
+flagship: true
+sources:
+  - label: Pretraining Announcement (Reflection AI)
+    url: https://reflection.ai/blog/pretraining-beam2
+  - label: Pre-RL Evaluation (Artificial Analysis)
+    url: https://artificialanalysis.ai/articles/beam-2-0-pre-rl-checkpoint
+  - label: Artificial Analysis (Pre-RL Checkpoint)
+    url: https://artificialanalysis.ai/models/reflection-beam-2-0-pre-rl-checkpoint
+description: >
+  <p>Reflection AI's second-generation frontier sparse MoE foundation model,
+  whose pretraining completed on December 8, 2026 as an <strong>839B total /
+  39B active parameter MoE</strong> (60 layers interleaving local and global
+  attention, 256 routed experts with 8 active per token) pretrained <strong>from
+  scratch on 30.7T tokens</strong> at 32K context (up from
+  <a href="/outputs/reflection-ai/beam">Beam 1.0</a>'s 501.3B/23.4B and 23.8T
+  tokens). Midtraining, RL post-training, and public open-weight release remain
+  underway (so marked <code>open_weights: false</code> until weights ship).</p>
+
+  <p>Reflection's Beam 2.0 pretraining recipe introduces a <strong>four-stream
+  norm-pinned residual architecture</strong>, the <strong>MuonH</strong>
+  optimizer, exact quantile load balancing, <strong>GLAD-MTP</strong> for
+  30&ndash;50% faster inference, and dependency-aware code data curation,
+  achieving a <strong>2.03&times; compute-efficiency gain</strong> over Beam
+  1.0 Base and reaching <strong>0.3823 bpb</strong> validation loss &mdash;
+  outperforming every other open-weight base model Reflection evaluated across
+  held-out private code, recent papers, and recent web splits. Agentic system
+  monitoring and automatic recovery lifted pretraining goodput to
+  <strong>92.4% with zero rollbacks</strong>, and scaling laws extrapolated
+  360&times; in compute forecasted final loss within ~1%.</p>
+
+  <p>On December 11, 2026, Artificial Analysis published an independent
+  evaluation of a <strong>pre-RL checkpoint</strong> of Beam 2.0, which scored
+  <strong>31 on the AA Intelligence Index v5.0.2</strong> (+13 points over
+  Beam 1.0's 18 even before RL). Component highlights include
+  <strong>Terminal-Bench 4.1 36%</strong> (up from 3%; #2 US open-weights
+  behind Amazon Ergo), <strong>Terminal-Bench-Science 23%</strong> (up from
+  &lt;1%; #2 open-weights overall behind Kimi K3.1 Pro), <strong>AA-Briefcase
+  Elo 1,595</strong> (up from 976; #3 open-weights, ahead of
+  DeepSeek-V4.1-Flash-1017), <strong>FrontierCode-AA 2.0 19%</strong> (up from
+  5%), and <strong>AA Cyber Index 47</strong> (up from 34; CWE-Bench-AA 60%,
+  CyberGym-E2E-AA 64%, DeepsecBench-AA 16%).</p>
+tags:
+  - frontier
+  - moe
+  - pretraining
+  - reasoning
+  - agentic
+  - coding
+model:
+  open_weights: false
+  architecture: moe
+  parameters: 839B
+  active_parameters: 39B
+  num_experts: 256
+  top_k: 8
+  training_tokens: 30.7T
+  optimizer: MuonH
+  intelligence_index: 31
+  intelligence_index_version: "AA v5.0.2"
+  license: Open weights planned (pre-RL preview)
+  benchmark_scores:
+    - benchmark: AA Intelligence Index v5.0.2 (Pre-RL checkpoint)
+      score: "31"
+    - benchmark: Terminal-Bench 4.1 (Pre-RL)
+      score: "36%"
+    - benchmark: Terminal-Bench-Science (Pre-RL)
+      score: "23%"
+    - benchmark: AA-Briefcase Elo (Pre-RL)
+      score: "1595"
+    - benchmark: AA Cyber Index (Pre-RL)
+      score: "47"
+    - benchmark: FrontierCode-AA 2.0 (Pre-RL)
+      score: "19%"
+related:
+  - beam
+  - ergo
+  - kimi-k3.1-pro

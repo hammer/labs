@@ -1,0 +1,91 @@
+name: DeepSeek-V4.1-Flash-1214
+slug: deepseek-v4.1-flash-1214
+lab: deepseek
+type: model
+date: 2026-12-14
+flagship: true
+sources:
+  - label: Changelog (DeepSeek API Docs)
+    url: https://api-docs.deepseek.com/updates/
+  - label: HuggingFace
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
+  - label: OpenRouter
+    url: https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214
+description: >
+  <p>A major agentic and computer-use upgrade to
+  <a href="/outputs/deepseek/deepseek-v4.1-flash">DeepSeek-V4.1-Flash</a> and
+  <a href="/outputs/deepseek/deepseek-v4.1-flash-1017">DeepSeek-V4.1-Flash-1017</a>,
+  released December 14, 2026 with MIT-licensed open weights on HuggingFace
+  (<code>deepseek-ai/DeepSeek-V4.1-Flash-1214</code>) and ModelScope, and
+  deployed immediately as <code>deepseek-flash</code> across DeepSeek's Web,
+  App, API (at unchanged Flash pricing), and OpenRouter. Notably, DeepSeek
+  reports that V4.1-Flash-1214 was <strong>jointly trained on NVIDIA GPUs and
+  Huawei Ascend 950DT</strong>. It retains the 552B total / 16B active
+  <code>deepseek_v41</code> MoE architecture (40 layers, 384 routed + 1 shared
+  experts with top-6 routing, 1M-token context, FP8/FP4 quantization,
+  <code>&ge;256K</code> max output) and ships with
+  <a href="/outputs/deepseek/deepseek-recipe">deepseek-recipe</a> for prompt
+  encoding.</p>
+
+  <p>The release focuses on long-horizon autonomous agency and wall-clock speed.
+  By leveraging <strong>parallel tool invocation</strong> at comparable total
+  output length, V4.1-Flash-1214 substantially cuts tool-call round trips and
+  end-to-end completion time on DeepSWE v1.1 and Terminal-Bench 4.1. It adds
+  stronger native <strong>Computer Use (CUA)</strong> for background screen
+  reading and software control across DeepSeek Harness, Codex, Claude Code, and
+  OpenCode (with DSH CUA, Trycua, and Codex CUA backends), alongside stronger
+  from-scratch project building (including 3D/dynamic scene reconstruction) and
+  kernel/infrastructure authoring for model self-improvement.</p>
+
+  <p>DeepSeek's self-reported benchmarks (coding-agent scores evaluated under
+  Claude Code) show large gains over the October <code>1017</code> checkpoint
+  and match or surpass much larger open-weight models:
+  <strong>Terminal-Bench 4.1 61.1</strong> (vs. 39.2 for 1017 and 56.6 for
+  MiniMax-M4), <strong>Terminal-Bench Science 0.1 46.5</strong> (vs. 11.3 for
+  1017, 42.9 for MiniMax-M4, and 38.1 for Kimi K3.1 Pro), <strong>SWE-sweep
+  13.1</strong> (vs. 4.9 for 1017, ahead of GPT-6.2 Sol 11.6 and Claude Opus
+  5.5 10.1), <strong>OSWorld V2.1 83.3</strong> (vs. 74.9 for 1017, ahead of
+  MiniMax-M4 80.0, Kimi K3.1 Pro 79.6, and GPT-6.2 Sol 75.5), and
+  <strong>THU-ResearchMath 65.7</strong> (vs. 42.7 for 1017, 44.3 for
+  MiniMax-M4, and 53.9 for Kimi K3.1 Pro). Not yet scored by Artificial
+  Analysis on launch day.</p>
+tags:
+  - frontier
+  - moe
+  - open-weight
+  - multimodal
+  - agentic
+  - coding
+  - computer-use
+  - reasoning
+  - long-context
+model:
+  open_weights: true
+  architecture: moe
+  base_model: deepseek-v4.1-flash
+  active_parameters: 16B
+  num_experts: 384
+  top_k: 6
+  context_window: 1048576
+  training_hardware: "NVIDIA GPUs and Huawei Ascend 950DT (joint training)"
+  license: MIT
+  benchmark_scores:
+    - benchmark: Terminal-Bench 4.1
+      score: "61.1"
+      mode: Claude Code harness
+    - benchmark: Terminal-Bench Science 0.1
+      score: "46.5"
+      mode: Claude Code harness
+    - benchmark: SWE-sweep
+      score: "13.1"
+      mode: Claude Code harness
+    - benchmark: OSWorld V2.1
+      score: "83.3"
+    - benchmark: THU-ResearchMath
+      score: "65.7"
+related:
+  - deepseek-v4.1-flash-1017
+  - deepseek-v4.1-flash
+  - deepseek-harness
+  - deepseek-recipe
+  - deepinfer

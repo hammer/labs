@@ -65,6 +65,8 @@ outputs:
     type: model
     date: 2026-09-20
     sources:
+      - label: Paper (arXiv, Dec 2026)
+        url: https://arxiv.org/abs/2612.18943
       - label: GitHub
         url: https://github.com/QwenLM/Qwen-Image-2.1
       - label: HuggingFace
@@ -77,11 +79,19 @@ outputs:
       local edits marked by circles, painted annotations or separate masks.
       Native 2K output (2048&times;2048), day-0 Diffusers
       (QwenImage21Pipeline) support, Qwen Research License; about 2,700
-      HuggingFace likes and 70,000 downloads in its first ten days.
+      HuggingFace likes and 70,000 downloads in its first ten days. The
+      December 2026 technical report (arXiv 2612.18943) details latent-aligned
+      RGB/RGBA VAEs, Decoupled RGB&ndash;RGBA Post-Training unified via
+      on-policy distillation, and Causal-MMDiT hybrid-granularity causal
+      attention caching reference-image and prompt prefixes across denoising
+      steps (6.70&times; speedup with 8 reference images at 1024&times;1024),
+      ranking #1 open-source on LMArena text-to-image and single-image editing.
     model:
       open_weights: true
       parameters: 7B
       license: Qwen Research License
+    paper:
+      arxiv: "2612.18943"
 
   - name: Qwen-Image-2.1-Turbo
     type: model

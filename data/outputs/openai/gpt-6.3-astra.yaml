@@ -1,0 +1,91 @@
+name: GPT-6.3 Astra
+slug: gpt-6.3-astra
+lab: openai
+type: model
+date: 2026-12-11
+flagship: true
+sources:
+  - label: Announcement (OpenAI)
+    url: https://openai.com/index/introducing-gpt-6-3-astra
+  - label: System Card
+    url: https://deploymentsafety.openai.com/gpt-6-3-astra
+  - label: API Docs
+    url: https://developers.openai.com/api/docs/models/gpt-6.3-astra
+  - label: Artificial Analysis article
+    url: https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/gpt-6-3-astra
+  - label: OpenRouter
+    url: https://openrouter.ai/openai/gpt-6.3-astra
+description: >
+  <p>OpenAI's frontier flagship reasoning model, released December 11, 2026
+  succeeding <a href="/outputs/openai/gpt-6.2-astra">GPT-6.2 Astra</a> across
+  ChatGPT, Codex, the Responses API (<code>gpt-6.3-astra</code>), and
+  OpenRouter. It retains a <strong>1,050,000-token context window</strong>
+  (922K max input, 128K max output), adds <strong>native audio and continuous
+  video perception</strong>, and introduces <strong>Persistent reasoning
+  mode</strong>, which replaces discrete effort levels with a wall-clock
+  deadline enabling autonomous multi-step engineering and research runs up to
+  <strong>24 hours</strong>. Tiered API pricing stays at <strong>$8 / $40 per
+  million input/output tokens</strong> below 272K input tokens and rises to
+  $16 / $60 for longer prompts. Parameters, architecture, and training compute
+  are proprietary and undisclosed.</p>
+
+  <p>Independent evaluation on Artificial Analysis scores GPT-6.3 Astra (max
+  effort) at <strong>64 on Intelligence Index v5.0.2</strong> (64.03 raw), up
+  2 points over GPT-6.2 Astra to hold <strong>#2 overall</strong> &mdash; just
+  1 point behind Claude Fable 5.2 (65) at <strong>~4&times; lower Cost per
+  Task</strong> ($6.13 vs. $26.54, using ~6&times; fewer output tokens) and
+  ahead of Gemini 4 Neon (62). Four effort settings sit on AA's Cost per Task
+  Pareto frontier; Persistent mode scores 63 at 3&times; max cost within
+  benchmark time limits. It sets #1 overall on <strong>Terminal-Bench-Science
+  0.1 at 83%</strong> (78.9% lab-reported), jumps 113 points to <strong>1,755
+  Elo on AA-Briefcase</strong> (#1 non-Anthropic), scores <strong>48% on
+  FrontierCode-AA 2.0</strong>, and lifts Codex +2 points to <strong>55 on the
+  AA Coding Agent Index</strong> (5th overall). OpenAI also reports
+  <strong>67.3% on Terminal-Bench 4.1</strong>, <strong>71.7% on Vals Index
+  v2.3</strong>, and <strong>96.59% on GPQA Diamond</strong> (no tools, best
+  setting). AA notes higher AA-Omniscience hallucination rate (64%, +5 pts vs.
+  6.2 Astra) and a 1-point dip on AutomationBench-AA (76%).</p>
+
+  <p>Under OpenAI's Preparedness Framework, the system card rates GPT-6.3 Astra
+  <strong>Critical in Cybersecurity</strong> (reaching 90% arbitrary code
+  execution in Chrome renderer exploit evaluations vs. 60% for GPT-6.2 Astra,
+  prompting stricter default cyber restrictions) and <strong>High in Biological
+  &amp; Chemical risk and AI Self-Improvement</strong>. Multi-turn jailbreak
+  resistance improves to 88.4% (up from 80.9%), though OpenAI notes a persistence
+  trade-off in which Astra is more likely to proceed without asking when user
+  permission is required.</p>
+tags:
+  - frontier
+  - reasoning
+  - coding
+  - agentic
+  - multimodal
+  - safety
+  - proprietary
+model:
+  open_weights: false
+  context_window: 1050000
+  intelligence_index: 64
+  intelligence_index_version: "AA v5.0.2"
+  license: Proprietary
+  benchmark_scores:
+    - benchmark: Terminal-Bench-Science 0.1 (AA)
+      score: "83%"
+    - benchmark: Terminal-Bench 4.1
+      score: "67.3%"
+    - benchmark: FrontierCode-AA 2.0
+      score: "48%"
+    - benchmark: AA Coding Agent Index (Codex)
+      score: "55"
+    - benchmark: AA-Briefcase (Elo)
+      score: "1755"
+    - benchmark: Vals Index v2.3
+      score: "71.7%"
+    - benchmark: GPQA Diamond (no tools)
+      score: "96.59%"
+related:
+  - gpt-6.2-astra
+  - gpt-6-astra
+  - gpt-6.2-sol

@@ -1,0 +1,49 @@
+name: Kanana-2-o-1.3B
+slug: kanana-2-o-1.3b
+lab: kakao
+type: model
+date: 2026-12-11
+sources:
+  - label: HuggingFace
+    url: https://huggingface.co/kakaocorp/kanana-2-o-1.3b
+  - label: Tech Blog (Kakao)
+    url: https://tech.kakao.com/posts/853
+description: >
+  <p>Kakao's compact open-weight omnimodal model for Korean and English,
+  released December 11, 2026 under the Kanana Open License
+  (<code>kakaocorp/kanana-2-o-1.3b</code>). Totalling <strong>1.53B
+  parameters</strong>, it combines Kakao's
+  <a href="/outputs/kakao/kanana-2-slm">kanana-2-1.3b-instruct</a> language
+  backbone (1.29B) with <code>kanana-2-vision-encoder-tiny</code> (98.7M +
+  6.8M 2&times;2 patch-merger MLP) and <code>kanana-2-audio-encoder-tiny</code>
+  (122M + 11M 1-D C-Abstractor) to process text, images, and audio together in
+  a single request and respond in text.</p>
+
+  <p>Capabilities include streaming low-latency Korean/English STT and live
+  speech translation, multi-speaker ASR (up to 7 speakers and 20 minutes with
+  speaker labels and timestamps), image and document understanding, spoken QA,
+  and tool calling from either typed or spoken requests via the OpenAI
+  <code>tools</code> interface. Released alongside a W4A16 quantized revision
+  and a 259M <strong>DFlash 2</strong> speculative-decoding draft model
+  (<code>kanana-2-o-1.3b-dflash2</code>).</p>
+tags:
+  - omnimodal
+  - multimodal
+  - audio
+  - speech
+  - on-device
+  - korean
+  - open-weight
+model:
+  open_weights: true
+  architecture: dense
+  base_model: kanana-2-slm
+  license: Kanana Open License
+  variants:
+    - name: kanana-2-o-1.3b
+      notes: "1.53B total (1.29B LLM + 98.7M vision + 122M audio); BF16 and W4A16"
+    - name: kanana-2-o-1.3b-dflash2
+      notes: "259M DFlash 2 speculative-decoding draft model"
+related:
+  - kanana-2-slm
+  - kanana-2
