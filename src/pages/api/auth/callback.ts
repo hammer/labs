@@ -22,7 +22,11 @@ export const GET: APIRoute = async (context) => {
 
   const tokenRes = await fetch('https://github.com/login/oauth/access_token', {
     method: 'POST',
-    headers: { 'content-type': 'application/json', accept: 'application/json' },
+    headers: {
+      'content-type': 'application/json',
+      accept: 'application/json',
+      'user-agent': 'labindex',
+    },
     body: JSON.stringify({
       client_id: env.GITHUB_CLIENT_ID,
       client_secret: env.GITHUB_CLIENT_SECRET,
@@ -30,9 +34,25 @@ export const GET: APIRoute = async (context) => {
       redirect_uri: `${url.origin}/api/auth/callback`,
     }),
   });
-  const tokenJson: any = await tokenRes.json();
+  let tokenJson: any = null;
+  try {
+    tokenJson = await tokenRes.json();
+  } catch {
+    // Upstream returned non-JSON (e.g. HTML error page).
+  }
   const accessToken = tokenJson?.access_token;
-  if (!accessToken) return new Response('OAuth token exchange failed.', { status: 502 });
+  if (!tokenRes.ok || !accessToken) {
+    const errCode =
+      typeof tokenJson?.error === 'string' ? tokenJson.error : `http_${tokenRes.status}`;
+    console.error('[auth/callback] token exchange failed:', {
+      status: tokenRes.status,
+      error: tokenJson?.error ?? null,
+      error_description: tokenJson?.error_description ?? null,
+    });
+    // Use 500 instead of 502: Cloudflare's custom-domain proxy intercepts 502
+    // responses from Pages Functions and replaces them with a generic 502 page.
+    return new Response(`OAuth token exchange failed (${errCode}).`, { status: 500 });
+  }
 
   const ghRes = await fetch('https://api.github.com/user', {
     headers: {
@@ -41,8 +61,19 @@ export const GET: APIRoute = async (context) => {
       accept: 'application/vnd.github+json',
     },
   });
-  const gh: any = await ghRes.json();
-  if (!gh?.id) return new Response('Failed to load GitHub profile.', { status: 502 });
+  let gh: any = null;
+  try {
+    gh = await ghRes.json();
+  } catch {
+    // Upstream returned non-JSON.
+  }
+  if (!ghRes.ok || !gh?.id) {
+    console.error('[auth/callback] GitHub profile fetch failed:', {
+      status: ghRes.status,
+      message: gh?.message ?? null,
+    });
+    return new Response(`Failed to load GitHub profile (http_${ghRes.status}).`, { status: 500 });
+  }
 
   const row = await env.DB.prepare(
     `INSERT INTO users (gh_id, login, name, avatar_url)
@@ -54,6 +85,10 @@ export const GET: APIRoute = async (context) => {
   )
     .bind(gh.id, gh.login, gh.name ?? null, gh.avatar_url ?? null)
     .first();
+  if (!row?.id) {
+    console.error('[auth/callback] D1 user upsert returned no row');
+    return new Response('Failed to create user session.', { status: 500 });
+  }
 
   const token = randomToken(32);
   await env.DB.prepare(`INSERT INTO sessions (id, user_id, expires_at) VALUES (?, ?, ?)`)
