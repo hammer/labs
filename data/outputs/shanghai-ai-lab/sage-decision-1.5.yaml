@@ -1,0 +1,79 @@
+name: Sage-Decision-1.5
+slug: sage-decision-1.5
+lab: shanghai-ai-lab
+type: model
+date: 2026-12-15
+sources:
+  - label: HuggingFace (27B)
+    url: https://huggingface.co/internlm/Sage-Decision-1.5-27B
+  - label: HuggingFace (9B)
+    url: https://huggingface.co/internlm/Sage-Decision-1.5-9B
+  - label: HuggingFace (4B)
+    url: https://huggingface.co/internlm/Sage-Decision-1.5-4B
+  - label: HuggingFace (2B)
+    url: https://huggingface.co/internlm/Sage-Decision-1.5-2B
+  - label: HuggingFace (0.8B)
+    url: https://huggingface.co/internlm/Sage-Decision-1.5-0.8B
+description: >
+  <p>Shanghai AI Laboratory's second-generation open-weight multimodal
+  <strong>structured decision model</strong> family (<strong>0.8B, 2B, 4B, 9B,
+  and 27B</strong>), released December 15, 2026 under Apache-2.0 as the
+  successor to
+  <a href="/outputs/shanghai-ai-lab/intern-decision">Intern-Decision</a>.
+  Fine-tuned from Alibaba's <a href="/outputs/alibaba/qwen3.8">Qwen3.8</a>
+  series (e.g. Qwen3.8-27B for the largest tier; cross-lab derivative, so
+  parameter sizes are noted in prose rather than top-level scale fields), each
+  model takes a shared <code>state</code>, a schema of named typed questions
+  (<code>choice</code>, <code>score</code>, <code>noul</code>), and optional
+  images, and resolves calibrated probability distributions across up to 1,203
+  single-token candidate options in a <strong>single forward pass</strong>.</p>
+
+  <p>Architecturally, Sage-Decision-1.5 upgrades Intern-Decision's causal
+  <code>&lt;decision&gt;</code> placeholder scheme by enabling
+  <strong>non-causal bidirectional attention</strong> across all full-attention
+  layers (e.g., 16 full-attention layers in the 27B checkpoint) while keeping
+  the hybrid Gated DeltaNet layers causal (48 layers in 27B), defaulting to
+  32K context. On the Public Decision Index 0.3 (37 benchmarks, 110,087
+  requests) and Public Vision Decision Index 0.3 (11 multimodal benchmarks,
+  12,210 requests), Shanghai AI Lab reports a massive jump over Intern-Decision
+  and closed baselines: <strong>Sage-Decision-1.5-27B reaches 73.76 /
+  79.35</strong> (vs. Gemini Decision 1 at 60.82 / 73.34, Microsoft Decision
+  1.1 at 60.78 / 68.71, and Jev 1.14 at 60.70 / 74.08), while the 9B (70.60 /
+  76.24) and 4B (68.63 / 75.61) checkpoints also surpass all three baselines
+  and the 0.8B tier hits 50.82 / 58.71 (up from 8.45 / 38.82 for
+  Intern-Decision-0.8B).</p>
+tags:
+  - multimodal
+  - open-weight
+  - agentic
+  - efficiency
+model:
+  open_weights: true
+  architecture: dense
+  base_model: qwen3.8
+  context_window: 32768
+  license: Apache-2.0
+  benchmark_scores:
+    - benchmark: Public Decision Index 0.3
+      score: "73.76"
+      mode: "27B checkpoint (9B: 70.60, 4B: 68.63, 2B: 59.18, 0.8B: 50.82)"
+    - benchmark: Public Vision Decision Index 0.3
+      score: "79.35"
+      mode: "27B checkpoint (9B: 76.24, 4B: 75.61, 2B: 68.62, 0.8B: 58.71)"
+  variants:
+    - name: Sage-Decision-1.5-27B
+      notes: "Fine-tuned from Qwen3.8-27B (16 bidirectional full-attention + 48 causal Gated DeltaNet layers); 73.76 PDI / 79.35 PVDI"
+    - name: Sage-Decision-1.5-9B
+      notes: "Fine-tuned from Qwen3.8-9B; 70.60 PDI / 76.24 PVDI"
+    - name: Sage-Decision-1.5-4B
+      notes: "Fine-tuned from Qwen3.8-4B; 68.63 PDI / 75.61 PVDI"
+    - name: Sage-Decision-1.5-2B
+      notes: "Fine-tuned from Qwen3.8-2B; 59.18 PDI / 68.62 PVDI"
+    - name: Sage-Decision-1.5-0.8B
+      notes: "Fine-tuned from Qwen3.8-0.8B; 50.82 PDI / 58.71 PVDI"
+related:
+  - intern-decision
+  - qwen3.8
+  - qwen3.8-27b
+  - gemini-decision-2
+  - nemotron-3.5-decision-8b

@@ -1,0 +1,112 @@
+name: Mistral 5 Flash (Preview)
+slug: mistral-5-flash
+lab: mistral
+type: model
+date: 2026-12-17
+flagship: true
+sources:
+  - label: Announcement (Mistral AI)
+    url: https://mistral.ai/news/mistral-5
+  - label: HuggingFace
+    url: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/mistral-5-0-flash
+  - label: OpenRouter
+    url: https://openrouter.ai/mistralai/mistral-5-flash
+  - label: GitHub (vLLM reference fork)
+    url: https://github.com/mistral/Mistral5-NemoChonk-Preview
+description: >
+  <p>The flagship preview release of Mistral AI's <strong>Mistral 5</strong>
+  generation (nicknamed the <em>NemoChonks</em>), launched December 17, 2026
+  alongside <a href="/outputs/mistral/mistral-5-nano">Mistral 5 Nano</a> ten
+  weeks after <a href="/outputs/mistral/mistral-large-4">Mistral Large 4</a>.
+  Jointly pretrained from scratch with NVIDIA through the <strong>Nemotron
+  Coalition</strong> on the NVIDIA DSX AI Factory Platform (Mistral and
+  Nemotron pretraining teams; post-trained by Mistral), it is a
+  <strong>422.1B total / 24.1B active</strong> natively multimodal
+  (text + image input, text output) Mixture-of-Experts model with a
+  <strong>1M-token context window</strong> (<code>max_position_embeddings</code>
+  1,048,576) and tunable reasoning effort (low, high, max; default high).</p>
+
+  <p>The architecture packs <strong>92 sublayers</strong> with
+  <strong>512 routed experts (top-10) plus one shared expert</strong>
+  (latent dim 1,536, normalized sigmoid routing, shortcut MoE), a
+  <strong>GDP linear-attention hybrid</strong> combined with DeepSeek Sparse
+  Attention (top-2,048, FP8 indexer and FP8 KV cache, <code>n_kv_heads: 1</code>),
+  3-token multi-token prediction trained from scratch, a 30-layer vision
+  encoder, and the 262K-vocabulary <code>n4-v6</code> tokenizer covering ~50
+  languages. Pretrained with a two-phase 70/30 data curriculum using the
+  <strong>Muon optimizer</strong> (AdamW for the GDP router) at MXFP8
+  precision, with MXFP4-quantized experts requiring 8&times;H100, 4&times;H200,
+  or 2&times;B200/B300 to self-host. Released under the <strong>Mistral 5
+  Ecosystem Open-Weight License</strong> (modified MIT; separate commercial
+  agreement required for Model-as-a-Service operators or organizations with
+  over $1B in annual revenue). Hosted API preview pricing is
+  <strong>$0.21 / $0.60 per million</strong> input/output tokens ($0.025
+  cached).</p>
+
+  <p>On Artificial Analysis Intelligence Index <strong>v5.1</strong> (max
+  effort), Mistral 5 Flash Preview scores <strong>37</strong> (36.7 unrounded;
+  Mistral's launch card reported 40.4 on v5.0.2 prior to AA's v5.1 update,
+  alongside <strong>43.1</strong> on the AA Coding Agent Index v2.1 in Mistral
+  Vibe and <strong>65.0</strong> on the preliminary AA Cyber Index v1:
+  CWE-Bench-AA 67.5, DeepsecBench-AA F2 45.2, CyberGym-E2E-AA 82.4). On
+  Mistral's internal held-out benchmark of 200 merged monorepo PRs, pass@1
+  jumps from 60% (Mistral Large 4) to <strong>77%</strong>; on Mistral's
+  301-task multi-turn coding and knowledge-work rubric it scores 72.1% (vs.
+  27.6% for ML4 and 59.3% for DeepSeek-V4.1-Flash-1214). In blind Surge AI
+  agentic coding evaluations, Mistral reports 68% win rate against
+  <a href="/outputs/moonshot-ai/kimi-k3.1-pro">Kimi K3.1 Pro</a> and 64%
+  against <a href="/outputs/deepseek/deepseek-v4.1-flash-1214">DeepSeek-V4.1-Flash-1214</a>.
+  Preliminary cyber safety evaluations report 97.7%&ndash;100% refusal rates on
+  malicious cyber subsets of StrongREJECT, JailbreakBench, and AgentHarm.</p>
+tags:
+  - frontier
+  - moe
+  - open-weight
+  - multimodal
+  - agentic
+  - coding
+  - cybersecurity
+  - reasoning
+  - long-context
+model:
+  open_weights: true
+  architecture: moe
+  parameters: 422B
+  active_parameters: 24.1B
+  num_experts: 512
+  top_k: 10
+  context_window: 1048576
+  training_hardware: "NVIDIA DSX AI Factory Platform (jointly pretrained with NVIDIA via Nemotron Coalition)"
+  intelligence_index: 37
+  intelligence_index_version: "AA v5.1"
+  license: Mistral 5 Ecosystem Open-Weight License (modified MIT)
+  benchmark_scores:
+    - benchmark: AA Coding Agent Index v2.1
+      score: "43.1"
+      mode: Max effort, Mistral Vibe
+    - benchmark: AA Cyber Index v1
+      score: "65.0"
+      mode: preliminary
+    - benchmark: CyberGym-E2E-AA
+      score: "82.4"
+    - benchmark: CWE-Bench-AA
+      score: "67.5"
+    - benchmark: Terminal-Bench 4.1
+      score: "47.0"
+      mode: Coding Agent Index, Mistral Vibe
+    - benchmark: SWE-Atlas-QnA-AA
+      score: "57.5"
+      mode: Coding Agent Index, Mistral Vibe
+    - benchmark: FrontierCode 2.0-AA
+      score: "24.9"
+      mode: Max effort
+    - benchmark: Mistral Monorepo PRs (200 held-out)
+      score: "77%"
+      mode: pass@1
+related:
+  - mistral-5-nano
+  - mistral-large-4
+  - deepseek-v4.1-flash-1214
+  - kimi-k3.1-pro

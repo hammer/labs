@@ -87,11 +87,14 @@ model:
   top_k: 8
   context_window: 1000000
   training_tokens: 30T
-  intelligence_index: 28
-  intelligence_index_version: "AA v5.0.2"
+  intelligence_index: 26
+  intelligence_index_version: "AA v5.1"
   openness_index: 44.4
   openness_index_version: "AA Openness Index v1.0"
   intelligence_index_history:
+    - score: 28
+      version: "AA v5.0.2"
+      until: "2026-12-18"
     - score: 42
       version: "AA v4.3.2"
       until: "2026-11-03"

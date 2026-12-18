@@ -1,0 +1,46 @@
+name: GPT-Live-1.2
+slug: gpt-live-1.2
+lab: openai
+type: model
+date: 2026-12-18
+flagship: true
+sources:
+  - label: Announcement (OpenAI)
+    url: https://openai.com/index/introducing-gpt-live-1-2
+description: >
+  <p>OpenAI's full-duplex multimodal voice and live-video model, launched
+  December 18, 2026 as the successor to
+  <a href="/outputs/openai/gpt-live">GPT-Live-1</a> and GPT-Live-1.1. Extending
+  OpenAI's simultaneous listening-and-speaking architecture with native
+  <strong>full-duplex video streaming</strong>, GPT-Live-1.2 processes live
+  camera feeds and phone or desktop screen sharing over WebRTC while listening
+  and responding in real time &mdash; supporting natural interruptions,
+  overlapping speech, proactive visual troubleshooting, and live translation
+  across ChatGPT mobile apps (Plus, Pro, Business, Enterprise) and the developer
+  API.</p>
+
+  <p>Like earlier GPT-Live releases, GPT-Live-1.2 handles the low-latency
+  conversational frontend while dynamically delegating complex multi-step
+  reasoning and tool execution to frontier backend models (such as the
+  <a href="/outputs/openai/gpt-6.3-astra">GPT-6 series</a>). OpenAI reports an
+  order-of-magnitude reduction in voice-generation hallucinations, ~20% higher
+  answer reliability over prior live voice setups, and top scores on streaming
+  video-QA benchmarks including ProactiveVideoQA. API sessions are billed per
+  second at <strong>$0.05/min for active audio</strong>, <strong>$0.07/min for
+  active audio + video</strong> (adding $0.02/min while video is shared), and
+  <strong>$0.02/min on standby</strong>, with backend model tokens billed
+  separately. Parameters and weights are proprietary and undisclosed.</p>
+tags:
+  - audio
+  - speech
+  - video
+  - multimodal
+  - agentic
+  - proprietary
+model:
+  open_weights: false
+  license: Proprietary (API)
+related:
+  - gpt-live
+  - gpt-6.3-astra
+  - gemini-live-1

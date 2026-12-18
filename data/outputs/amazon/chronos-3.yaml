@@ -1,0 +1,70 @@
+name: Chronos-3
+slug: chronos-3
+lab: amazon
+type: model
+date: 2026-12-04
+flagship: true
+sources:
+  - label: Amazon Science Blog
+    url: https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language
+  - label: HuggingFace (Large, 1.5B)
+    url: https://huggingface.co/amazon/chronos-3-large
+  - label: HuggingFace (Chronos-3 Collection)
+    url: https://huggingface.co/collections/amazon/chronos-3-models
+  - label: HuggingFace (Chronos-3-Synth Large)
+    url: https://huggingface.co/amazon/chronos-3-synth-large
+  - label: GitHub
+    url: https://github.com/amazon-science/chronos-forecasting
+description: >
+  <p>Amazon Science's third-generation zero-shot time-series foundation model
+  family, announced December 4, 2026 (with synthetic-only
+  <strong>Chronos-3-Synth</strong> checkpoints following December 18, 2026) as
+  the successor to <a href="/outputs/amazon/chronos-2">Chronos-2</a>. Scaling
+  from two sizes (28M/120M) to <strong>five Apache 2.0 checkpoints from 25M to
+  1.5B parameters</strong> (Tiny 25M, Mini 46M, Small 156M, Base 473M, Large
+  1.5B), Chronos-3 extends maximum context length 4&times; to <strong>32,768
+  steps</strong>, expands probabilistic resolution from 21 to <strong>103
+  quantile levels</strong> (0.001 to 0.999), and adds direct aggregate
+  forecasting (sum, max, min over the forecast horizon).</p>
+
+  <p>A headline capability is <strong>natural-language forecast
+  steering</strong>: users can condition univariate, multivariate, or
+  covariate-informed forecasts on free-text descriptions of upcoming events (via
+  a two-step LLM translation interface) alongside purely numerical zero-shot
+  forecasting. Amazon reports state-of-the-art zero-shot accuracy across
+  <strong>fev-bench</strong>, <strong>GIFT-Eval</strong>, and the
+  <strong>TIME</strong> leaderboard, noting that even the smallest 25M Chronos-3
+  Tiny model outperforms Chronos-2. On December 18, Amazon also released a full
+  five-size <strong>Chronos-3-Synth</strong> suite (Tiny through Large) trained
+  exclusively on synthetic time-series data with no real-world datasets.</p>
+tags:
+  - foundation-model
+  - time-series
+  - open-weight
+  - zero-shot
+  - efficiency
+model:
+  open_weights: true
+  architecture: dense
+  parameters: 1.5B
+  context_window: 32768
+  license: Apache 2.0
+  variants:
+    - name: Chronos-3-Large
+      parameters: 1.5B
+      notes: "Best zero-shot accuracy; 3.02 GB, Apache 2.0; synthetic-only Chronos-3-Synth-Large released 2026-12-18"
+    - name: Chronos-3-Base
+      parameters: 473M
+      notes: "Near-best accuracy at ~half cost of Large; synthetic-only sibling released 2026-12-18"
+    - name: Chronos-3-Small
+      parameters: 156M
+      notes: "Multi-core CPU / high-throughput GPU tier; synthetic-only sibling released 2026-12-18"
+    - name: Chronos-3-Mini
+      parameters: 46M
+      notes: "Edge/CPU tier; synthetic-only sibling released 2026-12-18"
+    - name: Chronos-3-Tiny
+      parameters: 25M
+      notes: "Fastest CPU/edge checkpoint (49.5 MB); outperforms Chronos-2; synthetic-only sibling released 2026-12-18"
+related:
+  - chronos-2
+  - ergo

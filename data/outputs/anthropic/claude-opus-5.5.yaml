@@ -60,9 +60,12 @@ tags:
 model:
   open_weights: false
   context_window: 1000000
-  intelligence_index: 59
-  intelligence_index_version: "AA v5.0.2"
+  intelligence_index: 55
+  intelligence_index_version: "AA v5.1"
   intelligence_index_history:
+    - score: 59
+      version: "AA v5.0.2"
+      until: "2026-12-18"
     - score: 58
       version: "AA v5.0"
       until: "2026-11-06"

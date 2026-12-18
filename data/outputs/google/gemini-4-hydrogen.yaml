@@ -71,8 +71,12 @@ model:
   open_weights: false
   base_model: gemini-4-carbon
   context_window: 1000000
-  intelligence_index: 54
-  intelligence_index_version: "AA v5.0.2"
+  intelligence_index: 50
+  intelligence_index_version: "AA v5.1"
+  intelligence_index_history:
+    - score: 54
+      version: "AA v5.0.2"
+      until: "2026-12-18"
   license: Proprietary (API)
   benchmark_scores:
     - benchmark: Terminal-Bench 4.1

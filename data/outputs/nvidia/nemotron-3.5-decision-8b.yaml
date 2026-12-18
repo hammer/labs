@@ -1,0 +1,64 @@
+name: NVIDIA Nemotron 3.5 Decision 8B
+slug: nemotron-3.5-decision-8b
+lab: nvidia
+type: model
+date: 2026-12-15
+sources:
+  - label: HuggingFace (BF16)
+    url: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16
+  - label: HuggingFace (NVFP4)
+    url: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4
+  - label: NVIDIA API Catalog
+    url: https://build.nvidia.com/nvidia/nemotron-3.5-decision-8b
+description: >
+  <p>NVIDIA's first dedicated open-weight <strong>decision model</strong>,
+  released December 15, 2026 in BF16 and NVFP4 checkpoints under the
+  <strong>OpenMDW License Agreement v1.1</strong>. Designed for high-frequency
+  bounded agentic judgments &mdash; tool selection, prompt-injection and safety
+  screening, retrieval relevance, support triage, and model routing/handoffs
+  &mdash; it takes context, a question, and candidate options (up to
+  <strong>128K tokens</strong> per read) and returns calibrated probability
+  distributions in a single forward pass without generating free-form text.</p>
+
+  <p>Built on an <strong>8.49B-parameter</strong> Ministral 3 dense Transformer
+  backbone (34 layers, hidden size 4,096, GQA 32/8 heads, YaRN scaling)
+  converted to <strong>bidirectional attention</strong>, the checkpoint is
+  post-trained from
+  <a href="/outputs/nvidia/nemotron-labs-diffusion">Nemotron-Labs-Diffusion-8B</a>
+  (itself derived from Mistral's <a href="/outputs/mistral/ministral-3">Ministral
+  3</a> 8B; therefore marked as a cross-lab derivative). It supports both an
+  accuracy mode (independent read per question) and a packed throughput mode
+  (scoring multiple questions over one shared state encoding). Independently
+  evaluated in NVFP4 throughput mode, it scores <strong>66</strong> on the
+  Artificial Analysis Decision Index v2.1 (DeepInfra-hosted) and
+  <strong>56.53</strong> on Decision Index 0.4.1 Full (1&times; RTX PRO 6000),
+  with companion PyTorch fine-tuning and Switchyard agent-handoff recipes.</p>
+tags:
+  - open-weight
+  - agentic
+  - efficiency
+  - safety
+model:
+  open_weights: true
+  architecture: dense
+  base_model: nemotron-labs-diffusion
+  pretrained_from_scratch: false
+  context_window: 131072
+  license: OpenMDW-1.1
+  benchmark_scores:
+    - benchmark: Artificial Analysis Decision Index v2.1
+      score: "66"
+      mode: NVFP4, throughput mode
+    - benchmark: Decision Index 0.4.1 (Full)
+      score: "56.53"
+      mode: NVFP4, throughput mode
+  variants:
+    - name: NVIDIA-Nemotron-3.5-Decision-8B-BF16
+      notes: "8.49B BF16 checkpoint (~17 GB VRAM); OpenMDW-1.1"
+    - name: NVIDIA-Nemotron-3.5-Decision-8B-NVFP4
+      notes: "8.49B ModelOpt NVFP4 quantized checkpoint for vLLM/SGLang; OpenMDW-1.1"
+related:
+  - nemotron-labs-diffusion
+  - ministral-3
+  - gemini-decision-2
+  - sage-decision-1.5

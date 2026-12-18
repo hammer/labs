@@ -1,0 +1,98 @@
+name: Mistral 5 Nano (Preview)
+slug: mistral-5-nano
+lab: mistral
+type: model
+date: 2026-12-17
+flagship: true
+sources:
+  - label: Announcement (Mistral AI)
+    url: https://mistral.ai/news/mistral-5
+  - label: HuggingFace
+    url: https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/mistral-5-0-nano
+  - label: OpenRouter
+    url: https://openrouter.ai/mistralai/mistral-5-nano
+  - label: GitHub (vLLM reference fork)
+    url: https://github.com/mistral/Mistral5-NemoChonk-Preview
+description: >
+  <p>The compact single-GPU member of Mistral AI's <strong>Mistral 5</strong>
+  family (<em>NemoChonks</em>), launched December 17, 2026 alongside
+  <a href="/outputs/mistral/mistral-5-flash">Mistral 5 Flash</a>. Jointly
+  pretrained from scratch with NVIDIA through the <strong>Nemotron
+  Coalition</strong> on the NVIDIA DSX AI Factory Platform using Megatron
+  (and post-trained by Mistral), it is a <strong>95.2B total / 6.7B
+  active</strong> natively multimodal (text + image input, text output) MoE
+  designed to serve on a <strong>single NVIDIA H100 or H200 GPU</strong> with
+  MXFP4 weights and a <strong>1M-token context window</strong>
+  (<code>max_position_embeddings</code> 1,048,576).</p>
+
+  <p>It shares Flash's architecture at <strong>72 sublayers</strong>
+  (<code>dim: 3072</code>, <code>n_heads: 16</code>, <code>n_kv_heads: 1</code>):
+  <strong>512 routed experts (top-10) plus one shared expert</strong>, shortcut
+  MoE, 3-token multi-token prediction trained from scratch, GDP linear-attention
+  hybrid plus DeepSeek Sparse Attention (top-2,048, FP8 indexer and KV cache),
+  30-layer vision encoder, and the 262K-vocabulary <code>n4-v6</code>
+  tokenizer (~50 languages). Trained with the <strong>Muon optimizer</strong>
+  (AdamW for the router) at MXFP8 precision on a two-phase 70/30 data
+  curriculum, with tunable reasoning effort (low, high, max; default high).
+  Released under the <strong>Mistral 5 Ecosystem Open-Weight License</strong>
+  (modified MIT; separate commercial license required for MaaS operators or
+  organizations above $1B annual revenue). Hosted API preview pricing is
+  <strong>$0.105 / $0.30 per million</strong> input/output tokens ($0.0125
+  cached).</p>
+
+  <p>On Artificial Analysis Intelligence Index <strong>v5.1</strong> (max
+  effort), Mistral 5 Nano Preview scores <strong>33</strong> (33.3 unrounded;
+  Mistral's launch card reported 35.7 on v5.0.2 prior to AA's v5.1 update,
+  outperforming the 1T <a href="/outputs/mistral/mistral-large-4">Mistral Large
+  4</a> while running over 15&times; faster). It scores <strong>31.1</strong>
+  on the AA Coding Agent Index v2.1 in Mistral Vibe and <strong>64.4</strong>
+  on the preliminary AA Cyber Index v1 (CWE-Bench-AA 68.3, DeepsecBench-AA F2
+  41.6, CyberGym-E2E-AA 83.2), nearly matching the 4.4&times;-larger Flash on
+  defensive cyber tasks while showing 97.7%&ndash;100% refusal rates on
+  malicious cyber subsets of StrongREJECT, JailbreakBench, and AgentHarm.</p>
+tags:
+  - frontier
+  - moe
+  - open-weight
+  - multimodal
+  - efficiency
+  - agentic
+  - coding
+  - cybersecurity
+  - reasoning
+  - long-context
+model:
+  open_weights: true
+  architecture: moe
+  parameters: 95.2B
+  active_parameters: 6.7B
+  num_experts: 512
+  top_k: 10
+  context_window: 1048576
+  training_hardware: "NVIDIA DSX AI Factory Platform (jointly pretrained with NVIDIA via Nemotron Coalition)"
+  intelligence_index: 33
+  intelligence_index_version: "AA v5.1"
+  license: Mistral 5 Ecosystem Open-Weight License (modified MIT)
+  benchmark_scores:
+    - benchmark: AA Coding Agent Index v2.1
+      score: "31.1"
+      mode: Max effort, Mistral Vibe
+    - benchmark: AA Cyber Index v1
+      score: "64.4"
+      mode: preliminary
+    - benchmark: CyberGym-E2E-AA
+      score: "83.2"
+    - benchmark: CWE-Bench-AA
+      score: "68.3"
+    - benchmark: FrontierCode 2.0-AA
+      score: "28.2"
+      mode: Max effort
+    - benchmark: Terminal-Bench 4.1
+      score: "32.8"
+      mode: Max effort
+related:
+  - mistral-5-flash
+  - mistral-large-4
+  - mistral-7b

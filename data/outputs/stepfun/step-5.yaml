@@ -44,8 +44,12 @@ model:
   architecture: moe
   base_model: step-5-preview
   context_window: 1000000
-  intelligence_index: 40
-  intelligence_index_version: "AA v5.0.2"
+  intelligence_index: 36
+  intelligence_index_version: "AA v5.1"
+  intelligence_index_history:
+    - score: 40
+      version: "AA v5.0.2"
+      until: "2026-12-18"
   license: Proprietary
   benchmark_scores:
     - benchmark: AutomationBench-AA

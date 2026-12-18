@@ -142,6 +142,10 @@ people:
       - label: OpenReview
         url: https://openreview.net/profile?id=~Lijun_Wu2
 news:
+  - title: "Shanghai AI Lab Releases Sage-Decision-1.5 (0.8B–27B, Apache 2.0): Bidirectional-Attention Multimodal Decision Models Reaching 73.76 on Public Decision Index 0.3"
+    url: https://huggingface.co/internlm/Sage-Decision-1.5-27B
+    source: Shanghai AI Laboratory
+    date: 2026-12-15
   - title: "Shanghai AI Lab Releases Sage-Med-Preview: 35B-A3B Medical Multimodal Foundation Model Built on Intern-S2-Preview, Trained on ~164M Curated Records / 226B Tokens Across 40+ Modalities"
     url: https://huggingface.co/papers/2611.34575
     source: Shanghai AI Laboratory

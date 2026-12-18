@@ -127,9 +127,12 @@ model:
   top_k: 4
   context_window: 1000000
   training_hardware: 3,840 NVIDIA GB200
-  intelligence_index: 26
-  intelligence_index_version: "AA v5.0.2"
+  intelligence_index: 24
+  intelligence_index_version: "AA v5.1"
   intelligence_index_history:
+    - score: 26
+      version: "AA v5.0.2"
+      until: "2026-12-18"
     - score: 25
       version: "AA v5.0"
       until: "2026-11-03"

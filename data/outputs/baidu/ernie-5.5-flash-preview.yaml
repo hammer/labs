@@ -69,8 +69,12 @@ model:
   num_experts: 512
   top_k: 10
   context_window: 1048576
-  intelligence_index: 31
-  intelligence_index_version: "AA v5.0.2"
+  intelligence_index: 29
+  intelligence_index_version: "AA v5.1"
+  intelligence_index_history:
+    - score: 31
+      version: "AA v5.0.2"
+      until: "2026-12-18"
   license: Apache 2.0
   variants:
     - name: ERNIE-5.5-Flash-Preview

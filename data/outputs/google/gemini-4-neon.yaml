@@ -68,9 +68,12 @@ model:
   open_weights: false
   base_model: gemini-4-carbon
   context_window: 1000000
-  intelligence_index: 62
-  intelligence_index_version: "AA v5.0.2"
+  intelligence_index: 59
+  intelligence_index_version: "AA v5.1"
   intelligence_index_history:
+    - score: 62
+      version: "AA v5.0.2"
+      until: "2026-12-18"
     - score: 61
       version: "AA v5.0.1"
       until: "2026-11-27"

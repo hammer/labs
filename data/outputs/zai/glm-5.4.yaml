@@ -81,8 +81,12 @@ model:
   parameters: 750B
   base_model: glm-5
   context_window: 1000000
-  intelligence_index: 42
-  intelligence_index_version: "AA v5.0.2"
+  intelligence_index: 37
+  intelligence_index_version: "AA v5.1"
+  intelligence_index_history:
+    - score: 42
+      version: "AA v5.0.2"
+      until: "2026-12-18"
   license: "Unreleased (open weights promised after safety hardening)"
 related:
   - glm-5.3

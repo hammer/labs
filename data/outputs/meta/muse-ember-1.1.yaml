@@ -59,8 +59,12 @@ model:
   open_weights: false
   context_window: 1048576
   license: Proprietary
-  intelligence_index: 41
-  intelligence_index_version: "AA v5.0.2"
+  intelligence_index: 37
+  intelligence_index_version: "AA v5.1"
+  intelligence_index_history:
+    - score: 41
+      version: "AA v5.0.2"
+      until: "2026-12-18"
   benchmark_scores:
     - benchmark: AA Coding Agent Index v2.1
       score: "46"

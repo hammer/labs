@@ -55,8 +55,11 @@ model:
   active_parameters: 25B
   context_window: 128000
   intelligence_index: 6
-  intelligence_index_version: "AA v5.0.2"
+  intelligence_index_version: "AA v5.1"
   intelligence_index_history:
+    - score: 6
+      version: "AA v5.0.2"
+      until: "2026-12-18"
     - score: 13
       version: "AA v4.3.2"
       until: "2026-10-28"

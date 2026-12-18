@@ -1,0 +1,45 @@
+name: Poisson-Kernel Attention Initialization for Sparse MoE Pretraining
+slug: poisson-kernel-moe-init
+lab: google
+type: paper
+date: 2026-12-08
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.12933
+description: >
+  <p>Pretraining methodology paper from Google DeepMind researchers (with
+  collaborators at UC Irvine and Oracle, submitted December 8 and revised
+  December 13, 2026) diagnosing why routed experts in shallow layers of sparse
+  Mixture-of-Experts models stop updating and shrink early in pretraining as
+  expert sparsity increases under AdamW. The authors trace this collapse to a
+  <strong>zero-gradient saddle point</strong> in bias-free rotary attention's
+  purely positional scoring: deeper layers escape first and monopolize local
+  context, leaving early attention layers idle and feeding only single-token
+  inputs to shallow experts.</p>
+
+  <p>They introduce a simple, <strong>hyperparameter-free multi-scale attention
+  initialization based on the Poisson kernel</strong> that initializes rotary
+  query-key biases along RoPE's frequency hierarchy into local-to-global
+  lookback windows across heads and rescales each head's output projection to
+  match uniform-attention variance. Without modifying the architecture or
+  training objective, on a <strong>5B-parameter MoE activating 8 of 512 routed
+  experts</strong> per token it reaches the 20K-step validation loss of
+  standard, local-convolution, and auxiliary-loss baselines using <strong>39%,
+  26%, and 18% fewer tokens</strong> respectively while keeping shallow experts
+  actively learning across all layers.</p>
+tags:
+  - moe
+  - architecture
+  - pretraining
+  - attention
+  - efficiency
+paper:
+  arxiv: "2612.12933"
+  authors:
+    - Jiang Wu
+    - Yutong Song
+    - Hongbo Wang
+    - Guanghe Cao
+    - Jeff Lei Liang
+related:
+  - switch-transformer

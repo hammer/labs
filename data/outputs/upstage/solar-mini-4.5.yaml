@@ -46,8 +46,12 @@ model:
   pretrained_from_scratch: false
   context_window: 524288
   license: Proprietary
-  intelligence_index: 24
-  intelligence_index_version: "AA v5.0.2"
+  intelligence_index: 23
+  intelligence_index_version: "AA v5.1"
+  intelligence_index_history:
+    - score: 24
+      version: "AA v5.0.2"
+      until: "2026-12-18"
 related:
   - solar-mini-4
   - solar-pro-4

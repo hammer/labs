@@ -1,0 +1,52 @@
+name: Gemini Titanium
+slug: gemini-titanium
+lab: google
+type: model
+date: 2026-12-16
+sources:
+  - label: Announcement (Google DeepMind)
+    url: https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/
+description: >
+  <p>Google DeepMind's frontier cybersecurity defense model, announced December
+  16, 2026 as the successor to
+  <a href="/outputs/google/gemini-3.8-flash-cyber">Gemini 3.8 Flash Cyber</a>.
+  Designed for end-to-end vulnerability discovery, binary reverse engineering,
+  automated patching, and threat investigation beyond what general-purpose
+  models can safely expose, Titanium is restricted to vetted critical
+  infrastructure operators, allied governments, and authorized security
+  researchers through <strong>Fairwind Beacon</strong>, a new high-assurance
+  tier of Google's Fairwind Program.</p>
+
+  <p>Google reports large operational gains across internal and partner
+  deployments: inside Chrome's <strong>CodeMender</strong> agent on Chromium's
+  multi-process C++ codebase, Titanium discovered <strong>5&times; more verified
+  vulnerabilities</strong> than competing models &mdash; including <strong>140
+  previously unknown vulnerabilities</strong> &mdash; and produced higher-quality
+  patches in over 97% of cases. In Wiz's <strong>Red Agent</strong> pentesting
+  evaluations, Titanium chained a buried JavaScript route through a proxy
+  allowlist bypass to unauthenticated cloud access in 15 minutes where 370+
+  prior agent-hours had found zero criticals. In Mandiant defense exercises, it
+  rebuilt 99.05% of a standalone binary byte-for-byte (vs. under 1% for Google's
+  prior cyber model) and completed all privilege-escalation paths across a
+  9-machine, 37-vulnerability network in under two hours. On Google SecOps
+  benchmarks it reached <strong>85.2%</strong> on real customer alert triage and
+  <strong>79.9%</strong> on simulated root-cause analysis at &gt;2.3&times; the
+  speed of the prior leader; five early-access cyber researchers also uncovered
+  over 100 zero-days on critical systems during 48 hours of testing. Parameters
+  and weights are proprietary and undisclosed.</p>
+tags:
+  - cybersecurity
+  - coding
+  - agentic
+  - proprietary
+model:
+  open_weights: false
+  license: Proprietary (Fairwind Beacon)
+  benchmark_scores:
+    - benchmark: Google SecOps Real Customer Alert Triage
+      score: "85.2%"
+    - benchmark: Google SecOps Simulated Root-Cause Analysis
+      score: "79.9%"
+related:
+  - gemini-3.8-flash-cyber
+  - gemini-3.5-flash-cyber

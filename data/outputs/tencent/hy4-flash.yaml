@@ -15,6 +15,8 @@ sources:
     url: https://technode.global/?p=997942
   - label: OpenRouter
     url: https://openrouter.ai/tencent/hy4-flash
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/tencent-hy4-flash
 description: >
   <p>The cost-oriented member of Tencent Hy Team's fourth generation, released
   on November 17 two weeks after the API-only <a href="/outputs/tencent/hy4">Hy4</a>
@@ -71,8 +73,8 @@ description: >
   formatting. In a blind test with 85 WorkBuddy users (259 tasks), satisfaction
   was 2.79/4 against Claude Haiku 5.5's 2.81. List price is about $0.070/$0.281
   per M input/output tokens ($0.003 cached), with TokenHub at 50% off through
-  November 30. Not yet scored on the Artificial Analysis Intelligence Index as of
-  2026-11-19: the AA leaderboard lists Hy4 but no Hy4 flash.</p>
+  November 30. On Artificial Analysis Intelligence Index <strong>v5.1</strong>,
+  Hy4 flash scores <strong>22</strong> (22.3 unrounded).</p>
 tags:
   - moe
   - open-weight
@@ -88,6 +90,8 @@ model:
   num_experts: 512
   top_k: 16
   context_window: 1048576
+  intelligence_index: 22
+  intelligence_index_version: "AA v5.1"
   license: Tencent Hy License
   benchmark_scores:
     - benchmark: DeepSWE v1.1

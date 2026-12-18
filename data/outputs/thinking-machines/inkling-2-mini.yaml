@@ -99,8 +99,12 @@ model:
   top_k: 8
   context_window: 1000000
   license: Apache 2.0
-  intelligence_index: 20
-  intelligence_index_version: "AA v5.0.2"
+  intelligence_index: 19
+  intelligence_index_version: "AA v5.1"
+  intelligence_index_history:
+    - score: 20
+      version: "AA v5.0.2"
+      until: "2026-12-18"
   benchmark_scores:
     - benchmark: DeepSWE v1.1
       score: "48.2%"

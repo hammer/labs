@@ -13,16 +13,12 @@ sources:
     url: https://arxiv.org/abs/2609.19969
   - label: HuggingFace
     url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash
-  - label: Artificial Analysis
-    url: https://artificialanalysis.ai/models/deepseek-v4-1-flash
   - label: OpenRouter
     url: https://openrouter.ai/deepseek/deepseek-v4.1-flash
   - label: Release Note (V4.1-Flash-1017)
     url: https://api-docs.deepseek.com/news/news261017/
   - label: HuggingFace (V4.1-Flash-1017)
     url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017
-  - label: Artificial Analysis (V4.1-Flash-1017)
-    url: https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017
   - label: OpenRouter (V4.1-Flash-1017)
     url: https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017
 description: >
@@ -93,7 +89,9 @@ description: >
   weights are on HuggingFace and ModelScope under MIT. 1017 has its own entry
   as <a href="/outputs/deepseek/deepseek-v4.1-flash-1017">DeepSeek-V4.1-Flash-1017</a>;
   this one keeps its structured score on the September checkpoint that the
-  file names.</p>
+  file names (Artificial Analysis later reassigned the bare
+  <code>deepseek-v4-1-flash</code> page to the December
+  <a href="/outputs/deepseek/deepseek-v4.1-flash-1214">1214 checkpoint</a>).</p>
 tags:
   - frontier
   - moe
@@ -150,6 +148,7 @@ paper:
   pdf_url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/main/DeepSeek_V41_Tech_Report.pdf
   huggingface_url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash
 related:
+  - deepseek-v4.1-flash-1214
   - deepseek-v4.1-flash-1017
   - deepseek-v4-flash
   - deepseek-v4-pro

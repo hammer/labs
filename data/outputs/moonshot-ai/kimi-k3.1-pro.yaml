@@ -101,9 +101,12 @@ model:
   active_parameters: "104B"
   context_window: 1000000
   license: "Kimi K3.1 Pro License (modified MIT)"
-  intelligence_index: 47
-  intelligence_index_version: "AA v5.0.2"
+  intelligence_index: 43
+  intelligence_index_version: "AA v5.1"
   intelligence_index_history:
+    - score: 47
+      version: "AA v5.0.2"
+      until: "2026-12-18"
     - score: 46
       version: "AA v5.0.1"
       until: "2026-11-27"

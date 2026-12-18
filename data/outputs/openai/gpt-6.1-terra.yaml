@@ -69,9 +69,12 @@ model:
   open_weights: false
   context_window: 1050000
   license: Proprietary
-  intelligence_index: 51
-  intelligence_index_version: "AA v5.0.2"
+  intelligence_index: 47
+  intelligence_index_version: "AA v5.1"
   intelligence_index_history:
+    - score: 51
+      version: "AA v5.0.2"
+      until: "2026-12-18"
     - score: 48
       version: "AA v4.3.2"
       until: "2026-10-27"

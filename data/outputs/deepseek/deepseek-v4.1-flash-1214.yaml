@@ -9,6 +9,8 @@ sources:
     url: https://api-docs.deepseek.com/updates/
   - label: HuggingFace
     url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/deepseek-v4-1-flash
   - label: OpenRouter
     url: https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214
 description: >
@@ -47,8 +49,12 @@ description: >
   5.5 10.1), <strong>OSWorld V2.1 83.3</strong> (vs. 74.9 for 1017, ahead of
   MiniMax-M4 80.0, Kimi K3.1 Pro 79.6, and GPT-6.2 Sol 75.5), and
   <strong>THU-ResearchMath 65.7</strong> (vs. 42.7 for 1017, 44.3 for
-  MiniMax-M4, and 53.9 for Kimi K3.1 Pro). Not yet scored by Artificial
-  Analysis on launch day.</p>
+  MiniMax-M4, and 53.9 for Kimi K3.1 Pro). On Artificial Analysis Intelligence
+  Index <strong>v5.1</strong> (max effort; AA reassigned the
+  <code>deepseek-v4-1-flash</code> page to the 1214 checkpoint), it scores
+  <strong>38</strong> (37.7 unrounded; 40.6 on v5.0.2 prior to AA's v5.1
+  recalibration, alongside <strong>49.0</strong> on the AA Coding Agent Index
+  v2.1 in DeepSeek Harness).</p>
 tags:
   - frontier
   - moe
@@ -68,6 +74,8 @@ model:
   top_k: 6
   context_window: 1048576
   training_hardware: "NVIDIA GPUs and Huawei Ascend 950DT (joint training)"
+  intelligence_index: 38
+  intelligence_index_version: "AA v5.1"
   license: MIT
   benchmark_scores:
     - benchmark: Terminal-Bench 4.1

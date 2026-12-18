@@ -1,0 +1,45 @@
+name: Gemini Decision 2
+slug: gemini-decision-2
+lab: google
+type: model
+date: 2026-12-15
+sources:
+  - label: Announcement (Google DeepMind)
+    url: https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/
+description: >
+  <p>Google DeepMind's second-generation native multimodal <strong>decision
+  model</strong>, released December 15, 2026 via the Gemini Decisions API in
+  Google AI Studio and public preview in Gemini for business. Rather than
+  generating free-form text token by token, Gemini Decision 2 takes a shared
+  input of up to <strong>256K tokens</strong> &mdash; natively spanning text,
+  images, audio, video, and PDFs &mdash; alongside fixed yes/no
+  (<code>noul</code>), multiple-choice (<code>choice</code>), or rubric-scoring
+  (<code>score</code>) questions, and returns calibrated probability
+  distributions for hundreds of questions in a single forward pass.</p>
+
+  <p>Gemini Decision 2 ties for <strong>#1 on the Artificial Analysis Decision
+  Index with a score of 79</strong> (+13 points over Gemini Decision 1) while
+  cutting end-to-end API latency to <strong>120&ndash;170 ms</strong> at the
+  unchanged price of <strong>$0.10 per million input tokens and $0 output
+  tokens</strong>. Google notes that internal and external developers have
+  already scored over 30 billion decisions since launching the Decisions API the
+  prior month, with production adoption in YouTube recommendation quality
+  signals and Google Shopping offer selection alongside agentic tool routing,
+  UI screen-state verification, RAG reranking, and long-document compliance
+  auditing. Parameters and weights are proprietary and undisclosed.</p>
+tags:
+  - multimodal
+  - agentic
+  - efficiency
+  - proprietary
+model:
+  open_weights: false
+  context_window: 262144
+  license: Proprietary (API)
+  benchmark_scores:
+    - benchmark: Artificial Analysis Decision Index
+      score: "79"
+related:
+  - gemini-helium
+  - nemotron-3.5-decision-8b
+  - sage-decision-1.5

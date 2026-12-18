@@ -148,11 +148,14 @@ tags:
 model:
   open_weights: true
   architecture: moe
-  intelligence_index: 18
-  intelligence_index_version: "AA v5.0.2"
+  intelligence_index: 15
+  intelligence_index_version: "AA v5.1"
   openness_index: 38.9
   openness_index_version: "AA Openness Index v1.0"
   intelligence_index_history:
+    - score: 18
+      version: "AA v5.0.2"
+      until: "2026-12-18"
     - score: 30
       version: "AA v4.3.2"
       until: "2026-10-28"

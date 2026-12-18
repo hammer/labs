@@ -67,8 +67,12 @@ tags:
 model:
   open_weights: false
   context_window: 1050000
-  intelligence_index: 64
-  intelligence_index_version: "AA v5.0.2"
+  intelligence_index: 61
+  intelligence_index_version: "AA v5.1"
+  intelligence_index_history:
+    - score: 64
+      version: "AA v5.0.2"
+      until: "2026-12-18"
   license: Proprietary
   benchmark_scores:
     - benchmark: Terminal-Bench-Science 0.1 (AA)

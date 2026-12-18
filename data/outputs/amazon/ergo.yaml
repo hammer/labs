@@ -72,8 +72,12 @@ model:
   context_window: 1048576
   num_experts: 256
   top_k: 8
-  intelligence_index: 38
-  intelligence_index_version: "AA v5.0.2"
+  intelligence_index: 35
+  intelligence_index_version: "AA v5.1"
+  intelligence_index_history:
+    - score: 38
+      version: "AA v5.0.2"
+      until: "2026-12-18"
   license: Amazon Ergo Open-Weight License
   benchmark_scores:
     - benchmark: DeepSWE (pass@1)

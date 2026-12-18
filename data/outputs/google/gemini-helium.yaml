@@ -1,0 +1,86 @@
+name: Gemini Helium
+slug: gemini-helium
+lab: google
+type: model
+date: 2026-12-18
+flagship: true
+sources:
+  - label: Announcement (Google DeepMind)
+    url: https://deepmind.google/blog/introducing-gemini-helium/
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/gemini-helium
+  - label: OpenRouter
+    url: https://openrouter.ai/google/gemini-helium
+description: >
+  <p>Google DeepMind's fast, high-efficiency frontier model for high-volume
+  workloads, parallel subagent execution, and everyday coding, announced
+  December 18, 2026 as the direct successor to
+  <a href="/outputs/google/gemini-4-hydrogen">Gemini 4 Hydrogen</a> five weeks
+  after Hydrogen's launch (dropping the generation number in Google's updated
+  naming scheme). Priced identically to Hydrogen at <strong>$1.50 / $7.50 per
+  million</strong> input/output tokens with a <strong>1M-token context
+  window</strong>, it rolls out across the Gemini API, Google AI Studio, Google
+  Antigravity, Gemini for business, the Gemini app, and AI Mode in Google
+  Search. Parameters and architecture are proprietary and undisclosed.</p>
+
+  <p>On the updated Artificial Analysis Intelligence Index <strong>v5.1</strong>,
+  Gemini Helium scores <strong>55</strong> (54.8 unrounded) at its xhigh
+  thinking level &mdash; five points above Gemini 4 Hydrogen (50 on v5.1) and
+  behind only larger frontier models (<a href="/outputs/anthropic/claude-fable-5.2">Claude
+  Fable 5.2</a>, <a href="/outputs/openai/gpt-6.3-astra">GPT-6.3 Astra</a>,
+  <a href="/outputs/google/gemini-4-neon">Gemini 4 Neon</a>,
+  <a href="/outputs/anthropic/claude-opus-5.5">Claude Opus 5.5</a>, and
+  <a href="/outputs/google/gemini-4-carbon">Gemini 4 Carbon</a>). At its
+  default thinking level it matches Hydrogen's top score while using
+  <strong>over 40% fewer output tokens</strong>; in internal live coding tests
+  it cuts estimated costs 20%&ndash;30% at medium thinking, completes coding
+  turns up to 2&times; faster at xhigh, cuts repeat file reads by 54%, and
+  reduces developer edit cancellations or reverts by 40%.</p>
+
+  <p>Reported benchmarks at xhigh: <strong>AA-Briefcase 1,753 Elo</strong> (#4
+  overall, +190 over Hydrogen), <strong>HLE-Diamond 64.7%</strong> (vs. 58.8%),
+  <strong>Agents' Last Exam 74.3%</strong> (vs. 67.3%), <strong>AutomationBench
+  v1.5 52.0%</strong>, <strong>GraphWalks (256K&ndash;1M) 86.8%</strong> (vs.
+  58.5%), <strong>Code Arena: WebDev 1,755</strong> (+56 over Hydrogen, fastest
+  model in the top 10), <strong>SWE-sweep 9.1%</strong> with mini-SWE (vs.
+  5.3%) and <strong>18.9%</strong> with parallel subagents in the Antigravity
+  CLI (vs. 13.5%), and <strong>TrustyWebBench v1.8 7.5%</strong> secure-by-default
+  coding (vs. 1.5% for Hydrogen).</p>
+tags:
+  - frontier
+  - multimodal
+  - agentic
+  - coding
+  - reasoning
+  - efficiency
+  - long-context
+  - proprietary
+model:
+  open_weights: false
+  context_window: 1048576
+  intelligence_index: 55
+  intelligence_index_version: "AA v5.1"
+  license: Proprietary (API)
+  benchmark_scores:
+    - benchmark: AA-Briefcase
+      score: "1753 Elo"
+      mode: xhigh
+    - benchmark: HLE-Diamond
+      score: "64.7%"
+      mode: xhigh
+    - benchmark: Agents' Last Exam
+      score: "74.3%"
+      mode: xhigh
+    - benchmark: AutomationBench v1.5
+      score: "52.0%"
+    - benchmark: GraphWalks (256K-1M)
+      score: "86.8%"
+    - benchmark: Code Arena WebDev
+      score: "1755"
+    - benchmark: SWE-sweep
+      score: "18.9%"
+      mode: Antigravity CLI parallel subagents (9.1% mini-SWE)
+related:
+  - gemini-4-hydrogen
+  - gemini-4-neon
+  - gemini-4-carbon

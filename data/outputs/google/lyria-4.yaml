@@ -1,0 +1,40 @@
+name: Lyria 4
+slug: lyria-4
+lab: google
+type: model
+date: 2026-12-15
+sources:
+  - label: Announcement (Google DeepMind)
+    url: https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/
+  - label: OpenRouter
+    url: https://openrouter.ai/google/lyria-4
+description: >
+  <p>Google DeepMind's fourth-generation music generation and co-production
+  model, announced December 15, 2026 as the successor to
+  <a href="/outputs/google/lyria-3.5">Lyria 3.5</a>. Rolling out across Google
+  Flow Music, the Gemini API, Google AI Studio, OpenRouter, Gemini for business
+  (private preview), and the Gemini app for AI Ultra subscribers, Lyria 4 moves
+  from one-shot text-to-music generation to iterative studio collaboration over
+  tracks from <strong>45 seconds up to 5 minutes</strong>.</p>
+
+  <p>Before generating audio, Lyria 4 first constructs a structured, timestamped
+  <strong>song plan</strong> specifying sections (intro, verse, chorus, bridge,
+  outro), BPM, instrumentation, transitions, styling, and lyrics. Because
+  generation stays anchored to that editable outline, users can iteratively
+  revise specific time windows (in-painting lyrics or instrumentation), isolate
+  or swap individual instrument stems around vocals or melodies, flip an entire
+  track's genre while preserving melody and vocals, or seed arrangements from
+  their own recorded stems, hummed melodies, vocal riffs, or 5&ndash;20-second
+  style reference clips, alongside cross-lingual lyric translation. Parameters,
+  architecture, and weights are proprietary and undisclosed.</p>
+tags:
+  - audio
+  - music
+  - generation
+  - multimodal
+  - proprietary
+model:
+  open_weights: false
+  license: Proprietary (API)
+related:
+  - lyria-3.5

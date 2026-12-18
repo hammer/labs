@@ -110,8 +110,12 @@ model:
   active_parameters: 71B
   context_window: 1000000
   license: Proprietary (API)
-  intelligence_index: 43
-  intelligence_index_version: "AA v5.0.2"
+  intelligence_index: 39
+  intelligence_index_version: "AA v5.1"
+  intelligence_index_history:
+    - score: 43
+      version: "AA v5.0.2"
+      until: "2026-12-18"
   benchmark_scores:
     - benchmark: DeepSWE v1.1
       score: "75.7"

@@ -14,6 +14,8 @@ sources:
     url: https://arxiv.org/abs/2610.17693
   - label: ACE2.5-ERA5 (HuggingFace)
     url: https://huggingface.co/allenai/ACE2.5-ERA5
+  - label: SamudrACE2-CM4 (HuggingFace)
+    url: https://huggingface.co/allenai/SamudrACE2-CM4
 description: >
   <p>The newest member of the <strong>Ai2 Climate Emulator (ACE)</strong>
   family, and the first ACE model filed here: a stochastic spherical Fourier
@@ -49,6 +51,15 @@ description: >
   retains 86% of ERA5's precipitation spectral power at wavenumbers
   100&ndash;179, against 36% for ACE2-ERA5. It refers to an accompanying
   paper that was not yet public at release.</p>
+
+  <p>On December 16, 2026 Ai2 released <strong>SamudrACE2-CM4</strong> (Apache
+  2.0), a coupled atmosphere&ndash;ocean&ndash;sea-ice emulator of GFDL's
+  Climate Model v4 (CM4.0) on a 1&deg; grid. It couples a stochastic ACE2.5
+  atmosphere-and-land emulator to a Samudra-based ocean and sea-ice emulator
+  trained on CM4.0 pre-industrial control (piControl), 1%-per-year increasing
+  CO<sub>2</sub> (1pctCO2), and AM4.0 random-CO<sub>2</sub> simulations, with
+  single-GPU inference configs covering piControl, 1pctCO2, and held-out abrupt
+  4&times;CO<sub>2</sub> scenarios (requiring <code>fme&gt;=2026.12.0</code>).</p>
 tags:
   - science
   - open-weight

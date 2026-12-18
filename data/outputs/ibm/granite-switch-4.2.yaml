@@ -1,0 +1,41 @@
+name: Granite Switch 4.2 (Preview)
+slug: granite-switch-4.2
+lab: ibm
+type: model
+date: 2026-12-17
+sources:
+  - label: HuggingFace (8B Preview)
+    url: https://huggingface.co/ibm-granite/granite-switch-4.2-preview
+description: >
+  <p>IBM's modular single-endpoint LLM built on
+  <a href="/outputs/ibm/granite-4.2">Granite 4.2</a> (<code>granite-4.2-8b</code>,
+  128K context, Apache 2.0), released December 17, 2026 as the successor to
+  <a href="/outputs/ibm/granite-switch-4.1">Granite Switch 4.1</a>. Rather than
+  hosting separate guardrail and classifier models, Granite Switch 4.2 composes
+  the 8B base model, <strong>one Shadow Residual (SR) adapter</strong>
+  (<code>guardian-core</code> for free-text criteria safety, groundedness, and
+  tool-hallucination judgments), and <strong>eleven lightweight activation
+  probes</strong> into a single checkpoint activated on demand via chat-template
+  control tokens.</p>
+
+  <p>The 11 single-token probes cover English and multilingual safety guards,
+  answerability, response hallucination detection, tool-call hallucination
+  detection, context relevance, context privacy, sycophancy detection, and
+  multi-category / math skill routing &mdash; allowing one served endpoint to
+  alternate between natural-language generation, structured safety verdicts,
+  and fast single-token classification without duplicating base weights.</p>
+tags:
+  - foundational
+  - open-weight
+  - enterprise
+  - safety
+  - efficiency
+model:
+  open_weights: true
+  parameters: 8B
+  context_window: 131072
+  base_model: granite-4.2
+  license: Apache 2.0
+related:
+  - granite-switch-4.1
+  - granite-4.2

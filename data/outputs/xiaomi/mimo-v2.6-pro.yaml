@@ -98,11 +98,14 @@ model:
   context_window: 1000000
   training_tokens: 30T
   optimizer: AdamW
-  intelligence_index: 30
-  intelligence_index_version: "AA v5.0.2"
+  intelligence_index: 27
+  intelligence_index_version: "AA v5.1"
   openness_index: 52.8
   openness_index_version: "AA Openness Index v1.0"
   intelligence_index_history:
+    - score: 30
+      version: "AA v5.0.2"
+      until: "2026-12-18"
     - score: 46
       version: "AA v4.3.2"
       until: "2026-10-28"

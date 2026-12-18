@@ -1,0 +1,53 @@
+name: Gemini Live 1 & Gemini Live Duplex 1
+slug: gemini-live-1
+lab: google
+type: model
+date: 2026-12-16
+flagship: true
+sources:
+  - label: Announcement (Google DeepMind)
+    url: https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/
+description: >
+  <p>Google DeepMind's real-time audio-visual conversation models, announced
+  December 16, 2026 as the successors to
+  <a href="/outputs/google/gemini-4-live">Gemini 4 Live</a> and adopting the
+  streamlined audio naming scheme introduced with
+  <a href="/outputs/google/gemini-transcribe-1">Gemini Transcribe 1</a>. Both
+  share an upgraded low-latency audio-visual foundation with expressive voices,
+  live camera and screen understanding, and <strong>implicit context
+  caching</strong> offering a 95% discount on cached input tokens via Google AI
+  Studio and the Live Interactions API.</p>
+
+  <p><strong>Gemini Live Duplex 1</strong> is Google's first
+  <strong>full-duplex</strong> model capable of seeing, listening, and speaking
+  simultaneously without rigid turn-taking &mdash; letting users think out loud,
+  drop in quick acknowledgements, or interrupt naturally while the model reacts
+  live to camera or screen streams (primarily optimized for English with 2,000+
+  voices). It debuts at <strong>#1 overall on the Artificial Analysis
+  Speech-to-Speech Index</strong>, setting a new Pareto frontier across human
+  preference and task completion. <strong>Gemini Live 1</strong> upgrades
+  Google's production voice-agent engine across <strong>70+ languages</strong>
+  and 2,000+ voices (rolling out in the Gemini mobile app), climbing to
+  <strong>#3 overall</strong> on the AA Speech-to-Speech Index with stronger
+  multilingual task completion and smoother narration during multi-step tool
+  calls. Both models also lead Hume's Real World VoiceEQ leaderboard. Parameters
+  and weights are proprietary and undisclosed.</p>
+tags:
+  - audio
+  - speech
+  - video
+  - multimodal
+  - agentic
+  - proprietary
+model:
+  open_weights: false
+  license: Proprietary (API)
+  variants:
+    - name: Gemini Live Duplex 1
+      notes: "First full-duplex see/listen/speak model; #1 on AA Speech-to-Speech Index; English-optimized, 2,000+ voices"
+    - name: Gemini Live 1
+      notes: "Production real-time audio-visual dialogue engine across 70+ languages and 2,000+ voices; #3 on AA Speech-to-Speech Index"
+related:
+  - gemini-4-live
+  - gemini-transcribe-1
+  - gemini-3.8-live

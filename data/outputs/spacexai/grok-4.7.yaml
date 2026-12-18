@@ -50,9 +50,12 @@ tags: [frontier, proprietary, coding, agentic, reasoning, multimodal]
 model:
   open_weights: false
   context_window: 500000
-  intelligence_index: 35
-  intelligence_index_version: "AA v5.0.2"
+  intelligence_index: 34
+  intelligence_index_version: "AA v5.1"
   intelligence_index_history:
+    - score: 35
+      version: "AA v5.0.2"
+      until: "2026-12-18"
     - score: 34
       version: "AA v5.0"
       until: "2026-11-03"
