@@ -52,8 +52,12 @@ model:
   top_k: 8
   context_window: 1048576
   license: MIT
-  intelligence_index: 33
-  intelligence_index_version: "AA v5.0.2"
+  intelligence_index: 29
+  intelligence_index_version: "AA v5.1"
+  intelligence_index_history:
+    - score: 33
+      version: "AA v5.0.2"
+      until: "2026-12-19"
   benchmark_scores:
     - benchmark: DeepSWE
       score: "72.1%"

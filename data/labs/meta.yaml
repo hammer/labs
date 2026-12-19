@@ -74,6 +74,10 @@ people:
     role: VP, Head of GenAI
     formerly: Apple (16 years)
 news:
+  - title: "Meta Superintelligence Labs Releases Muse Glimmer 1.5 (30B Dense Multimodal, Apache 2.0, 1M+ Context, AA v5.1: 31) Alongside muse-inference Local Runtime and QAD NVFP4/INT4 Builds"
+    url: https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B
+    source: Meta
+    date: 2026-12-18
   - title: "Meta Superintelligence Labs, UC Berkeley, and Princeton Introduce ArtRL (arXiv 2612.21970): Online Trace-Guided Task Rewriting for Agentic RL, Lifting Qwen3.5-9B to 40.2% on Terminal-Bench 2.1 From 1,235 Seed Tasks"
     url: https://arxiv.org/abs/2612.21970
     source: arXiv

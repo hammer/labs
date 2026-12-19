@@ -1,0 +1,110 @@
+name: INTELLECT-4
+slug: intellect-4
+lab: prime-intellect
+type: model
+date: 2026-12-18
+flagship: true
+sources:
+  - label: Announcement (Prime Intellect)
+    url: https://www.primeintellect.ai/blog/intellect-4
+  - label: Technical Report (PDF)
+    url: https://www.primeintellect.ai/papers/intellect-4.pdf
+  - label: HuggingFace (MXFP8)
+    url: https://huggingface.co/PrimeIntellect/INTELLECT-4
+  - label: HuggingFace (BF16)
+    url: https://huggingface.co/PrimeIntellect/INTELLECT-4-bf16
+  - label: OpenRouter
+    url: https://openrouter.ai/prime-intellect/intellect-4
+description: >
+  <p>Prime Intellect's fourth-generation open-weight agentic model, released
+  December 18, 2026 under the <strong>MIT license</strong> in MXFP8 and BF16
+  checkpoints with day-zero vLLM and OpenRouter support. Post-trained end to
+  end from DeepSeek's <a href="/outputs/deepseek/deepseek-v4-flash">DeepSeek-V4-Flash-Base</a>
+  (<strong>284B total / 13B active MoE</strong>, <strong>1M-token context</strong>,
+  text-only; cross-lab derivative, so top-level parameter counts are omitted),
+  INTELLECT-4 is natively trained as a <strong>Recursive Language Model
+  (RLM)</strong> co-designed with
+  <a href="/outputs/prime-intellect/prime-agent">Prime Agent</a>.</p>
+
+  <p>Rather than relying solely on external JSON tool-call wrappers,
+  INTELLECT-4 acts by writing Python inside a persistent workspace kernel,
+  invoking tools from code, <strong>autonomously compacting its own
+  context</strong> to sustain work beyond the 1M-token window, and delegating
+  subtasks to sub-agents, with tunable reasoning efforts (<code>low</code>,
+  <code>high</code>, <code>max</code>) and a custom renderer from
+  <code>PrimeIntellect-ai/renderers</code>. Prime Intellect ran the full
+  post-training pipeline &mdash; data generation, SFT, asynchronous RL, and
+  evaluation &mdash; in-house on its Model Factory stack via
+  <a href="/outputs/prime-intellect/prime-rl">prime-rl</a> and
+  <a href="/outputs/prime-intellect/verifiers">verifiers</a> (using 456 B200
+  GPUs over ~9.5 days for 1,130 RL steps).</p>
+
+  <p>Evaluated in Prime Agent at max reasoning effort against peers in their
+  production harnesses (including DeepSeek-V4-Flash-0731 on the same base
+  model), Prime Intellect reports a <strong>54.3% mean benchmark score</strong>
+  (43.2% coding, 62.0% knowledge work): <strong>DeepSWE 1.1 58.0</strong> (vs.
+  54.4 for DS-V4-Flash-0731), <strong>SWE-sweep 2.35</strong> (#1 vs. 0.47 for
+  DS-V4-Flash-0731 and 2.24 for Inkling 2 Small), <strong>ProgramBench (almost
+  resolved) 16.5</strong> (#1 vs. 6.5), <strong>Terminal-Bench 2.1
+  81.0</strong>, <strong>AutomationBench v1.0.6 74.5</strong> (#1),
+  <strong>PI-AutomationBench 89.5</strong> (#1), <strong>EnterpriseOps-Gym
+  45.0</strong>, <strong>APEX-Agents 1.1 pass@1 64.3</strong> (#1),
+  <strong>GDP.pdf 1.0 16.3</strong>, <strong>PI-OfficeQA v2 76.3</strong> (tied
+  #1), <strong>HLE-Diamond (text only) 68.3</strong> (#1 vs. 63.9),
+  <strong>RuneScapeBench 5.19</strong>, and <strong>GameDevBench 58.1</strong>.</p>
+tags:
+  - frontier
+  - rl
+  - rl-scaling
+  - moe
+  - agentic
+  - coding
+  - reasoning
+  - long-context
+  - open-weight
+model:
+  open_weights: true
+  architecture: moe
+  base_model: deepseek-v4-flash
+  context_window: 1048576
+  training_hardware: "456 NVIDIA B200 GPUs (~9.5 days, 1,130 RL steps via Model Factory)"
+  license: MIT
+  benchmark_scores:
+    - benchmark: DeepSWE 1.1
+      score: "58.0"
+      mode: Prime Agent RLM, max effort
+    - benchmark: SWE-sweep
+      score: "2.35"
+      mode: Prime Agent RLM, max effort
+    - benchmark: ProgramBench (almost resolved)
+      score: "16.5"
+      mode: Prime Agent RLM, max effort
+    - benchmark: Terminal-Bench 2.1
+      score: "81.0"
+      mode: Prime Agent RLM, max effort
+    - benchmark: AutomationBench v1.0.6
+      score: "74.5"
+      mode: Prime Agent RLM, max effort
+    - benchmark: APEX-Agents 1.1
+      score: "64.3"
+      mode: pass@1, Prime Agent RLM
+    - benchmark: HLE-Diamond (text only)
+      score: "68.3"
+      mode: Prime Agent RLM, max effort
+    - benchmark: EnterpriseOps-Gym
+      score: "45.0"
+      mode: Prime Agent RLM, max effort
+  variants:
+    - name: INTELLECT-4 (MXFP8)
+      notes: "284B total / 13B active MXFP8 checkpoint; MIT; PrimeIntellect/INTELLECT-4"
+    - name: INTELLECT-4-bf16
+      notes: "284B total / 13B active BF16 checkpoint; MIT; PrimeIntellect/INTELLECT-4-bf16"
+paper:
+  pdf_url: https://www.primeintellect.ai/papers/intellect-4.pdf
+  huggingface_url: https://huggingface.co/PrimeIntellect/INTELLECT-4
+related:
+  - intellect-3
+  - prime-agent
+  - prime-rl
+  - verifiers
+  - deepseek-v4-flash

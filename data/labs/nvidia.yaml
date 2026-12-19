@@ -97,6 +97,10 @@ people:
     description: >
       <p>BS from Columbia (Valedictorian); PhD from Stanford (2016&ndash;2021, advised by Fei-Fei Li). OpenAI&rsquo;s very first intern; co-developed OpenAI Universe. At NVIDIA, co-founded the <strong>GEAR Lab</strong> (Generalist Embodied Agent Research) and co-leads <strong>Project GR00T</strong> (humanoid robotics). MineDojo won NeurIPS 2022 Outstanding Paper Award. Focuses on Foundation Agents across physical and virtual worlds.</p>
 news:
+  - title: "NVIDIA Releases Nemotron-Labs Cascade-3-30B-A3B (OpenMDW-1.1, 1M Context): Post-Trained With Cascade RL + MOPD Across ~1M Coding Environments (Terminal-Bench 2.1: 85.3, SWE Pro V2 Hard: 79.2)"
+    url: https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/
+    source: NVIDIA Research
+    date: 2026-12-18
   - title: "NVIDIA and Mistral AI Launch Mistral 5 ('NemoChonks', 422B Flash & 95B Nano) Jointly Pretrained on the NVIDIA DSX AI Factory Platform via the Nemotron Coalition"
     url: https://mistral.ai/news/mistral-5
     source: Mistral AI / NVIDIA

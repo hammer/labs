@@ -1,0 +1,69 @@
+name: Olmo Research Preview (72B-A4B Base)
+slug: olmo-research-preview-72b-a4b
+lab: ai2
+type: model
+date: 2026-12-10
+flagship: true
+sources:
+  - label: Announcement (Ai2)
+    url: https://allenai.org/blog/google-cloud-neurips
+  - label: HuggingFace (Research Preview Base)
+    url: https://huggingface.co/allenai/Olmo-Research-Preview-72B-A4B-Base
+  - label: Research Preview Application
+    url: https://allenai.org/olmoresearchpreview
+description: >
+  <p>Ai2's next-generation open <strong>Olmo</strong> foundation model
+  previewed December 10, 2026 at NeurIPS (with gated noncommercial base
+  checkpoints published on HuggingFace December 15) in collaboration with
+  Google Cloud. A <strong>72.6B total / 4.1B active</strong> hybrid sparse
+  Mixture-of-Experts model, it routes each token to <strong>8 of 256 routed
+  experts plus 1 shared expert</strong> and builds on
+  <a href="/outputs/ai2/olmo-hybrid">Olmo Hybrid</a> with a <strong>7:1
+  linear-to-full attention ratio</strong> (seven Kimi Delta Attention layers
+  for every full-attention layer).</p>
+
+  <p>The architecture also integrates <strong>EMO</strong> domain-specialized
+  expert routing so subsets of experts specialize in domains such as math and
+  code. Six days into pretraining, Ai2 discovered that selecting document
+  expert pools from full-document tokens created a train/inference mismatch
+  hurting early tokens on short documents, and switched to causal prefix-only
+  pool selection. Pretrained on <strong>14T Dolma tokens</strong> over
+  <strong>17.8 days</strong> (422 wall-clock hours: 96.3% training steps, 1.7%
+  checkpointing/eval, 2.0% restart recovery; ~30% peak MFU) on a single slice
+  of <strong>3,072 Google Cloud TPU v4 chips</strong> (768 hosts) using JAX,
+  MaxText, Cloud Pathways, and Pallas kernels after verifying matching loss
+  curves against PyTorch <a href="/outputs/ai2/olmo-core-3">Olmo-core</a>.</p>
+
+  <p>In preliminary base evaluations, the 72.6B-A4B checkpoint performs on par
+  with or better than dense <a href="/outputs/ai2/olmo-3">Olmo 3 32B</a>
+  (<strong>69.1 vs. 61.4 on OlmoBaseEval</strong> across 35 tasks) while using
+  roughly <strong>70% less training compute</strong>. Mid-training and SFT
+  completed on the same TPU slice and RL post-training is underway, with a full
+  open release (weights, data, and recipes) targeted for early 2027; early
+  noncommercial research access to the base checkpoint is open by application.</p>
+tags:
+  - foundation-model
+  - moe
+  - linear-attention
+  - open-weight
+  - pretraining
+  - efficiency
+model:
+  open_weights: true
+  architecture: moe
+  parameters: 72.6B
+  active_parameters: 4.1B
+  num_experts: 256
+  top_k: 8
+  training_tokens: 14T
+  training_hardware: "3,072 Google Cloud TPU v4 chips (17.8 days via JAX/MaxText/Cloud Pathways)"
+  license: Olmo Research Preview License (noncommercial early access; full open release targeted early 2027)
+  benchmark_scores:
+    - benchmark: OlmoBaseEval (35 tasks)
+      score: "69.1"
+      mode: Base checkpoint (vs. 61.4 for Olmo 3 32B)
+related:
+  - olmo-3
+  - olmo-hybrid
+  - olmo-core-3
+  - olmoe

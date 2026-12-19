@@ -1,0 +1,120 @@
+name: Muse Glimmer 1.5
+slug: muse-glimmer-1.5
+lab: meta
+type: model
+date: 2026-12-18
+flagship: true
+sources:
+  - label: HuggingFace (BF16)
+    url: https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B
+  - label: HuggingFace (Collection)
+    url: https://huggingface.co/collections/meta-models/muse-glimmer-15
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/muse-glimmer-1-5
+  - label: OpenRouter
+    url: https://openrouter.ai/meta/muse-glimmer-1.5
+  - label: GitHub (muse-inference)
+    url: https://github.com/meta-models/muse-inference
+  - label: Evaluation Methodology Report
+    url: https://research.meta.ai/static/muse-glimmer-1-5-evaluation-methodology
+description: >
+  <p>Meta Superintelligence Labs' upgraded <strong>30B (~29.6B) dense, natively
+  multimodal</strong> open-weight local agentic model, released December 18,
+  2026 under <strong>Apache 2.0</strong> as the successor to
+  <a href="/outputs/meta/muse-glimmer">Muse Glimmer</a> without increasing
+  parameter count. Keeping the 52-layer dense causal Transformer backbone
+  (<code>hidden_size: 6656</code>, GQA 32:2, 3-local SWA-2048 : 1-global gated
+  attention, SwiGLU 19,968, 202K BPE vocab) and ~1.8B ViT-G/14 Perception
+  Encoder, Glimmer 1.5 expands context 8&times; to <strong>1M+ tokens</strong>
+  (<code>1,048,576</code>), adds native <strong>video input</strong> alongside
+  text and image, and supports four reasoning-effort levels (<code>low</code>,
+  <code>medium</code>, <code>high</code>, <code>xhigh</code>; default
+  <code>xhigh</code>).</p>
+
+  <p>Engineered for single-GPU consumer workstations (RTX 4090/5090) and
+  32GB+ Apple Silicon Macs, Glimmer 1.5 ships alongside the open
+  <strong><code>muse-inference</code></strong> local server runtime (PyTorch,
+  ExecuTorch, and Helion) and two <strong>quantization-aware distillation
+  (QAD)</strong> formats &mdash; <strong>NVFP4</strong> for Blackwell (1.3%
+  average accuracy loss) and <strong>INT4w/INT8a</strong> (2.0% loss, plus GGUF
+  and ExecuTorch builds) &mdash; each paired with a ~2.8B 5-layer
+  <strong>DFlash-2</strong> speculative drafter and quantized global KV cache.</p>
+
+  <p>On Artificial Analysis Intelligence Index <strong>v5.1</strong> (xhigh),
+  Muse Glimmer 1.5 scores <strong>31</strong> (31.0 unrounded; <strong>34</strong>
+  on v5.0.2 vs. 6 for Glimmer 1.0), making it the highest-scoring open-weight
+  model under 40B while using only <strong>66.2K output tokens per task</strong>
+  (vs. 205.1K for Qwen4-35B-A3B and 151.8K for Inkling 2 Mini). Reported
+  benchmarks (xhigh): <strong>DeepSWE v1.1 74.1</strong> (vs. 4.4 for 1.0 and
+  63.0 for Qwen4-35B-A3B), <strong>Terminal-Bench 4.1 34.9</strong>,
+  <strong>FrontierCode-AA 2.0 26.2</strong>, <strong>AutomationBench
+  65.0</strong>, <strong>AA-Briefcase v1.1 1,547 Elo</strong>,
+  <strong>GDP.pdf 26.8</strong>, <strong>Terminal-Bench-Science 0.1
+  18.1</strong>, <strong>Agents' Last Exam v1.1 39.7</strong>,
+  <strong>DeepSearchQA 90.7</strong>, <strong>OSWorld v2.1 32.1</strong>,
+  <strong>VideoMME v2 66.0</strong>, <strong>MMMU Pro 80</strong>,
+  <strong>HLE-Diamond 24.7</strong>, and <strong>Siren AgentDojo attack pass@5
+  1.3%</strong> (down from 32.2% for 1.0).</p>
+tags:
+  - frontier
+  - open-weight
+  - multimodal
+  - agentic
+  - coding
+  - reasoning
+  - efficiency
+  - long-context
+  - on-device
+model:
+  open_weights: true
+  architecture: dense
+  parameters: 29.6B
+  context_window: 1048576
+  intelligence_index: 31
+  intelligence_index_version: "AA v5.1"
+  license: Apache 2.0
+  benchmark_scores:
+    - benchmark: DeepSWE v1.1
+      score: "74.1"
+      mode: mini-swe-agent v2, xhigh
+    - benchmark: Terminal-Bench 4.1
+      score: "34.9"
+      mode: xhigh (AA)
+    - benchmark: FrontierCode-AA 2.0
+      score: "26.2"
+      mode: xhigh (AA)
+    - benchmark: AutomationBench
+      score: "65.0"
+      mode: xhigh (AA)
+    - benchmark: AA-Briefcase v1.1
+      score: "1547 Elo"
+      mode: xhigh (AA)
+    - benchmark: DeepSearchQA
+      score: "90.7"
+      mode: xhigh
+    - benchmark: OSWorld v2.1
+      score: "32.1"
+      mode: xhigh
+    - benchmark: VideoMME v2
+      score: "66.0"
+      mode: xhigh
+    - benchmark: MMMU Pro
+      score: "80"
+      mode: xhigh
+    - benchmark: HLE-Diamond
+      score: "24.7"
+      mode: xhigh (AA)
+  variants:
+    - name: Muse-Glimmer-1.5-30B (BF16)
+      parameters: 29.6B
+      notes: "Full-precision BF16 checkpoint (incl. ~1.8B ViT-G/14 perception encoder); Apache 2.0"
+    - name: Muse-Glimmer-1.5-30B-NVFP4
+      parameters: 29.6B
+      notes: "QAD NVFP4 weights + NVFP4 global KV cache + DFlash-2 drafter for Blackwell GPUs (1.3% avg loss)"
+    - name: Muse-Glimmer-1.5-30B-INT4 / GGUF / ExecuTorch
+      parameters: 29.6B
+      notes: "QAD INT4w/INT8a weights + DFlash-2 drafter for Apple Silicon, pre-Blackwell GPUs, and CPUs (2.0% avg loss)"
+related:
+  - muse-glimmer
+  - muse-ember-1.1
+  - muse-wonder

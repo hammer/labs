@@ -1,0 +1,57 @@
+name: "DStreamer: Acceptance-Aligned Diffusion Streaming for Serving and Online RLVR"
+slug: dstreamer
+lab: apple
+type: paper
+date: 2026-12-03
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.04814
+  - label: GitHub
+    url: https://github.com/apple-aiml-research/ml-dStreamer
+  - label: HuggingFace (Checkpoints)
+    url: https://huggingface.co/apple/dStreamer
+  - label: Interactive Blog
+    url: https://apple-aiml-research.github.io/ml-dStreamer/
+description: >
+  <p>Lossless diffusion-based speculative decoding framework from Apple AI/ML
+  Research (released December 3, 2026; accepted to ICLR 2027 on December 17)
+  targeting the two throughput-constrained regimes where conventional drafters
+  degrade: high-concurrency continuous-batched serving and synchronous online
+  RLVR training. DStreamer replaces separate draft models with a lightweight
+  single-pass diffusion adapter that reads the target model's cached KV state
+  directly, requiring <strong>zero separate draft KV cache</strong> while
+  preserving exact target-model output distributions.</p>
+
+  <p>The adapter is warm-started via consistency distillation and then trained
+  with an <strong>acceptance-aligned reinforcement learning objective</strong>
+  directly optimizing prefix-sensitive autoregressive verification utility.
+  Under vLLM continuous batching on Qwen3-4B (concurrencies 64&ndash;1024 on
+  GSM8K) and GPT-OSS models, DStreamer outperforms EAGLE-3 and DFlash across
+  the full throughput frontier, achieving up to <strong>3.8&times; aggregate
+  throughput</strong> over autoregressive decoding at matched per-request
+  speed. For evolving policies during RL training, <strong>DStreamer++</strong>
+  updates the drafter online on live rollouts without breaking exact on-policy
+  sampling, delivering <strong>1.93&ndash;2.15&times; end-to-end synchronous
+  RLVR speedup</strong> on Qwen3-4B, 8B, and 14B (8&times;H100) with unchanged
+  final policy quality. Ships with vLLM, PyTorch, and Apple Silicon MLX ports
+  and Qwen3-4B adapter checkpoints under the Apple AMLR license.</p>
+tags:
+  - inference
+  - efficiency
+  - speculative-decoding
+  - rl
+  - rl-scaling
+  - open-source
+paper:
+  arxiv: "2612.04814"
+  github_url: https://github.com/apple-aiml-research/ml-dStreamer
+  huggingface_url: https://huggingface.co/apple/dStreamer
+  authors:
+    - Nikhil Bhendawade
+    - Chris Bartels
+    - Lokesh Boominathan
+    - Seyed Mohsen Moosavi Dezfooli
+    - Moin Nabi
+    - Irina Belousova
+related:
+  - qwen3

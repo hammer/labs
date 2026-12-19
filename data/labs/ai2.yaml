@@ -85,6 +85,10 @@ people:
       - label: OpenReview
         url: https://openreview.net/profile?id=~Luca_Soldaini1
 news:
+  - title: "Ai2 and Google Cloud Preview Next-Generation Olmo (72.6B-A4B Hybrid MoE, 7:1 Kimi Delta Attention, 14T Tokens on 3,072 TPU v4 Chips): Beats Olmo 3 32B With ~70% Less Compute"
+    url: https://allenai.org/blog/google-cloud-neurips
+    source: Ai2
+    date: 2026-12-10
   - title: "Ai2 Releases Molmo 3 (8B & 4B, Apache 2.0): Open Vision-Language Models for 3D Spatial Reasoning, Metric Depth Estimation, and 3D Pointing"
     url: https://allenai.org/blog/molmo3
     source: Ai2

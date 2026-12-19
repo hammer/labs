@@ -1,0 +1,85 @@
+name: Nemotron-Labs Cascade 3 (30B-A3B)
+slug: nemotron-cascade-3
+lab: nvidia
+type: model
+date: 2026-12-18
+flagship: true
+sources:
+  - label: Announcement (NVIDIA Research)
+    url: https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/
+  - label: HuggingFace
+    url: https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B
+description: >
+  <p>NVIDIA's third-generation open-weight Cascade RL coding and agentic model,
+  released December 18, 2026 under the <strong>OpenMDW License Agreement
+  v1.1</strong> as the successor to
+  <a href="/outputs/nvidia/nemotron-cascade-2">Nemotron Cascade 2</a>.
+  Post-trained from NVIDIA's own
+  <a href="/outputs/nvidia/nemotron-3-nano">Nemotron 3 Nano 30B-A3B-Base</a>,
+  it preserves the <strong>30B total / 3B active</strong> hybrid
+  Mamba-Transformer MoE architecture (52 layers, 128 routed experts with top-6
+  routing plus 1 shared expert, <strong>1M-token context window</strong>).</p>
+
+  <p>To push agentic coding at 3B active parameters, NVIDIA scaled its training
+  suite to <strong>nearly 1 million simulated environments and tasks</strong>
+  spanning software engineering (SWE), terminal use, front-end coding,
+  cybersecurity, and 3D creation, trained with <strong>Cascade RL</strong> and
+  <strong>multi-domain on-policy distillation (MOPD)</strong>. Supporting
+  mini-swe-agent, Claude Code, OpenCode, and OpenHands, Cascade 3 posts large
+  jumps over Cascade 2 and matches or exceeds larger ~30B&ndash;35B peers on
+  agentic coding: <strong>SWE-bench Verified 75.7</strong> (vs. 50.2 for
+  Cascade 2), <strong>SWE Multilingual 73.1</strong>, <strong>SWE Pro V1
+  59.4</strong>, <strong>SWE Pro V2 95.3</strong> (<strong>79.2</strong>
+  Hard), <strong>DeepSWE v1.1 55.4</strong>, <strong>Terminal-Bench 2.1
+  85.3</strong> (matching Qwen4-35B-A3B's 85.7), <strong>Terminal-Bench 4.0
+  19.1</strong>, <strong>Terminal-Bench 4.1 18.5</strong>, <strong>NL2Repo
+  55.6</strong> (ahead of Qwen4-35B-A3B's 51.7), <strong>CyberGym
+  74.5</strong>, <strong>BrowseComp 70.5</strong>, <strong>Tau3 72.9</strong>,
+  <strong>AIME 2026 93.8</strong>, <strong>LiveCodeBench v6 84.2</strong>, and
+  <strong>GPQA-Diamond 84.8</strong>.</p>
+tags:
+  - open-weight
+  - moe
+  - rl
+  - agentic
+  - coding
+  - reasoning
+  - long-context
+model:
+  open_weights: true
+  architecture: moe
+  parameters: 30B
+  active_parameters: 3B
+  num_experts: 128
+  top_k: 6
+  context_window: 1048576
+  base_model: nemotron-3-nano
+  license: OpenMDW-1.1
+  benchmark_scores:
+    - benchmark: SWE-bench Verified
+      score: "75.7"
+    - benchmark: SWE Multilingual
+      score: "73.1"
+    - benchmark: SWE Pro V2 (Hard)
+      score: "79.2"
+    - benchmark: DeepSWE v1.1
+      score: "55.4"
+    - benchmark: Terminal-Bench 2.1
+      score: "85.3"
+    - benchmark: Terminal-Bench 4.1
+      score: "18.5"
+    - benchmark: NL2Repo
+      score: "55.6"
+    - benchmark: CyberGym
+      score: "74.5"
+    - benchmark: BrowseComp
+      score: "70.5"
+    - benchmark: AIME 2026
+      score: "93.8"
+    - benchmark: GPQA-Diamond
+      score: "84.8"
+related:
+  - nemotron-cascade-2
+  - nemotron-3-nano
+  - qwen4-35b-a3b
+  - muse-glimmer-1.5
