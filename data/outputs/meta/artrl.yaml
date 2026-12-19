@@ -1,0 +1,78 @@
+name: "ArtRL: Adaptively Rewriting Tasks Online for Agentic RL"
+slug: artrl
+lab: meta
+type: paper
+date: 2026-12-14
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.21970
+  - label: Project Page
+    url: https://artrl.ai/
+  - label: GitHub
+    url: https://github.com/facebookresearch/ArtRL
+description: >
+  <p>Agentic RL post-training framework from <strong>Meta Superintelligence
+  Labs</strong>, <strong>UC Berkeley</strong>, and <strong>Princeton
+  University</strong> (with BSD-3-Clause code under
+  <code>facebookresearch/ArtRL</code>) that turns static RL task pools into an
+  online, policy-adaptive curriculum. Because fixed long-horizon tasks rapidly
+  become either trivially solved (all-pass) or out of reach (all-fail) as a
+  policy improves, ArtRL pairs the training loop with a coding agent (default:
+  Claude Opus 5.5 in Claude Code; also ablated with GPT-5.6 and open-weight
+  Qwen3.8-27B) that reads live rollout traces and rewrites zero-signal
+  tasks &mdash; editing the instruction, container environment, reference
+  solution, and verifier.</p>
+
+  <p>ArtRL rests on four mechanisms: <strong>trace-guided task rewriting</strong>
+  (adding scaffolding where failing rollouts stall and new domain requirements
+  or interdependent steps where all attempts pass), <strong>two-level task
+  memory</strong> (tracking each task's revision lineage alongside policy
+  outcomes on other tasks to calibrate difficulty), <strong>decoupled
+  verification</strong> (an isolated second agent writes the verifier without
+  seeing the reference solution or rollout traces, admitted only after passing
+  container solvability and clean-workspace failure checks with up to two
+  repair rounds), and <strong>asynchronous task refresh</strong> running
+  alongside an asynchronous TorchTitan + vLLM RL engine with zero added
+  wall-clock step time.</p>
+
+  <p>Trained with RL alone (no SFT) in the Terminus-2 harness (92K context)
+  starting from only <strong>1,235 screened seed tasks</strong> from
+  CalibForge, ArtRL lifts <a href="/outputs/alibaba/qwen3.5">Qwen3.5</a>-9B
+  from <strong>22.2% to 40.2%</strong> on Terminal-Bench 2.1 (avg@5), more than
+  doubling fixed-task RL's gain (31.0%) and beating the 15K-task Tmax-9B SOTA
+  (26.5%) by 13.7 points. On Qwen3.5-35B-A3B and Qwen3.5-122B-A10B it reaches
+  <strong>46.1%</strong> (from 31.7%, vs. 39.6% fixed-task RL) and
+  <strong>56.0%</strong> (from 42.9%, vs. 50.8% fixed-task RL), letting each
+  model surpass the next-larger tier's base checkpoint. Gains transfer to
+  held-out coding (SWE-bench Pro V2), enterprise workflows (AutomationBench),
+  and four unseen agent harnesses (+5.2 to +10.8 points over fixed-task RL),
+  while achieving the lowest reward-hacking rate and highest honest pass rate
+  on Impossible-LiveCodeBench.</p>
+tags:
+  - rl
+  - rl-scaling
+  - agentic
+  - post-training
+  - coding
+  - open-source
+paper:
+  arxiv: "2612.21970"
+  github_url: https://github.com/facebookresearch/ArtRL
+  authors:
+    - Yichuan Wang
+    - Zhifei Li
+    - Fangzhou Zhao
+    - Jiacheng Zhu
+    - Shuhua Yu
+    - Tianyu Liu
+    - Davide Italiano
+    - Ravi Netravali
+    - Tri Dao
+    - Alex Dimakis
+    - Ion Stoica
+    - Matei Zaharia
+    - Joseph E. Gonzalez
+related:
+  - scalerl
+  - qwen3.5
+  - skyrl
