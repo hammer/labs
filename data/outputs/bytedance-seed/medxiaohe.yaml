@@ -1,0 +1,129 @@
+name: MedXIAOHE
+slug: medxiaohe
+lab: bytedance-seed
+type: model
+date: 2026-02-13
+sources:
+  - label: Technical Report (arXiv)
+    url: https://arxiv.org/abs/2602.12705
+description: >
+  <p>ByteDance <strong>XiaoHe Medical AI</strong>'s proprietary clinical
+  vision-language foundation model (technical report posted February 13, 2026;
+  v4 revised April 7, 2026), deployed exclusively in ByteDance's
+  <strong>XIAOHE AI Doctor</strong> application (App Store and Douyin Mini
+  Program). Built via large-scale continual pretraining and post-training on
+  ByteDance's <a href="/outputs/bytedance-seed/seed1.5-vl">Seed1.5-VL</a>
+  architecture (<code>Seed-ViT</code> vision backbone, lightweight multimodal
+  connector, and unified autoregressive decoder; parameter count undisclosed),
+  MedXIAOHE unifies clinical text reasoning, medical imaging interpretation,
+  document OCR, multi-turn patient interaction, and structured report
+  generation.</p>
+
+  <p>The report details an end-to-end medical MLLM recipe: (1)
+  <strong>entity-aware continual pretraining on ~640B tokens</strong> (310B
+  public web, 280B OCR'd licensed medical books and papers, 28B clinical lesion
+  images, and 22B open-source datasets) guided by an LLM-mined <strong>Medical
+  Entity Tree</strong> (&gt;0.95 Forward AMCS coverage across Clinical
+  Knowledge Data, Common Crawl Medical, and CMeKG with substantially broader
+  long-tail coverage for rare diseases) and medical knowledge-graph-grounded
+  synthesis; (2) <strong>mid-training</strong> with unfrozen ViT joint
+  optimization, progressive distribution warm-up, four-stage curriculum
+  learning, and a <strong>Dual-Track Personalized Visual CoT</strong> pipeline
+  addressing the <em>perception&ndash;reasoning conflict</em> (concise CoT for
+  perception-intensive tasks paired with structured clinical derivation to
+  eliminate reasoning drift); and (3) <strong>SFT + reinforcement learning</strong>
+  using multi-expert consistency escalation for human preference annotation,
+  60%&ndash;80% SFT-accuracy difficulty filtering, tool-augmented agentic
+  reasoning trajectories, and a <strong>Multi-Layered Hybrid Reward
+  System</strong> routing samples across rule-based and rubric-based graders.</p>
+
+  <p>Evaluated in thinking mode (greedy Pass@1) across 30+ medical benchmarks
+  against GPT-5.2 Thinking, Gemini 3.0 Pro, and Gemini 2.5 Pro, MedXIAOHE leads
+  on most clinical text, report, and visual QA tasks: <strong>MMMU_val-Med
+  87.53</strong> (vs. Gemini 3.0 Pro 83.33, GPT-5.2 Thinking 79.73),
+  <strong>MMMU_Pro-Med 73.88</strong>, <strong>SLAKE 82.62</strong>,
+  <strong>PATH_VQA 59.15</strong>, <strong>OmniMedVQA 83.40</strong>,
+  <strong>RareBench 46.79</strong> (vs. 42.19 / 41.00), <strong>MedBrowseComp
+  29.00</strong>, <strong>PubMedQA 86.00</strong>, <strong>MedQA_USMLE
+  97.88</strong>, <strong>MedQA_MCMLE 96.21</strong>, <strong>Medbullets_op5
+  94.16</strong>, <strong>HealthBench-hard 46.10</strong> (vs. GPT-5.2 42.04 /
+  Gemini 3.0 Pro 17.70), <strong>HealthBench-normal 65.20</strong>,
+  <strong>MIMIC-CXR 50.86</strong>, <strong>CheXpert Plus 49.43</strong>, and
+  <strong>MedMTbench 63.75</strong> (vs. 51.30 / 49.80). It trails Gemini 3.0
+  Pro on several radiology/specialty benchmarks including GMAI-MMBench (55.21
+  vs. 66.81), VQA_RAD (66.96 vs. 74.50), MedXpertQA-MM (71.00 vs. 77.20), and
+  IU-Xray (65.66 vs. 73.51).</p>
+tags:
+  - science
+  - medical
+  - multimodal
+  - reasoning
+  - rl
+  - agentic
+  - proprietary
+model:
+  open_weights: false
+  base_model: seed1.5-vl
+  training_tokens: 640B
+  license: Proprietary (XIAOHE AI Doctor)
+  benchmark_scores:
+    - benchmark: MMMU_val-Med
+      score: "87.53"
+      mode: thinking, Pass@1
+    - benchmark: MMMU_Pro-Med
+      score: "73.88"
+      mode: thinking, Pass@1
+    - benchmark: OmniMedVQA
+      score: "83.40"
+      mode: thinking, Pass@1
+    - benchmark: SLAKE
+      score: "82.62"
+      mode: thinking, Pass@1
+    - benchmark: RareBench
+      score: "46.79"
+      mode: thinking, Pass@1
+    - benchmark: MedBrowseComp
+      score: "29.00"
+      mode: thinking, Pass@1
+    - benchmark: MedQA_USMLE
+      score: "97.88"
+      mode: thinking, Pass@1
+    - benchmark: HealthBench-hard
+      score: "46.10"
+      mode: thinking, Pass@1
+    - benchmark: HealthBench-normal
+      score: "65.20"
+      mode: thinking, Pass@1
+    - benchmark: MIMIC-CXR
+      score: "50.86"
+      mode: thinking, Pass@1
+    - benchmark: MedMTbench
+      score: "63.75"
+      mode: thinking, Pass@1
+paper:
+  arxiv: "2602.12705"
+  authors:
+    - Baorong Shi
+    - Bo Cui
+    - Boyuan Jiang
+    - Deli Yu
+    - Fang Qian
+    - Haihua Yang
+    - Huichao Wang
+    - Jiale Chen
+    - Jianfei Pan
+    - Jieqiong Cao
+    - Jinghao Lin
+    - Kai Wu
+    - Lin Yang
+    - Shengsheng Yao
+    - Tao Chen
+    - Xiaojun Xiao
+    - Xiaozhong Ji
+    - Xu Wang
+    - Yijun He
+    - Zhixiong Yang
+related:
+  - seed1.5-vl
+  - sage-med
+  - lingsante-3.1

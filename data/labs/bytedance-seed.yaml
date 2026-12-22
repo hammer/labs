@@ -38,8 +38,9 @@ description: >
   <a href="https://github.com/bytedance/sdxl-lightning">SDXL Lightning</a> and
   Seedance. Papers frequently appear under university co-affiliations
   (especially HUST Vision Lab / <code>hustvl</code> for interns) and internal
-  team names (<strong>Seedance Team</strong>, <strong>Team HY-World</strong>)
-  rather than "ByteDance" in the title. ByteDance's massive compute resources
+  team names (<strong>Seedance Team</strong>, <strong>Team HY-World</strong>,
+  <strong>XiaoHe Medical AI</strong>) rather than "ByteDance" in the title.
+  ByteDance's massive compute resources
   from running TikTok at global scale give the Seed Team significant
   infrastructure advantages.</p>
 people:
@@ -139,6 +140,10 @@ news:
     url: https://technode.com/2026/02/14/bytedance-releases-doubao-seed-2-0-positions-pro-model-against-gpt-5-2-and-gemini-3-pro/
     source: TechNode
     date: 2026-02-14
+  - title: "ByteDance XiaoHe Medical AI Publishes MedXIAOHE Technical Report (arXiv 2602.12705): 640B-Token Continual Pretraining and Hybrid-Reward RL Recipe for Medical MLLMs"
+    url: https://arxiv.org/abs/2602.12705
+    source: ByteDance XiaoHe Medical AI (arXiv)
+    date: 2026-02-13
   - title: "Seed1.8 Released as a Generalized Agentic Model"
     url: https://seed.bytedance.com/en/blog/official-release-of-seed1-8-a-generalized-agentic-model
     source: ByteDance Seed
