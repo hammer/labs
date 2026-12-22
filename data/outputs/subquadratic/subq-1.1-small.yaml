@@ -1,0 +1,94 @@
+name: SubQ 1.1 Small
+slug: subq-1.1-small
+lab: subquadratic
+type: model
+date: 2026-06-16
+flagship: true
+sources:
+  - label: Announcement & Model Card
+    url: https://subq.ai/subq-1-1-small-technical-report
+  - label: Technical Report (PDF)
+    url: https://subq.ai/docs/subq-1-1-small-model-card.pdf
+  - label: SSA Architecture Overview (SubQ 1M-Preview)
+    url: https://subq.ai/how-ssa-makes-long-context-practical
+  - label: Third-Party Benchmark Report (Appen)
+    url: https://www.appen.com/whitepapers/subquadratic-preview-model-benchmark-evaluation
+  - label: Launch Post (SubQ 1M-Preview)
+    url: https://subq.ai/introducing-subq
+description: >
+  <p><a href="/labs/subquadratic">Subquadratic</a>'s first formally documented
+  language model and technical report (following the May 5, 2026 private-beta
+  debut of <strong>SubQ 1M-Preview</strong>), introducing
+  <strong>Subquadratic Sparse Attention (SSA)</strong> &mdash; a learned,
+  content-dependent sparse attention mechanism whose token selection, retrieval,
+  and attention steps all scale linearly (<em>O</em>(<em>n</em>)) in compute and memory rather
+  than offloading selection to a quadratic indexer. On a single attention layer
+  at 1M tokens, SSA reduces attention FLOPs by <strong>64.5&times;</strong>
+  versus dense attention (3.9 vs. 252 PFLOPs on B200) and achieves a
+  <strong>56&times; speedup over FlashAttention-2</strong> on H100 (966 ms vs.
+  54,164 ms).</p>
+
+  <p>The 21-page technical report explicitly discloses that SubQ-1.1-Small was
+  <strong>not pretrained from scratch</strong>: Subquadratic converted an
+  unnamed 262K-context open-weight frontier donor model by replacing dense
+  attention with SSA, then applied staged YaRN context extension
+  (262K&rarr;512K&rarr;1M&rarr;2M) with roughly <strong>1 trillion tokens of
+  long-context continued pretraining</strong> (books, long documents, and
+  repository-scale code) and capability-balancing post-training across 100+
+  long-context experiments. Trained predominantly at 1M tokens with a final
+  stage at 2M, the model generalizes far beyond its training window.</p>
+
+  <p>In evaluations independently verified by Appen, SubQ-1.1-Small scores
+  <strong>99.12% on RULER (128K)</strong>, <strong>100% single-needle NIAH at
+  1M and 2M tokens</strong>, and <strong>98% NIAH at 6M and 12M tokens</strong>
+  while attending to just 0.13% of token pairs at 12M. It retains general
+  reasoning and coding capability at <strong>85.4% GPQA Diamond (pass@1)</strong>,
+  <strong>89.7% LiveCodeBench v6 (pass@4)</strong>, and <strong>13% on
+  AutomationBench Finance</strong>. Parameter count, donor model identity, and
+  SSA implementation details remain proprietary and undisclosed.</p>
+tags:
+  - long-context
+  - sparse-attention
+  - architecture
+  - technical-report
+  - proprietary
+model:
+  open_weights: false
+  # Section 3 of the technical report states: "Rather than training a new model
+  # from scratch, we converted an existing open-weight frontier model by
+  # replacing its dense attention with Subquadratic Sparse Attention (SSA)"
+  # followed by ~1T tokens of long-context continued pretraining. Donor model
+  # and parameter count are undisclosed.
+  pretrained_from_scratch: false
+  context_window: 2097152
+  training_tokens: "1T"
+  license: Proprietary (API)
+  benchmark_scores:
+    - benchmark: RULER
+      score: "99.12%"
+      mode: 128K (Appen-verified)
+    - benchmark: NIAH (Single-Needle)
+      score: "100%"
+      mode: 1M & 2M tokens
+    - benchmark: NIAH (Single-Needle)
+      score: "98%"
+      mode: 6M & 12M tokens (held-out)
+    - benchmark: GPQA Diamond
+      score: "85.4%"
+      mode: pass@1 (Appen-verified)
+    - benchmark: LiveCodeBench v6
+      score: "89.7%"
+      mode: pass@4 (Appen-verified)
+    - benchmark: AutomationBench Finance
+      score: "13%"
+      mode: Appen-verified
+paper:
+  authors:
+    - Saul Ramirez
+    - Alex Whedon
+    - Ashmal Vayani
+    - Phong Vo
+  pdf_url: https://subq.ai/docs/subq-1-1-small-model-card.pdf
+related:
+  - subq-savant-1.5
+  - subq-snap

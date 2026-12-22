@@ -1,0 +1,101 @@
+name: SubQ Savant 1.5
+slug: subq-savant-1.5
+lab: subquadratic
+type: model
+date: 2026-12-21
+flagship: true
+sources:
+  - label: Announcement Blog (Savant 1.5)
+    url: https://subq.ai/subq-savant-1-5
+  - label: Savant Launch Blog (1.4)
+    url: https://subq.ai/introducing-subq-savant
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/subq-savant-1-5
+  - label: OpenRouter
+    url: https://openrouter.ai/subquadratic/subq-savant-1.5
+  - label: API Documentation
+    url: https://docs.subq.ai/using-the-api/models/
+description: >
+  <p><a href="/labs/subquadratic">Subquadratic</a>'s flagship ultra-long-context
+  reasoning and agentic coding model, released December 21, 2026 less than three
+  weeks after the public preview of <strong>SubQ Savant 1.4</strong> (Dec 2,
+  which served 100 trillion tokens to 250,000+ users in 19 days, with 68% of
+  tokens in prompts above 300K and 34% above 1M). Powered by Subquadratic Sparse
+  Attention (SSA), Savant 1.5 supports a native <strong>4M-token context window</strong>
+  (4,194,304 tokens) across text, image, and file inputs with mandatory
+  reasoning (default effort <code>high</code>; configurable from
+  <code>minimal</code> to <code>max</code>) and flat token pricing across all
+  context lengths ($0.10/M input, $0.01/M cached input, $0.50/M output; 50%
+  launch discount through Dec 27).</p>
+
+  <p>Independently evaluated by Artificial Analysis, SubQ Savant 1.5 scores
+  <strong>37 on the Artificial Analysis Intelligence Index v5.1</strong> and
+  <strong>51.3 on the AA Coding Agent Index</strong> &mdash; ahead of similarly
+  priced peers (Claude Haiku 5.5 at 29.6, GPT-6 Luna at 25.9) while ranking
+  <strong>#1 overall on SWE-Atlas-QnA-AA (73.7%)</strong> for whole-codebase technical Q&amp;A. It
+  also achieves <strong>76.1% on AutomationBench-AA</strong>, <strong>49.0% on
+  Terminal-Bench 4.1</strong>, <strong>31.1% on FrontierCode-AA 2.0</strong>,
+  <strong>32.9% on Terminal-Bench Science</strong>, and <strong>90.8% on RULER
+  at 4M tokens</strong> (down slightly from Savant 1.4's 92.6% RULER at 4M,
+  84.5% AA-LCR, 68% LongBench v2, 66.4% DeepSWE, and 52.2% Fin-RATE). AA notes
+  high verbosity (272K output tokens and 22.9 min per Intelligence Index task at
+  ~198 tok/s, $0.89/task).</p>
+
+  <p><em>Parameter count, architecture internals, and base-model lineage are
+  undisclosed, and weights are proprietary. Because Subquadratic's June 2026
+  <a href="/outputs/subquadratic/subq-1.1-small">SubQ-1.1-Small Technical
+  Report</a> disclosed converting an unnamed 262K-context open-weight frontier
+  donor model to SSA via continued pretraining &mdash; and Subquadratic has made
+  no from-scratch pretraining claim for Savant &mdash; this entry is flagged
+  <code>pretrained_from_scratch: false</code> until primary-source pretraining
+  provenance is published.</em></p>
+tags:
+  - reasoning
+  - long-context
+  - sparse-attention
+  - coding
+  - agentic
+  - multimodal
+  - proprietary
+model:
+  open_weights: false
+  # Parameter count and donor/base lineage are undisclosed. Subquadratic's
+  # SubQ-1.1-Small technical report converted an unnamed open-weight donor
+  # model to SSA + continued pretraining, and no from-scratch pretraining has
+  # been disclosed for Savant; flagged false per Lab Index provenance rules.
+  pretrained_from_scratch: false
+  context_window: 4194304
+  intelligence_index: 37
+  intelligence_index_version: "AA v5.1"
+  license: Proprietary (API)
+  benchmark_scores:
+    - benchmark: AA Coding Agent Index
+      score: "51.3"
+      mode: max effort (AA-verified)
+    - benchmark: SWE-Atlas-QnA-AA
+      score: "73.7%"
+      mode: "#1 overall (AA-verified)"
+    - benchmark: AutomationBench-AA
+      score: "76.1%"
+      mode: AA-verified
+    - benchmark: Terminal-Bench 4.1
+      score: "49.0%"
+      mode: AA-verified
+    - benchmark: FrontierCode-AA 2.0
+      score: "31.1%"
+      mode: AA-verified
+    - benchmark: Terminal-Bench Science
+      score: "32.9%"
+      mode: max reasoning (AA-verified)
+    - benchmark: RULER
+      score: "90.8%"
+      mode: "4M tokens (Savant 1.4: 92.6%)"
+    - benchmark: AA-LCR
+      score: "84.5%"
+      mode: Savant 1.4
+    - benchmark: LongBench v2
+      score: "68%"
+      mode: Savant 1.4
+related:
+  - subq-1.1-small
+  - subq-snap
