@@ -1,0 +1,83 @@
+name: Claude Sonnet 5.6
+slug: claude-sonnet-5.6
+lab: anthropic
+type: model
+date: 2026-12-21
+flagship: true
+sources:
+  - label: Announcement (Anthropic)
+    url: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+  - label: System Card (Anthropic)
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/claude-sonnet-5-6
+  - label: OpenRouter
+    url: https://openrouter.ai/anthropic/claude-sonnet-5.6
+description: >
+  <p>Anthropic's high-throughput workhorse model, launched December 21, 2026
+  alongside <a href="/outputs/anthropic/claude-opus-5.6">Claude Opus 5.6</a> at
+  unchanged Sonnet pricing (<strong>$2 / $10 per million</strong> input/output
+  tokens, <strong>1M-token context window</strong>) and deployed as the new
+  default model for Free-tier users on claude.ai as well as across the Claude
+  API, Amazon Bedrock, Google Cloud, Microsoft Foundry, GitHub Copilot, and
+  Claude Duet. It shares the upgraded spatial/vision capabilities (Claude 3D
+  Builds) and expanded high-risk safeguards (biology, cybersecurity,
+  cryptography, and a narrow LLM pretraining slice) introduced with Opus 5.6.
+  Parameters and architecture are proprietary and undisclosed.</p>
+
+  <p>On Artificial Analysis Intelligence Index <strong>v5.1</strong>, Claude
+  Sonnet 5.6 scores <strong>59</strong> (59.1 unrounded) &mdash; jumping 7
+  points over <a href="/outputs/anthropic/claude-sonnet-5.5">Claude Sonnet
+  5.5</a> (52 on v5.1) and tying
+  <a href="/outputs/google/gemini-4-neon">Gemini 4 Neon</a> (59) while beating
+  <a href="/outputs/anthropic/claude-opus-5.5">Claude Opus 5.5</a> (55) and
+  <a href="/outputs/google/gemini-helium">Gemini Helium</a> (55). At Medium
+  effort it reaches 49 vs. Sonnet 5.5's 28 at a lower cost per task. Reported
+  benchmarks (highest effort): <strong>FrontierCode 2.0 Main 52.1%</strong>
+  (vs. Sonnet 5.5 42.2% and GPT-6.3 Astra 44.1%), <strong>Terminal-Bench 4.1
+  67.9%</strong>, <strong>Terminal-Bench-Science 0.1 74.9%</strong> (vs. 59.9%
+  for Sonnet 5.5), <strong>Harvey LAB 2.0 2,109 Elo</strong>,
+  <strong>AutomationBench 1.5 50.0%</strong>, <strong>HealthBench Professional
+  76.1%</strong>, <strong>BenchCAD 2.1 (with tools) 82.0%</strong> (vs. 60.9%),
+  <strong>RoboDojo Sim 59.6%</strong> (vs. 37.6%), and <strong>CVE Rediscovery
+  85.6%</strong> (safeguards off).</p>
+tags:
+  - frontier
+  - multimodal
+  - coding
+  - agentic
+  - reasoning
+  - efficiency
+  - long-context
+  - proprietary
+model:
+  open_weights: false
+  context_window: 1000000
+  intelligence_index: 59
+  intelligence_index_version: "AA v5.1"
+  license: Proprietary (API)
+  benchmark_scores:
+    - benchmark: FrontierCode 2.0 Main
+      score: "52.1%"
+      mode: xhigh effort
+    - benchmark: Terminal-Bench 4.1
+      score: "67.9%"
+    - benchmark: Terminal-Bench-Science 0.1
+      score: "74.9%"
+    - benchmark: Harvey LAB 2.0
+      score: "2109 Elo"
+    - benchmark: AutomationBench 1.5
+      score: "50.0%"
+    - benchmark: HealthBench Professional (AA, raw)
+      score: "76.1%"
+    - benchmark: BenchCAD 2.1 (with tools)
+      score: "82.0%"
+    - benchmark: RoboDojo Sim
+      score: "59.6%"
+    - benchmark: CVE Rediscovery (safeguards off)
+      score: "85.6%"
+related:
+  - claude-opus-5.6
+  - claude-sonnet-5.5
+  - gemini-4-neon
+  - gemini-helium

@@ -1,0 +1,100 @@
+name: Nemotron-Labs Dory 2.0 4B
+slug: nemotron-labs-dory-2.0-4b
+lab: nvidia
+type: model
+date: 2026-12-22
+sources:
+  - label: Announcement (NVIDIA Research)
+    url: https://research.nvidia.com/labs/nemotron/dory2.0/
+  - label: "Paper (arXiv: One Model to Loop Them All)"
+    url: https://arxiv.org/abs/2610.12582
+  - label: HuggingFace (BF16)
+    url: https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16
+  - label: HuggingFace (NVFP4)
+    url: https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4
+  - label: HuggingFace (GGUF)
+    url: https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF
+description: >
+  <p>NVIDIA's second-generation <strong>4B-parameter looped language
+  model</strong>, released December 22, 2026 in BF16, NVFP4, and GGUF formats
+  under the <strong>OpenMDW-1.1</strong> license as the successor to
+  <a href="/outputs/nvidia/nemotron-labs-dory-1.0-4b">Nemotron-Labs Dory 1.0
+  4B</a>. Upgrading Dory 1.0's normalized-GPT backbone to a <strong>hybrid
+  Gated DeltaProduct (GDP) and attention</strong> architecture trained with
+  <strong>Elastic Latent Recurrence</strong> (14-layer input block, 24-layer
+  shared recurrent block looped <em>K</em> = 1&ndash;4 times per request with
+  input reinjection and loop-budget conditioning, 14-layer output block;
+  <strong>256K context</strong>), Dory 2.0 scales latent computation per token
+  without adding parameters.</p>
+
+  <p>It retains <strong>last-loop KV caching</strong> (keeping KV memory at the
+  1-loop footprint regardless of loop count) and introduces
+  <strong>self-speculative decoding</strong> where the same checkpoint drafts
+  tokens at <em>K</em> = 1 and verifies them at higher loop counts with no
+  separate draft model. Additional loops both raise accuracy and shorten
+  output traces, making <em>K</em> = 2 cheaper per solved task than
+  <em>K</em> = 1 on most benchmarks. On NVIDIA's evaluation table, scaling from
+  <em>K</em> = 1 to <em>K</em> = 4 lifts <strong>AIME25 from 74.8 to
+  94.6</strong>, <strong>AIME26 from 72.8 to 93.4</strong>,
+  <strong>IMO-AnswerBench from 59.2 to 82.8</strong>, <strong>SWE-bench
+  Verified from 47.1 to 65.5</strong>, <strong>GDPval from 651 to 943
+  Elo</strong>, <strong>&tau;&sup3;-Banking from 10.7 to 19.7</strong>
+  (20.0 at <em>K</em> = 3), <strong>Terminal-Bench 2.1 from 14.5 to
+  30.1</strong> (30.8 at <em>K</em> = 3), <strong>GPQA from 65.7 to
+  75.6</strong>, and <strong>LiveCodeBench v6 from 57.8 to 76.0+</strong>
+  &mdash; outperforming Qwen3.6-35B-A3B and Gemma 4 26B-A4B on AIME25/26,
+  IMO-AnswerBench, and &tau;&sup3;-Banking from a 4B footprint.</p>
+tags:
+  - open-weight
+  - architecture
+  - linear-attention
+  - reasoning
+  - efficiency
+  - long-context
+model:
+  open_weights: true
+  architecture: dense
+  parameters: 4B
+  context_window: 262144
+  license: OpenMDW-1.1
+  benchmark_scores:
+    - benchmark: AIME 2025
+      score: "94.6"
+      mode: "K=4 loops (K=1: 74.8)"
+    - benchmark: AIME 2026
+      score: "93.4"
+      mode: "K=4 loops (K=1: 72.8)"
+    - benchmark: IMO-AnswerBench
+      score: "82.8"
+      mode: "K=4 loops (K=1: 59.2)"
+    - benchmark: SWE-bench Verified
+      score: "65.5"
+      mode: "K=4 loops (K=1: 47.1)"
+    - benchmark: GDPval
+      score: "943 Elo"
+      mode: "K=4 loops (K=1: 651)"
+    - benchmark: Terminal-Bench 2.1
+      score: "30.8"
+      mode: "K=3 loops (K=4: 30.1)"
+    - benchmark: tau3-Banking
+      score: "20.0"
+      mode: "K=3 loops (K=4: 19.7)"
+    - benchmark: GPQA
+      score: "75.6"
+      mode: "K=4 loops"
+  variants:
+    - name: NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16
+      parameters: 4B
+      notes: "BF16 checkpoint; OpenMDW-1.1; elastic loop count K=1..4"
+    - name: NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4
+      parameters: 4B
+      notes: "NVFP4 quantized checkpoint; OpenMDW-1.1"
+    - name: NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF
+      parameters: 4B
+      notes: "GGUF quantized checkpoint for local inference; OpenMDW-1.1"
+paper:
+  arxiv: "2610.12582"
+  huggingface_url: https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16
+related:
+  - nemotron-labs-dory-1.0-4b
+  - ouro

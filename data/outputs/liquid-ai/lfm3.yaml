@@ -94,6 +94,8 @@ model:
     - name: LFM3-Omni-2B
       parameters: 2.17B
       notes: "Text, images, video and 16 kHz audio in; text or speech out; 32K context"
+    - name: LFM3-1.7B / VL-2B DFlash2 & DSpark Drafters
+      notes: "Released 2026-12-21 (BF16 & GGUF) — hardware-aware speculative decoding drafters accelerating edge/desktop LFM3 inference"
   benchmark_scores:
     - benchmark: WebArena-Verified
       score: "38.42"

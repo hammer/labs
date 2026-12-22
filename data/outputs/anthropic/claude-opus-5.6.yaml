@@ -1,0 +1,88 @@
+name: Claude Opus 5.6
+slug: claude-opus-5.6
+lab: anthropic
+type: model
+date: 2026-12-21
+flagship: true
+sources:
+  - label: Announcement (Anthropic)
+    url: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+  - label: System Card (Anthropic)
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/claude-opus-5-6
+  - label: OpenRouter
+    url: https://openrouter.ai/anthropic/claude-opus-5.6
+description: >
+  <p>Anthropic's flagship frontier model, launched December 21, 2026 alongside
+  <a href="/outputs/anthropic/claude-sonnet-5.6">Claude Sonnet 5.6</a> at the
+  same price as <a href="/outputs/anthropic/claude-opus-5.5">Claude Opus 5.5</a>
+  (<strong>$4 / $20 per million</strong> input/output tokens, <strong>1M-token
+  context window</strong>) across the Claude API, claude.ai, Amazon Bedrock,
+  Google Cloud, Microsoft Foundry, GitHub Copilot, and Claude Duet. Building on
+  Opus 5.5, Anthropic highlights substantially stronger coding, source-grounded
+  analysis, and <strong>vision and spatial awareness</strong> (powering Claude
+  3D Builds for interactive 3D modeling, simulations, front-end web design, and
+  dense chart/document reading). Anthropic notes it held back general release
+  to strengthen safeguards across biology, cybersecurity, cryptography, and a
+  narrow slice of LLM pretraining research, redirecting flagged requests to an
+  earlier model. Parameters and architecture are proprietary and undisclosed.</p>
+
+  <p>On Artificial Analysis Intelligence Index <strong>v5.1</strong> (max
+  effort), Claude Opus 5.6 debuts at <strong>65</strong> (64.8 unrounded)
+  &mdash; <strong>#1 overall</strong>, ahead of
+  <a href="/outputs/anthropic/claude-fable-5.2">Claude Fable 5.2</a> (62),
+  <a href="/outputs/openai/gpt-6.3-astra">GPT-6.3 Astra</a> (61), and
+  <a href="/outputs/google/gemini-4-neon">Gemini 4 Neon</a> (59), while
+  matching GPT-6.3 Astra's 61 at High effort for roughly one-third the cost and
+  scoring 59 at Medium effort (vs. Opus 5.5's 45 at lower cost per task).
+  Anthropic's reported benchmarks (highest effort): <strong>FrontierCode 2.0
+  Main 57.6%</strong> (vs. Opus 5.5 47.3%, Fable 5.2 50.2%, GPT-6.3 Astra
+  44.1%), <strong>Terminal-Bench 4.1 73.0%</strong> (vs. 69.2% / 67.3%),
+  <strong>Terminal-Bench-Science 0.1 79.3%</strong> (vs. 58.7% / 78.9%),
+  <strong>Harvey LAB 2.0 2,219 Elo</strong> (vs. 2,031 / 1,996),
+  <strong>AutomationBench 1.5 63.0%</strong> (vs. 27.0% for Opus 5.5),
+  <strong>HealthBench Professional 76.7%</strong>, <strong>BenchCAD 2.1 (with
+  tools) 91.4%</strong> (vs. 65.3%), <strong>RoboDojo Sim 82.2%</strong> (vs.
+  39.4%), <strong>CVE Rediscovery 91.2%</strong> (safeguards off), and
+  <strong>56.6</strong> on Anthropic's internal computational materials science
+  benchmark.</p>
+tags:
+  - frontier
+  - multimodal
+  - coding
+  - agentic
+  - reasoning
+  - long-context
+  - proprietary
+model:
+  open_weights: false
+  context_window: 1000000
+  intelligence_index: 65
+  intelligence_index_version: "AA v5.1"
+  license: Proprietary (API)
+  benchmark_scores:
+    - benchmark: FrontierCode 2.0 Main
+      score: "57.6%"
+      mode: xhigh effort
+    - benchmark: Terminal-Bench 4.1
+      score: "73.0%"
+    - benchmark: Terminal-Bench-Science 0.1
+      score: "79.3%"
+    - benchmark: Harvey LAB 2.0
+      score: "2219 Elo"
+    - benchmark: AutomationBench 1.5
+      score: "63.0%"
+    - benchmark: HealthBench Professional (AA, raw)
+      score: "76.7%"
+    - benchmark: BenchCAD 2.1 (with tools)
+      score: "91.4%"
+    - benchmark: RoboDojo Sim
+      score: "82.2%"
+    - benchmark: CVE Rediscovery (safeguards off)
+      score: "91.2%"
+related:
+  - claude-sonnet-5.6
+  - claude-opus-5.5
+  - claude-fable-5.2
+  - gpt-6.3-astra

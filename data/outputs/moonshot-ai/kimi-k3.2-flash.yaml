@@ -1,0 +1,58 @@
+name: Kimi K3.2 Flash
+slug: kimi-k3.2-flash
+lab: moonshot-ai
+type: model
+date: 2026-12-22
+flagship: true
+sources:
+  - label: Tech Blog (Moonshot AI)
+    url: https://www.kimi.com/blog/kimi-k3-2-flash
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/kimi-k3-2-flash
+description: >
+  <p>Moonshot AI's first compact, speed- and cost-optimized Flash-series model,
+  announced December 22, 2026 to complement the flagship
+  <a href="/outputs/moonshot-ai/kimi-k3.1-pro">Kimi K3.1 Pro</a> (positioned as
+  a fast parallel executor/subagent paired with K3.1 Pro as orchestrator).
+  Supporting a <strong>1M-token context window</strong> (<code>1,048,576</code>)
+  and native <strong>text, image, and video inputs</strong> with always-on
+  thinking (configurable <code>reasoning_effort</code>: Low, High, Max), K3.2
+  Flash launched across Kimi.com, Kimi App, Kimi Work, and Kimi Code, with API
+  access priced at <strong>$0.30 / $1.20 per million</strong> input/output
+  tokens and <strong>$0.006 per million cached input</strong> (98% discount).
+  Moonshot notes it has been adapted and optimized without quality loss for
+  domestic Chinese accelerators including the <strong>Huawei Ascend
+  950DT</strong> and <strong>Alibaba T-Head Zhenwu M890</strong>. Parameter
+  count is undisclosed; Moonshot states that API rollout and open weights will
+  follow in the coming weeks (marked proprietary until weights publish).</p>
+
+  <p>On Artificial Analysis Intelligence Index <strong>v5.1</strong>, Kimi K3.2
+  Flash scores <strong>43</strong> (42.9 unrounded; <strong>AA-Briefcase
+  1,746.6 Elo</strong>, AA-Omniscience accuracy 35.8% / non-hallucination
+  69.2%) &mdash; virtually matching the much larger Kimi K3.1 Pro (43.1 on
+  v5.1) and sitting well ahead of
+  <a href="/outputs/deepseek/deepseek-v4.1-flash-1214">DeepSeek-V4.1-Flash-1214</a>
+  (38) and <a href="/outputs/mistral/mistral-5-flash">Mistral 5 Flash</a> (37).
+  Moonshot candidly notes current limitations in day-to-day use, including
+  over-explaining and overthinking at Max reasoning effort (recommending Low or
+  High for routine work).</p>
+tags:
+  - frontier
+  - multimodal
+  - agentic
+  - coding
+  - reasoning
+  - efficiency
+  - long-context
+  - proprietary
+model:
+  open_weights: false
+  context_window: 1048576
+  intelligence_index: 43
+  intelligence_index_version: "AA v5.1"
+  license: Proprietary (API; open weights announced for later release)
+related:
+  - kimi-k3.1-pro
+  - kimi-k3
+  - deepseek-v4.1-flash-1214
+  - mistral-5-flash

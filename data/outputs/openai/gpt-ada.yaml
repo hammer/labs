@@ -1,0 +1,55 @@
+name: GPT-Ada
+slug: gpt-ada
+lab: openai
+type: model
+date: 2026-12-21
+flagship: true
+sources:
+  - label: Announcement (OpenAI Voyager)
+    url: https://openai.com/index/voyager
+  - label: Physics Research Post (OpenAI)
+    url: https://openai.com/index/gpt-ada-physics
+  - label: Game Development Post (OpenAI)
+    url: https://openai.com/index/next-generation-game-development
+description: >
+  <p>OpenAI's next-generation cross-domain frontier reasoning model (named
+  after Ada Lovelace), introduced December 21, 2026 as the inaugural model of
+  the invitation-only <strong>OpenAI Voyager</strong> early-access program
+  (pairing select research and enterprise partners such as AMD, Shopify, Epic
+  Games, and Mazda directly with OpenAI researchers, alongside a limited
+  enterprise preview in GitHub Copilot). Positioned above
+  <a href="/outputs/openai/gpt-6.3-astra">GPT-6.3 Astra</a> for frontier
+  scientific research, hardware engineering, multi-file software systems, and
+  3D game physics, GPT-Ada is rated <strong>Critical</strong> in cybersecurity
+  and <strong>High</strong> in biological, chemical, and AI self-improvement
+  risk under OpenAI's Preparedness Framework. Parameters, architecture, and
+  general API pricing are undisclosed.</p>
+
+  <p>Alongside the launch, OpenAI highlighted two theoretical physics preprints
+  assisted by GPT-Ada: work with G. Bruno De Luca, Eva Silverstein, and Gonzalo
+  Torroba constructing a simplified accelerating-universe model in M-theory,
+  and work with Nathaniel Craig on real-time Standard Model particle-simulation
+  methods. Reported technical benchmarks include <strong>96.97% on GPQA
+  Diamond</strong> (without tools), <strong>37.1 on SemiAnalysis's GDPx</strong>
+  chip-design suite, and passing RISC-V CPU designs averaging
+  <strong>5.0&times;</strong> the throughput of a reference core.</p>
+tags:
+  - frontier
+  - reasoning
+  - science
+  - coding
+  - agentic
+  - proprietary
+model:
+  open_weights: false
+  license: Proprietary (OpenAI Voyager invite-only)
+  benchmark_scores:
+    - benchmark: GPQA Diamond
+      score: "96.97%"
+      mode: no tools
+    - benchmark: SemiAnalysis GDPx (chip design)
+      score: "37.1"
+related:
+  - gpt-6.3-astra
+  - gpt-6.2-cyber
+  - claude-opus-5.6

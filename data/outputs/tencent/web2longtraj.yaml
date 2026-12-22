@@ -1,0 +1,51 @@
+name: "Web2LongTraj: Scaling Long-Horizon Agent Trajectories from Natural Web Corpora for Mid-Training"
+slug: web2longtraj
+lab: tencent
+type: paper
+date: 2026-12-17
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.29491
+description: >
+  <p>Long-horizon mid-training data methodology from <strong>Tencent Hy
+  Team</strong> (submitted December 17, 2026) that replaces manually engineered
+  sandbox environments with a corpus-first pipeline mining real multi-step
+  problem-solving records from natural web corpora. Screening <strong>317
+  million web records</strong>, Web2LongTraj compiles <strong>1.15 million
+  source-grounded, machine-audited agent trajectories</strong> (1.90B tokens)
+  where actions and outcomes remain constrained to the underlying web record.</p>
+
+  <p>To scale short audited episodes into long-horizon mid-training supervision
+  without building new environments, the paper introduces two trajectory
+  expansion operators &mdash; <strong>AnchorStretch</strong> (identifying an
+  early premise and dependent later step and inserting topically similar
+  audited episodes between them to lengthen dependency distance) and
+  <strong>ArtifactStitch</strong> (walking a shared-artifact compatibility graph
+  to compose multi-task sessions) &mdash; expanding the corpus more than
+  5&times; to <strong>10.6B long-horizon trajectory tokens</strong>.
+  Mid-training <a href="/outputs/ai2/olmo-3">Olmo-3</a>-7B and Olmo-3-32B on
+  Web2LongTraj outperforms equal-budget baselines across tool calling,
+  multi-step interaction, long-horizon memory, and coding under both Instruct
+  and Think post-training: on Olmo-3-7B it lifts all eight agentic/long-horizon
+  benchmarks by <strong>+4.7 points</strong> (Instruct SFT) and <strong>+9.9
+  points</strong> (Think SFT) while simultaneously improving five-benchmark
+  general capability means by +0.4 and +3.3 points.</p>
+tags:
+  - mid-training
+  - data
+  - long-context
+  - agentic
+  - pretraining
+paper:
+  arxiv: "2612.29491"
+  authors:
+    - Weize Liu
+    - Yunhao Wang
+    - Zongxia Li
+    - Chen Qian
+    - Chengcheng Xu
+    - Jiangtao Guan
+    - Feng Zhang
+related:
+  - hy4
+  - olmo-3

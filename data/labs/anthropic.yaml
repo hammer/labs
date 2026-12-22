@@ -114,6 +114,10 @@ people:
     description: >
       <p>PhD in Physics from Johns Hopkins University (advised by Jared Kaplan). Researcher at OpenAI. Co-authored the scaling laws paper with Kaplan. Co-founded Anthropic in 2021, serving as CTO.</p>
 news:
+  - title: "Anthropic Launches Claude Opus 5.6 (#1 Overall on AA Intelligence Index v5.1 at 65, FrontierCode 2.0 57.6%, BenchCAD 2.1 91.4%) and Claude Sonnet 5.6 (AA v5.1: 59, New Free-Tier Default on claude.ai) at Unchanged Pricing"
+    url: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+    source: Anthropic
+    date: 2026-12-21
   - title: "Anthropic Publishes a Claude-Authored 70-Page Paper and Lean 4 Formalization Claiming VP ≠ VNP Over Every Field (Quasipolynomial Arithmetic Circuit Lower Bounds); Verified by Lean 4 and Nanoda, Not Yet Audited by Human Mathematicians, and Does Not Settle P vs NP"
     url: https://github.com/anthropics/formal-math/tree/main/vp-vnp
     source: Anthropic (GitHub)

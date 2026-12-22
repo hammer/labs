@@ -1,0 +1,57 @@
+name: RefineICL-2 (LingSante-Pulse-RefineICL-2)
+slug: refineicl-2
+lab: ant-group
+type: model
+date: 2026-12-22
+sources:
+  - label: HuggingFace
+    url: https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2
+  - label: Technical Report (PDF)
+    url: https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2/blob/main/refineicl-2-technical-report.pdf
+description: >
+  <p>Ant Group's InclusionAI / LingSante-Pulse general-purpose <strong>tabular
+  foundation model</strong> for in-context classification and regression
+  (<em>"Thinking in Two Spaces"</em>), released December 22, 2026 with open
+  weights and a companion technical report under the <strong>MIT-NC 1.0</strong>
+  license. Given a table of labeled training rows, RefineICL-2 predicts class
+  probabilities or continuous targets for unseen rows either via its frozen
+  <strong>Native Model</strong> (<code>thinking=False</code>) or its default
+  <strong>Thinking System</strong>, which adapts features and ensembles
+  predictions conditioned on the training table.</p>
+
+  <p>Evaluated against the full TabArena (b43f499) and BeyondArena reference
+  pools, RefineICL-2 Thinking ranks near the top of tabular foundation models
+  across both classification and regression: <strong>TabArena full
+  classification 1,999.5 Elo (#2 of 128</strong> across 594 splits; Native
+  1,942.1, #6/128), <strong>TabArena full regression 2,449.4 Elo (#3 of
+  125</strong> across 222 splits; Native 2,329.6, #7/125), <strong>BeyondArena
+  core2k classification 1,471.6 Elo (#4 of 55</strong> across 1,446 splits),
+  and <strong>BeyondArena core2k regression 1,556.7 Elo (#4 of 54</strong>
+  across 554 splits).</p>
+tags:
+  - foundation-model
+  - tabular
+  - science
+  - open-weight
+model:
+  open_weights: true
+  license: MIT-NC-1.0
+  benchmark_scores:
+    - benchmark: TabArena Full (Classification)
+      score: "1999.5 Elo"
+      mode: "Thinking (#2/128; Native 1942.1)"
+    - benchmark: TabArena Full (Regression)
+      score: "2449.4 Elo"
+      mode: "Thinking (#3/125; Native 2329.6)"
+    - benchmark: BeyondArena core2k (Classification)
+      score: "1471.6 Elo"
+      mode: "Thinking (#4/55)"
+    - benchmark: BeyondArena core2k (Regression)
+      score: "1556.7 Elo"
+      mode: "Thinking (#4/54)"
+paper:
+  pdf_url: https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2/blob/main/refineicl-2-technical-report.pdf
+  huggingface_url: https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2
+related:
+  - lingsante-3.1
+  - ling-3.2-flash

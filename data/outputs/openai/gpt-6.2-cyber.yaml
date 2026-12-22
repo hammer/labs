@@ -1,0 +1,51 @@
+name: GPT-6.2 Cyber
+slug: gpt-6.2-cyber
+lab: openai
+type: model
+date: 2026-12-21
+sources:
+  - label: Announcement (OpenAI)
+    url: https://openai.com/index/introducing-gpt-6-2-cyber
+  - label: OpenRouter
+    url: https://openrouter.ai/openai/gpt-6.2-cyber
+description: >
+  <p>OpenAI's specialized frontier cybersecurity model, launched December 21,
+  2026 alongside an expansion of the <strong>Daybreak</strong> trusted cyber
+  access program (including vetted deployment on Amazon Bedrock and
+  OpenRouter, with a <strong>1.05M-token context window</strong>). Built for
+  authorized vulnerability discovery, automated patching, and exploit analysis,
+  GPT-6.2 Cyber extends binary reasoning to reverse-engineering compiled
+  software, binaries, and bare-metal firmware <strong>without access to source
+  code</strong>.</p>
+
+  <p>Classified as <strong>Critical</strong> in cybersecurity under OpenAI's
+  Preparedness Framework, access is strictly gated through <strong>Daybreak
+  Red</strong> (application-only, requiring IP allowlisting or workload
+  identity federation). OpenAI reports <strong>82.7% arbitrary code execution
+  on ExploitBench Plus</strong> (ahead of
+  <a href="/outputs/google/gemini-titanium">Gemini Titanium</a> at 63.5% and
+  <a href="/outputs/anthropic/claude-mythos-5.2">Claude Mythos 5.2</a> at
+  36.5%), <strong>78.3% on ExploitGym</strong>, and 100% capability credit on
+  internal ExploitBench V8 without production guardrails. Parameters and
+  weights are proprietary and undisclosed.</p>
+tags:
+  - cybersecurity
+  - coding
+  - agentic
+  - reasoning
+  - long-context
+  - proprietary
+model:
+  open_weights: false
+  context_window: 1050000
+  license: Proprietary (Daybreak Red)
+  benchmark_scores:
+    - benchmark: ExploitBench Plus
+      score: "82.7%"
+    - benchmark: ExploitGym
+      score: "78.3%"
+related:
+  - gpt-6.2-astra
+  - gpt-ada
+  - gemini-titanium
+  - claude-mythos-5.2

@@ -1,0 +1,70 @@
+name: Ichnia
+slug: ichnia
+lab: ant-group
+type: model
+date: 2026-12-21
+sources:
+  - label: Technical Report (arXiv)
+    url: https://arxiv.org/abs/2612.34550
+description: >
+  <p>Ant Group's healthcare AI team (<strong>AQ / Ant Group</strong>, with
+  collaborators at SJTU, ZJU, and Shenzhen University) introduces
+  <strong>Ichnia</strong> (<code>arXiv:2612.34550</code>, December 21, 2026), a
+  compact <strong>35B-A3B MoE</strong> family of deep-research models for
+  general (<strong>Ichnia-base</strong>) and clinical/medical
+  (<strong>Ichnia-med</strong>) evidence synthesis. Post-trained from Alibaba's
+  Qwen3.6-35B-A3B (cross-lab derivative, so top-level parameter counts are
+  omitted) via SFT and reinforcement learning on multi-step search trajectories
+  filtered for factual accuracy, evidence support, and search quality, both
+  models maintain a <strong>tool-verified structured research state</strong>
+  recording candidate answers, supporting and conflicting evidence, and open
+  questions so key findings survive context compression with full source
+  traceability.</p>
+
+  <p>On six general deep-research benchmarks, <strong>Ichnia-base</strong>
+  leads all agents under 40B parameters, scoring <strong>88.1% on
+  BrowseComp</strong> and <strong>63.5% on Humanity's Last Exam</strong>
+  (text-only with tools). Trained additionally on curated, timely medical
+  literature for clinical evidence synthesis and guideline maintenance,
+  <strong>Ichnia-med</strong> scores <strong>52.4/100 on MedProbeBench</strong>
+  (guideline generation) and <strong>20.8/100 on GuideEvo-Bench</strong>
+  (guideline revision), leading compact agents and beating two of three larger
+  open-weight baselines on each benchmark. Ant Group states it will open-source
+  <code>Ichnia-base</code> and a subset of the training data (marked closed
+  until weights are publicly uploaded).</p>
+tags:
+  - medical
+  - science
+  - agentic
+  - moe
+  - rl
+  - reasoning
+model:
+  open_weights: false
+  architecture: moe
+  base_model: qwen3.6-open
+  license: Proprietary (Ichnia-base open-weight release announced)
+  benchmark_scores:
+    - benchmark: BrowseComp
+      score: "88.1%"
+      mode: Ichnia-base (with tools)
+    - benchmark: Humanity's Last Exam (text-only)
+      score: "63.5%"
+      mode: Ichnia-base (with tools)
+    - benchmark: MedProbeBench
+      score: "52.4"
+      mode: Ichnia-med
+    - benchmark: GuideEvo-Bench
+      score: "20.8"
+      mode: Ichnia-med
+  variants:
+    - name: Ichnia-base
+      notes: "35B-A3B general deep-research agent post-trained from Qwen3.6-35B-A3B; BrowseComp 88.1%, HLE text 63.5%"
+    - name: Ichnia-med
+      notes: "35B-A3B medical evidence-synthesis & guideline-revision agent; MedProbeBench 52.4, GuideEvo-Bench 20.8"
+paper:
+  arxiv: "2612.34550"
+related:
+  - lingsante-3.1
+  - qwen3.6-open
+  - medxiaohe

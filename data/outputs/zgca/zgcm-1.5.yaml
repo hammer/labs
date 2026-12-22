@@ -1,0 +1,69 @@
+name: ZGCM-1.5-27B
+slug: zgcm-1.5
+lab: zgca
+type: model
+date: 2026-12-03
+sources:
+  - label: Technical Report (arXiv)
+    url: https://arxiv.org/abs/2612.09708
+  - label: HuggingFace (BF16)
+    url: https://huggingface.co/zgcagi/ZGCM-1.5-27B
+  - label: HuggingFace (MXFP4)
+    url: https://huggingface.co/zgcagi/ZGCM-1.5-27B-MXFP4
+  - label: HuggingFace (Dataset)
+    url: https://huggingface.co/datasets/zgcagi/ZGCM-1.5-Data
+  - label: GitHub (Training Code)
+    url: https://github.com/zgcagi/ZGCM-1.5
+  - label: Project Page
+    url: https://zgcagi.github.io/ZGCM-1.5/
+description: >
+  <p>Zhongguancun Academy (ZGCA) and Zhongguancun Institute of Artificial
+  Intelligence's fully open <strong>27B multimodal agentic model</strong> and
+  empirical post-training study (<em>"A Fully Open Study of the Gains and
+  Limits of Benchmaxxing in Post-Training"</em>, <code>arXiv:2612.09708</code>),
+  released under <strong>Apache 2.0</strong> alongside training code, the
+  <code>ZGCM-1.5-Data</code> trajectory corpus, and a 19 GB MXFP4 (W4A8)
+  single-GPU checkpoint. Post-trained from Alibaba's
+  <a href="/outputs/alibaba/qwen3.8-27b">Qwen3.8-27B</a> (cross-lab derivative,
+  so top-level parameter counts are omitted), it supports a <strong>256K-token
+  context window</strong> (<code>262,144</code>), native <code>&lt;think&gt;</code>
+  reasoning, multi-step tool calling, and vision-language inputs.</p>
+
+  <p>ZGCM-1.5 introduces <strong>Environment&ndash;Task RSI</strong> to study
+  when benchmark-guided post-training generalizes versus overfits: diagnosing
+  capability gaps from model failures on public benchmarks, synthesizing
+  contamination-screened executable tasks and environments across software
+  engineering, terminal operation, finance, office workflows, procedural tool
+  use, and biological data analysis, and collecting verified execution
+  trajectories for SFT. It outperforms its Qwen3.8-27B base across all 16
+  targeted settings while transferring to held-out suites (ALE, OfficeQA-Pro
+  V2, HLE, SWE-bench Pro). On the systems side, ZGCA releases a zero-patch
+  262K FP8 Megatron-LM SFT stack delivering <strong>3.23&times; faster
+  training</strong> and an MXFP4 quantization-aware post-training recipe
+  delivering <strong>3.16&times; faster inference</strong>.</p>
+tags:
+  - open-weight
+  - multimodal
+  - agentic
+  - post-training
+  - efficiency
+  - long-context
+  - research
+model:
+  open_weights: true
+  architecture: dense
+  base_model: qwen3.8-27b
+  context_window: 262144
+  license: Apache 2.0
+  variants:
+    - name: ZGCM-1.5-27B (BF16)
+      notes: "27B post-trained from Qwen3.8-27B; 256K context; Apache 2.0"
+    - name: ZGCM-1.5-27B-MXFP4
+      notes: "19 GB W4A8 MXFP4 quantization-aware checkpoint (3.16x faster single-GPU inference)"
+paper:
+  arxiv: "2612.09708"
+  github_url: https://github.com/zgcagi/ZGCM-1.5
+  huggingface_url: https://huggingface.co/zgcagi/ZGCM-1.5-27B
+related:
+  - zgcm-1
+  - qwen3.8-27b

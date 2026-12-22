@@ -7,6 +7,8 @@ flagship: true
 sources:
   - label: Announcement (Prime Intellect)
     url: https://www.primeintellect.ai/blog/intellect-4
+  - label: Technical Report (arXiv)
+    url: https://arxiv.org/abs/2612.35428
   - label: Technical Report (PDF)
     url: https://www.primeintellect.ai/papers/intellect-4.pdf
   - label: HuggingFace (MXFP8)
@@ -100,6 +102,7 @@ model:
     - name: INTELLECT-4-bf16
       notes: "284B total / 13B active BF16 checkpoint; MIT; PrimeIntellect/INTELLECT-4-bf16"
 paper:
+  arxiv: "2612.35428"
   pdf_url: https://www.primeintellect.ai/papers/intellect-4.pdf
   huggingface_url: https://huggingface.co/PrimeIntellect/INTELLECT-4
 related:

@@ -1,0 +1,54 @@
+name: MAI Code 2.1
+slug: mai-code-2.1
+lab: microsoft
+type: model
+date: 2026-12-10
+sources:
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/mai-code-2-1
+description: >
+  <p>Microsoft AI's updated reasoning and agentic coding model, rolled out
+  around December 10, 2026 across GitHub Copilot and Microsoft Foundry as the
+  successor to <a href="/outputs/microsoft/mai-code-2">MAI Code 2</a> (which
+  launched November 17, 2026 on MAI-Base-2). It retains extended-thinking
+  multimodal (text and image) coding with a ~922K-token input context window;
+  Microsoft has not published a standalone public model card or parameter count
+  for the 2.1 checkpoint.</p>
+
+  <p>In independent evaluations by Artificial Analysis (GitHub Copilot CLI at
+  maximum reasoning effort), MAI Code 2.1 achieves a <strong>53.5 Coding Agent
+  Index</strong> score &mdash; matching
+  <a href="/outputs/openai/gpt-6.2-astra">GPT-6.2 Astra</a> at roughly
+  <strong>$0.52 per task</strong> (~1/10th the cost of Astra's comparable run)
+  &mdash; including roughly <strong>54% on Terminal-Bench 4.1</strong> (up
+  sharply from ~27% on earlier MAI Code 2 runs) and <strong>68% on
+  SWE-Atlas-QnA-AA</strong>. Not yet scored on the AA Intelligence Index
+  v5.1. Proprietary.</p>
+tags:
+  - frontier
+  - coding
+  - agentic
+  - reasoning
+  - multimodal
+  - efficiency
+  - long-context
+  - proprietary
+model:
+  open_weights: false
+  base_model: mai-code-2
+  context_window: 922000
+  license: Proprietary
+  benchmark_scores:
+    - benchmark: AA Coding Agent Index
+      score: "53.5"
+      mode: GitHub Copilot CLI, max effort
+    - benchmark: Terminal-Bench 4.1
+      score: "54%"
+      mode: GitHub Copilot CLI, max effort
+    - benchmark: SWE-Atlas-QnA-AA
+      score: "68%"
+      mode: GitHub Copilot CLI, max effort
+related:
+  - mai-code-2
+  - mai-base-2
+  - mai-code-1-flash
