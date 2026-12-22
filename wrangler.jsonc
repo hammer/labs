@@ -2,6 +2,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "labs",
   "compatibility_date": "2026-04-02",
+  "placement": {
+    "mode": "smart"
+  },
   "observability": {
     "enabled": true
   },
