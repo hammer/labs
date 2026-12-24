@@ -1,0 +1,72 @@
+name: "Mix Merge: Improving LLM Pre-Training by Merging Across Data Mixtures"
+slug: mix-merge
+lab: ant-group
+type: paper
+date: 2026-12-21
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.34421
+  - label: Paper HTML (arXiv)
+    url: https://arxiv.org/html/2612.34421
+description: >
+  <p>Pretraining technical report from <strong>Ant Group's Ling Team</strong>
+  (with collaborators at Zhejiang University and Shanghai Jiao Tong University;
+  v1 Dec 21, v2 Dec 23, 2026) introducing <strong>Mix Merge</strong>, a
+  zero-extra-training-cost weight-averaging strategy for late-stage LLM
+  pretraining / annealing. In industrial pretraining, teams routinely branch
+  multiple constant-LR late-stage runs from a shared checkpoint
+  (&theta;<sub>0</sub>) on slightly different data mixtures and discard every
+  run except the top performer. Operating in the decay-free
+  Warmup-Stable-Merge (WSM) regime, Mix Merge instead uniformly averages
+  periodic checkpoints <em>across</em> those nearby data-mixture runs &mdash;
+  selecting <em>k</em> checkpoints by validation score via either Balanced
+  (equal weight per mixture) or Global Top-<em>k</em> selection.</p>
+
+  <p>Evaluated at production scale on
+  <a href="/outputs/ant-group/ling-3.0">Ling-3.0-flash</a> (124B total / 5.1B
+  active KDA&ndash;MLA hybrid MoE; 600B tokens per run, 1.8T across three
+  mixtures, sweeping 72 single and 210 merged checkpoints over 35 validation
+  benchmarks), Mix Merge beats the best 600B single-run merge by
+  <strong>+0.61</strong> under the <em>same</em> 600B total token budget
+  (66.62&rarr;67.23 via two-run Global merge of 300B each) and by
+  <strong>+1.14</strong> when combining complete 600B runs (66.62&rarr;67.75,
+  or +1.67 over the 66.08 best single checkpoint via three-run Balanced merge at
+  <em>k</em><sup>&starf;</sup>=9), lifting PPL (+0.76), Gen (+0.62), and Math
+  (+1.01) simultaneously. Comparing against Ling-3.0-tiny (7.9B / 1.3B MoE,
+  650B/run) shows the advantage scales strongly with model size: 7.9B gains
+  only +0.11 at fixed total budget and +0.20 across complete runs.</p>
+
+  <p>Cross-mixture merging also generalizes beyond general text pretraining: on
+  <a href="/outputs/ant-group/ling-3.0-flash-vl">Ling-3.0-flash-VL</a> (124B
+  VLM MoE, 23 benchmarks) it adds <strong>+0.65</strong> over single-run
+  averaging (82.32&rarr;82.97, +2.35 over the best single checkpoint, winning
+  19/23 tasks), and on a 124B financial MoE (47 benchmarks) it adds
+  <strong>+1.00</strong> over single-run averaging (69.04&rarr;70.04, lifting
+  both Financial +0.45 and General +1.19 / Math +2.33). The paper explains the
+  gain through a local convex-optimization two-level error decomposition
+  separating within-run optimization noise (reduced by single-run averaging)
+  from data-mixture deviation (reduced only by averaging across distinct nearby
+  mixtures).</p>
+tags:
+  - pretraining
+  - model-merging
+  - moe
+  - efficiency
+  - training
+  - research
+paper:
+  arxiv: "2612.34421"
+  authors:
+    - Bing Liu
+    - Zihang Zeng
+    - Zhehao Huang
+    - Limin Lu
+    - Xiaowen Jiang
+    - Kunlong Chen
+    - Jia Liu
+    - Zhiqiang Zhang
+    - Chengcheng Zhao
+related:
+  - ling-3.0
+  - ling-3.0-flash-vl
+  - moe-sparsity-hp-scaling-laws
