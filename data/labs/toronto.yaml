@@ -36,12 +36,13 @@ description: >
 
   <p>Industry gravity runs two ways: <a href="/labs/cohere">Cohere</a> spun out
   of Toronto, and Vector co-founder <a href="/people/sanja-fidler">Sanja
-  Fidler</a> splits her time between UofT and NVIDIA &mdash; her NVIDIA-branded
+  Fidler</a> previously split her time between UofT and NVIDIA (departing NVIDIA
+  in August 2026 to co-found and lead Veeda AI) &mdash; her NVIDIA-branded
   research is tracked under <a href="/labs/nvidia">NVIDIA</a>, and this entry
   keeps university-shipped artifacts only.</p>
 people:
   - name: Bo Wang
-    role: Associate Professor, UofT (CS + Lab Medicine); Canada CIFAR AI Chair; Vector faculty; UHN AI lead
+    role: Associate Professor, UofT (CS + Lab Medicine); Canada CIFAR AI Chair; Vector faculty; UHN AI lead; Chief AI Scientist, Xaira Therapeutics (joined Apr 2025, promoted Jul 2026)
     urls:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=37FDILIAAAAJ
@@ -51,7 +52,7 @@ people:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=Ag_6KEgAAAAJ
   - name: Colin Raffel
-    role: Associate Professor, UofT; Vector faculty; also Hugging Face
+    role: Associate Professor, UofT; Associate Research Director, Vector Institute; also Hugging Face
     formerly: UNC Chapel Hill
     urls:
       - label: Website
@@ -63,8 +64,8 @@ people:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=JicYPdAAAAAJ
   - name: Sanja Fidler
-    role: Associate Professor, UofT; Vector co-founder
-    formerly: VP AI Research, NVIDIA
+    role: Associate Professor, UofT; Vector co-founder; Co-Founder & CEO, Veeda AI (since Aug 2026)
+    formerly: VP AI Research, NVIDIA (until Aug 2026)
     urls:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=CUlqK5EAAAAJ

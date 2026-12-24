@@ -22,8 +22,9 @@ description: >
   seed round at a $12B valuation</a> (July 2025; NVIDIA, Accel, ServiceNow,
   Cisco, AMD, Jane Street) was the largest in history. A follow-on raise at
   $50&ndash;60B collapsed by January 2026 amid a wave of departures back to
-  OpenAI &mdash; co-founders Barret Zoph and Luke Metz among them &mdash;
-  after which PyTorch creator <strong>Soumith Chintala</strong> took over
+  OpenAI &mdash; co-founders Barret Zoph (who later joined Google DeepMind in
+  August 2026) and Luke Metz among them, followed by Lilian Weng in July 2026
+  &mdash; after which PyTorch creator <strong>Soumith Chintala</strong> took over
   as CTO. The ~150-person lab retains multibillion-dollar compute
   commitments from NVIDIA and Google.</p>
 
@@ -75,14 +76,17 @@ people:
         url: https://soumith.ch/
   - name: Lilian Weng
     url: https://lilianweng.github.io/
-    role: Co-Founder (research)
-    formerly: OpenAI (Head of Safety Systems)
+    role: Former Co-Founder (2025–Jul 2026; rejoined OpenAI to lead RSI research)
+    formerly: OpenAI (VP of Safety Systems, 2018–2024)
     urls:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=dCa-pW8AAAAJ
   - name: Barret Zoph
-    role: Former Co-Founder & CTO (2025-2026; returned to OpenAI)
-    formerly: OpenAI (VP of Research)
+    role: Former Co-Founder & CTO (2025–Jan 2026; OpenAI Jan–Jun 2026; now VP of Research, Google DeepMind since Aug 2026)
+    formerly: OpenAI (VP of Research); Google Brain
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=G8fV5aEAAAAJ
 news:
   - title: "Thinking Machines Releases Inkling 2 Mini: 26.4B-A3.4B Looped MoE That Runs Its Middle Layers Three Times, ~20GB Native NVFP4, Apache 2.0, AA Intelligence Index 20; Variable-Loop Research Variant Released Alongside"
     url: https://thinkingmachines.ai/news/inkling-2-mini/

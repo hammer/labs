@@ -38,7 +38,9 @@ description: >
   March 2026 restructuring</a>, the AI Lab was disbanded and folded into the Hunyuan
   team under new Chief AI Scientist <strong>Yao Shunyu</strong> (born 1997, Tsinghua
   graduate, former OpenAI researcher and core contributor to Operator and Deep Research),
-  who reports directly to President Liu Chiping.</p>
+  who reports directly to President Liu Chiping and assumed expanded oversight of
+  the Foundation Model Dept., AI Infrastructure, and AI Data across July&ndash;September
+  2026; ARC Lab moved under Tencent IEG / Tencent Games CROS in early 2026.</p>
 
   <p>The <strong>Hunyuan</strong> model family is Tencent's flagship, evolving from
   closed-source API to a leader in open-weight multimodal models.
@@ -62,7 +64,7 @@ people:
     role: Co-founder & CEO
   - name: Yao Shunyu (姚顺雨)
     url: https://ysymyth.github.io/
-    role: Chief AI Scientist & Head of AI Infrastructure (since Dec 2025); reports to President Martin Lau
+    role: Chief AI Scientist & Head of Foundation Model Dept., AI Infrastructure & AI Data (expanded Jul & Sep 2026); reports to President Martin Lau
     formerly: OpenAI (Research Scientist, 2024; core contributor to Operator & Deep Research); PhD Princeton (2019-2024, advisor Karthik Narasimhan); Yao Class, Tsinghua (2015-2019)
     description: >
       <p>Born 1997. <strong>Youngest chief scientist at a major Chinese Big Tech
@@ -75,7 +77,9 @@ people:
 
       <p>Joined Tencent December 2025. Led a full rebuild of pretraining and RL stacks
       starting February 2026, producing <strong><a href="/outputs/tencent/hy3">Hy3-Preview</a></strong>
-      (295B/21B MoE) in under 3 months from cold start. Ranked 3rd in science
+      (295B/21B MoE) in under 3 months from cold start, with his remit expanding in
+      July and September 2026 to cover the Foundation Model Dept., AI Infrastructure,
+      and AI Data. Ranked 3rd in science
       in Anhui Province for the 2015 college entrance exam. Yao Class at Tsinghua
       (elite CS program founded by Turing Award winner Andrew Yao). PhD from Princeton.
       <strong>~25,000 citations</strong>. MIT TR "35 Under 35" China (2024).</p>
@@ -84,20 +88,20 @@ people:
         url: https://scholar.google.com/citations?user=qJBXk9cAAAAJ
       - label: OpenReview
         url: https://openreview.net/profile?id=~Shunyu_Yao1
-  - name: Yixiao Ge
-    url: https://geyixiao.com/
-    role: Former Senior Researcher (departed to XPENG)
-    urls:
-      - label: OpenReview
-        url: https://openreview.net/profile?id=~Yixiao_Ge2
   - name: Ying Shan
     url: https://scholar.google.com/citations?user=4oXBp9UAAAAJ
-    role: Distinguished Scientist & ARC Lab Director
+    role: Distinguished Scientist & ARC Lab Director (Tencent IEG / Tencent Games CROS since early 2026)
     urls:
       - label: OpenReview
         url: https://openreview.net/profile?id=~Ying_Shan2
     description: >
-      <p>Distinguished Scientist and Director of <strong>ARC Lab</strong> (Applied Research Center) at Tencent. Leads one of China&rsquo;s most prolific open-source research groups, releasing the SEED multimodal family, YOLO-World, Open-MAGVIT2, and 80+ GitHub repos. Before the March 2026 restructuring, ARC Lab operated as a semi-independent research arm.</p>
+      <p>Distinguished Scientist and Director of <strong>ARC Lab</strong> (Applied Research Center) at Tencent (transferred from PCG to Tencent IEG / Tencent Games CROS in early 2026). Leads one of China&rsquo;s most prolific open-source research groups, releasing the SEED multimodal family, YOLO-World, Open-MAGVIT2, and 80+ GitHub repos.</p>
+  - name: Yixiao Ge
+    url: https://geyixiao.com/
+    role: Former Senior Researcher (departed Jul 2025; now Head of Embodied AI & Data, XPENG Robotics)
+    urls:
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~Yixiao_Ge2
 news:
   - title: "Tencent Hy Team Publishes Web2LongTraj (arXiv 2612.29491): Corpus-First Mining of 317M Web Records Into 10.6B Long-Horizon Agent Trajectory Tokens for Mid-Training"
     url: https://arxiv.org/abs/2612.29491

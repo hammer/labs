@@ -71,8 +71,8 @@ people:
     description: >
       <p>Chief Research Officer at OpenAI. Led Codex development and the team that built GPT-4. Previously worked on reinforcement learning and robotics at OpenAI.</p>
   - name: Noam Brown
-    url: https://noambrown.github.io/
-    role: VP of Research (reasoning, o-series)
+    url: https://noambrown.com/
+    role: Research Scientist (reasoning, o-series)
     formerly: Meta FAIR (CICERO, Diplomacy); PhD CMU (Libratus, Pluribus)
     urls:
       - label: Google Scholar
@@ -81,8 +81,30 @@ people:
         url: https://openreview.net/profile?id=~Noam_Brown1
     description: >
       <p>PhD in CS from Carnegie Mellon University (under Tuomas Sandholm). Co-created <strong>Libratus</strong> (2017) and <strong>Pluribus</strong> (2019), superhuman poker AIs that defeated top professionals (Pluribus on the cover of <em>Science</em>). At Meta FAIR, co-developed CICERO (human-level Diplomacy AI). At OpenAI, leads reasoning research behind the <strong>o1/o3 series</strong>. MIT TR 35 Under 35.</p>
+  - name: Noam Shazeer
+    url: https://en.wikipedia.org/wiki/Noam_Shazeer
+    role: Lead for AI Architecture Research (joined Jun 2026)
+    formerly: Google DeepMind (VP Engineering, Gemini Co-lead, 2024–Jun 2026); Character.AI (Co-founder & CEO); Google (2000–2021)
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=wsGvgA8AAAAJ
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~Noam_Shazeer1
+  - name: Lilian Weng
+    url: https://lilianweng.github.io/
+    role: Research Lead, Recursive Self-Improvement (rejoined Jul 2026)
+    formerly: Thinking Machines Lab (Co-Founder, 2025–Jul 2026); OpenAI (VP of Safety Systems, 2018–2024)
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=dCa-pW8AAAAJ
+  - name: Boaz Barak
+    role: Member of Technical Staff (alignment & safety; also part-time Catalyst Professor, Harvard SEAS)
+    formerly: Harvard SEAS (Gordon McKay Professor of CS); Microsoft Research New England; Princeton
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=I0fbJ6cAAAAJ
   - name: Alec Radford
-    role: Former Core Researcher (GPT, CLIP, Whisper author; departed Dec 2024)
+    role: Former Core Researcher (GPT, CLIP, Whisper author; departed Dec 2024; independent researcher & Advisor, Thinking Machines Lab)
     urls:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=dOad5HoAAAAJ
@@ -101,7 +123,7 @@ people:
       <p>BS (2005), MS (2007), PhD (2013) in CS from University of Toronto, supervised by <a href="https://en.wikipedia.org/wiki/Geoffrey_Hinton">Geoffrey Hinton</a>. Co-built <strong>AlexNet</strong> (2012) with Hinton and Krizhevsky, igniting the modern deep learning revolution. Google Brain (2013); created sequence-to-sequence learning. Co-founded OpenAI (2015), served as Chief Scientist. Founded <strong>Safe Superintelligence Inc. (SSI)</strong> in June 2024.</p>
   - name: John Schulman
     url: http://joschu.net/
-    role: Co-founder (departed Aug 2024; now at Thinking Machines Lab)
+    role: Co-founder (departed Aug 2024; now Chief Scientist, Thinking Machines Lab)
     formerly: PhD UC Berkeley (Pieter Abbeel)
     urls:
       - label: Google Scholar

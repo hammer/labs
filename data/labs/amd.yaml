@@ -16,12 +16,15 @@ description: >
   <p><a href="https://en.wikipedia.org/wiki/AMD">AMD</a> (Advanced Micro
   Devices, founded 1969 in Santa Clara, California; NASDAQ: AMD) is a major
   semiconductor designer behind the <strong>Instinct</strong> data-center AI
-  GPUs (MI250, MI300X, MI325X, MI355X, and CDNA 5 MI400 series), EPYC CPUs,
+  GPU architectures (MI250, MI300X, MI325X, MI355X, and CDNA 5 MI400 series), EPYC CPUs,
   and the open-source <strong>ROCm</strong> software stack. In August 2024, AMD
   acquired Helsinki-based <strong>Silo AI</strong> for ~$665M, adding ~300 AI
-  researchers and engineers to its Artificial Intelligence Group under SVP
+  researchers and engineers to its Artificial Intelligence Group under EVP
   Vamsi Boppana and strengthening its open-model collaborations on Europe's
-  LUMI supercomputer (<code>LumiOpen</code> / <code>Llama-Poro-2</code>).</p>
+  LUMI supercomputer (<code>LumiOpen</code> / <code>Llama-Poro-2</code>). In
+  November 2026, AMD completed its ~$8.2B acquisition of spatial-intelligence
+  lab <strong>World Labs</strong>, with co-founder <a href="/people/fei-fei-li">Fei-Fei
+  Li</a> joining as EVP and Chief Scientist.</p>
 
   <p>Through its <strong>AMD GenAI / AMD-AGI</strong> research organization
   (<a href="https://amdgenai.github.io/team/">amdgenai.github.io/team</a>),
@@ -57,11 +60,23 @@ people:
       and Helios rackscale roadmap.</p>
   - name: Vamsi Boppana
     url: https://www.amd.com/en/corporate/leadership/vamsi-boppana.html
-    role: Senior Vice President, Artificial Intelligence Group (AIG)
+    role: Executive Vice President & GM, AI Group (promoted Dec 2026)
     formerly: Xilinx (SVP Central Products Group); Open-Silicon; Zenasis Technologies (Co-founder); PhD UIUC
     description: >
       <p>Leads AMD's cross-company AI strategy, Instinct data-center GPUs,
-      ROCm software stack, and AI research organizations including AMD Silo AI.</p>
+      ROCm software stack, and AI research organizations including AMD Silo AI.
+      Promoted to Executive Vice President &amp; GM of the AI Group in December 2026.</p>
+  - name: Fei-Fei Li
+    role: EVP & Chief Scientist (joined Nov 2026 via World Labs acquisition)
+    formerly: Co-Founder & CEO, World Labs (acquired by AMD for ~$8.2B, Nov 2026); Sequoia Professor of CS (on leave) & Founding Co-Director, Stanford HAI
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=rDfyQnIAAAAJ
+    description: >
+      <p>Creator of ImageNet, Founding Co-Director of Stanford HAI, and
+      co-founder of spatial-intelligence startup World Labs. Joined AMD as
+      Executive Vice President and Chief Scientist reporting to Lisa Su when
+      AMD closed its ~$8.2B acquisition of World Labs in November 2026.</p>
   - name: Emad Barsoum
     role: Corporate Vice President of AI and Engineering
     formerly: Cerebras Systems (Senior Director of AI & Engineering); Microsoft (Principal Architect, ONNX / ONNX Runtime co-creator)
@@ -71,13 +86,6 @@ people:
     description: >
       <p>Leads AMD GenAI research and engineering, overseeing AMD-OLMo,
       Instella-3B, Instella-MoE, Nitro, Primus, and GEAK.</p>
-  - name: Zicheng Liu
-    url: https://sites.google.com/view/zichengliu/home
-    role: Senior Director of Generative AI
-    formerly: Microsoft Research / Azure AI (Partner Research Manager); Silicon Graphics; IEEE Fellow; PhD Princeton
-    description: >
-      <p>Co-leads AMD GenAI foundation model research; senior author on
-      AMD-OLMo, Instella-3B, Instella-T2I, and Instella-MoE.</p>
   - name: Jiang Liu
     url: https://joellliu.github.io/
     role: Senior Research Scientist, AMD GenAI
@@ -91,12 +99,28 @@ people:
       lineage.</p>
   - name: Peter Sarlin
     url: https://sarlin.ai/
-    role: Co-Founder & Former CEO, AMD Silo AI (stepped down Mar 2026; Advisor)
+    role: Co-Founder & Former CEO, AMD Silo AI (stepped down Mar 2026; Advisor; launched PostScriptum / Qutwo & NestAI)
     formerly: Silo AI (Co-founder & CEO, acquired by AMD 2024); Aalto University (Professor of Practice)
     urls:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=IhptOYwAAAAJ
+  - name: Zicheng Liu
+    url: https://sites.google.com/view/zichengliu/home
+    role: Former Senior Director of Generative AI (d. Aug 2026)
+    formerly: Microsoft Research / Azure AI (Partner Research Manager); Silicon Graphics; IEEE Fellow; PhD Princeton
+    description: >
+      <p>Co-led AMD GenAI foundation model research and served as senior author
+      on AMD-OLMo, Instella-3B, Instella-T2I, and Instella-MoE. Passed away in
+      August 2026.</p>
 news:
+  - title: "AMD Announces Executive Leadership Appointments: Vamsi Boppana Promoted to EVP & GM, AI Group"
+    url: https://ir.amd.com/news-events/press-releases/detail/1309/amd-announces-executive-appointments-and-leadership-transitions-to-support-next-phase-of-growth
+    source: AMD Investor Relations
+    date: 2026-12-08
+  - title: "AMD Completes ~$8.2B Acquisition of World Labs; Co-Founder Fei-Fei Li Joins as EVP & Chief Scientist"
+    url: https://newsroom.amd.com/news/amd-completes-acquisition-world-labs/
+    source: AMD Newsroom
+    date: 2026-11-16
   - title: "AMD Releases Instella-MoE-16B-A3B: Fully Open Mixture-of-Experts LLM With Gated MLA Trained From Scratch on MI300X/MI325X"
     url: https://rocm.blogs.amd.com/artificial-intelligence/instella-moe/README.html
     source: AMD ROCm Blogs

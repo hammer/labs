@@ -24,8 +24,8 @@ description: >
   <a href="/labs/sensetime">SenseTime</a> employees. CEO
   <a href="https://www.linkedin.com/in/junjie-yan-7bba9537/">Yan Junjie</a> (formerly
   SenseTime VP of Technology), COO Yeyi Yun (formerly SenseTime strategy), co-founder
-  Zhou Yucong (Beihang University, formerly SenseTime algorithms R&D), and co-founder
-  Yang Bin (formerly Uber ATG autonomous trucks). The company maintains only ~385
+  Zhou Yucong (Beihang University, formerly SenseTime algorithms R&D), and former co-founder
+  Yang Bin (formerly Uber ATG autonomous trucks; departed 2024 to found BreezeBlue). The company maintains only ~385
   employees with an average age of 29.</p>
 
   <p>MiniMax <a href="https://www.cnbc.com/2026/01/09/minimax-hong-kong-ipo-ai-tigers-zhipu.html">went
@@ -51,7 +51,7 @@ description: >
 people:
   - name: Yan Junjie
     url: https://en.wikipedia.org/wiki/Yan_Junjie
-    role: Founder & CEO
+    role: Founder, Chairman, Executive Director, CEO & CTO
     formerly: SenseTime (VP of Technology)
     urls:
       - label: OpenReview
@@ -59,13 +59,13 @@ people:
     description: >
       <p>Born 1989. BS in Mathematics from Southeast University; PhD from the Institute of Automation, Chinese Academy of Sciences (2015); postdoc at Tsinghua. Spent 6+ years at <a href="/labs/sensetime">SenseTime</a> as VP and Vice-Head of the Research Institute. Founded MiniMax in 2021, inspired by OpenAI&rsquo;s Dota 2 bots. IPO&rsquo;d on HKEX January 2026. Second AI startup founder to meet Premier Li Qiang (after Liang Wenfeng).</p>
   - name: Yeyi Yun
-    role: Co-founder & COO
+    role: Co-founder, Executive Director & COO
     formerly: SenseTime (strategy, fundraising)
   - name: Zhou Yucong
-    role: Co-founder
+    role: Co-founder, Executive Director & Head of Visual Model Research & Engineering
     formerly: SenseTime (algorithms R&D)
   - name: Yang Bin
-    role: Co-founder
+    role: Former Co-founder (departed 2024; founded BreezeBlue)
     formerly: Uber ATG (autonomous trucks)
 news:
   - title: "MiniMax Unveils 2.74T-A66B MiniMax-M4 Built for Chinese Chips (Huawei Ascend 950DT, MSA2 + MFlashKV SSD Offloading, 1M Context); Shares Jump 19%"

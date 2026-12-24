@@ -71,10 +71,10 @@ people:
       <p>BS in Physics from Stanford; PhD in Biophysics from Princeton (Hertz Fellow, studying neural electrophysiology). VP of Research at OpenAI, leading GPT-2 and GPT-3 development. Co-founded Anthropic in 2021 with his sister <a href="/people/daniela-amodei">Daniela</a>, building the Claude model family with an emphasis on AI safety and Constitutional AI.</p>
   - name: Daniela Amodei
     url: https://en.wikipedia.org/wiki/Daniela_Amodei
-    role: President & Co-founder
+    role: President, Co-founder & Chair of the Board
     formerly: OpenAI (VP of Safety & Policy); Stripe
     description: >
-      <p>BA in English Literature from UC Santa Cruz. Started in politics, then joined Stripe as an early employee (2013). VP of Safety &amp; Policy at OpenAI (2018), overseeing teams during GPT-2&rsquo;s development. Co-founded Anthropic in 2021 with her brother <a href="/people/dario-amodei">Dario</a>. Named to TIME100 AI (2023).</p>
+      <p>BA in English Literature from UC Santa Cruz. Started in politics, then joined Stripe as an early employee (2013). VP of Safety &amp; Policy at OpenAI (2018), overseeing teams during GPT-2&rsquo;s development. Co-founded Anthropic in 2021 with her brother <a href="/people/dario-amodei">Dario</a> and serves as President and Chair of the Board. Named to TIME100 AI (2023).</p>
   - name: Chris Olah
     url: https://colah.github.io/
     role: Co-founder, Head of Interpretability
@@ -104,7 +104,7 @@ people:
     description: >
       <p>BS in Physics and Mathematics from Stanford; PhD in Physics from Harvard (thesis on holography, advised by Nima Arkani-Hamed). Associate Professor of Physics at Johns Hopkins (2012+). Joined OpenAI in 2019 and co-authored the landmark <strong>"Scaling Laws for Neural Language Models"</strong> (2020), empirically demonstrating that LLM performance improves predictably with scale. Co-founded Anthropic in 2021.</p>
   - name: Sam McCandlish
-    role: Co-founder & CTO
+    role: Co-founder & Chief Architect
     formerly: OpenAI; PhD Stanford (Theoretical Physics)
     urls:
       - label: Google Scholar
@@ -112,7 +112,7 @@ people:
       - label: OpenReview
         url: https://openreview.net/profile?id=~Sam_McCandlish1
     description: >
-      <p>PhD in Physics from Johns Hopkins University (advised by Jared Kaplan). Researcher at OpenAI. Co-authored the scaling laws paper with Kaplan. Co-founded Anthropic in 2021, serving as CTO.</p>
+      <p>PhD in Theoretical Physics from Stanford University. Researcher at OpenAI and co-author of the landmark scaling laws paper with <a href="/people/jared-kaplan">Jared Kaplan</a>. Co-founded Anthropic in 2021, serving as Chief Architect.</p>
 news:
   - title: "Anthropic Launches Claude Opus 5.6 (#1 Overall on AA Intelligence Index v5.1 at 65, FrontierCode 2.0 57.6%, BenchCAD 2.1 91.4%) and Claude Sonnet 5.6 (AA v5.1: 59, New Free-Tier Default on claude.ai) at Unchanged Pricing"
     url: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6

@@ -51,56 +51,68 @@ description: >
   2</a></strong> (solved protein structure prediction, predicted 200M+ structures, won the
   <strong>2024 Nobel Prize in Chemistry</strong> for Hassabis and John Jumper), and
   <strong>GraphCast</strong> (ML weather forecasting outperforming ECMWF).
-  <a href="https://en.wikipedia.org/wiki/Noam_Shazeer">Noam Shazeer</a>, Transformer
-  co-author, returned from Character.AI in August 2024 to co-lead Gemini development.</p>
+  In summer 2026 Google DeepMind underwent a major leadership reshuffle:
+  <a href="/people/noam-shazeer">Noam Shazeer</a> (who had returned from Character.AI
+  in August 2024 to co-lead Gemini) departed for OpenAI in June 2026, and in August
+  2026 <a href="/people/demis-hassabis">Demis Hassabis</a> transitioned to Chair of
+  Google DeepMind and Chief Scientist of Alphabet,
+  <a href="/people/koray-kavukcuoglu">Koray Kavukcuoglu</a> assumed day-to-day
+  leadership as SVP, and <a href="/people/jeff-dean">Jeff Dean</a> and
+  <a href="/people/oriol-vinyals">Oriol Vinyals</a> departed to co-found Discovery Loop.</p>
 people:
   - name: Demis Hassabis
     url: https://en.wikipedia.org/wiki/Demis_Hassabis
-    role: CEO, Google DeepMind; 2024 Nobel Prize in Chemistry
-    formerly: DeepMind (Co-founder); PhD UCL
+    role: Chair, Google DeepMind & Chief Scientist, Alphabet (transitioned from CEO Aug 2026); 2024 Nobel Prize in Chemistry
+    formerly: DeepMind (Co-founder & CEO, 2010–2026); PhD UCL
     urls:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=dYpPMQEAAAAJ
       - label: OpenReview
         url: https://openreview.net/profile?id=~Demis_Hassabis1
     description: >
-      <p>CEO of <strong>Google DeepMind</strong>. Co-founded <a href="https://en.wikipedia.org/wiki/DeepMind">DeepMind</a> in 2010 (acquired by Google for ~$650M in 2014). Led breakthroughs including <strong>AlphaGo</strong> (defeated world Go champion, 2016), <strong>AlphaFold 2</strong> (solved protein structure prediction, predicted 200M+ structures), and the Gemini model family. Won the <strong>2024 Nobel Prize in Chemistry</strong> (with John Jumper) for protein structure prediction. PhD in Cognitive Neuroscience from UCL. Child chess prodigy and former game designer (Theme Park).</p>
-  - name: Jeff Dean
-    url: https://en.wikipedia.org/wiki/Jeff_Dean
-    role: Chief Scientist, Google DeepMind & Google Research
-    formerly: Google (joined 1999, employee #30); DEC; PhD University of Washington
-    urls:
-      - label: Google Scholar
-        url: https://scholar.google.com/citations?user=NMS69lQAAAAJ
-      - label: OpenReview
-        url: https://openreview.net/profile?id=~Jeff_Dean1
-    description: >
-      <p>Chief Scientist of Google DeepMind &amp; Google Research. Joined Google in 1999 (employee ~#30). Co-authored foundational Google infrastructure (MapReduce, BigTable, Spanner) and led Google Brain (founded 2011). Co-authored <strong>Word2Vec</strong> (2013) and the <strong>Transformer</strong> paper (2017). One of the most cited computer scientists alive. Member of the US National Academy of Engineering and National Academy of Sciences. ACM Prize in Computing (2012).</p>
-  - name: Noam Shazeer
-    url: https://en.wikipedia.org/wiki/Noam_Shazeer
-    role: VP Engineering, Gemini Co-lead (returned Aug 2024)
-    formerly: Character.AI (Co-founder & CEO); Google (2000-2021)
-    urls:
-      - label: Google Scholar
-        url: https://scholar.google.com/citations?user=wsGvgA8AAAAJ
-      - label: OpenReview
-        url: https://openreview.net/profile?id=~Noam_Shazeer1
-  - name: Oriol Vinyals
-    role: VP of Research, Gemini Co-lead
-    formerly: Google Brain; PhD UC Berkeley
-    urls:
-      - label: Google Scholar
-        url: https://scholar.google.com/citations?user=NkzyCvUAAAAJ
-      - label: OpenReview
-        url: https://openreview.net/profile?id=~Oriol_Vinyals1
+      <p>Chair of <strong>Google DeepMind</strong> and Chief Scientist of Alphabet (stepped back from CEO in August 2026). Co-founded <a href="https://en.wikipedia.org/wiki/DeepMind">DeepMind</a> in 2010 (acquired by Google for ~$650M in 2014). Led breakthroughs including <strong>AlphaGo</strong> (defeated world Go champion, 2016), <strong>AlphaFold 2</strong> (solved protein structure prediction, predicted 200M+ structures), and the Gemini model family. Won the <strong>2024 Nobel Prize in Chemistry</strong> (with John Jumper) for protein structure prediction. PhD in Cognitive Neuroscience from UCL. Child chess prodigy and former game designer (Theme Park).</p>
   - name: Koray Kavukcuoglu
-    role: CTO & Chief AI Architect (SVP)
+    role: SVP, Google DeepMind (day-to-day leader since Aug 2026; formerly CTO & Chief AI Architect)
     formerly: NEC Labs; PhD NYU (Yann LeCun)
     urls:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=sGFyDIUAAAAJ
       - label: OpenReview
         url: https://openreview.net/profile?id=~Koray_Kavukcuoglu1
+  - name: Barret Zoph
+    role: VP of Research, Google DeepMind (joined Aug 2026; Gemini RL & post-training)
+    formerly: OpenAI (Jan–Jun 2026; earlier VP of Research); Thinking Machines Lab (Co-Founder & CTO, 2025–Jan 2026); Google Brain
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=G8fV5aEAAAAJ
+  - name: Jeff Dean
+    url: https://en.wikipedia.org/wiki/Jeff_Dean
+    role: Former Chief Scientist, Google DeepMind & Google Research (departed Aug 2026; Co-founder, Discovery Loop)
+    formerly: Google (1999–2026, employee #30); DEC; PhD University of Washington
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=NMS69lQAAAAJ
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~Jeff_Dean1
+    description: >
+      <p>Former Chief Scientist of Google DeepMind &amp; Google Research. Joined Google in 1999 (employee ~#30), co-authored foundational Google infrastructure (MapReduce, BigTable, Spanner), and led Google Brain (founded 2011). Co-authored <strong>Word2Vec</strong> (2013) and the <strong>Transformer</strong> paper (2017). Departed Google in August 2026 after 27 years to co-found <strong>Discovery Loop</strong> (with Oriol Vinyals). One of the most cited computer scientists alive. Member of the US National Academy of Engineering and National Academy of Sciences. ACM Prize in Computing (2012).</p>
+  - name: Oriol Vinyals
+    role: Former VP of Research, Gemini Co-lead (departed Aug 2026; Co-founder, Discovery Loop)
+    formerly: Google Brain; PhD UC Berkeley
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=NkzyCvUAAAAJ
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~Oriol_Vinyals1
+  - name: Noam Shazeer
+    url: https://en.wikipedia.org/wiki/Noam_Shazeer
+    role: Former VP Engineering, Gemini Co-lead (returned Aug 2024; departed Jun 2026 to OpenAI)
+    formerly: Character.AI (Co-founder & CEO); Google (2000-2021)
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=wsGvgA8AAAAJ
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~Noam_Shazeer1
 news:
   - title: "Google DeepMind Releases Gemini Helium: High-Efficiency Frontier Model Scoring 55 on AA Intelligence Index v5.1 (+5 Over Hydrogen) With >40% Fewer Output Tokens at $1.50/$7.50 per 1M Tokens"
     url: https://deepmind.google/blog/introducing-gemini-helium/

@@ -66,14 +66,14 @@ people:
     description: >
       <p>One of DeepMind's early engineers, joining in 2012 when the team was around 20-25 people. An author on nearly every landmark in the DeepMind RL lineage: <strong>DQN</strong> (both the 2013 preprint and the 2015 Nature paper), <strong>Prioritized Experience Replay</strong>, <strong>AlphaGo</strong>, <strong>AlphaGo Zero</strong>, <strong>AlphaZero</strong> and <strong>MuZero</strong>, plus the Gemini 1.0 and 1.5 reports. His 2023 UCL PhD, <em>Learning to Search in Reinforcement Learning</em>, was supervised by David Silver. Roughly 145K citations.</p>
   - name: Irwan Bello
-    role: Former Post-Training Lead (founding team, 2024-2026)
+    role: Former Post-Training Lead (founding team, 2024–2026; co-founded Aire)
     formerly: Google Brain 2016-2022; Character.AI founding team; OpenAI 2023-2024 (GPT-4 Technical Report author)
     url: https://irwanbello.github.io/
     urls:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=mY6p8gcAAAAJ
     description: >
-      <p>Led post-training on the founding team and has since departed. Sole author of <strong>LambdaNetworks</strong>, a Google Brain researcher 2016-2022, on Character.AI's founding team, and an author of the <strong>GPT-4 Technical Report</strong> during his 2023-2024 spell at OpenAI.</p>
+      <p>Led post-training on the founding team before departing in 2026 to co-found Aire. Sole author of <strong>LambdaNetworks</strong>, a Google Brain researcher 2016-2022, on Character.AI's founding team, and an author of the <strong>GPT-4 Technical Report</strong> during his 2023-2024 spell at OpenAI.</p>
 news:
   - title: "Reflection AI Completes Pretraining of Beam 2.0 (839B-A39B MoE, 30.7T Tokens, MuonH, 2.03x Compute Efficiency); Pre-RL Checkpoint Scores 31 on AA Intelligence Index v5.0.2 (+13 Over Beam 1.0)"
     url: https://reflection.ai/blog/pretraining-beam2

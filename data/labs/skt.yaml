@@ -20,8 +20,9 @@ valuation:
 description: >
   <p><a href="https://en.wikipedia.org/wiki/SK_Telecom">SK Telecom</a> (KRX: 017670),
   South Korea's largest mobile carrier, has evolved from a telco into a self-described
-  "Global AI Company" under CEO Ryu Young-sang's <strong>AI Pyramid Strategy</strong>
-  (AI Infrastructure, AI Transformation, AI Service). Its AI research traces back to
+  "Global AI Company" under former CEO Ryu Young-sang's <strong>AI Pyramid Strategy</strong>
+  (AI Infrastructure, AI Transformation, AI Service), with Jung Jai-hun succeeding
+  him as President &amp; CEO in October 2025. Its AI research traces back to
   the <strong>T-Brain</strong> lab (2017), which produced foundational Korean NLP models
   &mdash; <a href="https://github.com/SKTBrain/KoBERT">KoBERT</a> (2019),
   <a href="https://github.com/SKT-AI/KoGPT2">KoGPT2</a>, and
@@ -38,12 +39,14 @@ description: >
   architecture for hybrid reasoning/direct modes, achieving 80.2 KMMLU and 89.8
   AIME25.</p>
 people:
-  - name: Ryu Young-sang
-    role: CEO
+  - name: Jung Jai-hun
+    role: President & CEO (since Oct 2025; formerly Chief Governance Officer)
   - name: Kim Tae-yoon
     role: Head, Foundation Model Division
+  - name: Ryu Young-sang
+    role: Former President & CEO (2021 – Oct 2025; now Head of AI Committee, SK SUPEX Council)
   - name: Kim Ji-won
-    role: Head, AI Model Lab
+    role: Former Head, AI Model Lab (departed late 2025)
 news:
   - title: "Korea Sovereign AI Project Weighs a Double-Blind User Evaluation for Its Third Stage, Hiding Developer and Model Names; Upstage, SKT and LG AI Research Refine Models Through January 2027, With the Evaluation Due to Conclude Around Mid-February"
     url: https://zdnet.co.kr/view/?no=20261103163035

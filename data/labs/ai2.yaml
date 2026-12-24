@@ -34,12 +34,29 @@ description: >
   (post-training framework introducing RLVR &mdash; Reinforcement Learning with
   Verifiable Rewards), <strong><a href="https://arxiv.org/abs/2409.02060">OLMoE</a></strong>
   (first fully open MoE LLM, 6.9B/1.3B active, 64 experts), and
-  <strong>OLMES</strong> (evaluation standard). In March 2026, Ai2 lost CEO Ali
-  Farhadi and several key researchers to Microsoft's Superintelligence team, though
-  all 2026 programs remain funded.</p>
+  <strong>OLMES</strong> (evaluation standard). In early&ndash;mid 2026, Ai2 saw
+  significant leadership and research departures &mdash; CEO Ali Farhadi,
+  Hannaneh Hajishirzi, Dirk Groeneveld, and Luca Soldaini departed for Microsoft,
+  and post-training lead Nathan Lambert left in June 2026 to co-found Trillium
+  Labs &mdash; with founding member <strong>Peter Clark</strong> stepping in as
+  Interim CEO while 2026 OLMo and OMAI programs remain funded.</p>
 people:
+  - name: Peter Clark
+    role: Interim CEO (since Mar 2026; founding member & Aristo lead)
+    formerly: Vulcan Inc.; Boeing; PhD University of Strathclyde
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=fH3y250AAAAJ
+  - name: Noah A. Smith
+    role: Senior Director of NLP Research; OLMo co-director; Vice Provost for AI, UW
+    formerly: University of Washington (Professor); CMU
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=TjdFs3EAAAAJ
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~Noah_A._Smith2
   - name: Ali Farhadi
-    role: Former CEO (departed Mar 2026 to Microsoft Superintelligence)
+    role: Former CEO (departed Mar 2026; now CVP of AI, Microsoft Superintelligence)
     formerly: University of Washington (Professor)
     urls:
       - label: Google Scholar
@@ -47,23 +64,16 @@ people:
       - label: OpenReview
         url: https://openreview.net/profile?id=~Ali_Farhadi1
   - name: Hannaneh Hajishirzi
-    role: Former Senior Director (departed Mar 2026 to Microsoft)
+    role: Former Senior Director (departed Mar 2026 to Microsoft Superintelligence)
     formerly: University of Washington (Professor)
     urls:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=LOV6_WIAAAAJ
       - label: OpenReview
         url: https://openreview.net/profile?id=~Hannaneh_Hajishirzi1
-  - name: Noah A. Smith
-    role: Senior Director of NLP Research; OLMo co-director
-    formerly: University of Washington (Professor, VP for AI)
-    urls:
-      - label: Google Scholar
-        url: https://scholar.google.com/citations?user=TjdFs3EAAAAJ
-      - label: OpenReview
-        url: https://openreview.net/profile?id=~Noah_A._Smith2
   - name: Nathan Lambert
-    role: Post-training Lead (Tülu, RLVR)
+    url: https://natolambert.com/
+    role: Former Post-training Lead (Tülu, RLVR; departed Jun 2026; Co-founder & Executive Director, Trillium Labs)
     formerly: UC Berkeley (PhD)
     urls:
       - label: Google Scholar
@@ -71,14 +81,15 @@ people:
       - label: OpenReview
         url: https://openreview.net/profile?id=~Nathan_Lambert1
   - name: Dirk Groeneveld
-    role: Principal Researcher (OLMo lead author)
+    role: Former Principal Researcher (OLMo lead author; departed early 2026 to Microsoft AI)
     urls:
       - label: Google Scholar
-        url: https://scholar.google.com/citations?user=KEhvGNMAAAAJ
+        url: https://scholar.google.com/citations?user=gSRphxIAAAAJ
       - label: OpenReview
         url: https://openreview.net/profile?id=~Dirk_Groeneveld1
   - name: Luca Soldaini
-    role: Lead Research Scientist (Dolma lead)
+    url: https://soldaini.net/
+    role: Former Lead Research Scientist (Dolma lead; departed early 2026 to Microsoft AI)
     urls:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=3KPvwcgAAAAJ

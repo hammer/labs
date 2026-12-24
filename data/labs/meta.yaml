@@ -43,17 +43,6 @@ people:
   - name: Mark Zuckerberg
     url: https://en.wikipedia.org/wiki/Mark_Zuckerberg
     role: CEO
-  - name: Yann LeCun
-    url: https://en.wikipedia.org/wiki/Yann_LeCun
-    role: Former Chief AI Scientist (departed Nov 2025; now CEO of AMI Labs)
-    formerly: NYU (Silver Professor); 2018 Turing Award
-    urls:
-      - label: Google Scholar
-        url: https://scholar.google.com/citations?user=WLN3QrAAAAAJ
-      - label: OpenReview
-        url: https://openreview.net/profile?id=~Yann_LeCun1
-    description: >
-      <p>Former Chief AI Scientist at Meta (departed November 2025; now CEO of AMI Labs). <strong>2018 Turing Award</strong> (with Bengio and Hinton) for deep learning. Silver Professor at NYU. Invented <strong>convolutional neural networks</strong> (LeNet) and backpropagation for CNNs. Built and led <strong>FAIR</strong> (2013&ndash;2025) into one of the world&rsquo;s premier AI research labs. ~250,000 citations.</p>
   - name: Alexandr Wang
     url: https://en.wikipedia.org/wiki/Alexandr_Wang
     role: Chief AI Officer, co-leads MSL (joined June 2025)
@@ -71,8 +60,19 @@ people:
       - label: OpenReview
         url: https://openreview.net/profile?id=~Rob_Fergus1
   - name: Ahmad Al-Dahle
-    role: VP, Head of GenAI
+    role: Former VP, Head of GenAI (departed Jan 2026; now CTO of Airbnb)
     formerly: Apple (16 years)
+  - name: Yann LeCun
+    url: https://en.wikipedia.org/wiki/Yann_LeCun
+    role: Former Chief AI Scientist (departed Nov 2025; now Co-founder & Executive Chairman, AMI Labs)
+    formerly: NYU (Silver Professor); 2018 Turing Award
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=WLN3QrAAAAAJ
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~Yann_LeCun1
+    description: >
+      <p>Former Chief AI Scientist at Meta (departed November 2025; now Co-founder and Executive Chairman of AMI Labs). <strong>2018 Turing Award</strong> (with Bengio and Hinton) for deep learning. Silver Professor at NYU. Invented <strong>convolutional neural networks</strong> (LeNet) and backpropagation for CNNs. Built and led <strong>FAIR</strong> (2013&ndash;2025) into one of the world&rsquo;s premier AI research labs. ~250,000 citations.</p>
 news:
   - title: "Meta Superintelligence Labs Releases Muse Glimmer 1.5 (30B Dense Multimodal, Apache 2.0, 1M+ Context, AA v5.1: 31) Alongside muse-inference Local Runtime and QAD NVFP4/INT4 Builds"
     url: https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B

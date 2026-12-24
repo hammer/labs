@@ -33,35 +33,39 @@ description: >
   lab drives the vision line (<a href="/outputs/uw/trajvit">TrajViT</a>,
   Generate Any Scene, Superposed Decoding).</p>
 
-  <p>Industry and AI2 affiliations are pervasive: Hajishirzi, Smith and
-  Krishna hold senior AI2 roles, Zettlemoyer splits with Meta, Farhadi is
-  AI2's CEO, and Schmidt left for Stanford/Anthropic in November 2024
-  &mdash; so 2024 mlfoundations datasets are UW-era while later output
-  (e.g. Gelato) attributes to Stanford. The entry keeps only UW-branded
-  artifacts.</p>
+  <p>Industry and AI2 affiliations are pervasive: Smith remains Senior
+  Director at AI2 (and UW Vice Provost for AI), Farhadi, Hajishirzi and
+  Krishna departed AI2 for Microsoft Superintelligence in March 2026 while
+  retaining UW faculty roles, Zettlemoyer leads FAIR Seattle at Meta, and
+  Schmidt left for Stanford/Anthropic in November 2024 &mdash; so 2024
+  mlfoundations datasets are UW-era while later output (e.g. Gelato)
+  attributes to Stanford. The entry keeps only UW-branded artifacts.</p>
 people:
   - name: Hannaneh Hajishirzi
-    role: Professor, Allen School; Senior Director of NLP, AI2
+    role: Professor, Allen School; Microsoft Superintelligence (joined Mar 2026)
+    formerly: Senior Director of NLP, AI2 (until Mar 2026)
     urls:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=LOV6_WIAAAAJ
   - name: Luke Zettlemoyer
-    role: Professor, Allen School; Research Scientist, Meta AI
+    role: Professor, Allen School; Senior Research Director & Site Lead, FAIR Seattle (Meta)
     urls:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=UjpbO6IAAAAJ
   - name: Noah A. Smith
-    role: Professor, Allen School; Senior Director of NLP Research, AI2
+    role: Professor, Allen School; Vice Provost for AI, UW (since Nov 2025); Senior Director of NLP Research, AI2
     urls:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=TjdFs3EAAAAJ
   - name: Ranjay Krishna
-    role: Assistant Professor, Allen School (RAIVN Lab); Research Lead, AI2 (PRIOR)
+    role: Assistant Professor, Allen School (RAIVN Lab); Member of Technical Staff, Microsoft Superintelligence (joined Mar 2026)
+    formerly: Research Lead, AI2 (PRIOR, until Mar 2026)
     urls:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=IcqahyAAAAAJ
   - name: Ali Farhadi
-    role: Professor, Allen School; CEO, AI2
+    role: Professor, Allen School; CVP of AI, Microsoft Superintelligence (joined Mar 2026)
+    formerly: CEO, AI2 (until Mar 2026)
     urls:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=jeOFRDsAAAAJ

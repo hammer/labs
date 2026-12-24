@@ -116,20 +116,6 @@ people:
         url: https://openreview.net/profile?id=~Fei_Huang1
     description: >
       <p>Chief Scientist of Language Technologies at DAMO Academy. Leads Alibaba&rsquo;s NLP and machine translation research. Previously at IBM T.J. Watson Research Center.</p>
-  - name: Junyang Lin
-    url: https://justinlin610.github.io/
-    role: Former Tech Lead (departed Mar 2026; founded an AI startup)
-    urls:
-      - label: OpenReview
-        url: https://openreview.net/profile?id=~Junyang_Lin1
-    description: >
-      <p>Former Tech Lead of the Qwen team (resigned March 2026, later founding his own AI startup). Led the development of Qwen 1.0 through Qwen3.5. His departure, along with Binyuan Hui and Bowen Yu, triggered Alibaba&rsquo;s restructuring into the Token Hub business group under CEO Eddie Wu.</p>
-  - name: Binyuan Hui
-    url: https://huybery.github.io/
-    role: Former Coding Lead (departed Jan 2026 to Meta)
-    urls:
-      - label: OpenReview
-        url: https://openreview.net/profile?id=~Binyuan_Hui1
   - name: Yongbin Li
     url: https://yongbin-li.github.io/
     role: Principal Research Scientist, Tongyi Lab (Tongyi Lingma coding copilot)
@@ -137,6 +123,20 @@ people:
     urls:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=xF5VrokAAAAJ
+  - name: Junyang Lin
+    url: https://justinlin610.github.io/
+    role: Former Tech Lead (departed Mar 2026; Founder, Pragmatik Labs / 语用科技)
+    urls:
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~Junyang_Lin1
+    description: >
+      <p>Former Tech Lead of the Qwen team (resigned March 2026; launched Pragmatik Labs / 语用科技 / p7k in August 2026 at a $2B valuation, rising to $5B in November 2026). Led the development of Qwen 1.0 through Qwen3.5. His departure, along with Binyuan Hui and Bowen Yu, triggered Alibaba&rsquo;s restructuring into the Token Hub business group under CEO Eddie Wu.</p>
+  - name: Binyuan Hui
+    url: https://huybery.github.io/
+    role: Former Coding Lead (departed Jan 2026 to Meta)
+    urls:
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~Binyuan_Hui1
 news:
   - title: "Alibaba Open-Weights Qwen4-35B-A3B (Apache 2.0, 1M Native Context, 20B N-Gram Embeddings): AA Intelligence Index v5.0.2: 25 (Highest Sub-150B Open Model)"
     url: https://qwen.ai/blog?id=qwen4-35b-a3b

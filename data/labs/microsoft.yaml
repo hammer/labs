@@ -46,31 +46,6 @@ people:
         url: https://scholar.google.com/citations?user=V4OPEAgAAAAJ
     description: >
       <p>Chief Scientific Officer and Technical Fellow at Microsoft. PhD from Stanford (1990, under Daphne Koller). Has led Microsoft Research in various capacities since 1993. Pioneer in AI reasoning under uncertainty, with foundational work on Bayesian inference in clinical decision systems. President of AAAI (2007). Member of US National Academies of Engineering, Science, and Medicine. Named AI&rsquo;s Person of the Year (2024) by TIME.</p>
-  - name: Sébastien Bubeck
-    role: Former VP GenAI (departed to OpenAI Oct 2024)
-    formerly: Led Phi series; ENS Cachan + Lille PhD
-    urls:
-      - label: Google Scholar
-        url: https://scholar.google.com/citations?user=V2Y1L4sAAAAJ
-  - name: Furu Wei
-    role: VP & Chief Scientist, MSR Asia (GenAI Group)
-    urls:
-      - label: Google Scholar
-        url: https://scholar.google.com/citations?user=G-V1VpwAAAAJ
-    description: >
-      <p>VP &amp; Chief Scientist of MSR Asia GenAI Group. Leads research on large language models and pre-training at Microsoft Research Asia. Key contributor to DeBERTa, LayoutLM, and the foundations behind the Phi model series.</p>
-  - name: Peter Lee
-    role: President, Microsoft Research
-    formerly: CMU CS Dept Chair; DARPA
-  - name: Liu Tieyan (Tie-Yan Liu)
-    url: https://en.wikipedia.org/wiki/Tie-Yan_Liu
-    role: Former Distinguished Scientist, MSR AI4Science (now President of Zhongguancun Academy)
-    formerly: MSR Asia (Asst Managing Director); Tsinghua EE PhD; IEEE Fellow (2017); ACM Fellow (2021)
-    urls:
-      - label: Google Scholar
-        url: https://scholar.google.com/citations?user=Nh832fgAAAAJ
-      - label: OpenReview
-        url: https://openreview.net/profile?id=~Tie-Yan_Liu1
   - name: Weizhu Chen
     url: https://www.microsoft.com/en-us/research/people/wzchen/
     role: Technical Fellow & Corporate VP, Microsoft GenAI
@@ -80,6 +55,70 @@ people:
         url: https://scholar.google.com/citations?user=LG_E-4EAAAAJ
       - label: LinkedIn
         url: https://www.linkedin.com/in/weizhu-chen-620b2330/
+  - name: Furu Wei
+    role: VP & Chief Scientist, MSR Asia (GenAI Group)
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=G-V1VpwAAAAJ
+    description: >
+      <p>VP &amp; Chief Scientist of MSR Asia GenAI Group. Leads research on large language models and pre-training at Microsoft Research Asia. Key contributor to DeBERTa, LayoutLM, and the foundations behind the Phi model series.</p>
+  - name: Ali Farhadi
+    role: CVP of AI, Microsoft Superintelligence (joined Mar 2026; also Professor, UW)
+    formerly: Ai2 (CEO, until Mar 2026); Xnor.ai (Co-founder, acquired by Apple)
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=jeOFRDsAAAAJ
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~Ali_Farhadi1
+  - name: Hannaneh Hajishirzi
+    role: Microsoft Superintelligence (joined Mar 2026; also Professor, UW)
+    formerly: Ai2 (Senior Director of NLP, until Mar 2026)
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=LOV6_WIAAAAJ
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~Hannaneh_Hajishirzi1
+  - name: Luca Soldaini
+    url: https://soldaini.net/
+    role: Member of Technical Staff, Microsoft AI (joined early 2026; MAI-Thinking)
+    formerly: Ai2 (Lead Research Scientist, Dolma lead)
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=3KPvwcgAAAAJ
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~Luca_Soldaini1
+  - name: Dirk Groeneveld
+    role: Member of Technical Staff, Microsoft AI (joined early 2026)
+    formerly: Ai2 (Principal Researcher, OLMo lead author)
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=gSRphxIAAAAJ
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~Dirk_Groeneveld1
+  - name: Caglar Gulcehre
+    role: Senior Principal Research Scientist, Microsoft AI Research Lab (joined Jul 2026)
+    formerly: EPFL (Assistant Professor, CLAIRE Lab, until Jul 2026); Google DeepMind
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=7hwJ2ckAAAAJ
+  - name: Peter Lee
+    role: Former President, Microsoft Research & Microsoft Science (retired Sep 2026 after 16 years; AI Advisor, Mercedes F1)
+    formerly: CMU CS Dept Chair; DARPA
+  - name: Sébastien Bubeck
+    role: Former VP GenAI (departed to OpenAI Oct 2024)
+    formerly: Led Phi series; ENS Cachan + Lille PhD
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=V2Y1L4sAAAAJ
+  - name: Liu Tieyan (Tie-Yan Liu)
+    url: https://en.wikipedia.org/wiki/Tie-Yan_Liu
+    role: Former Distinguished Scientist, MSR AI4Science (now President of Zhongguancun Academy)
+    formerly: MSR Asia (Asst Managing Director); Tsinghua EE PhD; IEEE Fellow (2017); ACM Fellow (2021)
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=Nh832fgAAAAJ
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~Tie-Yan_Liu1
 news:
   - title: "Microsoft AI Rolls Out MAI Code 2.1 in GitHub Copilot & Foundry, Scoring 53.5 on the AA Coding Agent Index (Matching GPT-6.2 Astra at ~$0.52/Task, ~54% Terminal-Bench 4.1)"
     url: https://artificialanalysis.ai/models/mai-code-2-1

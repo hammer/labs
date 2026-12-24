@@ -16,8 +16,8 @@ description: >
   <p>AI21 Labs was founded in 2017 in Tel Aviv by
   <a href="https://en.wikipedia.org/wiki/Yoav_Shoham">Yoav Shoham</a> (Stanford AI
   professor emeritus, ACM-AAAI Allen Newell Award),
-  <a href="https://en.wikipedia.org/wiki/Amnon_Shashua">Amnon Shashua</a> (Mobileye
-  CEO, Hebrew University professor), and Ori Goshen. Raised ~$283M through a
+  <a href="https://en.wikipedia.org/wiki/Amnon_Shashua">Amnon Shashua</a> (former Mobileye
+  CEO, Hebrew University professor; departed AI21 in June 2026), and Ori Goshen. Raised ~$283M through a
   November 2023 Series C extension at a $1.4B valuation; a widely reported $300M
   Series D from Google and NVIDIA in May 2025 never closed, per Calcalist. NVIDIA was in advanced acquisition talks ($2&ndash;3B) as of late 2025;
   those talks fell through, and a Nebius acquisition discussed in April 2026 ended
@@ -34,22 +34,22 @@ description: >
   was its last flagship before Jamba development stopped. The hybrid architecture achieves 2.5x faster inference than
   equivalent dense Transformers while fitting on a single 80GB GPU.</p>
 people:
+  - name: Ori Goshen
+    role: CEO & Co-Founder (sole CEO since Jun 2026)
   - name: Yoav Shoham
     url: https://en.wikipedia.org/wiki/Yoav_Shoham
-    role: Co-CEO & Co-Founder
+    role: Chairman & Co-Founder (transitioned from Co-CEO Jun 2026)
     formerly: Stanford University (Professor Emeritus, CS)
     urls:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=fV5P_6MAAAAJ
   - name: Amnon Shashua
     url: https://en.wikipedia.org/wiki/Amnon_Shashua
-    role: Chairman & Co-Founder
+    role: Former Chairman & Co-Founder (departed Jun 2026; founded doubleAI; announced step-down as Mobileye CEO Jul 2026)
     formerly: Mobileye (CEO); Hebrew University (Professor)
     urls:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=dwi5wvYAAAAJ
-  - name: Ori Goshen
-    role: Co-CEO & Co-Founder
 news:
   - title: "AI21 Lays Off 110 of Its 180 Employees and Halts Jamba Model Development; Nebius Deal Ends as a Commercial Partnership Around the Maestro Agent Platform"
     url: https://www.calcalistech.com/ctechnews/article/by34n00tjfl

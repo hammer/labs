@@ -22,7 +22,8 @@ description: >
   open European LLM covering all 24 EU official languages.</p>
 
   <p>The second signature is <a href="/people/edoardo-m-ponti">Edoardo
-  Ponti</a> and Piotr Nawrot's <strong>inference-efficiency
+  Ponti</a> (who moved to Imperial College London in August 2026) and Piotr
+  Nawrot's <strong>inference-efficiency
   program</strong>, run jointly with NVIDIA: <a
   href="/outputs/edinburgh/dmc">Dynamic Memory Compression</a> (ICML
   2024, up to ~4x LLM inference throughput via learned KV-cache
@@ -45,17 +46,12 @@ description: >
   Edinburgh-owned scientific foundation model.</p>
 people:
   - name: Mirella Lapata
-    role: Professor, ILCC
+    role: Professor, ILCC; Head of AI Research, Multiscale Labs
     urls:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=j67B9Q4AAAAJ
-  - name: Edoardo M. Ponti
-    role: Assistant Professor, ILCC; Visiting Professor, NVIDIA
-    urls:
-      - label: Google Scholar
-        url: https://scholar.google.com/citations?user=tklL2q0AAAAJ
   - name: Alexandra Birch
-    role: Associate Professor, Informatics (machine translation, multilingual LLMs, evaluation)
+    role: Professor (Personal Chair of Multilingual NLP); Co-founder & Chief Scientist, Aveni.ai
     urls:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=gZOV9kMAAAAJ
@@ -69,6 +65,12 @@ people:
     urls:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=3Rlc8EAAAAAJ
+  - name: Edoardo M. Ponti
+    role: Former Assistant Professor, ILCC (departed Jul 2026; now Associate Professor in NLP, Imperial College London)
+    formerly: Visiting Professor, NVIDIA (ended Jun 2025)
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=tklL2q0AAAAJ
 tags:
   - academic
   - research

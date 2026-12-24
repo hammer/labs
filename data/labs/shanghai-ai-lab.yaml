@@ -66,7 +66,7 @@ people:
       - label: LinkedIn
         url: https://cn.linkedin.com/in/bowen-zhou-436b5a18
   - name: Yu Qiao (乔宇)
-    role: Lead Scientist, Shanghai AI Laboratory
+    role: Lead Scientist, Shanghai AI Laboratory; Vice Dean & Full-time Mentor, Shanghai Innovation Institute (SII)
     formerly: Professor & Director, SIAT/CAS; Postdoc, CUHK MMLab (2006-2007); PhD University of Electro-Communications Tokyo; BE/ME Chongqing University
     description: >
       <p>Lead Scientist at <strong>Shanghai AI Laboratory</strong> (est. July
@@ -113,26 +113,12 @@ people:
         url: https://openreview.net/profile?id=~Dahua_Lin1
       - label: CUHK Faculty
         url: https://www.ie.cuhk.edu.hk/faculty/lin-dahua/
-  - name: Jifeng Dai
-    url: https://jifengdai.org/
-    role: Senior Researcher & InternVL Lead
-    formerly: Known for Deformable ConvNets
-    urls:
-      - label: OpenReview
-        url: https://openreview.net/profile?id=~Jifeng_Dai1
   - name: Wenhai Wang
     url: https://whai362.github.io/
     role: Core Researcher (InternImage, InternVL)
     urls:
       - label: OpenReview
         url: https://openreview.net/profile?id=~Wenhai_Wang2
-  - name: Xizhou Zhu
-    url: https://scholar.google.com/citations?user=02RXI00AAAAJ
-    role: Core Researcher
-    formerly: Known for deformable attention mechanisms
-    urls:
-      - label: OpenReview
-        url: https://openreview.net/profile?id=~Xizhou_Zhu1
   - name: Lijun Wu
     url: https://scholar.google.com/citations?user=RD5kSG0AAAAJ
     role: Researcher (LLMs, Multimodal & Data-Centric Post-Training)
@@ -141,6 +127,20 @@ people:
         url: https://scholar.google.com/citations?user=RD5kSG0AAAAJ
       - label: OpenReview
         url: https://openreview.net/profile?id=~Lijun_Wu2
+  - name: Jifeng Dai
+    url: https://jifengdai.org/
+    role: Former Senior Researcher & InternVL Lead (2022–Feb 2025; MiroMind May 2025–Jan 2026; Founder, Naive.AI & Tenured Associate Professor, Tsinghua EE)
+    formerly: Known for Deformable ConvNets
+    urls:
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~Jifeng_Dai1
+  - name: Xizhou Zhu
+    url: https://scholar.google.com/citations?user=02RXI00AAAAJ
+    role: Former Core Researcher (departed Jan 2026; Co-founder, Naive.AI)
+    formerly: Known for deformable attention mechanisms
+    urls:
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~Xizhou_Zhu1
 news:
   - title: "Shanghai AI Lab Releases Sage-Decision-1.5 (0.8B–27B, Apache 2.0): Bidirectional-Attention Multimodal Decision Models Reaching 73.76 on Public Decision Index 0.3"
     url: https://huggingface.co/internlm/Sage-Decision-1.5-27B

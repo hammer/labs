@@ -72,20 +72,6 @@ people:
       to experiment and the freedom to make mistakes."</em> Time 100 Most
       Influential People in AI (2025). Estimated net worth ~$55B (Bloomberg
       Billionaires Index, Nov 2026).</p>
-  - name: Chong Ruan
-    role: Co-founder (departed early 2025; joined DeepRoute.ai Jan 2026)
-    urls:
-      - label: OpenReview
-        url: https://openreview.net/profile?id=~Chong_Ruan1
-  - name: Daya Guo
-    url: https://guoday.github.io/
-    role: Former Core Researcher (first author of R1, proposed GRPO; joined ByteDance Seed April 2026)
-    formerly: Sun Yat-sen University (PhD)
-    urls:
-      - label: Google Scholar
-        url: https://scholar.google.com/citations?user=gCG4cPYAAAAJ
-      - label: OpenReview
-        url: https://openreview.net/profile?id=~Daya_Guo2
   - name: Xiao Bi
     role: Core Researcher (DeepSeek LLM, V2, V3, R1, DeepSeek-Math)
     urls:
@@ -148,6 +134,27 @@ people:
     urls:
       - label: OpenReview
         url: https://openreview.net/profile?id=~Qihao_Zhu1
+  - name: Shengding Hu
+    url: https://shengdinghu.github.io/
+    role: Core Researcher (joined 2025; DeepSeek-V3.2, mHC, DeepSeek-V4)
+    formerly: OpenBMB / Tsinghua THUNLP (MiniCPM)
+    urls:
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~Shengding_Hu2
+  - name: Daya Guo
+    url: https://guoday.github.io/
+    role: Former Core Researcher (first author of R1, proposed GRPO; joined ByteDance Seed Mar–Apr 2026)
+    formerly: Sun Yat-sen University (PhD)
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=gCG4cPYAAAAJ
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~Daya_Guo2
+  - name: Chong Ruan
+    role: Former Core Multimodal Researcher (2023–early 2026; now Chief Scientist, DeepRoute.ai)
+    urls:
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~Chong_Ruan1
   - name: Luo Fuli (罗福莉)
     role: Former Deep Learning Researcher (2023&ndash;Feb 2025; on the DeepSeek LLM, MoE, Coder, V2, V3, and R1 author lists; now Head of Xiaomi MiMo)
     formerly: High-Flyer Quant (2022); Alibaba DAMO Academy (2019&ndash;2022, VECO); MS Peking University (2019)

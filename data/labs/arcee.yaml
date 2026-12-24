@@ -14,7 +14,8 @@ valuation:
 description: >
   <p><a href="https://www.arcee.ai">Arcee AI</a> is a San Francisco startup
   founded in 2023 by <strong>Mark McQuade</strong> (CEO), <strong>Brian
-  Benedict</strong> (CRO), and <strong>Jacob Solawetz</strong> (CTO) &mdash;
+  Benedict</strong> (CRO), <strong>Jacob Solawetz</strong> (founding CTO, now
+  Advisor), and <strong>Lucas Atkins</strong> (CTO &amp; Head of Research) &mdash;
   McQuade and Benedict are former early Hugging Face employees. $29.5M raised
   from Emergence Capital, Prosperity7, M12 (Microsoft), Samsung Next. Targeting
   $1B+ in a 2026 raise.</p>
@@ -44,11 +45,13 @@ people:
   - name: Mark McQuade
     role: CEO & Co-founder
     formerly: Hugging Face (early employee)
-  - name: Jacob Solawetz
-    role: CTO & Co-founder
+  - name: Lucas Atkins
+    role: Co-founder, CTO & Head of Research (leads Trinity research)
   - name: Charles Goddard
     role: Chief of Frontier Research
     formerly: NASA; Apple; Creator of MergeKit
+  - name: Jacob Solawetz
+    role: Co-founder & Advisor (former CTO)
 news:
   - title: "Arcee AI Raises a Series B Led by Vista, Cambium, and Emergence at a Valuation Above $1B; Says Its 2025 Lineup Including Trinity Large Was Built for ~$20M"
     url: https://www.arcee.ai/blog/arcee-ai-raises-series-b-to-build-the-future-of-american-open-models

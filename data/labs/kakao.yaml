@@ -41,10 +41,10 @@ description: >
 people:
   - name: Chung Shin-a
     role: CEO, Kakao Corp
-  - name: Kim Byeong-hak
-    role: Head, Kanana AI
   - name: Yunju Bak
     role: Pre-training Lead (Kanana paper lead author)
+  - name: Kim Byeong-hak
+    role: Former Head, Kanana AI (departed Feb 2026; Advisor)
 news:
   - title: "Kakao Open-Sources Kanana-2-o-1.3B (1.53B Omnimodal Text/Image/Audio Model, Streaming KO/EN STT & Translation, 7-Speaker ASR, DFlash 2 Draft Model)"
     url: https://huggingface.co/kakaocorp/kanana-2-o-1.3b

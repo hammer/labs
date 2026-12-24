@@ -19,10 +19,11 @@ description: >
   Tech's</a> (SZSE: 300418) subsidiary Star Group with
   <strong>Singularity AI</strong> (acquired for $160M). While Kunlun Tech is a
   Chinese-listed company, Skywork AI operates as a Singapore entity with deep
-  local ties: research head <strong>Yan Shuicheng</strong> (AAAI/ACM/IEEE Fellow,
-  105K+ citations) was recruited from Singapore's Sea Group, and the lab
-  maintains partnerships with NUS and NTU through Singapore's EDB talent
-  program. Co-CEO <strong>Zhou Yahui</strong> is Kunlun's founder. Kunlun
+  local ties: founding research head <strong>Yan Shuicheng</strong> (AAAI/ACM/IEEE
+  Fellow, 105K+ citations) was recruited from Singapore's Sea Group (before departing
+  in November 2024 to rejoin NUS as a Distinguished Professor while remaining an
+  Honorary Advisor), and the lab maintains partnerships with NUS and NTU through
+  Singapore's EDB talent program. CEO <strong>Zhou Yahui</strong> is Kunlun's founder. Kunlun
   injected CNY 200M of capital in Aug 2025; parent Kunlun Tech (SZ: 300418) had
   a market cap of ~$6.9B in November 2026.</p>
 
@@ -42,26 +43,26 @@ description: >
   Super Agents platform scored #1 on the GAIA benchmark (82.42), beating
   OpenAI Deep Research.</p>
 people:
-  - name: Yan Shuicheng
-    role: Co-CEO
-    formerly: Sea Group (Chief Scientist); AAAI/ACM/IEEE Fellow; PhD Peking University
-    urls:
-      - label: Google Scholar
-        url: https://scholar.google.com/citations?user=DNuiPHwAAAAJ
-      - label: OpenReview
-        url: https://openreview.net/profile?id=~Shuicheng_Yan2
   - name: Zhou Yahui
     url: https://en.wikipedia.org/wiki/Zhou_Yahui
-    role: Co-CEO; Founder, Kunlun Tech
+    role: CEO, Skywork AI; Founder, Kunlun Tech
   - name: Tianwen Wei
     url: https://sites.google.com/site/tianwen2014wei/
     role: Lead Researcher, LLM Pre-training
     urls:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=LFKgOl8AAAAJ
+  - name: Yan Shuicheng
+    role: Former Co-CEO (departed Nov 2024; rejoined NUS as Distinguished Professor in Jan 2025; Honorary Advisor, Kunlun Tech)
+    formerly: Sea Group (Chief Scientist); AAAI/ACM/IEEE Fellow; PhD Peking University
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=DNuiPHwAAAAJ
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~Shuicheng_Yan2
   - name: Chris Yuhao Liu
     url: https://chrisliu298.ai/
-    role: Researcher (Reward Models, Alignment)
+    role: Former Research Scientist Intern (2024–Jan 2026; now Research Intern, ByteDance Seed)
     urls:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=N6Lr4FcAAAAJ

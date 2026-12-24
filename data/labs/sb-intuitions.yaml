@@ -16,8 +16,8 @@ description: >
   href="https://en.wikipedia.org/wiki/SoftBank_Corp.">SoftBank Corp.</a>'s
   wholly-owned subsidiary for Japanese-specialized large language models, launched in
   August 2023 and framed publicly as "an OpenAI for Japan." President &amp; CEO
-  <strong>Hironobu Tamba</strong> concurrently runs SoftBank's Data Platform Strategy
-  Division. The company operates the <strong>Sarashina Lab</strong> research division
+  <strong>Yoshihisa Ijiri</strong> succeeded founding CEO Hironobu Tamba in
+  February 2026. The company operates the <strong>Sarashina Lab</strong> research division
   and has grown to <strong>150+ employees</strong>, actively recruiting AI researchers
   from Japan and abroad.</p>
 
@@ -46,14 +46,22 @@ description: >
   NVIDIA Blackwell-based <strong>DGX SuperPOD</strong>, announced in 2025 as the
   world's largest Blackwell cluster for LLM development.</p>
 people:
+  - name: Yoshihisa Ijiri
+    role: President & CEO (since Feb 2026; formerly Director & CRO)
+  - name: Takuya Kato
+    role: Research Engineer
+  - name: Seng Pei Liew
+    role: Research Scientist
+  - name: Pride Kavumba
+    role: Researcher (joined 2024/25)
   - name: Hironobu Tamba
-    role: President & CEO
+    role: Former President & CEO (Aug 2023 – Feb 2026; Advisor)
     formerly: VP, SoftBank Corp. (Data Platform Strategy Division)
     urls:
       - label: LinkedIn
         url: https://www.linkedin.com/in/hironobutamba/
   - name: Ryokan Ri
-    role: Senior Research Engineer
+    role: Former Senior Research Engineer (2023 – Nov 2025; now Research Engineer at Google DeepMind)
     formerly: LINE Corp (NLP Research Engineer); University of Tokyo (PhD, advisor Yoshimasa Tsuruoka)
     urls:
       - label: Personal Site
@@ -62,12 +70,6 @@ people:
         url: https://scholar.google.co.jp/citations?user=z9is5FAAAAAJ
       - label: OpenReview
         url: https://openreview.net/profile?id=~Ryokan_Ri1
-  - name: Takuya Kato
-    role: Research Engineer
-  - name: Seng Pei Liew
-    role: Research Scientist
-  - name: Pride Kavumba
-    role: Researcher (joined 2024/25)
   - name: Sho Takase
     role: Former Research Scientist (Jul 2024 – Jul 2025; now at CyberAgent)
     formerly: LINE Corp (Senior Researcher); Tokyo Institute of Technology; Tohoku University (PhD)

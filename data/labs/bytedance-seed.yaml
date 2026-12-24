@@ -19,11 +19,13 @@ description: >
   largest AI research operations in China. Its AI ecosystem is driven by two primary
   research powerhouses: the <strong>Seed Team</strong> (LLMs, reasoning, multi-modal
   AGI) and the <strong>FoundationVision Team</strong> (visual architectures including
-  <a href="https://github.com/DepthAnything">Depth Anything</a>). The Seed Team is
-  led by <a href="https://scholar.google.com/citations?user=XMVaM-IAAAAJ">Wu
-  Yonghui</a>, formerly Vice President at Google DeepMind, where he co-authored the
-  landmark <a href="https://arxiv.org/abs/1609.08144">Google Neural Machine
-  Translation</a> paper.</p>
+  <a href="https://github.com/DepthAnything">Depth Anything</a>). In December 2026,
+  ByteDance co-founder and CEO <a href="/people/liang-rubo">Liang Rubo</a> took
+  direct oversight of the Seed division, replacing former Google DeepMind VP
+  <a href="/people/wu-yonghui">Wu Yonghui</a> (co-author of the landmark
+  <a href="https://arxiv.org/abs/1609.08144">Google Neural Machine Translation</a>
+  paper), who had led Seed since February 2025 and notified staff of his departure
+  later that month.</p>
 
   <p>ByteDance's consumer AI products are branded under <strong>Doubao
   (&#35910;&#21253;)</strong>, which became China's most-used AI chatbot by
@@ -44,35 +46,17 @@ description: >
   from running TikTok at global scale give the Seed Team significant
   infrastructure advantages.</p>
 people:
-  - name: Wu Yonghui (吴永辉)
-    url: https://www.linkedin.com/in/yonghui-wu-65bb7521
-    role: Head of Seed Basic Research (since Feb 2025); reports to CEO Liang Rubo
-    formerly: Google (17 years, 2008-2025); Google Fellow (2023); Research VP, Google DeepMind; PhD UC Riverside (2008); MS Statistics UC Riverside; BS Nanjing University
+  - name: Liang Rubo (梁汝波)
+    role: Co-founder, CEO & Head of Seed (direct oversight of Seed since Dec 2026)
+    formerly: Nankai University (BS Microelectronics); co-founded ByteDance (2012)
     description: >
-      <p>Spent <strong>17 years at Google</strong> (2008&ndash;2025), rising from
-      software engineer to <strong>Google Fellow</strong> (September 2023, equivalent
-      to VP on the engineering track) and Research VP at Google DeepMind. First author
-      of the landmark <strong><a href="https://arxiv.org/abs/1609.08144">GNMT paper</a></strong>
-      (2016, "Google's Neural Machine Translation System," 7,000+ citations) that
-      transformed machine translation. Participated in early Gemini development.</p>
-
-      <p>Joined ByteDance in February 2025 as Head of Seed Basic Research, managing
-      ~1,500 personnel across foundational models, multimodal systems, and
-      infrastructure. Based in San Jose. Highest technical decision-maker for the
-      Seedance video generation model series. <strong>~35,000 citations</strong>.</p>
-    urls:
-      - label: Google Scholar
-        url: https://scholar.google.com/citations?user=NA00bOoAAAAJ
-      - label: OpenReview
-        url: https://openreview.net/profile?id=~Yonghui_Wu1
-  - name: Zehuan Yuan (袁泽寰)
-    url: https://shallowyuan.github.io/
-    role: FoundationVision Team Lead
-    urls:
-      - label: Google Scholar
-        url: https://scholar.google.com/citations?user=FqMOHnEAAAAJ
-      - label: OpenReview
-        url: https://openreview.net/profile?id=~Zehuan_Yuan1
+      <p>Co-founder and CEO of <a href="/labs/bytedance-seed">ByteDance</a>
+      (succeeded co-founder Zhang Yiming as CEO in 2021 after leading R&amp;D,
+      product systems, HR, and Lark). In December 2026, Liang assumed direct
+      oversight of ByteDance's <strong>Seed</strong> AI division, replacing
+      <a href="/people/wu-yonghui">Wu Yonghui</a> and bringing Seed's senior
+      research leads directly under him to accelerate ByteDance's LLM and
+      reasoning competitiveness.</p>
   - name: Yi Jiang
     url: https://enjoyyi.github.io/
     role: Research Lead, Seed
@@ -83,7 +67,7 @@ people:
         url: https://openreview.net/profile?id=~Yi_Jiang2
   - name: Daya Guo
     url: https://guoday.github.io/
-    role: Large Model Research Lead, Seed (joined April 2026)
+    role: Large Model & Agent Research Lead, Seed (joined Mar–Apr 2026)
     formerly: DeepSeek (first author of R1, proposed GRPO); Sun Yat-sen University (PhD)
     urls:
       - label: Google Scholar
@@ -107,7 +91,50 @@ people:
         url: https://scholar.google.com/citations?user=Va50YzkAAAAJ
       - label: OpenReview
         url: https://openreview.net/profile?id=~Ming_Ding1
+  - name: Wu Yonghui (吴永辉)
+    url: https://www.linkedin.com/in/yonghui-wu-65bb7521
+    role: Former Head of Seed Basic Research (Feb 2025 – Dec 2026; departing Dec 2026)
+    formerly: Google (17 years, 2008-2025); Google Fellow (2023); Research VP, Google DeepMind; PhD UC Riverside (2008); MS Statistics UC Riverside; BS Nanjing University
+    description: >
+      <p>Spent <strong>17 years at Google</strong> (2008&ndash;2025), rising from
+      software engineer to <strong>Google Fellow</strong> (September 2023, equivalent
+      to VP on the engineering track) and Research VP at Google DeepMind. First author
+      of the landmark <strong><a href="https://arxiv.org/abs/1609.08144">GNMT paper</a></strong>
+      (2016, "Google's Neural Machine Translation System," 7,000+ citations) that
+      transformed machine translation, and key contributor to early Gemini
+      development.</p>
+
+      <p>Joined ByteDance in February 2025 as Head of Seed Basic Research, managing
+      ~1,500 personnel across foundational models, multimodal systems, and
+      infrastructure from San Jose and serving as highest technical decision-maker
+      for the Seedance video generation series. In December 2026, ByteDance CEO
+      <a href="/people/liang-rubo">Liang Rubo</a> replaced him as head of Seed in
+      a leadership reorganization, and Wu subsequently informed staff he was
+      leaving ByteDance citing personal reasons (<em>The Information</em>,
+      December 24, 2026). <strong>~35,000 citations</strong>.</p>
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=NA00bOoAAAAJ
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~Yonghui_Wu1
+  - name: Zehuan Yuan (袁泽寰)
+    url: https://shallowyuan.github.io/
+    role: Former FoundationVision Team Lead & Commercial GenAI China Lead (departed Jul 2026; founded world-model startup)
+    description: >
+      <p>Spent ~9 years at ByteDance leading the FoundationVision team and
+      commercial visual GenAI research (VAR, ByteTrack, LlamaGen, Waver).
+      Departed ByteDance in July 2026 to found a world-model and Physical AI
+      startup.</p>
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=FqMOHnEAAAAJ
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~Zehuan_Yuan1
 news:
+  - title: "Former ByteDance Seed AI Head Wu Yonghui Leaving Company Weeks After CEO Liang Rubo Took Direct Oversight of Seed"
+    url: https://www.theinformation.com/articles/bytedances-former-ai-head-leave-company
+    source: The Information
+    date: 2026-12-24
   - title: "ByteDance Proposes Up to $6B Investor Share Buyback at ~$400B Valuation ($241.35/Share, +20% YoY) and a Four-Year IPO/Redemption Extension to December 2030"
     url: https://www.thestar.com.my/tech/tech-news/2026/11/13/tiktok-owner-bytedance-plans-buyback-at-400-billion-valuation-the-information-reports
     source: The Information / Reuters via The Star

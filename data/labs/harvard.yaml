@@ -35,14 +35,14 @@ description: >
   pathology-FM field.</p>
 
   <p>Industry entanglement is lighter than at peer labs but present:
-  Kakade is also an Amazon Scholar and Barak splits time with OpenAI on
-  alignment and safety. The clinical FMs stay firmly Harvard/Mass General
+  Kakade is also an Amazon Scholar and Barak moved to OpenAI on alignment and
+  safety while retaining a part-time Catalyst Professorship at Harvard. The
+  clinical FMs stay firmly Harvard/Mass General
   Brigham; note that the TxAgent policy model is a fine-tuned Llama-3.1-8B
   while ToolUniverse itself is Harvard-original.</p>
 people:
   - name: Sham Kakade
-    role: Rampell Professor of CS &amp; Statistics; Co-Director, Kempner Institute
-    formerly: Amazon Scholar (ongoing)
+    role: Rampell Professor of CS & Statistics; Co-Director, Kempner Institute; Amazon Scholar
     urls:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=wb-DKCIAAAAJ
@@ -52,13 +52,14 @@ people:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=veDLTPEAAAAJ
   - name: Boaz Barak
-    role: Gordon McKay Professor of CS (SEAS); Kempner faculty
-    formerly: OpenAI (partial leave, alignment/safety)
+    role: Member of Technical Staff, OpenAI; Catalyst Professor of CS (part-time), Harvard SEAS; Kempner faculty
+    formerly: Gordon McKay Professor of CS, Harvard SEAS (until 2025)
     urls:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=I0fbJ6cAAAAJ
   - name: Faisal Mahmood
-    role: Associate Professor, HMS / Brigham &amp; Women's / Broad; leads Mahmood Lab
+    role: Associate Professor, HMS / Brigham & Women's / Broad; Director, MGB Center for AI Research (since Jan 2026); leads Mahmood Lab
+    formerly: Co-Founder, Modella AI (acquired by AstraZeneca, Jan 2026)
     urls:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=9MsdbKoAAAAJ

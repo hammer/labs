@@ -40,12 +40,12 @@ description: >
   vision FMs (VGGT with Meta), Nature-tier technique papers, and the JAX
   open-endedness infrastructure the MARL community runs on. Industry
   entanglement is the norm: Zisserman is part-time Google DeepMind, Foerster
-  splits time with Meta FAIR, and Gal concurrently directs research at the UK
-  AI Security Institute.</p>
+  splits time with Meta FAIR, and Gal serves as Expert Advisor to the UK
+  AI Security Institute (formerly Research Director of its predecessor
+  Frontier AI Taskforce).</p>
 people:
   - name: Andrew Zisserman
-    role: Royal Society Research Professor, Engineering; founder of VGG
-    formerly: Part-time Google DeepMind (since 2014, ongoing)
+    role: Royal Society Research Professor, Engineering; founder of VGG; part-time Google DeepMind (since 2014)
     urls:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=UZ5wscMAAAAJ
@@ -55,7 +55,8 @@ people:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=kPxa2w0AAAAJ
   - name: Yarin Gal
-    role: Professor of Machine Learning, CS; leads OATML; Director of Research, UK AI Security Institute
+    role: Professor of Machine Learning, CS; leads OATML; Expert Advisor, UK AI Security Institute
+    formerly: Research Director, UK Frontier AI Taskforce
     urls:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=SIayDoQAAAAJ
