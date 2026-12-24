@@ -120,8 +120,11 @@ function authorName(a: unknown): string | null {
 
 /**
  * The authors worth probing for one lab: its `people:` block unioned with
- * whoever writes its papers, most prolific first. `people:` members sort ahead
- * of equally-prolific non-members because a lab's own page vouches for them.
+ * whoever writes its papers, most prolific first. `people:` members get +1
+ * priority weight (and win ties) so curated lab PIs are never evicted by
+ * 1-paper co-authors when a single multi-author paper fills the cap (as
+ * happened on zhejiang.yaml, where 6 one-paper co-authors evicted Chunhua
+ * Shen and all other `people:` PIs before MOPD-Bench `arXiv:2612.36522`).
  */
 export function harvestAuthors(lab: unknown, outputs: unknown[], limit = 6): Author[] {
   const byName = new Map<string, Author>();
@@ -147,10 +150,13 @@ export function harvestAuthors(lab: unknown, outputs: unknown[], limit = 6): Aut
     }
   }
 
+  const score = (a: Author) => a.papers + (a.listed ? 1 : 0);
+
   return [...byName.values()]
     .sort((a, b) =>
-      b.papers - a.papers ||
+      score(b) - score(a) ||
       Number(b.listed) - Number(a.listed) ||
+      b.papers - a.papers ||
       a.name.localeCompare(b.name))
     .slice(0, limit);
 }

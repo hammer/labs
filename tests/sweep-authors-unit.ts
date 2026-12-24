@@ -60,6 +60,22 @@ check('paper counts are tallied',
   authors.find((a) => a.name === 'Eric Xing')?.papers === 2);
 check('an output with no paper block does not throw', authors.length === 5, names.join(', '));
 check('--limit truncates', harvestAuthors(mbzuai, mbzuaiOutputs, 2).length === 2);
+// Regression (2026-12-24): on zhejiang.yaml, one 8-author paper evicted all 5
+// `people:` PIs (including Chunhua Shen) because 1-paper co-authors outranked
+// 0-paper listed PIs. Listed PIs must outrank 1-paper unlisted co-authors while
+// prolific unlisted co-authors (2+ papers) still sort ahead of 0-paper PIs.
+const zjuLike = harvestAuthors(
+  { people: [{ name: 'Chunhua Shen' }, { name: 'Huajun Chen' }] },
+  [
+    { paper: { authors: ['A One', 'B One', 'C One', 'D One', 'E One', 'F One', 'Prolific Coauthor'] } },
+    { paper: { authors: ['Prolific Coauthor'] } },
+  ],
+  4,
+).map((a) => a.name);
+check('listed people: PIs are not evicted by 1-paper co-authors',
+  zjuLike.includes('Chunhua Shen') && zjuLike.includes('Huajun Chen'), zjuLike.join(', '));
+check('prolific (2+ paper) co-authors still rank ahead of 0-paper listed PIs',
+  zjuLike[0] === 'Prolific Coauthor', zjuLike.join(', '));
 check('a lab with neither people nor papers yields nothing',
   harvestAuthors({}, [], 6).length === 0);
 check('search URL hits the API, not the scraped HTML search',

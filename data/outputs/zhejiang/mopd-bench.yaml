@@ -1,0 +1,91 @@
+name: "MOPD-Bench: Benchmarking Multi-Teacher On-Policy Distillation"
+slug: mopd-bench
+lab:
+  - zhejiang
+  - ant-group
+type: paper
+date: 2026-12-22
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.36522
+  - label: Project Page
+    url: https://aim-uofa.github.io/MOPD-Bench
+  - label: GitHub
+    url: https://github.com/aim-uofa/MOPD-Bench
+description: >
+  <p>Controlled cross-method benchmark and open evaluation platform from
+  <strong>Zhejiang University</strong> (State Lab of CAD &amp; CG / AIM Lab)
+  and <strong>Ant Group</strong> (led by <a href="/people/chunhua-shen">Chunhua
+  Shen</a> and Jingdong Chen) comparing <strong>10 representative multi-teacher
+  on-policy distillation (MOPD) methods</strong> under one standardized
+  protocol. Spanning three method families &mdash; standard OPD baselines
+  (<code>OPD (Sampled)</code>, <code>OPD (Student Top-K)</code>,
+  <code>OPD (Teacher Top-K)</code>), single-teacher OPD variants applied to
+  MOPD (<code>ExOPD</code>, <code>EOPD</code>, <code>AOPD</code>,
+  <code>vOPD</code>), and dedicated MOPD methods (<code>Latent-MOPD</code>,
+  <code>MOPD-Router</code>, <code>TrustMOPD</code>) &mdash; the study
+  consolidates six frozen GRPO specialist teachers (Mathematics, Code
+  Generation, Instruction Following, ALFWorld, WebShop, Search-QA) across three
+  <strong>Qwen3.5</strong> scales (2B, 4B, 9B), <strong>14 benchmarks</strong>,
+  and <strong>450 checkpoint evaluations</strong> totaling <strong>12,915.4
+  recorded TPU-hours</strong> (5,171.5 training + 7,743.9 eval on 8 Google
+  TPU v7x chips), releasing code, specialist teachers, and eval pipelines.</p>
+
+  <p>Under aligned training, <strong>basic MOPD with standard OPD objectives
+  already matches the specialist teacher composite reference</strong>: averaged
+  across 2B/4B/9B, <code>OPD (Student Top-K)</code> (64.52%) and
+  <code>OPD (Sampled)</code> (64.45%) rank #1 and #2 overall within 0.23 points
+  of the 64.68% teacher composite (lifting pretrained Qwen3.5 backbones from
+  31.51%&rarr;52.55% at 2B, 53.58%&rarr;70.36% at 4B, and 59.28%&rarr;72.30% at
+  9B), and no complex variant consistently beats them across scales (at most
+  +0.28 for ExOPD at 2B, +0.33 for TrustMOPD at 4B, and 0 at 9B where
+  <code>OPD (Sampled)</code> leads). Similar final scores nevertheless mask
+  major differences in convergence speed (<code>AOPD</code> leads three-scale
+  trajectory AUC at 62.60% despite finishing fifth at step 300), multi-domain
+  stability (2B Latent-MOPD drops 4.87 points over the last 20 steps; 2B EOPD
+  falls 5.61 points from its peak), and full-pool multi-teacher routing
+  overhead.</p>
+
+  <p>The sharpest separation emerges on <strong>multi-turn agentic tasks</strong>:
+  across the 11 single-turn benchmarks (math, code, IFEval/IFBench), 9 of 10
+  methods sit within a 0.26-point band (66.40%&ndash;66.66% vs. 66.79% teacher
+  reference), whereas on ALFWorld, WebShop, and Search-QA scores spread by
+  <strong>16.10 points</strong> (40.55% MOPD-Router and 47.05% vOPD vs. 56.52%
+  OPD Sampled and 56.65% OPD Student Top-K). Trajectory inspection isolates
+  three failure modes: <em>action-format collapse</em> (2B EOPD/vOPD dropping
+  to 0.00% on WebShop at step 300), <em>candidate-support mismatch</em> (2B
+  Teacher Top-K dropping to 12.25% on Search-QA below the 13.74% pretrained
+  base while Student Top-K hits 32.54% &mdash; reconciling why NVIDIA's
+  Nemotron 3 Ultra saw top-<em>K</em> MOPD lag sampled updates while
+  DeepSeek-V4 and Solar Open 2 preserved student support), and
+  <em>extrapolation drift</em> (ExOPD falling to 44.64% on 9B ALFWorld, 16.07
+  points behind OPD Sampled). Pairs directly with Apple's
+  <a href="/outputs/apple/rethinking-mopd">Rethinking MOPD</a>.</p>
+tags:
+  - distillation
+  - post-training
+  - agentic
+  - evaluation
+  - benchmark
+  - efficiency
+  - research
+paper:
+  arxiv: "2612.36522"
+  code_url: https://github.com/aim-uofa/MOPD-Bench
+  authors:
+    - Linhao Zhong
+    - Huanyi Zheng
+    - Liyang Li
+    - Xuehao Wang
+    - Duochao Shi
+    - Haokai Zhang
+    - Jiuhe Shu
+    - Xiaoman Li
+    - Hao Chen
+    - Jingdong Chen
+    - Chunhua Shen
+related:
+  - rethinking-mopd
+  - mopd
+  - same-family-opd
+  - opd-task-vector-composability
