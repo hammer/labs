@@ -162,6 +162,8 @@ tags:
   - relevant-tags
 ```
 
+**Search tip for rebranded labs:** Populate the lab's top-level `formerly:` array (e.g., `formerly: ["xAI"]` on `spacexai`, `formerly: ["Zhipu AI", "Zhipu"]` on `zai`). Site search (`src/pages/search-data.json.ts` / `src/lib/search.ts`) indexes `formerly` as exact/boundary aliases so users searching the old name still get the lab at #1.
+
 ### Gathering News Items
 
 Every lab should have 2-5 news items covering major milestones (launches, funding, partnerships). Search these sources in priority order:

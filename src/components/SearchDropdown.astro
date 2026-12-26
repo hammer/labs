@@ -16,22 +16,18 @@
 </div>
 
 <script>
-  interface SearchItem {
-    type: 'lab' | 'output' | 'person';
-    name: string;
-    slug: string;
-    url: string;
-    sub: string;
-    date?: string;
-    arxiv?: string;
-    role?: string;
-  }
+  import {
+    prepareSearchIndex,
+    searchItems,
+    type PreparedSearchItem,
+    type SearchItem,
+  } from '../lib/search';
 
   const dropdown = document.getElementById('search-dropdown')!;
   const input = document.getElementById('global-search-input') as HTMLInputElement;
   const resultsContainer = document.getElementById('search-results')!;
 
-  let searchData: SearchItem[] = [];
+  let searchIndex: PreparedSearchItem[] = [];
   let filteredData: SearchItem[] = [];
   let selectedIndex = -1;
   let isLoaded = false;
@@ -40,13 +36,22 @@
     if (isLoaded) return;
     try {
       const resp = await fetch('/search-data.json');
-      searchData = await resp.json();
+      const raw: SearchItem[] = await resp.json();
+      searchIndex = prepareSearchIndex(raw);
       isLoaded = true;
       // Re-render in case the user typed before the data arrived.
       renderResults();
     } catch (e) {
       console.error('Failed to load search data', e);
     }
+  }
+
+  function escapeHtml(s: string): string {
+    return s
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
   }
 
   function toggleSearch(show?: boolean) {
@@ -68,7 +73,7 @@
   }
 
   function renderResults() {
-    const query = input.value.toLowerCase().trim();
+    const query = input.value.trim();
     if (!query) {
       resultsContainer.innerHTML = '<div class="search-empty">Type to search...</div>';
       filteredData = [];
@@ -76,12 +81,7 @@
       return;
     }
 
-    filteredData = searchData.filter(item =>
-      item.name.toLowerCase().includes(query) ||
-      item.slug.toLowerCase().includes(query) ||
-      item.sub.toLowerCase().includes(query) ||
-      (item.arxiv && item.arxiv.toLowerCase().includes(query))
-    ).slice(0, 15);
+    filteredData = searchItems(searchIndex, query, 15);
 
     if (filteredData.length === 0) {
       resultsContainer.innerHTML = '<div class="search-empty">No results found</div>';
@@ -93,16 +93,16 @@
       const arxivDisplay = item.arxiv ? item.arxiv.split(' ').map(id => `arXiv:${id}`).join(', ') : '';
       
       return `
-        <div class="search-item ${i === selectedIndex ? 'selected' : ''}" data-index="${i}" data-url="${item.url}">
+        <div class="search-item ${i === selectedIndex ? 'selected' : ''}" data-index="${i}" data-url="${escapeHtml(item.url)}">
           <div class="search-item-info">
-            <div class="search-item-name">${item.name}</div>
+            <div class="search-item-name">${escapeHtml(item.name)}</div>
             <div class="search-item-meta">
               <span class="search-item-type" data-type="${item.type}">${item.type}</span>
               <span class="search-item-sep">&middot;</span>
-              <span class="search-item-sub">${item.sub}</span>
-              ${item.role ? `<span class="search-item-sep">&middot;</span><span class="search-item-role">${item.role}</span>` : ''}
-              ${arxivDisplay ? `<span class="search-item-sep">&middot;</span><span class="search-item-arxiv">${arxivDisplay}</span>` : ''}
-              ${item.date ? `<span class="search-item-sep">&middot;</span><span class="search-item-date">${item.date}</span>` : ''}
+              <span class="search-item-sub">${escapeHtml(item.sub)}</span>
+              ${item.role ? `<span class="search-item-sep">&middot;</span><span class="search-item-role">${escapeHtml(item.role)}</span>` : ''}
+              ${arxivDisplay ? `<span class="search-item-sep">&middot;</span><span class="search-item-arxiv">${escapeHtml(arxivDisplay)}</span>` : ''}
+              ${item.date ? `<span class="search-item-sep">&middot;</span><span class="search-item-date">${escapeHtml(item.date)}</span>` : ''}
             </div>
           </div>
         </div>

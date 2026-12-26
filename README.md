@@ -40,6 +40,7 @@ Common tasks:
 
 ```bash
 npm run validate     # Zod-validate every lab/output against the schemas
+npm run test:search  # site search scoring unit + real-corpus golden tests
 npm run test:filter  # filter-framework smoke tests
 npm run test:mobile  # responsive / no-overflow smoke tests (Playwright)
 npm run build        # static build → dist/
@@ -61,7 +62,7 @@ data/outputs/<lab>/*.yaml   one file per output (model / paper / eval / dataset 
 src/pages/                  Astro routes (labs, outputs, people, timeline, whats-new) + /api/* server routes
 src/                        schemas, data loaders, components, the filter framework
 migrations/                 D1 SQL migrations (users, sessions, saved filters, tags, collections, notes)
-tests/                      filter + mobile smoke tests
+tests/                      search unit/regression tests + filter & mobile smoke tests
 scripts/                    metric fetchers (Artificial Analysis scores, etc.)
 ```
 

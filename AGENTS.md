@@ -253,6 +253,7 @@ npm run build            # Build static site (Astro SSG)
 npm run fetch-metrics    # Fetch GitHub/HF/citation metrics
 npm run test:filter      # Filter UI smoke tests (needs dev server running)
 npm run test:mobile      # Responsive/mobile smoke tests (needs dev server running)
+npm run test:search      # Site search scoring: unit + real-corpus golden regression guard (no server)
 npm run test:changelog   # /whats-new diff rendering: unit + real-history regression guard (no server)
 ```
 
@@ -302,13 +303,14 @@ data/
 src/
   schema.ts             # Zod schemas for Lab, Output, and type-specific details
   data/loader.ts        # Data loading, caching, people/news/timeline functions
+  lib/search.ts         # Pure site-search index builder & tiered relevance scorer
   pages/
     index.astro         # Home page (sortable lab table)
     timeline.astro      # Timeline (outputs + news, filterable, keyboard nav)
     labs/[slug].astro    # Lab profiles
     outputs/[lab]/[slug].astro  # Output pages with type-specific components
     people/[slug].astro  # Person pages (auto-generated from lab people data)
-    search-data.json.ts  # Global search index
+    search-data.json.ts  # Global search index (shared with SearchDropdown, names.ts, site-names.ts)
   components/
     ModelDetails.astro   # Model specs grid, benchmark scores, variants table
     PaperDetails.astro   # Venue, citations, author→people page linking
@@ -609,6 +611,16 @@ Established in the issue #17 mobile overhaul. The deeper rationale and the traps
 - **Small controls get enlarged hit areas inside `@media (pointer: coarse)`** (see `.chip-x` in `FilterBar.astro`, the nav search button in `Layout.astro`). Caveat: a control at the container's right edge must not gain right padding that paints past the viewport.
 - **Global key handlers must check `e.target`.** A document- or panel-level keydown handler that runs single-letter shortcuts without excluding input targets makes those letters untypeable (the filter typeahead once swallowed `a`/`n`/`i` — "anthropic" couldn't be typed).
 - **Measure, don't estimate.** When planning layout changes, compute real widths in headless Chromium (Playwright is a devDependency) instead of arithmetic from the CSS — estimated column budgets were wrong twice during the mobile overhaul. `tests/mobile-smoke.mjs` shows the measurement pattern.
+
+## Site Search Conventions
+
+Global search (`/` or navbar search icon) uses a pure client-side scorer over `/search-data.json`. See [DESIGN_NOTES.md → Site Search & Ranking](./DESIGN_NOTES.md#site-search--ranking) for the full design rationale.
+
+- **Keep ranking logic in `src/lib/search.ts`.** `SearchDropdown.astro` is a thin UI wrapper around `prepareSearchIndex()` and `searchItems()`. Never inline ad-hoc filtering/sorting in the component, and always HTML-escape rendered fields.
+- **Keep `/search-data.json` lean.** It is shared by `SearchDropdown.astro`, `src/lib/ui/names.ts`, and the Cloudflare Worker `src/lib/server/site-names.ts`. Only emit compact metadata (`tags`, `flagship`, lab `formerly`; omit empty `arxiv`/`role`) — never include full `description` HTML. Guarded by the payload budget in `tests/search-unit.ts`.
+- **Keep `ACRONYM_EXPANSIONS` tight.** Only add direct domain equivalents (e.g., `rsi` ↔ `recursive self-improvement` / `self-improvement`, `opd` ↔ `on-policy distillation`). Do not map acronyms to broad umbrella tags (`cot → reasoning`, `vlm → multimodal`), which swamp exact results.
+- **Metadata feeds search directly.** Output `tags` (e.g., `recursive-self-improvement`, `self-improvement`, `rl-scaling`, `on-policy-distillation`, `moe`, `vlm`, `hybrid-ssm`), `flagship: true`, and lab `formerly:` aliases (`xAI` → SpaceXAI, `Zhipu AI` → Z.ai) directly improve search recall and tie-breaking.
+- **Verify search changes quantitatively.** Any change to `src/lib/search.ts` or `src/pages/search-data.json.ts` must pass `npm run test:search`, include a before/after top-5 diff audit across representative queries (acronyms, canonical labs, people, models/versions, multi-word cross-field, arXiv IDs), and be checked in Playwright at desktop + mobile widths.
 
 ## Skills
 

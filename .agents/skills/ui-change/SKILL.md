@@ -8,7 +8,8 @@ description: Change, fix, or review layouts, components, interaction behavior, o
 ## 1. Read the conventions first
 
 - [AGENTS.md → Responsive & Mobile UI Conventions](../../../AGENTS.md) — the normative rules (600px phone breakpoint, data-* driven tables, `.kbd-only`, 16px inputs on touch, no autofocus on mobile, the sticky-table/overflow-wrapper trap).
-- [DESIGN_NOTES.md → Frontend & Responsive Design](../../../DESIGN_NOTES.md) — why each rule exists and the traps that motivated it.
+- [AGENTS.md → Site Search Conventions](../../../AGENTS.md#site-search-conventions) — rules for changes to `src/lib/search.ts`, `src/pages/search-data.json.ts`, or `src/components/SearchDropdown.astro`.
+- [DESIGN_NOTES.md → Frontend & Responsive Design & Site Search](../../../DESIGN_NOTES.md) — why each rule exists and the traps that motivated it.
 
 ## 2. Plan with measurements, not arithmetic
 
@@ -42,6 +43,7 @@ Checklist while editing:
 - New text inputs: 16px font under `@media (pointer: coarse)`; never autofocus when `isMobile()`.
 - Touch targets for small controls: pad inside `@media (pointer: coarse)`; a control at the container's right edge must not get right padding that paints past the viewport.
 - Do not wrap sticky-header tables in overflow containers.
+- Search ranking changes live in `src/lib/search.ts` (never inline scoring in `SearchDropdown.astro`); keep `/search-data.json` lean (shared with `names.ts` and `site-names.ts`) and run a before/after top-5 diff across representative queries when changing weights or acronym expansions.
 
 ## 4. Verify
 
@@ -49,6 +51,7 @@ Checklist while editing:
 npm run dev          # in one shell
 npm run test:filter     # filter UI behavior, desktop + mobile sheet
 npm run test:mobile     # no h-overflow at phone-through-desktop widths, desktop guards
+npm run test:search     # site search unit + real-corpus golden regression guard; no dev server needed
 npm run test:changelog  # /whats-new diff rendering over real git history; no dev server needed
 ```
 

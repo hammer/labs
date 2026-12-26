@@ -29,6 +29,38 @@ Keyboard shortcuts are power-user accelerators; most need no touch substitute be
 
 The plan → adversarial-review → implement loop on issue #17 (plan posted as an issue comment, four reviewers with distinct lenses, several measuring the live site) killed two desktop regressions and one over-built design before any code was written. For layout work especially, reviewers should measure rather than reason from the CSS.
 
+## Site Search & Ranking
+
+Rationale for the ranked search architecture in `src/lib/search.ts`, `src/pages/search-data.json.ts`, and `src/components/SearchDropdown.astro` (introduced December 2026).
+
+### Why unranked `.includes()` broke
+
+Previously, `search-data.json.ts` concatenated `[...labs, ...people, ...outputs]` and `SearchDropdown.astro` ran `.filter(...includes(q)).slice(0, 15)` with no scoring. Two failure modes compounded:
+
+1. **Array-order dominance + mid-word collisions:** Labs came before people and outputs, so searching `"RSI"` matched `"Unive**rsi**ty"` in 12 lab names and 3 university professors, filling all 15 dropdown slots and hiding every recursive self-improvement output (`InfraRSI`, `Dream-RSI`, `RRSI`, `HELIX`). The same bug ranked Cha**rl**es Goddard and Peter Sa**rl**in #1–#2 for `"rl"`, and Ryan **Cot**terell #1 for `"cot"`.
+2. **Single-substring matching:** Multi-word cross-field queries like `"anthropic opus"`, `"google rsi"`, `"claude 5.6"`, `"deepseek v4"`, and `"arXiv:2610.32448"` returned zero results whenever tokens spanned fields or differed by hyphenation/prefix.
+
+### Tiered scoring architecture (`src/lib/search.ts`)
+
+All ranking logic lives in a pure, framework-free TypeScript module (`prepareSearchIndex`, `searchItems`) shared between the browser dropdown and unit tests:
+
+1. **Match-quality tiers** (highest tier wins per token; multi-word queries require all tokens to match and average per-token scores plus a punctuation-normalized full-phrase bonus):
+   - **Exact match (`1000`):** exact `name`, `slug`, `arxiv` ID, or lab `formerly` alias.
+   - **Whole-word / boundary / compound sub-token (`800–825`):** word boundary, hyphenated phrase (`self-improvement`), camelCase (`InfraRSI`, `ArtRL`), mixed-case 3-letter acronym (`AdaCoT`, `JetMoE`), or word+version (`Qwen4`, `FireRedTTS3`) — without splitting ordinary words (`University`, `Charles`) or single-letter version codes (`V4`, `K3`). Start-of-name matches get `+25` so `Qwen4-Max` beats `Distill-Qwen-9B`.
+   - **Curated acronym expansion (`740` primary / `680` secondary):** tight domain-equivalent map (`ACRONYM_EXPANSIONS`), e.g. `rsi` → `recursive self-improvement` / `recursive-self-improvement` (primary) and `self-improvement` (secondary). Deliberately omits broad umbrella tags (`cot → reasoning`, `vlm → multimodal`) to prevent noisy recall.
+   - **Exact tag (`680`)** and **prefix (`600–640`)** on primary fields (with major-version-only dot splitting so `5.6` matches `5.6` and `5`, not `6`).
+   - **Secondary metadata (`320–420`):** `sub` (lab slug / affiliation, including camelCase split so `SpaceXAI` matches `xai`), `role`, and tag segments.
+   - **Mid-word substring fallback (`60–120`):** heavily demoted, and **suppressed entirely** for curated short acronyms (`≤ 3` chars) and for any single short token (`≤ 3` chars) whenever a strong (`≥ 600`) match exists.
+2. **Tie-breakers:** Small entity/flagship bonuses (`+30` lab with primary hit, `+15` person with primary hit, `+10` flagship output) break same-tier ties without overriding match quality, followed by recency (`date` desc), type order, and alphabetical name.
+
+### Payload constraint on `/search-data.json`
+
+`/search-data.json` is not private to `SearchDropdown.astro` — it is also fetched by `src/lib/ui/names.ts` and the Cloudflare Worker `src/lib/server/site-names.ts` (which read `.url` and `.name`). We emit only compact fields (`tags`, `flagship`, lab `formerly`, omitting empty `arxiv`/`role`) and never include HTML `description` blobs, keeping the index around ~550 KB and keystroke latency ~1–2 ms.
+
+### Regression guard
+
+`npm run test:search` (`tests/search-unit.ts`) runs both synthetic scoring unit tests and a golden-query suite over the live YAML corpus (`buildSearchData()`), plus payload-size (<750 KB) and latency (<10 ms) guards. Whenever changing scoring weights or expansions, also inspect a before/after top-5 diff across representative queries before committing.
+
 ## Canonical Identifiers
 
 We should collect canonical identifiers across APIs for models, datasets, libraries, and papers. This enables automated metrics gathering, cross-referencing, and deduplication.

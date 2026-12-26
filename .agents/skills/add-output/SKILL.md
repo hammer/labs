@@ -173,7 +173,7 @@ description: >
 
   <p>Training details, benchmarks, comparisons. More concrete numbers.</p>
 tags:
-  - relevant-tags
+  - relevant-tags              # indexed by site search (`src/lib/search.ts`); use canonical tags like `recursive-self-improvement`, `self-improvement`, `rl-scaling`, `on-policy-distillation`, `moe`, `vlm`, `hybrid-ssm`, `asr`, `tts` when applicable
 model:
   architecture: moe            # dense or moe
   parameters: 675B
