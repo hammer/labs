@@ -1,0 +1,85 @@
+name: "POSEIDON: Scaling Training Environments for Scientific Agents from Code Repositories"
+slug: poseidon
+lab:
+  - tencent
+  - hkust
+type: paper
+date: 2026-10-23
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2610.32448
+description: >
+  <p>Automated verifiable training-environment synthesis pipeline and corpus from
+  <strong>Tencent Hunyuan Team</strong> and <strong>HKUST(GZ)</strong>
+  (submitted October 23, 2026) targeting data-driven scientific discovery agents.
+  To overcome the low per-repository yield of end-to-end task extraction (e.g.,
+  D3-Gym's ~2.4 environments/repo), <strong>POSEIDON</strong> executes a
+  three-stage pipeline over public GitHub repositories: (1) LLM-expanded
+  scientific keyword discovery selecting &ge;20-star paper-backed repositories
+  with scientific data and statically building an isolated executable sandbox
+  per repo; (2) seed-program extraction and workflow-graph decomposition via
+  DeepSeek-V4-Flash into four complementary task types &mdash;
+  <strong>Reproduction</strong> (21.4%), <strong>Subflow</strong> (39.6%),
+  <strong>Completion</strong> (21.6%), and <strong>Correction</strong> (17.4%),
+  yielding <strong>5,370 environments from 306 matched repositories vs. 575 for
+  D3-Gym (9.3&times; higher yield)</strong>; and (3) multi-stage reliability and
+  scientific-validity checking with a GPT-5.5 validator plus up to three rounds
+  of generator&ndash;validator <strong>recursive improvement</strong>, recovering
+  <strong>49.4%</strong> of initially rejected candidates.</p>
+
+  <p>Using POSEIDON, the authors build <strong>PEARL</strong>, a collection of
+  <strong>97,659 executable and verifiable training environments</strong> from
+  <strong>7,110 public repositories</strong> across 10 scientific disciplines
+  (Biology 47.0%, Pharmacology 11.8%, Physics 10.7%, Astronomy 5.9%, Materials
+  5.8%, Chemistry 5.5%, Mathematics 4.6%, Earth Science 3.5%, Environment 3.1%,
+  Engineering 2.1%; difficulty D1 3.5%, D2 30.6%, D3 63.3%, D4 2.6%; Vendi
+  semantic diversity <strong>92.03</strong> vs. 62.24 for D3-Gym and 43.57 for
+  MedAgentGym). In an independent blinded audit of 600 stratified environments
+  requiring unanimous approval from three PhD reviewers, <strong>95.5%</strong>
+  (573/600) passed all scientific and execution criteria.</p>
+
+  <p>Collecting <strong>64,477 rejection-sampled trajectories</strong> from
+  DeepSeek-V4-Pro inside a <code>mini-swe-agent</code> CLI sandbox (after
+  benchmark-repository decontamination) and running SFT (65K context, 50-step
+  limit) lifts Qwen3.5 backbones across all six evaluated scientific-discovery
+  benchmarks (BioCoder, SciCode, MedAgentBench, ScienceAgentBench, BixBench, and
+  BioMysteryBench): <strong>Qwen3.5-9B</strong> rises 33.2% &rarr; 37.5%
+  (+4.3), <strong>Qwen3.5-35B-A3B</strong> rises 41.6% &rarr; 48.3% (+6.7,
+  reaching 20.0% on SciCode Main to match GPT-5.5), and
+  <strong>Qwen3.5-27B</strong> rises <strong>44.3% &rarr; 51.5% (+7.2)</strong>
+  &mdash; including <strong>+10.4</strong> on BioCoder (57.1% &rarr; 67.5%,
+  matching GLM-5.2), <strong>+15.7</strong> on ScienceAgentBench (34.3% &rarr;
+  50.0%), <strong>+8.3</strong> on BixBench MCQ (61.5% &rarr; 69.8%, surpassing
+  GLM-5.2's 69.3%), and <strong>+3.3</strong> on MedAgentBench (75.7% &rarr;
+  79.0%, surpassing <a href="/outputs/tencent/hy4-preview">Hy4-Preview</a>'s
+  69.0%). At a matched 2,000-trajectory budget, PEARL lifts Qwen3.5-27B average
+  score by +2.1 (46.4%) while MedAgentGym (&minus;1.0) and D3-Gym (&minus;2.4)
+  regress overall; ablations confirm that both broader repository diversity and
+  all four task types (removing any single type drops average accuracy by
+  4.7&ndash;6.2 points) drive transfer. Paper-only as of publication (no public
+  GitHub or HuggingFace release).</p>
+tags:
+  - synthetic-data
+  - training-environments
+  - scientific-agents
+  - post-training
+  - agentic
+  - science
+paper:
+  arxiv: "2610.32448"
+  authors:
+    - Qifan Zhang
+    - Yuhan Li
+    - Nuo Chen
+    - Bowen Liu
+    - Xiao Hu
+    - Miao Peng
+    - Chenyi Zi
+    - Lixin Liu
+    - Lydell Huang
+    - Jing Tang
+    - Jia Li
+related:
+  - environment-evolution-terminal-agents
+  - web2longtraj
+  - hy4-preview
