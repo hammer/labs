@@ -378,11 +378,72 @@ interface TopIntelligence {
   open?: { score: number; tier: number; name: string; slug: string; labSlug: string; date: string };
 }
 
-/** Labs of the output a base_model slug points at ([] if untracked). */
-function labsOfOutputSlug(slug: string): string[] {
-  const out = loadOutputs().find((o) => o.slug === slug);
-  if (!out) return [];
-  return Array.isArray(out.lab) ? out.lab : [out.lab];
+export interface ResolvedBaseModel {
+  name: string;
+  slug: string;
+  url: string;
+  labSlugs: string[];
+  labNames: string[];
+  pretrainedFromScratch?: boolean;
+  /** True if any ancestor in the `base_model` chain is from another lab or marked `pretrained_from_scratch: false`. */
+  hasExternalAncestor: boolean;
+  externalRootName?: string;
+  externalRootLabNames: string[];
+}
+
+/**
+ * Resolve a `base_model` slug to its output name, link URL, owning lab(s), and
+ * full multi-hop provenance (walking up `base_model` ancestors so e.g.
+ * `sage-med → intern-s2-preview → qwen3.5` is recognized as externally derived
+ * from Alibaba rather than in-house).
+ */
+export function resolveBaseModel(slug: string, ownerLabSlugs: string[] = []): ResolvedBaseModel | null {
+  const outputs = loadOutputs();
+  const bySlug = new Map(outputs.map((o) => [o.slug, o]));
+  const first = bySlug.get(slug);
+  if (!first) return null;
+
+  const labSlugs = Array.isArray(first.lab) ? first.lab : [first.lab];
+  const labNames = labSlugs.map((s) => getLabBySlug(s)?.name ?? s);
+  const pfs = !isGrouped(first) ? first.model?.pretrained_from_scratch : undefined;
+
+  let hasExternalAncestor = false;
+  let externalRootName: string | undefined;
+  let externalRootLabNames: string[] = [];
+
+  const visited = new Set<string>();
+  let cur: OutputWithMeta | undefined = first;
+  while (cur && !visited.has(cur.slug)) {
+    visited.add(cur.slug);
+    const curLabs = Array.isArray(cur.lab) ? cur.lab : [cur.lab];
+    const curModel = !isGrouped(cur) ? cur.model : undefined;
+    const isExternalLab =
+      ownerLabSlugs.length > 0 && !curLabs.some((s) => ownerLabSlugs.includes(s));
+
+    if (isExternalLab) {
+      hasExternalAncestor = true;
+      externalRootName = cur.name;
+      externalRootLabNames = curLabs.map((s) => getLabBySlug(s)?.name ?? s);
+      break;
+    }
+    if (curModel?.pretrained_from_scratch === false) {
+      hasExternalAncestor = true;
+      if (!curModel.base_model) break;
+    }
+    cur = curModel?.base_model ? bySlug.get(curModel.base_model) : undefined;
+  }
+
+  return {
+    name: first.name,
+    slug: first.slug,
+    url: `/outputs/${first._labSlug}/${first.slug}`,
+    labSlugs,
+    labNames,
+    pretrainedFromScratch: pfs,
+    hasExternalAncestor,
+    externalRootName,
+    externalRootLabNames,
+  };
 }
 
 /**
@@ -430,7 +491,10 @@ export function getTopIntelligence(labSlug: string): TopIntelligence | null {
     const tier = aaiiTier(version);
     if (tier === 0) return;
     if (model.pretrained_from_scratch === false) return;
-    if (model.base_model && !labsOfOutputSlug(model.base_model).includes(labSlug)) return;
+    if (model.base_model) {
+      const resolved = resolveBaseModel(model.base_model, [labSlug]);
+      if (!resolved || resolved.hasExternalAncestor || !resolved.labSlugs.includes(labSlug)) return;
+    }
     const entry: TopIntelligence = {
       score, tier, name: displayName, slug: outputSlug, labSlug: outLabSlug, date,
       openness, opennessVersion,

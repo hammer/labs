@@ -1,13 +1,57 @@
 ---
 import type { Output, MetricsEntry } from '../schema.js';
-import { aaiiTier } from '../data/loader.js';
+import { aaiiTier, resolveBaseModel } from '../data/loader.js';
 
 interface Props {
   model: NonNullable<Output['model']>;
   metrics?: MetricsEntry;
+  labSlugs?: string[];
 }
 
-const { model, metrics } = Astro.props;
+const { model, metrics, labSlugs = [] } = Astro.props;
+const baseInfo = model.base_model ? resolveBaseModel(model.base_model, labSlugs) : null;
+const isSameLabBase = Boolean(
+  baseInfo && labSlugs.length > 0 && baseInfo.labSlugs.some((s) => labSlugs.includes(s))
+);
+
+// Derive a clear pretraining provenance label without guessing on undisclosed proprietary models.
+let pretrainingLabel: string | null = null;
+let pretrainingTitle = '';
+let pretrainingKind: 'scratch' | 'external' | null = null;
+
+if (model.pretrained_from_scratch === false) {
+  const extLabs = baseInfo?.externalRootLabNames.length
+    ? baseInfo.externalRootLabNames
+    : baseInfo && !isSameLabBase
+      ? baseInfo.labNames
+      : [];
+  pretrainingLabel = extLabs.length > 0 ? `External base (${extLabs.join(', ')})` : 'External base';
+  pretrainingTitle = baseInfo?.externalRootName && isSameLabBase
+    ? `Post-trained on ${baseInfo.name} (derived from ${baseInfo.externalRootName} by ${extLabs.join(', ')}).`
+    : 'Derived from or post-trained on another lab’s pretrained base model.';
+  pretrainingKind = 'external';
+} else if (baseInfo) {
+  if (!isSameLabBase || baseInfo.hasExternalAncestor) {
+    const extLabs = baseInfo.externalRootLabNames.length > 0
+      ? baseInfo.externalRootLabNames
+      : !isSameLabBase
+        ? baseInfo.labNames
+        : [];
+    pretrainingLabel = extLabs.length > 0 ? `External base (${extLabs.join(', ')})` : 'External base';
+    pretrainingTitle = isSameLabBase && baseInfo.externalRootName
+      ? `Post-trained on ${baseInfo.name} (derived from ${baseInfo.externalRootName} by ${extLabs.join(', ')}).`
+      : `Post-trained or adapted from ${baseInfo.name} (${baseInfo.labNames.join(', ')}).`;
+    pretrainingKind = 'external';
+  } else {
+    pretrainingLabel = 'In-house (from scratch)';
+    pretrainingTitle = `Post-trained on ${baseInfo.labNames.join(', ')}’s own from-scratch base (${baseInfo.name}).`;
+    pretrainingKind = 'scratch';
+  }
+} else if (model.pretrained_from_scratch === true || model.parameters) {
+  pretrainingLabel = 'From scratch';
+  pretrainingTitle = 'Pretrained from scratch by this lab.';
+  pretrainingKind = 'scratch';
+}
 ---
 
 <div class="model-details">
@@ -122,10 +166,32 @@ const { model, metrics } = Astro.props;
         <span class="spec-value">{model.languages}</span>
       </div>
     )}
+    {pretrainingLabel && (
+      <div class="spec">
+        <span class="spec-label">Pretraining</span>
+        <span
+          class={`spec-value pretraining-${pretrainingKind}`}
+          title={pretrainingTitle}
+        >
+          {pretrainingLabel}
+        </span>
+      </div>
+    )}
     {model.base_model && (
       <div class="spec">
         <span class="spec-label">Base model</span>
-        <span class="spec-value">{model.base_model}</span>
+        <span class="spec-value">
+          {baseInfo ? (
+            <>
+              <a href={baseInfo.url}>{baseInfo.name}</a>
+              <span class="base-lab-tag">
+                {isSameLabBase ? 'in-house' : baseInfo.labNames.join(', ')}
+              </span>
+            </>
+          ) : (
+            model.base_model
+          )}
+        </span>
       </div>
     )}
   </div>
@@ -321,5 +387,21 @@ const { model, metrics } = Astro.props;
   .variant-est {
     color: var(--text-muted);
     font-size: 0.85em;
+  }
+
+  .pretraining-scratch {
+    color: #15803d;
+  }
+
+  .pretraining-external {
+    color: #b45309;
+  }
+
+  .base-lab-tag {
+    display: inline-block;
+    margin-left: 0.35em;
+    font-weight: 400;
+    font-size: 0.75rem;
+    color: var(--text-muted);
   }
 </style>

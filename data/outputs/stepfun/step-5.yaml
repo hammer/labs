@@ -15,13 +15,17 @@ sources:
     url: https://artificialanalysis.ai/models/step-5
 description: >
   <p>Production general-availability release of StepFun's flagship agentic and
-  multimodal model, succeeding
-  <a href="/outputs/stepfun/step-5-preview">Step 5 Preview</a> on the same
-  <strong>600B total / 27B active sparse MoE</strong> architecture with a
-  <strong>1M-token context window</strong>, 64K max output, and text, image,
-  and video inputs. Served API-only at launch as <code>step-5</code> at
-  $1.00/M input tokens ($0.10/M cached, 90% cache discount) and $2.70/M output
-  tokens, with no open weights released yet.</p>
+  multimodal model, built on StepFun's <strong>own from-scratch 600B total /
+  27B active sparse MoE</strong> pretrained base
+  (<a href="/outputs/stepfun/step-5-preview">Step 5 Preview</a>; custom
+  <code>step5</code> architecture with 92 layers, 352 routed experts at top-8,
+  3:1 sliding-window + sparse GQA, 3 MTP layers, and StepFun's 128,896-token
+  vocabulary evolved from the Step-3.5/3.7-Flash line &mdash; not post-trained
+  on another lab's base model). It supports a <strong>1M-token context
+  window</strong>, 64K max output, and text, image, and video inputs. Served
+  API-only at launch as <code>step-5</code> at $1.00/M input tokens ($0.10/M
+  cached, 90% cache discount) and $2.70/M output tokens, with no separate GA
+  open weights released yet (Step 5 Preview weights are open on HuggingFace).</p>
 
   <p>Independent evaluation on Artificial Analysis places Step 5 at
   <strong>40 on Intelligence Index v5.0.2</strong> (40.40 raw), an 11-point
@@ -43,6 +47,10 @@ model:
   open_weights: false
   architecture: moe
   base_model: step-5-preview
+  pretrained_from_scratch: true
+  active_parameters: 27B
+  num_experts: 352
+  top_k: 8
   context_window: 1000000
   intelligence_index: 37
   intelligence_index_version: "AA v5.1"

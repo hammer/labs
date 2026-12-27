@@ -5,8 +5,12 @@ type: model
 date: 2026-09-20
 flagship: true
 sources:
-  - label: HuggingFace
+  - label: HuggingFace (FP8)
     url: https://huggingface.co/stepfun-ai/Step-5-Preview
+  - label: HuggingFace (BF16)
+    url: https://huggingface.co/stepfun-ai/Step-5-Preview-BF16
+  - label: HuggingFace (NVFP4)
+    url: https://huggingface.co/stepfun-ai/Step-5-Preview-NVFP4
   - label: Announcement
     url: https://www.stepfun.com/step-5-preview
   - label: Launch post (X)
@@ -20,8 +24,12 @@ sources:
 description: >
   <p>StepFun's new flagship for agentic work, announced September 20, 2026 under
   the banner "Advancing the Pareto Frontier": the pitch is frontier-adjacent
-  intelligence at a fraction of the cost rather than a new top score. A
-  <strong>600B total / 27B active sparse MoE</strong> with a
+  intelligence at a fraction of the cost rather than a new top score. Pretrained
+  from scratch by StepFun on a custom <code>step5</code> <strong>600B total /
+  27B active sparse MoE</strong> backbone (92 layers, hidden size 4,096,
+  <strong>352 routed experts at top-8</strong> + shared expert, 3:1
+  sliding-window + sparse GQA with <code>head_dim: 192</code>, 3 MTP layers,
+  and StepFun's 128,896-token vocabulary evolved from Step-3.5/3.7-Flash) with a
   <strong>1M-token context</strong>, 64K max output, text, image and video input,
   three reasoning-effort levels, tool calling, JSON Schema output, and prompt
   caching. Available through StepFun's products and API as
@@ -59,9 +67,12 @@ tags:
 model:
   open_weights: true
   architecture: moe
+  pretrained_from_scratch: true
   license: StepFun Model License 1.0
   parameters: 600B
   active_parameters: 27B
+  num_experts: 352
+  top_k: 8
   context_window: 1000000
   intelligence_index: 29
   intelligence_index_version: "AA v5.0.2"

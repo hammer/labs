@@ -75,7 +75,7 @@ const tagTarget = `output:${output._labSlug}/${output.slug}`;
   {!grouped && 'model' in output && output.model && (
     <section class="section">
       <h2>Model Details</h2>
-      <ModelDetails model={output.model} metrics={output._metrics} />
+      <ModelDetails model={output.model} metrics={output._metrics} labSlugs={labs} />
     </section>
   )}
 
@@ -129,7 +129,7 @@ const tagTarget = `output:${output._labSlug}/${output.slug}`;
             </div>
           )}
 
-          {sub.model && <ModelDetails model={sub.model} metrics={output._metrics} />}
+          {sub.model && <ModelDetails model={sub.model} metrics={output._metrics} labSlugs={labs} />}
           {sub.paper && <PaperDetails paper={sub.paper} metrics={output._metrics} />}
           {sub.eval && <EvalDetails eval={sub.eval} />}
           {sub.library && <LibraryDetails library={sub.library} metrics={output._metrics} />}
