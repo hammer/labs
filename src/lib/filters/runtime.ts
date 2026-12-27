@@ -46,6 +46,8 @@ export interface InitConfig {
 export interface InitResult {
   destroy: () => void;
   getState: () => FilterState;
+  cycleTristate: (key: string) => void;
+  refreshCounts: (rows: HTMLElement[]) => void;
 }
 
 const TYPEAHEAD_MIN_OPTIONS = 8;
@@ -954,6 +956,20 @@ export function initFilterBar(config: InitConfig): InitResult {
     },
     getState(): FilterState {
       return deepClone(eff());
+    },
+    // Changing the home table's population must not discard selections,
+    // including options that now have zero matches.
+    refreshCounts(rows) {
+      for (const d of dimensions) {
+        if (!d.options) continue;
+        const counts = new Map<string, number>();
+        for (const row of rows) {
+          for (const slug of row.dataset[d.rowAttr]?.split(',') ?? []) {
+            counts.set(slug, (counts.get(slug) ?? 0) + 1);
+          }
+        }
+        for (const option of d.options) option.count = counts.get(option.slug) ?? 0;
+      }
     },
     cycleTristate(key: string): void {
       cycleTristateDim(key);

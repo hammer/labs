@@ -100,6 +100,7 @@ tags:
   - long-context
 model:
   open_weights: true
+  open_weights_date: 2026-11-20
   architecture: moe
   parameters: 770B
   active_parameters: 49B

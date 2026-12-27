@@ -144,7 +144,7 @@ const { page, basePath } = Astro.props;
 </script>
 
 <style is:global>
-  .saved-views { position: relative; display: inline-block; margin: 0.25rem 0 0.5rem; font-size: 0.85rem; }
+  .saved-views:not([hidden]) { position: relative; display: inline-block; margin: 0.25rem 0 0.5rem; font-size: 0.85rem; }
   .sv-list { list-style: none; margin: 0 0 0.4rem; padding: 0; max-height: 300px; overflow-y: auto; }
   .sv-list li { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.2rem 0.3rem; border-radius: 4px; }
   .sv-list li:hover { background: color-mix(in srgb, currentColor 6%, transparent); }
@@ -155,7 +155,7 @@ const { page, basePath } = Astro.props;
   .sv-del { border: none; background: transparent; cursor: pointer; color: var(--color-muted, #888); font-size: 1rem; line-height: 1; }
   .sv-save { width: 100%; text-align: left; background: transparent; border: none; border-top: 1px solid var(--color-border, #eee);
     padding: 0.4rem 0.3rem 0.1rem; cursor: pointer; color: var(--color-accent, inherit); font: inherit; }
-  .sv-form { display: flex; gap: 0.3rem; border-top: 1px solid var(--color-border, #eee); padding-top: 0.4rem; }
+  .sv-form:not([hidden]) { display: flex; gap: 0.3rem; border-top: 1px solid var(--color-border, #eee); padding-top: 0.4rem; }
   .sv-name { flex: 1; min-width: 0; border: 1px solid var(--color-border, #ddd); border-radius: 6px; padding: 0.2rem 0.4rem; }
   .sv-name.sv-invalid { border-color: #dc2626; }
   .sv-confirm { border: 1px solid var(--color-border, #ddd); border-radius: 6px; background: transparent; cursor: pointer; padding: 0.2rem 0.5rem; }

@@ -12,6 +12,8 @@ Every lab has a profile with description, key people, news, and a chronological 
 
 The [timeline](https://labindex.ai/timeline) interleaves research outputs with industry news (funding rounds, leadership changes, strategic pivots) — because understanding the frontier requires both technical and business context. Global keyboard-driven search and type-scoped filters make the whole corpus navigable, on desktop and mobile.
 
+Use **As of** on the [labs table](https://labindex.ai/) to compare labs on any day from the first tracked output through the latest build. Your filters and sort stay in place as you change dates. Copy the URL to share a [dated view](https://labindex.ai/?asof=2026-06-15) or choose **Latest** to follow new releases again.
+
 ## Accounts (optional)
 
 Signing in with GitHub unlocks a private, personal layer over the index — everything is scoped to your account and never shared:
@@ -41,6 +43,8 @@ Common tasks:
 ```bash
 npm run validate     # Zod-validate every lab/output against the schemas
 npm run test:search  # site search scoring unit + real-corpus golden tests
+npm run test:as-of   # historical data, date boundaries and Latest parity
+npm run test:as-of-ui # date, filters, sorting and account controls (Playwright)
 npm run test:filter  # filter-framework smoke tests
 npm run test:mobile  # responsive / no-overflow smoke tests (Playwright)
 npm run build        # static build → dist/
@@ -53,6 +57,16 @@ The account API routes (`/api/*`) need Cloudflare bindings — a [D1](https://de
 ## How It's Built
 
 **Static-first with a thin dynamic layer.** Every lab/output/person page is prerendered to static, user-agnostic HTML — fast, cacheable, and the bulk of the site. A handful of on-demand server routes (`/api/*`, marked `prerender = false`) run on the Cloudflare adapter and back the optional account features. User-specific state is always fetched client-side, so cached page HTML never contains anyone's private data.
+
+### Historical rankings
+
+The home page reconstructs the current catalog through the selected day, including backfilled releases. A group counts once from its earliest recorded date. Each model becomes eligible on its own date. Undated variants and estimates follow the model. Names, affiliations, provenance and links reflect the current catalog.
+
+Build from a full Git checkout. `src/data/observations.ts` uses committed YAML to date first score readings and market cap updates. `src/data/home-history.ts` uses the AA history trail for later scores and emits only release dates and changes in the table values. An `until` day belongs to the replacement reading. The site cannot show an intelligence score before it has a dated observation. Some older dates have no scores at all.
+
+When recording data, set `model.open_weights_date` if weights arrived after launch and `ipo.date` when the listing day is known. Both use YYYY-MM-DD. Without more precision, founding and IPO dates take effect at the start of the indicated period. Preserve verified earlier priced rounds in `valuation_history` as `{ date, amount }`. A month-only private mark takes effect at month end or on an earlier observation in that month. Historical market caps use the last recorded update, with no interpolation.
+
+### Data layout
 
 All content lives in YAML, validated against TypeScript/Zod schemas at build time. Account data lives in Cloudflare D1 (SQLite), one migration per feature.
 

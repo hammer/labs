@@ -3,12 +3,19 @@ import Layout from '../components/Layout.astro';
 import TypeBadge from '../components/TypeBadge.astro';
 import FilterBar from '../components/FilterBar.astro';
 import SavedViews from '../components/SavedViews.astro';
-import { getAllLabs, getOutputCount, getAllOutputsChronological, getLargestModel, getTopIntelligence } from '../data/loader.js';
+import { getAllLabs, getAllOutputsChronological } from '../data/loader.js';
+import { buildHomeHistory } from '../data/home-history.js';
+import { countThrough, estimateTitle, labAt, legacyTitle, scoreTitle } from '../lib/as-of.js';
 import type { FilterDimension } from '../lib/filters/types.js';
 
-const labs = getAllLabs().sort((a, b) => getOutputCount(b.slug) - getOutputCount(a.slug));
-const totalOutputs = getAllOutputsChronological().length;
-const LEGACY_TITLE = 'AA Intelligence Index v4.3.2 score: not yet rescored on v5, which uses a different scale. Sorted below every v5 score.';
+const today = new Date().toISOString().slice(0, 10);
+const labs = getAllLabs();
+const history = buildHomeHistory(labs, getAllOutputsChronological(), today);
+const totalOutputs = countThrough(history.releases, today);
+const firstScore = Object.values(history.labs).flatMap(l => l.intel.map(([day]) => day)).sort()[0];
+const latest = new Map(labs.map(l => [l.slug, labAt(history.labs[l.slug], today)]));
+labs.sort((a, b) => latest.get(b.slug)!.count - latest.get(a.slug)!.count);
+const labCount = labs.filter(l => latest.get(l.slug)!.exists).length;
 
 const regionFlags: Record<string, string> = {
   china: '\u{1F1E8}\u{1F1F3}',
@@ -84,12 +91,32 @@ const dimensions: FilterDimension[] = [
 
 <Layout title="Labs">
   <header class="page-header">
-    <h1>Lab Index</h1>
-    <p class="subtitle">{labs.length} labs, {totalOutputs} outputs<span class="kbd-only"> &middot; <button class="shortcut-hint" id="shortcut-hint">Keyboard shortcuts <kbd>?</kbd></button></span></p>
+    <div class="heading-row">
+      <div>
+        <h1>Lab Index</h1>
+        <p class="subtitle"><span id="table-totals" aria-live="polite">{labCount} labs, {totalOutputs} outputs</span><span class="kbd-only"> &middot; <button class="shortcut-hint" id="shortcut-hint">Keyboard shortcuts <kbd>?</kbd></button></span></p>
+      </div>
+      <div class="as-of">
+        <label for="as-of">As of</label>
+        <input type="date" id="as-of" aria-describedby="date-warning" min={history.releases[0]} max={today} value={today} autocomplete="off" />
+        <button type="button" id="latest" disabled>Latest</button>
+      </div>
+    </div>
+    <p id="date-warning" role="status"></p>
+    <p id="score-gap" hidden data-start={firstScore}>Intelligence scores start {firstScore}. Earlier rankings break ties by output count.</p>
   </header>
 
-  <FilterBar mode="palette" dimensions={dimensions} hotkey="f" id="filter-bar" />
-  <SavedViews page="home" basePath="/" />
+  <div class="table-tools">
+    <FilterBar mode="palette" dimensions={dimensions} hotkey="f" id="filter-bar" />
+    <SavedViews page="home" basePath="/" />
+    <button id="hidden-sort" type="button" hidden title="Reverse sort order"></button>
+    <button id="about-dates" type="button" hidden aria-controls="history-notes" aria-expanded="false">How dates work</button>
+  </div>
+  <div id="history-notes" hidden>
+    <p>This view includes releases through the selected day, even if we added them later. A group counts once from its first release. Shared work counts once overall and once for each lab.</p>
+    <p>Scores start with the first reading we can date. A dash means no data. Intelligence v5 ranks above v4 because the scales differ. Intel Date shows when the leading model was released.</p>
+    <p>Valuations use the last recorded amount and can go months between updates. Founding and IPO dates may have only a year or month. Undated variants, estimates and weight availability follow the model date. Names, affiliations and linked pages are current.</p>
+  </div>
 
   <table class="lab-table" id="lab-table">
     <thead>
@@ -110,31 +137,17 @@ const dimensions: FilterDimension[] = [
     </thead>
     <tbody>
       {labs.map((lab, i) => {
-        const count = getOutputCount(lab.slug);
+        const { exists, type, count, ipo, valuation, largest, intel, data } = latest.get(lab.slug)!;
         const founded = lab.founded?.slice(0, 4) ?? '—';
-        const valAmount = lab.valuation?.amount ?? '—';
-        const valNum = (() => {
-          const s = lab.valuation?.amount;
-          if (!s) return 0;
-          const n = parseFloat(s.replace(/[$,]/g, ''));
-          if (s.endsWith('T')) return n * 1000;
-          if (s.endsWith('M')) return n / 1000;
-          return n;
-        })();
-        const largest = getLargestModel(lab.slug);
-        const intel = getTopIntelligence(lab.slug);
-        const ipoStatus = lab.ipo ? 'public' : 'private';
         return (
-          <tr class="lab-row" data-href={`/labs/${lab.slug}`} data-index={i}
-              data-name={lab.name} data-region={lab.region} data-type={lab.type ?? 'other'}
-              data-founded={founded} data-ipo={lab.ipo?.year ?? 0} data-ipo-status={ipoStatus}
-              data-valuation={valNum}
-              data-largest={largest?.paramsB ?? 0} data-intelligence={intel?.score ?? 0}
-              data-intelligence-tier={intel?.tier ?? 0}
-              data-intelopen={intel?.open?.score ?? 0}
-              data-intelopen-tier={intel?.open?.tier ?? 0}
-              data-inteldate={intel?.date ?? ''}
-              data-openness={intel?.openness ?? 0} data-outputs={count}>
+          <tr class="lab-row" data-href={`/labs/${lab.slug}`} data-slug={lab.slug} data-index={i}
+              data-name={lab.name} data-region={lab.region} data-type={data.type}
+              data-founded={founded} data-ipo={data.ipo} data-ipo-status={data.ipoStatus}
+              data-valuation={data.valuation} data-largest={data.largest}
+              data-intelligence={data.intelligence} data-intelligence-tier={data.intelligenceTier}
+              data-intelopen={data.intelopen} data-intelopen-tier={data.intelopenTier}
+              data-inteldate={data.inteldate} data-openness={data.openness} data-outputs={data.outputs}
+              style={exists ? undefined : 'display:none'} data-absent={exists ? undefined : 'true'}>
             <td class="col-rank"></td>
             <td class="col-name">
               <span class="lab-name-inner">
@@ -151,18 +164,17 @@ const dimensions: FilterDimension[] = [
               </span>
             </td>
             <td class="col-region">{regionFlags[lab.region] ?? lab.region}</td>
-            <td class="col-type"><TypeBadge type={lab.type ?? 'other'} /></td>
+            <td class="col-type"><TypeBadge type={type} /></td>
             <td class="col-founded">{founded}</td>
-            <td class="col-ipo">{lab.ipo?.year ?? '—'}</td>
-            <td class="col-valuation">{valAmount}</td>
+            <td class="col-ipo">{ipo || '—'}</td>
+            <td class="col-valuation" title={valuation ? `Valuation as of ${valuation.date}` : ''}>{valuation?.amount ?? '—'}</td>
             <td class="col-largest">
               {largest ? (
-                <a href={`/outputs/${largest.labSlug}/${largest.slug}`} class="col-link" onclick="event.stopPropagation()">
+                <a href={`/outputs/${largest.labSlug}/${largest.slug}`} class="col-link">
                   {largest.estimated && (
                     <span
                       class="param-est-marker"
-                      title={`Estimated value, not vendor-disclosed.\nSource: ${largest.estimate?.source_label ?? largest.estimate?.source ?? 'unknown'}${largest.estimate?.method ? `\nMethod: ${largest.estimate.method}` : ''}`}
-                      onclick="event.preventDefault(); event.stopPropagation(); if (this.dataset.url) window.open(this.dataset.url, '_blank', 'noopener');"
+                      title={estimateTitle(largest.estimate)}
                       data-url={largest.estimate?.source}
                     >~</span>
                   )}{largest.params}
@@ -171,32 +183,28 @@ const dimensions: FilterDimension[] = [
             </td>
             <td class="col-intelligence">
               {intel ? (
-                <a href={`/outputs/${intel.labSlug}/${intel.slug}`} class="col-link" onclick="event.stopPropagation()">
-                  {intel.tier === 1 && <span class="aaii-legacy-marker" title={LEGACY_TITLE}>v4</span>}{intel.score}
+                <a href={`/outputs/${intel.labSlug}/${intel.slug}`} class="col-link" title={scoreTitle(intel)}>
+                  {intel.tier === 1 && <span class="aaii-legacy-marker" title={legacyTitle}>v4</span>}{intel.score}
                 </a>
               ) : '—'}
             </td>
             <td class="col-intel-open">
               {intel?.open ? (
-                <a href={`/outputs/${intel.open.labSlug}/${intel.open.slug}`} class="col-link" onclick="event.stopPropagation()"
-                   title={`${intel.open.name} (${intel.open.date}) is this lab's highest-scoring open-weights model`}>
-                  {intel.open.tier === 1 && <span class="aaii-legacy-marker" title={LEGACY_TITLE}>v4</span>}{intel.open.score}
+                <a href={`/outputs/${intel.open.labSlug}/${intel.open.slug}`} class="col-link"
+                   title={scoreTitle(intel.open, true)}>
+                  {intel.open.tier === 1 && <span class="aaii-legacy-marker" title={legacyTitle}>v4</span>}{intel.open.score}
                 </a>
               ) : '—'}
             </td>
-            <td class="col-inteldate">
-              {intel ? (
-                <span title={`${intel.name} (${intel.date}) holds this lab's top AAII score`}>
-                  {intel.date.slice(0, 7)}
-                </span>
-              ) : '—'}
-            </td>
+            <td class="col-inteldate" title={intel ? scoreTitle(intel) : ''}>{intel?.date.slice(0, 7) ?? '—'}</td>
             <td class="col-outputs">{count}</td>
           </tr>
         );
       })}
     </tbody>
   </table>
+  <p id="no-labs" hidden>No labs match this view. Try a different date or adjust your filters.</p>
+  <script type="application/json" id="home-history" set:html={JSON.stringify(history).replaceAll('<', '\\u003c')}></script>
 
   <div class="shortcut-modal hidden" id="shortcut-modal">
     <div class="shortcut-backdrop" id="shortcut-backdrop"></div>
@@ -232,6 +240,9 @@ const dimensions: FilterDimension[] = [
 
 <script>
   import type { FilterChangeDetail, FilterDimension } from '../lib/filters/types';
+  import type { InitResult } from '../lib/filters/runtime';
+  import { countThrough, labAt, validDay, type HomeHistory } from '../lib/as-of';
+  import { updateHomeRow } from '../lib/home-row';
   import { rowMatches } from '../lib/filters/state';
   import { installMyTagFilter, hrefToTarget } from '../lib/mytags-filter';
 
@@ -242,14 +253,15 @@ const dimensions: FilterDimension[] = [
   const hintBtn = document.getElementById('shortcut-hint')!;
   const tbody = document.querySelector('.lab-table tbody')!;
   const headers = document.querySelectorAll<HTMLTableCellElement>('th.sortable');
-  const filterBarEl = document.getElementById('filter-bar')!;
+  const filterBarEl = document.getElementById('filter-bar') as HTMLElement & { __filterBarApi?: InitResult };
   const filterCountEl = filterBarEl.querySelector<HTMLElement>('.filter-count')!;
 
   const dimensions: FilterDimension[] = JSON.parse(
     document.getElementById('filter-bar-config')!.textContent!,
   ).dimensions;
 
-  let visibleRows: HTMLTableRowElement[] = [...allRows];
+  let population = allRows.filter(row => !row.dataset.absent);
+  let visibleRows = population;
   let selected = -1;
   let waitingForG = false;
   let gTimer: ReturnType<typeof setTimeout> | null = null;
@@ -258,19 +270,18 @@ const dimensions: FilterDimension[] = [
 
   // ─── Visibility (driven by FilterBar via filters:changed) ─────────────
 
+  // Either Astro module may finish first. Pull an already initialized
+  // FilterBar, or let its first dispatch pick up the dated population.
+  let filterApi = filterBarEl.__filterBarApi;
+  if (filterApi) lastFilterState = filterApi.getState();
   filterBarEl.addEventListener('filters:changed', (e) => {
+    if (!filterApi) {
+      filterApi = filterBarEl.__filterBarApi;
+      filterApi?.refreshCounts(population);
+    }
     lastFilterState = (e as CustomEvent<FilterChangeDetail>).detail.state;
     applyFilters();
   });
-  // Pull the initial state if the FilterBar initialized before this script
-  // evaluated (module fetch order can put us past its deferred dispatch).
-  {
-    const api = (filterBarEl as any).__filterBarApi;
-    if (api) {
-      lastFilterState = api.getState();
-      applyFilters();
-    }
-  }
 
   // "My tags" filter (issue #21). Best-effort + additive: no-op when logged out
   // or when no tag is selected (getState() → null makes applyFilters identical).
@@ -284,14 +295,15 @@ const dimensions: FilterDimension[] = [
     const ms = myTagFilter?.getState();
     const fs = ms ? { ...lastFilterState, mytag: ms } : lastFilterState;
     allRows.forEach(row => {
-      const ok = rowMatches(row.dataset as Record<string, string | undefined>, fs, dimensions);
+      const ok = !row.dataset.absent && rowMatches(row.dataset, fs, dimensions);
       row.style.display = ok ? '' : 'none';
     });
     visibleRows = Array.from(tbody.querySelectorAll<HTMLTableRowElement>('.lab-row'))
       .filter(r => r.style.display !== 'none');
     rerankVisibleRows();
-    filterCountEl.textContent = visibleRows.length < allRows.length
-      ? `${visibleRows.length} of ${allRows.length} labs`
+    document.getElementById('no-labs')!.hidden = visibleRows.length !== 0;
+    filterCountEl.textContent = visibleRows.length < population.length
+      ? `${visibleRows.length} of ${population.length} labs`
       : '';
     // Clamp / refresh selection.
     allRows.forEach(r => r.classList.remove('selected'));
@@ -336,7 +348,14 @@ const dimensions: FilterDimension[] = [
 
   // Click rows to navigate.
   allRows.forEach(row => {
-    row.addEventListener('click', () => {
+    row.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      const source = target.closest<HTMLElement>('.param-est-marker')?.dataset.url;
+      if (source) {
+        event.preventDefault();
+        window.open(source, '_blank', 'noopener');
+      }
+      if (target.closest('a')) return;
       const href = row.dataset.href;
       if (href) window.location.href = href;
     });
@@ -353,6 +372,7 @@ const dimensions: FilterDimension[] = [
     const target = e.target as HTMLElement | null;
     if (target?.closest('.dim-panel') || target?.closest('.palette-panel')) return;
 
+    if (e.key === 'Enter' && target?.closest('button, summary, a')) return;
     switch (e.key) {
       case 'j':
         e.preventDefault();
@@ -405,68 +425,297 @@ const dimensions: FilterDimension[] = [
 
   // ─── Sort ────────────────────────────────────────────────────────────
 
-  let currentSort = '';
-  let sortAsc = true;
+  const params = new URLSearchParams(location.search);
+  const sort = params.get('sort');
+  let currentSort = sort && [...headers].some(h => h.dataset.sort === sort) ? sort : 'intelligence';
+  let sortAsc = params.get('asc') === '1';
+  const numeric = new Set(['founded', 'ipo', 'valuation', 'largest', 'intelligence', 'intelopen', 'outputs']);
 
-  function parseVal(v: string): number {
-    return parseFloat(v) || 0;
-  }
-
-  function sortTable(key: string) {
-    if (currentSort === key) {
-      sortAsc = !sortAsc;
-    } else {
-      currentSort = key;
-      sortAsc = key === 'name' || key === 'type' || key === 'region';
+  // A saved desktop sort can be on a column trimmed at this width. Keep
+  // its name and direction visible and reversible without adding a column.
+  const hiddenSort = document.getElementById('hidden-sort')!;
+  function updateSortHint() {
+    const th = [...headers].find(h => h.dataset.sort === currentSort)!;
+    hiddenSort.hidden = th.offsetWidth > 0;
+    if (!hiddenSort.hidden) {
+      const label = (th.querySelector('.th-full') ?? th).textContent!.trim();
+      hiddenSort.textContent = `Sorted by ${label} ${sortAsc ? '↑' : '↓'}`;
+      hiddenSort.setAttribute('aria-label', `Sort by ${label} ${sortAsc ? 'descending' : 'ascending'}`);
     }
+  }
+  window.addEventListener('resize', updateSortHint);
+  hiddenSort.addEventListener('click', () => {
+    sortAsc = !sortAsc;
+    applySort();
+    syncUrl();
+  });
 
+  function applySort() {
+    const key = currentSort;
     headers.forEach(h => {
       h.classList.remove('sort-asc', 'sort-desc');
+      h.removeAttribute('aria-sort');
       if (h.dataset.sort === key) {
         h.classList.add(sortAsc ? 'sort-asc' : 'sort-desc');
+        h.setAttribute('aria-sort', sortAsc ? 'ascending' : 'descending');
       }
     });
 
+    const tier = key === 'intelligence' ? 'intelligenceTier' : key === 'intelopen' ? 'intelopenTier' : '';
     const sorted = [...allRows].sort((a, b) => {
       const av = a.dataset[key] ?? '';
       const bv = b.dataset[key] ?? '';
-      if (key === 'founded' || key === 'ipo' || key === 'valuation' || key === 'largest' || key === 'intelligence' || key === 'intelopen' || key === 'outputs') {
-        // AAII columns rank by version tier first: a v5 score always sorts
-        // above a v4 fallback (different scales — see aaiiTier in loader.ts).
-        const tierKey = key === 'intelligence' ? 'intelligenceTier' : key === 'intelopen' ? 'intelopenTier' : '';
-        const tierDiff = tierKey ? Number(a.dataset[tierKey] ?? 0) - Number(b.dataset[tierKey] ?? 0) : 0;
-        const diff = tierDiff !== 0 ? tierDiff : parseVal(av) - parseVal(bv);
-        return sortAsc ? diff : -diff;
-      }
-      // Everything else sorts as a string. `inteldate` belongs here, not in
-      // the numeric branch above: it is an ISO YYYY-MM-DD, which compares
-      // correctly lexicographically, whereas parseVal() would read it as the
-      // year alone and silently drop the month and day. Labs with no AAII
-      // model carry '' and sink on the default descending click.
-      const cmp = av.localeCompare(bv);
-      return sortAsc ? cmp : -cmp;
+      // AA tiers precede raw scores. Keep Intel Date lexical (full ISO day).
+      const diff = (tier && Number(a.dataset[tier]) - Number(b.dataset[tier]))
+        || (numeric.has(key) ? (parseFloat(av) || 0) - (parseFloat(bv) || 0) : av.localeCompare(bv));
+      if (diff) return sortAsc ? diff : -diff;
+      // Latest uses descending output count then file order for ties. Never
+      // let the volume of a lab's *future* work break a historical tie.
+      return Number(b.dataset.outputs) - Number(a.dataset.outputs)
+        || (a.dataset.slug! < b.dataset.slug! ? -1 : a.dataset.slug! > b.dataset.slug! ? 1 : 0);
     });
-
-    sorted.forEach((row) => tbody.appendChild(row));
-    rerankVisibleRows();
+    tbody.append(...sorted);
     selected = -1;
-    allRows.forEach(r => r.classList.remove('selected'));
+    applyFilters(); // Rebuild keyboard navigation in the new DOM order too.
+    updateSortHint();
   }
 
   headers.forEach(th => {
-    th.addEventListener('click', () => sortTable(th.dataset.sort!));
+    th.addEventListener('click', () => {
+      const key = th.dataset.sort!;
+      sortAsc = currentSort === key ? !sortAsc : ['name', 'type', 'region'].includes(key);
+      currentSort = key;
+      applySort();
+      syncUrl();
+    });
   });
 
-  // ─── Boot ────────────────────────────────────────────────────────────
-  // FilterBar fires its initial filters:changed event right after init,
-  // which calls applyFilters(). We just need to set the initial sort.
-  sortTable('intelligence'); // default: intelligence desc
+  // ─── As of ────────────────────────────────────────────────────────────
+  const dateInput = document.querySelector<HTMLInputElement>('#as-of')!;
+  const latestButton = document.querySelector<HTMLButtonElement>('#latest')!;
+  const warning = document.getElementById('date-warning')!;
+  const gap = document.getElementById('score-gap')!;
+  const aboutDates = document.getElementById('about-dates')!;
+  const notes = document.getElementById('history-notes')!;
+  function showNotes(show: boolean) {
+    aboutDates.setAttribute('aria-expanded', String(show));
+    notes.hidden = !show;
+  }
+  aboutDates.addEventListener('click', () => showNotes(notes.hidden));
+  let historyData: HomeHistory | undefined;
+  let pinned: string | null = null;
+
+  function syncUrl() {
+    const url = new URL(location.href);
+    const p = url.searchParams;
+    if (pinned) p.set('asof', pinned); else p.delete('asof');
+    if (currentSort === 'intelligence') p.delete('sort'); else p.set('sort', currentSort);
+    if (sortAsc) p.set('asc', '1'); else p.delete('asc');
+    window.history.replaceState(null, '', url);
+  }
+
+  function showDay(value: string | null) {
+    const day = value ?? dateInput.max;
+    warning.textContent = '';
+    latestButton.disabled = !value;
+    aboutDates.hidden = !value;
+    if (!value) showNotes(false);
+    gap.hidden = !gap.dataset.start || day >= gap.dataset.start;
+    dateInput.value = day;
+    if (pinned !== value) {
+      pinned = value;
+      historyData ??= JSON.parse(document.getElementById('home-history')!.textContent!) as HomeHistory;
+      population = [];
+      for (const row of allRows) {
+        const snapshot = labAt(historyData.labs[row.dataset.slug!], day);
+        if (snapshot.exists) {
+          delete row.dataset.absent;
+          population.push(row);
+        } else {
+          row.dataset.absent = 'true';
+        }
+        updateHomeRow(row, snapshot);
+      }
+      const count = countThrough(historyData.releases, day);
+      document.getElementById('table-totals')!.textContent =
+        `${population.length} labs, ${count} output${count === 1 ? '' : 's'}`;
+      syncUrl();
+    }
+    filterApi?.refreshCounts(population);
+    applySort();
+  }
+
+  function showWarning() {
+    warning.textContent = `Choose a date from ${dateInput.min} through ${dateInput.max}. Showing ${pinned ?? 'the latest data'}.`;
+  }
+
+  dateInput.addEventListener('change', () => {
+    if (!dateInput.validity.valid) {
+      // A year typed by hand passes through several out-of-range values.
+      // Don't replace the user's input part-way through editing.
+      showWarning();
+    } else {
+      showDay(dateInput.value || null);
+    }
+  });
+  dateInput.addEventListener('blur', () => {
+    if (!dateInput.validity.valid) {
+      dateInput.value = pinned ?? dateInput.max;
+      showWarning();
+    }
+  });
+  latestButton.addEventListener('click', () => showDay(null));
+
+  const requested = params.get('asof');
+  if (requested !== null && !validDay(requested, dateInput.min, dateInput.max)) {
+    showDay(null);
+    syncUrl();
+    showWarning();
+  } else {
+    showDay(requested);
+  }
   modal.classList.add('hidden');
 </script>
 
 <style>
   .page-header {
     margin-bottom: 1.25rem;
+  }
+
+  .heading-row, .as-of {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .heading-row {
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .as-of {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    max-width: 100%;
+  }
+
+  .as-of input, .as-of button {
+    font: inherit;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 0.35rem 0.55rem;
+    min-height: 34px;
+    min-width: 0;
+    cursor: pointer;
+  }
+
+  .as-of input {
+    font-variant-numeric: tabular-nums;
+    max-width: 100%;
+  }
+
+  .as-of button {
+    min-width: 76px;
+    color: var(--color-blog);
+    font-weight: 500;
+  }
+
+  .as-of button:disabled {
+    cursor: default;
+    background: #ecf8f2;
+    color: #17633f;
+    border-color: transparent;
+  }
+
+  .as-of button:disabled::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    vertical-align: 0.12em;
+    margin-right: 0.35rem;
+    border-radius: 50%;
+    background: #218453;
+  }
+
+  .as-of button:enabled:hover, .as-of input:hover {
+    border-color: var(--color-blog);
+  }
+
+  .as-of:has(button:enabled) input {
+    border-color: var(--color-blog);
+    background: color-mix(in srgb, var(--color-blog) 4%, var(--surface));
+  }
+
+  .table-tools {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    position: relative;
+    gap: 0.5rem;
+    margin-bottom: 0.875rem;
+  }
+
+  .table-tools :global(#filter-bar),
+  .table-tools :global(.mytag-filter),
+  .table-tools :global(.saved-views:not([hidden])) {
+    margin: 0;
+    max-width: 100%;
+  }
+
+  .table-tools :global(#filter-bar:has(.filter-chip)) { flex-basis: 100%; }
+  .table-tools :global(.ui-menu) { max-width: 17rem; overflow-wrap: anywhere; }
+
+  #hidden-sort, #about-dates {
+    color: var(--color-blog);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0.25rem 0;
+    font: inherit;
+    font-size: 0.825rem;
+  }
+
+  #about-dates { margin-left: auto; }
+  #about-dates::before { content: '▸ '; }
+  #about-dates[aria-expanded="true"]::before { content: '▾ '; }
+  #about-dates:hover, #hidden-sort:hover { text-decoration: underline; }
+
+  #history-notes, #score-gap, #date-warning:not(:empty), #no-labs {
+    margin-top: 0.6rem;
+    color: var(--text-muted);
+    font-size: 0.825rem;
+    overflow-wrap: anywhere;
+  }
+
+  #history-notes {
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+  }
+  #history-notes p + p { margin-top: 0.4rem; }
+  #date-warning:not(:empty) { color: #a74209; }
+  #no-labs { text-align: center; padding: 1rem; }
+
+  @media (pointer: coarse) {
+    .as-of input, .as-of button, #about-dates, #hidden-sort,
+    .table-tools :global(.palette-btn) { min-height: 44px; }
+    .as-of input { font-size: 16px; }
+  }
+
+  @media (max-width: 600px) {
+    .page-header { margin-bottom: 0.5rem; }
+    .table-tools { margin-bottom: 0.5rem; }
+    /* At phone widths the account menus can be wider than the space
+       to the right of their triggers. Anchor them to the tools row. */
+    .table-tools :global(.mytag-filter),
+    .table-tools :global(.saved-views:not([hidden])) { position: static; }
+    .table-tools :global(.ui-menu) { left: 0; width: 100%; max-width: 100%; }
   }
 
   .page-header h1 {
@@ -672,17 +921,17 @@ const dimensions: FilterDimension[] = [
     text-align: right;
   }
 
-  .col-link {
+  .lab-table :global(.col-link) {
     color: var(--text-muted);
     text-decoration: none;
   }
 
-  .col-link:hover {
+  .lab-table :global(.col-link):hover {
     color: var(--text);
     text-decoration: underline;
   }
 
-  .param-est-marker {
+  .lab-table :global(.param-est-marker) {
     color: #d97706;
     font-weight: 600;
     margin-right: 0.05em;
@@ -691,13 +940,13 @@ const dimensions: FilterDimension[] = [
     line-height: 1;
   }
 
-  .param-est-marker:hover {
+  .lab-table :global(.param-est-marker):hover {
     color: #b45309;
   }
 
   /* A lab whose best AAII score is still on v4.3.2 (not yet rescored on v5).
      Different scale from v5, so it is marked and sorted below every v5 score. */
-  .aaii-legacy-marker {
+  .lab-table :global(.aaii-legacy-marker) {
     font-size: 0.7em;
     color: var(--text-muted);
     opacity: 0.75;
@@ -711,7 +960,7 @@ const dimensions: FilterDimension[] = [
      through to the parent link instead. (Output-page markers are real
      provenance anchors and stay tappable; this rule is home-table only.) */
   @media (pointer: coarse) {
-    .lab-table .param-est-marker {
+    .lab-table :global(.param-est-marker) {
       pointer-events: none;
     }
   }

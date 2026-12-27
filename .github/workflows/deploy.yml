@@ -19,6 +19,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # As Of and What's New read historical YAML revisions at build time.
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 20

@@ -81,6 +81,7 @@ tags:
   - coding
 model:
   open_weights: true
+  open_weights_date: 2026-11-04
   architecture: moe
   parameters: 1.6T
   active_parameters: 48B

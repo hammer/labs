@@ -147,6 +147,7 @@ tags:
   - long-context
 model:
   open_weights: true
+  open_weights_date: 2026-10-07
   architecture: moe
   intelligence_index: 15
   intelligence_index_version: "AA v5.1"

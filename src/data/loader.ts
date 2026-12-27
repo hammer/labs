@@ -1,7 +1,7 @@
 import { readFileSync, existsSync } from 'fs';
 import { globSync } from 'glob';
 import { parse } from 'yaml';
-import { LabSchema, OutputSchema, isGrouped, type Lab, type Output, type MetricsEntry } from '../schema.js';
+import { LabSchema, OutputSchema, isGrouped, type Lab, type Output, type SimpleOutput, type MetricsEntry } from '../schema.js';
 import { parseScaleToBillions, parseScaleToTrillions } from '../lib/scale.js';
 
 export type OutputWithMeta = Output & { _labSlug: string; _metrics?: MetricsEntry };
@@ -279,7 +279,34 @@ interface ParamsEstimateMeta {
   notes?: string;
 }
 
-interface LargestModel {
+export interface HomeModel {
+  slug: string;
+  labSlug: string;
+  name: string;
+  subName?: string;
+  date: string;
+  model: NonNullable<SimpleOutput['model']>;
+}
+
+// Flatten once, retaining the canonical link and the individual release day.
+// Input order is significant for ties (getOutputsForLab is newest first).
+export function homeModels(outputs: OutputWithMeta[]): HomeModel[] {
+  const models: HomeModel[] = [];
+  for (const output of outputs) {
+    const name = output.name.replace(/:.*$/, '').replace(/\s*\(.*$/, '').trim();
+    for (const sub of isGrouped(output) ? output.outputs : [output]) {
+      if (!sub.model) continue;
+      models.push({
+        slug: output.slug, labSlug: output._labSlug, name,
+        subName: isGrouped(output) ? sub.name : undefined,
+        date: sub.date ?? output.date, model: sub.model,
+      });
+    }
+  }
+  return models;
+}
+
+export interface LargestModel {
   name: string;
   params: string;
   paramsB: number;
@@ -291,7 +318,10 @@ interface LargestModel {
 
 /** Get the largest model for a lab — picks max(reported, estimated) per variant, then max across all. */
 export function getLargestModel(labSlug: string): LargestModel | null {
-  const outputs = getOutputsForLab(labSlug);
+  return largestModel(homeModels(getOutputsForLab(labSlug)));
+}
+
+export function largestModel(models: HomeModel[], asOf?: string): LargestModel | null {
   let best: LargestModel | null = null;
 
   function check(
@@ -301,6 +331,7 @@ export function getLargestModel(labSlug: string): LargestModel | null {
     outputSlug: string,
     outLabSlug: string,
   ) {
+    if (asOf && paramsEst?.posted && paramsEst.posted > asOf) paramsEst = undefined;
     const b = parseParamsToBillions(params);
     const bEst = parseParamsToBillions(paramsEst?.value);
     let chosen: { paramsStr: string; paramsB: number; estimated: boolean } | null = null;
@@ -328,32 +359,17 @@ export function getLargestModel(labSlug: string): LargestModel | null {
     };
   }
 
-  for (const output of outputs) {
-    const oSlug = output.slug;
-    const oLab = (output as OutputWithMeta)._labSlug;
-    const baseName = output.name.replace(/:.*$/, '').replace(/\s*\(.*$/, '').trim();
-    if (isGrouped(output)) {
-      for (const sub of output.outputs) {
-        if (sub.model) {
-          check(baseName, sub.model.parameters, sub.model.parameters_estimated, oSlug, oLab);
-          for (const v of sub.model.variants ?? []) {
-            check(baseName, v.parameters, v.parameters_estimated, oSlug, oLab);
-          }
-        }
-      }
-    } else {
-      if (output.model) {
-        check(baseName, output.model.parameters, output.model.parameters_estimated, oSlug, oLab);
-        for (const v of output.model.variants ?? []) {
-          check(baseName, v.parameters, v.parameters_estimated, oSlug, oLab);
-        }
-      }
+  for (const { date, name, model, slug, labSlug } of models) {
+    if (asOf && date > asOf) continue;
+    check(name, model.parameters, model.parameters_estimated, slug, labSlug);
+    for (const v of model.variants ?? []) {
+      check(name, v.parameters, v.parameters_estimated, slug, labSlug);
     }
   }
   return best;
 }
 
-interface TopIntelligence {
+export interface TopIntelligence {
   score: number;
   /** aaiiTier of `score`: 2 = AA v5, 1 = legacy v4.x fallback (marked in the UI). */
   tier: number;
@@ -416,7 +432,7 @@ export function resolveBaseModel(slug: string, ownerLabSlugs: string[] = []): Re
   while (cur && !visited.has(cur.slug)) {
     visited.add(cur.slug);
     const curLabs = Array.isArray(cur.lab) ? cur.lab : [cur.lab];
-    const curModel = !isGrouped(cur) ? cur.model : undefined;
+    const curModel: SimpleOutput['model'] = !isGrouped(cur) ? cur.model : undefined;
     const isExternalLab =
       ownerLabSlugs.length > 0 && !curLabs.some((s) => ownerLabSlugs.includes(s));
 
@@ -451,7 +467,8 @@ export function resolveBaseModel(slug: string, ownerLabSlugs: string[] = []): Re
  * Ranked by AAII tier first, then score — same rule as the timeline's
  * Intelligence facet (getModelFacets): a lab's best v5 score wins over any v4
  * score, and a lab with no v5 score falls back to its best v4 score, which
- * the table marks. Pre-v4 and delisted scores don't count. The result also surfaces an openness reading: per the rule in
+ * the table marks. Pre-v4 scores don't count. The result also surfaces an
+ * openness reading: per the rule in
  * AGENTS.md, we pick the highest-AAII model that also has an openness_index
  * set ("Option C" — see issue #42). AA's openness coverage drifts behind the
  * latest AAII checkpoints, so always preferring the absolute top-AAII would
@@ -459,44 +476,35 @@ export function resolveBaseModel(slug: string, ownerLabSlugs: string[] = []): Re
  *
  * Only models the lab pretrained from scratch count toward its slot: a model
  * whose base_model resolves to another lab's output (Llama-Nemotron ← Llama
- * 3.1), or with pretrained_from_scratch: false, is skipped — its score mostly
- * reflects the upstream lab's pretraining. Same-lab derivation (Kimi K2.5 ←
- * Kimi K2) still counts; the check is single-hop, so a same-lab base that is
- * itself externally derived needs an explicit pretrained_from_scratch: false.
+ * 3.1) or has an external ancestor is skipped. Same-lab derivation
+ * (Kimi K2.5 ← Kimi K2) still counts.
  */
 export function getTopIntelligence(labSlug: string): TopIntelligence | null {
-  const outputs = getOutputsForLab(labSlug);
+  return topIntelligence(rankableModels(labSlug, homeModels(getOutputsForLab(labSlug))));
+}
+
+// Provenance is a property of the checkpoint, independent of the selected day.
+export function rankableModels(labSlug: string, models: HomeModel[]): HomeModel[] {
+  return models.filter(({ model }) => {
+    if (!model.intelligence_index || model.pretrained_from_scratch === false) return false;
+    if (!model.base_model) return true;
+    const base = resolveBaseModel(model.base_model, [labSlug]);
+    return !!base && !base.hasExternalAncestor && base.labSlugs.includes(labSlug);
+  });
+}
+
+export function topIntelligence(models: HomeModel[]): TopIntelligence | null {
   let topAaii: TopIntelligence | null = null;
   let topWithOpenness: TopIntelligence | null = null;
   let topOpen: { score: number; tier: number; name: string; slug: string; labSlug: string; date: string } | null = null;
 
-  function check(
-    model: {
-      intelligence_index?: number;
-      intelligence_index_version?: string;
-      openness_index?: number;
-      openness_index_version?: string;
-      base_model?: string;
-      pretrained_from_scratch?: boolean;
-      open_weights?: boolean;
-    },
-    displayName: string,
-    outputSlug: string,
-    outLabSlug: string,
-    date: string,
-  ) {
+  for (const { model, name, slug, labSlug, date } of models) {
     const { intelligence_index: score, intelligence_index_version: version,
       openness_index: openness, openness_index_version: opennessVersion } = model;
-    if (!score) return;
     const tier = aaiiTier(version);
-    if (tier === 0) return;
-    if (model.pretrained_from_scratch === false) return;
-    if (model.base_model) {
-      const resolved = resolveBaseModel(model.base_model, [labSlug]);
-      if (!resolved || resolved.hasExternalAncestor || !resolved.labSlugs.includes(labSlug)) return;
-    }
+    if (!score || tier === 0) continue;
     const entry: TopIntelligence = {
-      score, tier, name: displayName, slug: outputSlug, labSlug: outLabSlug, date,
+      score, tier, name, slug, labSlug, date,
       openness, opennessVersion,
     };
     if (!topAaii || aaiiBeats(tier, score, topAaii.tier, topAaii.score)) topAaii = entry;
@@ -507,25 +515,7 @@ export function getTopIntelligence(labSlug: string): TopIntelligence | null {
     // AA-v4 filters above apply here too, by construction, so the two
     // intelligence columns can never disagree about which models are eligible.
     if (model.open_weights === true && (!topOpen || aaiiBeats(tier, score, topOpen.tier, topOpen.score))) {
-      topOpen = { score, tier, name: displayName, slug: outputSlug, labSlug: outLabSlug, date };
-    }
-  }
-
-  for (const output of outputs) {
-    const oSlug = output.slug;
-    const oLab = (output as OutputWithMeta)._labSlug;
-    const baseName = output.name.replace(/:.*$/, '').replace(/\s*\(.*$/, '').trim();
-    if (isGrouped(output)) {
-      for (const sub of output.outputs) {
-        if (sub.model) {
-          // A sub-output may carry its own date; fall back to the parent's.
-          check(sub.model, baseName, oSlug, oLab, sub.date ?? output.date);
-        }
-      }
-    } else {
-      if (output.model) {
-        check(output.model, baseName, oSlug, oLab, output.date);
-      }
+      topOpen = { score, tier, name, slug, labSlug, date };
     }
   }
 

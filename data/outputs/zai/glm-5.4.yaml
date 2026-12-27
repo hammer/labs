@@ -88,6 +88,7 @@ tags:
   - open-weight
 model:
   open_weights: true
+  open_weights_date: 2026-12-23
   architecture: moe
   parameters: 750B
   base_model: glm-5

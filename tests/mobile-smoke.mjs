@@ -119,6 +119,36 @@ for (const width of widths) {
   }
 }
 
+// The native picker, its reset and the coverage note must fit even at
+// 320px. Exercise the populated table as well as the sparse first day.
+{
+  const page = await newPage({ width: 320, height: 720 });
+  await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  const date = page.locator('#as-of');
+  const min = await date.getAttribute('min');
+  const max = await date.getAttribute('max');
+  for (const width of [320, 375, 600, 844, 1280]) {
+    await page.setViewportSize({ width, height: width === 844 ? 390 : 720 });
+    for (const day of [min, max]) {
+      await date.fill(day);
+      const t = await page.evaluate(() => {
+        const input = document.querySelector('#as-of');
+        const rects = [input, document.querySelector('#latest')].map(el => el.getBoundingClientRect());
+        return {
+          fits: document.documentElement.scrollWidth <= innerWidth
+            && rects.every(r => r.left >= 0 && r.right <= innerWidth && r.height >= 44),
+          font: parseFloat(getComputedStyle(input).fontSize),
+          day: new URL(location.href).searchParams.get('asof'),
+        };
+      });
+      log(`as-of touch targets @ ${width}px on ${day}`, t.fits && t.font >= 16 && t.day === day, JSON.stringify(t));
+    }
+    await page.tap('#latest');
+    log(`latest clears pinned date @ ${width}px`, !new URL(page.url()).searchParams.has('asof'));
+  }
+  await page.close();
+}
+
 // ── Landscape phone ───────────────────────────────────────────────────
 {
   const page = await newPage({ width: 844, height: 390 });

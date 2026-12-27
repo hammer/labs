@@ -96,6 +96,7 @@ tags:
   - safety
 model:
   open_weights: true
+  open_weights_date: 2026-11-02
   architecture: moe
   parameters: "2.8T"
   active_parameters: "104B"

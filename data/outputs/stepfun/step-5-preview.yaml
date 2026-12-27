@@ -66,6 +66,7 @@ tags:
   - proprietary
 model:
   open_weights: true
+  open_weights_date: 2026-10-15
   architecture: moe
   pretrained_from_scratch: true
   license: StepFun Model License 1.0

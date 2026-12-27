@@ -10,6 +10,8 @@
     "preview": "npm run build && wrangler dev",
     "validate": "tsx src/validate.ts",
     "scores": "tsx scripts/score-inventory.ts",
+    "test:as-of": "tsx tests/as-of-unit.ts",
+    "test:as-of-ui": "node tests/as-of-smoke.mjs",
     "test:filter": "node tests/filter-smoke.mjs",
     "test:mobile": "node tests/mobile-smoke.mjs",
     "fetch-metrics": "tsx scripts/fetch-metrics.ts",

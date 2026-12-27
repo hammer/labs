@@ -67,6 +67,7 @@ tags:
   - cybersecurity
 model:
   open_weights: true
+  open_weights_date: 2026-08-28
   architecture: moe
   base_model: glm-5.2
   context_window: 1000000

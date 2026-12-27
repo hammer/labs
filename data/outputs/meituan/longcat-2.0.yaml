@@ -43,6 +43,7 @@ tags:
   - agentic
 model:
   open_weights: true
+  open_weights_date: 2026-07-05
   architecture: moe
   parameters: 1.6T
   active_parameters: 48B

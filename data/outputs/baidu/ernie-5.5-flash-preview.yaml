@@ -64,6 +64,7 @@ tags:
   - long-context
 model:
   open_weights: true
+  open_weights_date: 2026-11-23
   architecture: moe
   base_model: ernie-5.5-flash-base
   num_experts: 512

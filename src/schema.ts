@@ -19,9 +19,16 @@ export const LabSchema = z.object({
   formerly: z.array(z.string()).optional(),
   ipo: z.object({
     year: z.number(),
+    date: z.string().date().optional(),
     exchange: z.string(),
     ticker: z.string(),
-  }).optional(),
+  }).refine(ipo => !ipo.date || ipo.date.startsWith(ipo.year + '-'),
+    'IPO date must match IPO year').optional(),
+  // Previous realized private rounds. Use the month if the day is unknown.
+  valuation_history: z.array(z.object({
+    date: z.union([z.string().date(), z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/)]),
+    amount: z.string(),
+  })).optional(),
   valuation: z.object({
     amount: z.string(),
     type: z.enum(['market-cap', 'private', 'revenue']),
@@ -141,6 +148,8 @@ const ModelDetailsSchema = z.object({
   // (nvidia/DeepSeek-V4.1-Flash-NVFP4) does not make the parent entry open.
   // Feeds the home page's Intelligence (open) column via getTopIntelligence.
   open_weights: z.boolean().optional(),
+  // When weights followed the model launch, use the first confirmed public day.
+  open_weights_date: z.string().date().optional(),
   variants: z.array(ModelVariantSchema).optional(),
   // Enhanced fields
   training_hardware: z.string().optional(),
@@ -151,7 +160,8 @@ const ModelDetailsSchema = z.object({
   num_experts: z.number().optional(),
   top_k: z.number().optional(),
   benchmark_scores: z.array(BenchmarkScoreSchema).optional(),
-});
+}).refine(m => !m.open_weights_date || m.open_weights === true,
+  'A weight release date requires open_weights: true');
 
 const PaperDetailsSchema = z.object({
   arxiv: z.string().optional(),

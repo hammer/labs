@@ -11,8 +11,12 @@ founded: "2021"
 type: public
 ipo:
   year: 2026
+  date: 2026-11-19
   exchange: NASDAQ
   ticker: ANT
+valuation_history:
+  - { date: 2026-02-12, amount: "$380B" }
+  - { date: "2026-05", amount: "$965B" }
 valuation:
   amount: "$1.23T"
   type: market-cap

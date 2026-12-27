@@ -33,7 +33,7 @@ function log(name, ok, detail = '') {
     hasFilterBar: !!document.querySelector('.filter-bar .palette-btn'),
     paletteHidden: document.querySelector('.palette-panel').classList.contains('hidden'),
   }));
-  log('home: clean load', t.rows === 111 && t.visible === 111 && t.hasFilterBar && t.paletteHidden, JSON.stringify(t));
+  log('home: clean load', t.rows > 0 && t.visible === t.rows && t.hasFilterBar && t.paletteHidden, JSON.stringify(t));
   await page.close();
 }
 
@@ -131,9 +131,10 @@ function log(name, ok, detail = '') {
   await page.waitForTimeout(100);
   const t = await page.evaluate(() => ({
     url: window.location.search,
+    expected: document.querySelectorAll('.lab-row[data-region=china]').length,
     visible: Array.from(document.querySelectorAll('.lab-row')).filter(r => r.style.display !== 'none').length,
   }));
-  log('home: select region=china', t.url === '?region=china' && t.visible === 34, JSON.stringify(t));
+  log('home: select region=china', t.url === '?region=china' && t.expected > 0 && t.visible === t.expected, JSON.stringify(t));
   await page.close();
 }
 
@@ -206,10 +207,11 @@ function log(name, ok, detail = '') {
   await page.waitForTimeout(100);
   const t = await page.evaluate(() => ({
     chips: document.querySelectorAll('.filter-chip').length,
+    rows: document.querySelectorAll('.lab-row').length,
     visible: Array.from(document.querySelectorAll('.lab-row')).filter(r => r.style.display !== 'none').length,
     url: window.location.search,
   }));
-  log('home: Clear all', t.chips === 0 && t.visible === 111 && t.url === '', JSON.stringify(t));
+  log('home: Clear all', t.chips === 0 && t.rows > 0 && t.visible === t.rows && t.url === '', JSON.stringify(t));
   await page.close();
 }
 
