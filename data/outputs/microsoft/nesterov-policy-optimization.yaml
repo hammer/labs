@@ -1,0 +1,86 @@
+name: "Nesterov Policy Optimization (NPO)"
+slug: nesterov-policy-optimization
+lab: microsoft
+type: paper
+date: 2026-12-24
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.41057
+  - label: GitHub
+    url: https://github.com/callsys/NPO
+description: >
+  <p>Microsoft Research (<a href="/people/furu-wei">Furu Wei</a>, Li Dong, Lei
+  Cui, Shaohan Huang, Yuzhong Zhao, Lingjie Jiang, and colleagues in the
+  GeneralAI group) introduces <strong>Nesterov Policy Optimization (NPO)</strong>,
+  a ratio-free off-policy RL algorithm derived from <strong>Policy Mirror Descent
+  (PMD)</strong> with a <strong>Nesterov-updated moving anchor policy</strong>.
+  Under realistic asynchronous RLVR &mdash; where decoupled rollouts introduce
+  policy staleness and quantized inference creates training&ndash;inference
+  mismatch &mdash; importance-ratio methods (GRPO, GSPO) and Score Centering
+  variants (SC, TIS-SC) suffer post-peak accuracy collapse and severe
+  general-text perplexity drift, while a frozen base-model anchor caps task
+  progress. NPO maintains a slow EMA of learner weights
+  (<em>m</em><sub><em>k</em>+1</sub> = &beta;<em>m<sub>k</sub></em> +
+  (1&minus;&beta;)&theta;<sub><em>k</em>+1</sub>) and forms a lookahead anchor
+  &phi;<sub><em>k</em>+1</sub> = &alpha;&theta;<sub><em>k</em>+1</sub> +
+  (1&minus;&alpha;)<em>m</em><sub><em>k</em>+1</sub> (default &beta;=0.99,
+  &alpha;=0.90), then fits the PMD update by minimizing residual log-ratio
+  variance under the behavior policy &mdash; requiring no importance-sampling
+  ratios &pi;<sub>&theta;</sub>/&mu;. In logit space, the PMD variance term
+  directly penalizes radial logit inflation (output sharpening) and long-horizon
+  drift.</p>
+
+  <p>Evaluated on <a href="/outputs/alibaba/qwen3.6-open">Qwen3.6-35B-A3B</a>
+  under asynchronous vLLM rollouts (weight sync every 32 updates) with simulated
+  <strong>FP4 (W4A16, group size 128)</strong> rollout quantization against an
+  unquantized learner (mean policy lag 1.64&ndash;5.85 versions across tasks),
+  NPO prevents late-stage collapse while keeping general-text perplexity
+  (&Delta;PPL on 701 documents across nine domains) near the base model: on
+  <strong>Countdown</strong> (3,200 updates), NPO reaches <strong>83.98%
+  Pass@1</strong> (91.73% Best@8, &Delta;PPL=&minus;0.04; 82.42% final) vs.
+  best baseline GSPO at 68.16% (falling to 32.52%) while GRPO, SC, and TIS-SC
+  collapse near 0%; on <strong>AIME 2024&ndash;2026</strong> (DAPO-Math-17k,
+  1,600 updates), NPO achieves <strong>51.67% mean Pass@1</strong> (56.67% /
+  46.67% / 51.67%, &Delta;PPL=&minus;0.05) at the final step vs. peak TIS-SC at
+  48.33% (&Delta;PPL=+0.65) and GSPO at 37.78%; on joint multi-environment
+  <strong>Agentic RL</strong> (ALFWorld, Sokoban, WebShop; 3,200 updates), NPO
+  reaches <strong>85.81% mean success</strong> (88.87% / 88.67% / 79.88%,
+  &Delta;PPL=+0.04), beating best baseline BPO (63.15%, &Delta;PPL=+0.68) by
+  <strong>+22.66 pp</strong> while GRPO spikes to PPL 464 and SC/TIS-SC/GSPO
+  collapse to 0%. Temperature-calibrated forgetting decomposition confirms NPO
+  holds genuine capability loss (&Delta;PPL*) within [&minus;0.01, +0.10] with
+  0.00&ndash;0.01 PPL sharpening gap across all three 35B benchmarks. Reference
+  code is released on GitHub.</p>
+tags:
+  - rl
+  - rlvr
+  - rl-scaling
+  - post-training
+  - reasoning
+  - agents
+  - open-source
+  - research
+paper:
+  arxiv: "2612.41057"
+  authors:
+    - Yuzhong Zhao
+    - Lingjie Jiang
+    - Yilin Jia
+    - Xun Wu
+    - Daixuan Cheng
+    - Tengchao Lv
+    - Zhiliang Peng
+    - Shaohan Huang
+    - Li Dong
+    - Lei Cui
+    - Furu Wei
+  code_url: https://github.com/callsys/NPO
+related:
+  - dapo
+  - fp8-rl
+  - efficient-rl-replay
+  - rollout-routing-replay
+  - scalerl
+  - tailsft
+  - openforge-rl
+  - qwen3.6-open
