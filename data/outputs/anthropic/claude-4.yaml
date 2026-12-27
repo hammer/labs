@@ -16,7 +16,10 @@ sources:
 description: >
   <p>Major generation leap with Opus and Sonnet variants. Claude 4 Sonnet introduced
   <strong>1M token context</strong>. Both models achieved record SWE-bench Verified
-  scores: Opus 72.5%, Sonnet 72.7%. Architecture undisclosed.</p>
+  scores: Opus 72.5%, Sonnet 72.7%, followed on 5 August 2025 by <strong>Claude Opus 4.1</strong>
+  (<a href="https://www.anthropic.com/news/claude-opus-4-1">announcement</a>), an upgrade reaching
+  <strong>74.5%</strong> on SWE-bench Verified with stronger multi-file code refactoring and
+  agentic search. Architecture undisclosed.</p>
 
   <p>Claude 4 was widely regarded as the <strong>best coding model</strong> at launch,
   with particular strength in agentic tasks, extended reasoning, and instruction following.
@@ -65,6 +68,9 @@ model:
         notes: "Paper: Claude Opus 4 · 90% PI [478B–4.2T]"
     - name: Claude 4 Sonnet
       notes: "1M context; AA Intelligence Index v4.3: 19 (extended thinking)"
+    - name: Claude Opus 4.1
+      notes: "Released 2025-08-05; 200K context, 74.5% SWE-bench Verified"
 related:
   - claude-3.5-sonnet
+  - claude-4.5-sonnet
   - claude-4.5-opus

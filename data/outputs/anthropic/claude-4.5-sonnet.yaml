@@ -1,0 +1,56 @@
+name: Claude Sonnet 4.5
+slug: claude-4.5-sonnet
+lab: anthropic
+type: model
+date: 2025-09-29
+flagship: true
+sources:
+  - label: Announcement
+    url: https://www.anthropic.com/news/claude-sonnet-4-5
+  - label: Artificial Analysis (extended thinking)
+    url: https://artificialanalysis.ai/models/claude-4-5-sonnet-thinking
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/claude-4-5-sonnet
+  - label: OpenRouter
+    url: https://openrouter.ai/anthropic/claude-sonnet-4.5
+description: >
+  <p>First model of Anthropic's Claude 4.5 generation, released 29 September 2025 ahead of
+  <a href="/outputs/anthropic/claude-4.5-haiku">Claude Haiku 4.5</a> (October) and
+  <a href="/outputs/anthropic/claude-4.5-opus">Claude 4.5 Opus</a> (November). Priced identically to
+  Claude Sonnet 4 at <strong>$3/$15 per million input/output tokens</strong> with a 200K standard
+  context window (<strong>1M tokens</strong> in beta), hybrid extended thinking, and computer use.
+  Architecture and parameter count are undisclosed.</p>
+
+  <p>At release, Claude Sonnet 4.5 set a new state of the art in coding and computer use:
+  <strong>77.2%</strong> on SWE-bench Verified, <strong>61.4%</strong> on OSWorld (up from Sonnet 4's
+  42.2% four months earlier), <strong>83.4%</strong> on GPQA Diamond, and <strong>87.0%</strong> on
+  AIME 2025 (100.0% with Python), maintaining coherent focus for more than 30 hours on multi-step
+  agentic workflows. Shipped alongside the <strong>Claude Agent SDK</strong>, checkpoints and a native
+  VS Code extension for <a href="/outputs/anthropic/claude-code">Claude Code</a>, and API context
+  editing and memory tools. AA Intelligence Index v4.3: <strong>21</strong>. Proprietary.</p>
+tags:
+  - frontier
+  - coding
+  - reasoning
+  - agents
+model:
+  open_weights: false
+  context_window: 1000000
+  intelligence_index: 21
+  intelligence_index_version: "AA v4.3"
+  license: Proprietary
+  benchmark_scores:
+    - benchmark: SWE-bench Verified
+      score: "77.2%"
+    - benchmark: OSWorld
+      score: "61.4%"
+    - benchmark: GPQA Diamond
+      score: "83.4%"
+    - benchmark: AIME 2025
+      score: "87.0%"
+      mode: no tools (100.0% w/ Python)
+related:
+  - claude-4
+  - claude-4.5-haiku
+  - claude-4.5-opus
+  - claude-code

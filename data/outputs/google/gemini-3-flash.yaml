@@ -1,0 +1,55 @@
+name: Gemini 3 Flash
+slug: gemini-3-flash
+lab: google
+type: model
+date: 2025-12-17
+flagship: true
+sources:
+  - label: Announcement
+    url: https://blog.google/products-and-platforms/products/gemini/gemini-3-flash/
+  - label: Model Card
+    url: https://deepmind.google/models/model-cards/gemini-3-flash/
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/gemini-3-flash-preview
+  - label: OpenRouter
+    url: https://openrouter.ai/google/gemini-3-flash-preview
+description: >
+  <p>High-speed, cost-efficient member of the Gemini 3 family designed to bring
+  <a href="/outputs/google/gemini-3-pro">Gemini 3 Pro</a>-grade reasoning and multimodal understanding
+  to high-frequency and agentic workloads. Features a <strong>1M-token context window</strong>
+  (1,048,576 tokens), dynamic thinking-budget modulation, and native text/image/audio/video support.
+  Replaced Gemini 2.5 Flash as the default model in the Gemini app and AI Mode in Search, priced at
+  <strong>$0.50/$3.00 per million input/output tokens</strong> ($1.00/M for audio input). Architecture
+  and parameter count are undisclosed.</p>
+
+  <p>According to Google's launch benchmarks, Gemini 3 Flash outperformed Gemini 2.5 Pro across major
+  evaluations while running <strong>3× faster</strong> (per Artificial Analysis benchmarking cited by
+  Google) and using 30% fewer tokens on average for everyday traffic. It scored <strong>90.4%</strong>
+  on GPQA Diamond, <strong>33.7%</strong> on Humanity's Last Exam (without tools),
+  <strong>81.2%</strong> on MMMU-Pro, and <strong>78.0%</strong> on SWE-bench Verified—surpassing
+  Gemini 3 Pro's 76.2% on agentic coding. Proprietary.</p>
+tags:
+  - frontier
+  - reasoning
+  - multimodal
+  - coding
+  - efficiency
+model:
+  open_weights: false
+  context_window: 1048576
+  license: Proprietary
+  benchmark_scores:
+    - benchmark: GPQA Diamond
+      score: "90.4%"
+    - benchmark: Humanity's Last Exam
+      score: "33.7%"
+      mode: no tools
+    - benchmark: MMMU-Pro
+      score: "81.2%"
+    - benchmark: SWE-bench Verified
+      score: "78.0%"
+related:
+  - gemini-3-pro
+  - gemini-2.5-pro
+  - gemini-3.1-pro
+  - gemini-3.5-flash

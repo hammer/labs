@@ -1,0 +1,70 @@
+name: Grok 4.1
+slug: grok-4.1
+lab: spacexai
+type: model
+date: 2025-11-17
+flagship: false
+sources:
+  - label: Announcement (Grok 4.1)
+    url: https://spacexsi.com/news/grok-4-1
+  - label: Announcement (Grok 4.1 Fast & Agent Tools API)
+    url: https://spacexsi.com/news/grok-4-1-fast
+  - label: Artificial Analysis (Grok 4.1 Fast)
+    url: https://artificialanalysis.ai/models/grok-4-1-fast
+description: >
+  <p>Post-training upgrade to <a href="/outputs/spacexai/grok-4">Grok-4</a> applying xAI's large-scale
+  RL infrastructure with frontier agentic reasoning models as autonomous reward models to optimize
+  helpfulness, style, alignment, and factual grounding. Rolled out on grok.com, X, and mobile apps in
+  <strong>Grok 4.1 Thinking</strong> (codename <code>quasarflux</code>) and non-reasoning
+  <strong>Grok 4.1</strong> (<code>tensor</code>) modes, followed two days later (19 November 2025) by
+  <strong>Grok 4.1 Fast</strong> on the API with a <strong>2M-token context window</strong>,
+  $0.20/$0.50 per million input/output tokens, and the server-side <strong>Agent Tools API</strong>
+  (web search, X search, code execution, file search, and MCP). Architecture and parameter count are
+  undisclosed.</p>
+
+  <p>On xAI's launch evaluations, Grok 4.1 Thinking took #1 overall on LMArena Text Arena at
+  <strong>1483 Elo</strong> (with non-reasoning Grok 4.1 #2 at <strong>1465 Elo</strong>) and won
+  <strong>64.78%</strong> of blind pairwise production comparisons against the prior Grok. It also led
+  EQ-Bench3 (<strong>1586 Elo</strong>), scored <strong>1721.9 Elo</strong> on Creative Writing v3,
+  and cut non-reasoning search hallucination rates from 12.09% to <strong>4.22%</strong> (FActScore
+  error rate <strong>2.97%</strong> vs. 9.89%). Trained with long-horizon multi-turn RL in simulated
+  tool environments, Grok 4.1 Fast reached <strong>63.9</strong> on Research-Eval Reka,
+  <strong>87.6</strong> on FRAMES, and <strong>67%</strong> on multi-turn long-context accuracy across
+  its 2M window. Proprietary.</p>
+tags:
+  - frontier
+  - reasoning
+  - agents
+  - tool-use
+model:
+  open_weights: false
+  context_window: 2000000
+  license: Proprietary
+  benchmark_scores:
+    - benchmark: LMArena Text Arena
+      score: "1483 Elo"
+      mode: Thinking (1465 Elo non-reasoning)
+    - benchmark: EQ-Bench3
+      score: "1586 Elo"
+      mode: Thinking
+    - benchmark: Creative Writing v3
+      score: "1721.9 Elo"
+      mode: Thinking
+    - benchmark: Research-Eval Reka
+      score: "63.9"
+      mode: Grok 4.1 Fast + Agent Tools API
+    - benchmark: FRAMES
+      score: "87.6"
+      mode: Grok 4.1 Fast + Agent Tools API
+  variants:
+    - name: Grok 4.1 Thinking
+      notes: Reasoning mode (codename quasarflux), 1483 Elo LMArena
+    - name: Grok 4.1
+      notes: Non-reasoning mode (codename tensor), 1465 Elo LMArena, 4.22% hallucination rate
+    - name: Grok 4.1 Fast (Reasoning)
+      notes: API model (Nov 19, 2025), 2M context, $0.20/$0.50 per M tokens, Agent Tools API
+    - name: Grok 4.1 Fast (Non-Reasoning)
+      notes: Low-latency API variant, 2M context, $0.20/$0.50 per M tokens
+related:
+  - grok-4
+  - grok-4.20

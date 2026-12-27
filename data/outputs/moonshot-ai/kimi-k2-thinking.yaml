@@ -1,0 +1,80 @@
+name: Kimi K2 Thinking
+slug: kimi-k2-thinking
+lab: moonshot-ai
+type: model
+date: 2025-11-06
+flagship: true
+sources:
+  - label: Tech Blog
+    url: https://moonshotai.github.io/Kimi-K2/thinking.html
+  - label: HuggingFace
+    url: https://huggingface.co/moonshotai/Kimi-K2-Thinking
+  - label: GitHub
+    url: https://github.com/MoonshotAI/Kimi-K2
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/kimi-k2-thinking
+description: >
+  <p>Open-weight thinking-agent model built on <a href="/outputs/moonshot-ai/kimi-k2">Kimi K2</a>'s
+  1-trillion-parameter MoE backbone (<strong>32B active parameters</strong>, 384 routed experts with
+  top-8 activation plus 1 shared expert, 61 layers including 1 dense layer, MLA attention, 160K
+  vocabulary, and <strong>256K context window</strong>). Trained end-to-end to interleave deep
+  chain-of-thought reasoning with dynamic tool calls, sustaining coherent goal-directed execution
+  across <strong>200–300 sequential tool invocations</strong>. Post-training employs
+  <strong>Quantization-Aware Training (QAT)</strong> for native INT4 weights, delivering a lossless
+  2× inference speedup in low-latency mode. Released under a Modified MIT license.</p>
+
+  <p>On Moonshot AI's benchmark suite, Kimi K2 Thinking set open-weight highs across agentic search,
+  reasoning, and coding: <strong>44.9%</strong> on Humanity's Last Exam with tools (23.9% no tools;
+  51.0% heavy mode), <strong>60.2%</strong> on BrowseComp (62.3% BrowseComp-ZH),
+  <strong>94.5%</strong> on AIME 2025 without tools (99.1% with Python; 100.0% heavy),
+  <strong>89.4%</strong> on HMMT 2025 without tools (95.1% with Python), <strong>78.6%</strong> on
+  IMO-AnswerBench, <strong>84.5%</strong> on GPQA Diamond, <strong>71.3%</strong> on SWE-bench
+  Verified (61.1% Multilingual), <strong>83.1%</strong> on LiveCodeBench v6, and
+  <strong>47.1%</strong> on Terminal-Bench.</p>
+tags:
+  - moe
+  - frontier
+  - open-weight
+  - reasoning
+  - agentic
+  - tool-use
+model:
+  open_weights: true
+  architecture: moe
+  base_model: kimi-k2
+  active_parameters: 32B
+  num_experts: 384
+  top_k: 8
+  context_window: 256000
+  license: Modified MIT
+  benchmark_scores:
+    - benchmark: Humanity's Last Exam
+      score: "44.9%"
+      mode: w/ tools (23.9% no tools, 51.0% heavy)
+    - benchmark: BrowseComp
+      score: "60.2%"
+      mode: w/ tools
+    - benchmark: AIME 2025
+      score: "94.5%"
+      mode: no tools (99.1% w/ Python)
+    - benchmark: HMMT 2025
+      score: "89.4%"
+      mode: no tools (95.1% w/ Python)
+    - benchmark: IMO-AnswerBench
+      score: "78.6%"
+      mode: no tools
+    - benchmark: GPQA Diamond
+      score: "84.5%"
+      mode: no tools
+    - benchmark: SWE-bench Verified
+      score: "71.3%"
+      mode: w/ tools
+    - benchmark: LiveCodeBench v6
+      score: "83.1%"
+      mode: no tools
+    - benchmark: Terminal-Bench
+      score: "47.1%"
+      mode: simulated tools
+related:
+  - kimi-k2
+  - kimi-k2.5

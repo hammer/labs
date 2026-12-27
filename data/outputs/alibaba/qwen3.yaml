@@ -80,8 +80,10 @@ outputs:
     sources:
       - label: Announcement
         url: https://qwen.ai/blog?id=87dc93fc8a590dc718c77e1f6e84c07b474f6c5a
+      - label: Artificial Analysis
+        url: https://artificialanalysis.ai/models/qwen3-max
     description: >
-      Alibaba's largest model at over 1 trillion parameters. Closed-source
+      Alibaba's largest Qwen3 model at over 1 trillion parameters. Closed-source
       MoE architecture served via Alibaba Cloud Model Studio.
     model:
       open_weights: false
@@ -100,25 +102,39 @@ outputs:
     sources:
       - label: Blog Post
         url: https://qwen.ai/blog?id=4074cca80393150c248e508aa62983f9cb7d27cd
-      - label: GitHub
-        url: https://github.com/QwenLM/Qwen-Agent
+      - label: HuggingFace (Instruct)
+        url: https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct
+      - label: HuggingFace (Thinking)
+        url: https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Thinking
+      - label: Artificial Analysis
+        url: https://artificialanalysis.ai/models/qwen3-next-80b-a3b
+      - label: OpenRouter
+        url: https://openrouter.ai/qwen/qwen3-next-80b-a3b-instruct
     description: >
-      80B-A3B base model with Instruct and Thinking fine-tuned variants.
+      Ultra-sparse 80B-A3B hybrid-attention MoE (512 routed experts, top-10 +
+      shared expert; 48 layers interleaving 3:1 Gated DeltaNet and Gated
+      Attention; zero-centered weight-decayed LayerNorm; Multi-Token Prediction;
+      256K native context). Base outperformed Qwen3-32B-Base at 10% training cost
+      and 10× inference throughput beyond 32K context. Instruct and Thinking
+      checkpoints released open-weight under Apache 2.0 on HuggingFace.
     model:
-      open_weights: false
+      open_weights: true
       architecture: moe
       parameters: 80B
       active_parameters: 3B
+      num_experts: 512
+      top_k: 10
+      context_window: 262144
+      license: Apache 2.0
       variants:
-        - name: Qwen3-Next-80B-A3B-Base
-          parameters: 80B
-          active_parameters: 3B
         - name: Qwen3-Next-80B-A3B-Instruct
           parameters: 80B
           active_parameters: 3B
+          notes: Apache 2.0 on HuggingFace
         - name: Qwen3-Next-80B-A3B-Thinking
           parameters: 80B
           active_parameters: 3B
+          notes: Reasoning variant, Apache 2.0 on HuggingFace
   - name: Qwen3-Omni
     type: model
     date: 2025-09-22

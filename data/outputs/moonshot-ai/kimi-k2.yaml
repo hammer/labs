@@ -19,7 +19,9 @@ description: >
   open-weight. 384 experts with 8 activated per token. Pre-trained on 15.5T
   tokens on H800 GPUs using the MuonClip optimizer, with context extended
   from 4K to 128K via YaRN. Focused on agentic intelligence and tool use.
-  Evolved through Thinking and Instruct-0905 variants.
+  Evolved through Instruct-0905 and the standalone
+  <a href="/outputs/moonshot-ai/kimi-k2-thinking">Kimi K2 Thinking</a>
+  reasoning agent (November 2025).
 tags:
   - moe
   - frontier
@@ -75,16 +77,6 @@ outputs:
       parameters: 1T
       active_parameters: 32B
       context_window: 256000
-  - name: Kimi K2 Thinking
-    type: model
-    date: 2025-11-06
-    description: >
-      Reasoning-heavy "thinking agent" capable of hundreds of sequential
-      tool calls.
-    sources:
-      - label: HuggingFace
-        url: https://huggingface.co/moonshotai/Kimi-K2-Thinking
-      - label: Announcement
-        url: https://kimi-k2.org/blog/15-kimi-k2-thinking-en
-    model:
-      open_weights: true
+related:
+  - kimi-k2-thinking
+  - kimi-k2.5

@@ -1,0 +1,73 @@
+name: Gemini 3 Pro
+slug: gemini-3-pro
+lab: google
+type: model
+date: 2025-11-18
+flagship: true
+sources:
+  - label: Announcement
+    url: https://blog.google/products-and-platforms/products/gemini/gemini-3/
+  - label: Model Card
+    url: https://deepmind.google/models/model-cards/gemini-3-pro/
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/gemini-3-pro-preview
+description: >
+  <p>First flagship release of the Gemini 3 generation from Google DeepMind, succeeding
+  <a href="/outputs/google/gemini-2.5-pro">Gemini 2.5 Pro</a> with native multimodality across text,
+  images, video, audio, and code and a <strong>1M-token input context window</strong> (65K max output).
+  Shipped simultaneously in preview across AI Studio, Vertex AI, the Gemini app, AI Mode in Search
+  (Google's first day-one Search integration for a flagship model), and Google's new agentic IDE
+  <a href="/outputs/google/antigravity">Antigravity</a>. Priced at $2.00/$12.00 per million input/output
+  tokens; architecture and parameter count are undisclosed.</p>
+
+  <p>At launch, Gemini 3 Pro topped LMArena at <strong>1501 Elo</strong> and WebDev Arena at
+  <strong>1487 Elo</strong>, scoring <strong>91.9%</strong> on GPQA Diamond, <strong>37.5%</strong>
+  on Humanity's Last Exam (no tools), <strong>23.4%</strong> on MathArena Apex, <strong>81.0%</strong>
+  on MMMU-Pro, <strong>87.6%</strong> on Video-MMMU, <strong>72.1%</strong> on SimpleQA Verified,
+  <strong>76.2%</strong> on SWE-bench Verified, and <strong>54.2%</strong> on Terminal-Bench 2.0.
+  Introduced alongside <strong>Gemini 3 Deep Think</strong>, an enhanced reasoning mode reaching
+  <strong>41.0%</strong> on Humanity's Last Exam (no tools), <strong>93.8%</strong> on GPQA Diamond,
+  and <strong>45.1%</strong> on ARC-AGI-2 (with code execution, ARC Prize Verified). Proprietary.</p>
+tags:
+  - frontier
+  - reasoning
+  - multimodal
+  - coding
+  - agents
+model:
+  open_weights: false
+  context_window: 1000000
+  license: Proprietary
+  benchmark_scores:
+    - benchmark: LMArena
+      score: "1501 Elo"
+    - benchmark: GPQA Diamond
+      score: "91.9%"
+      mode: Pro (93.8% Deep Think)
+    - benchmark: Humanity's Last Exam
+      score: "37.5%"
+      mode: no tools (41.0% Deep Think)
+    - benchmark: MathArena Apex
+      score: "23.4%"
+    - benchmark: MMMU-Pro
+      score: "81.0%"
+    - benchmark: Video-MMMU
+      score: "87.6%"
+    - benchmark: SimpleQA Verified
+      score: "72.1%"
+    - benchmark: SWE-bench Verified
+      score: "76.2%"
+    - benchmark: Terminal-Bench 2.0
+      score: "54.2%"
+    - benchmark: WebDev Arena
+      score: "1487 Elo"
+  variants:
+    - name: Gemini 3 Pro
+      notes: 1M input / 65K output context, $2.00/$12.00 per M tokens
+    - name: Gemini 3 Deep Think
+      notes: Enhanced test-time reasoning mode (93.8% GPQA Diamond, 41.0% HLE no tools, 45.1% ARC-AGI-2)
+related:
+  - gemini-2.5-pro
+  - gemini-3-flash
+  - gemini-3.1-pro
+  - antigravity
