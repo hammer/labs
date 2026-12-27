@@ -8,7 +8,11 @@ const browser = await (process.env.BROWSER === 'firefox' ? firefox : chromium).l
 const errors = [];
 const param = (page, key) => new URL(page.url()).searchParams.get(key);
 const rows = page => page.locator('.lab-row:visible');
-const open = (page, query = '') => page.goto(base + '/' + query, { waitUntil: 'networkidle' });
+async function open(page, query = '') {
+  // Deferred modules can still be initializing when the network goes idle.
+  await page.goto(base + '/' + query);
+  await page.waitForLoadState('networkidle');
+}
 async function pageFor(width, timezoneId, hasTouch) {
   const page = await browser.newPage({ viewport: { width, height: 800 }, timezoneId, hasTouch });
   page.on('pageerror', e => errors.push(e.message));
@@ -80,7 +84,8 @@ try {
   assert.ok(await p.locator('#no-labs').isVisible());
   await input.fill('2026-06-15');
   assert.deepEqual(await snapshot(p), before);
-  await p.reload({ waitUntil: 'networkidle' });
+  await p.reload();
+  await p.waitForLoadState('networkidle');
   assert.deepEqual(await snapshot(p), before);
   await p.click('#latest');
   assert.equal(await p.locator('.filter-chip').count(), 9);

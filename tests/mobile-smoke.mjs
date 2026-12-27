@@ -17,6 +17,13 @@ async function newPage(viewport = { width: 375, height: 667 }) {
   return page;
 }
 
+// With a large table the network can go idle while the browser is still
+// parsing the page, before the modules restore sort and attach listeners.
+async function navigate(page, url) {
+  await page.goto(url);
+  await page.waitForLoadState('networkidle');
+}
+
 const results = [];
 function log(name, ok, detail = '') {
   const status = ok ? '✓' : '✗';
@@ -35,22 +42,22 @@ async function overflowAt(page) {
 // on a fresh page rather than failing the whole suite.
 async function goVisit(page, viewport, url) {
   try {
-    await page.goto(url, { waitUntil: 'networkidle' });
+    await navigate(page, url);
     return page;
   } catch {
     try { await page.close(); } catch {}
     const fresh = await newPage(viewport);
-    await fresh.goto(url, { waitUntil: 'networkidle' });
+    await navigate(fresh, url);
     return fresh;
   }
 }
 
 // ── Discover representative pages dynamically ─────────────────────────
 const discover = await newPage({ width: 1280, height: 800 });
-await discover.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+await navigate(discover, `${BASE}/`);
 const labHref = await discover.evaluate(() =>
   document.querySelector('.lab-row')?.dataset.href ?? '/labs/anthropic');
-await discover.goto(`${BASE}/timeline`, { waitUntil: 'networkidle' });
+await navigate(discover, `${BASE}/timeline`);
 const outputHref = await discover.evaluate(() =>
   Array.from(document.querySelectorAll('.tl-row'))
     .map(r => r.dataset.href)
@@ -111,7 +118,7 @@ for (const width of widths) {
     const page = await newPage({ width: 900, height: 800 });
     for (const width of [tier, tier + 1]) {
       await page.setViewportSize({ width, height: 800 });
-      await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+      await navigate(page, `${BASE}/`);
       const t = await overflowAt(page);
       log(`no h-overflow / @ ${width}px (tier ${tier})`, t.scrollW <= t.innerW, JSON.stringify(t));
     }
@@ -123,7 +130,7 @@ for (const width of widths) {
 // 320px. Exercise the populated table as well as the sparse first day.
 {
   const page = await newPage({ width: 320, height: 720 });
-  await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  await navigate(page, `${BASE}/`);
   const date = page.locator('#as-of');
   const min = await date.getAttribute('min');
   const max = await date.getAttribute('max');
@@ -153,7 +160,7 @@ for (const width of widths) {
 {
   const page = await newPage({ width: 844, height: 390 });
   for (const path of ['/', '/timeline']) {
-    await page.goto(`${BASE}${path}`, { waitUntil: 'networkidle' });
+    await navigate(page, `${BASE}${path}`);
     const t = await overflowAt(page);
     log(`no h-overflow ${path} @ 844x390`, t.scrollW <= t.innerW, JSON.stringify(t));
   }
@@ -167,7 +174,7 @@ for (const width of widths) {
 // Widths match the main loop's phone range, including the 320px floor (#49).
 for (const width of [320, 360, 375, 390, 412]) {
   const page = await newPage({ width, height: 800 });
-  await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  await navigate(page, `${BASE}/`);
   const t = await page.evaluate(() => {
     const nc = document.getElementById('nav-collections'); if (nc) nc.hidden = false;
     const na = document.getElementById('nav-account'); if (na) na.textContent = '@hammerbacher';
@@ -204,7 +211,7 @@ for (const width of [320, 360, 375, 390, 412]) {
 // 120-char unbroken collection name + the public link row with a full URL.
 for (const width of [360, 375, 412, 600]) {
   const page = await newPage({ width, height: 800 });
-  await page.goto(`${BASE}/collections`, { waitUntil: 'networkidle' });
+  await navigate(page, `${BASE}/collections`);
   const t = await page.evaluate(() => {
     document.getElementById('coll-app').hidden = false;
     document.getElementById('coll-detail').hidden = false;
@@ -229,7 +236,7 @@ for (const width of [360, 375, 412, 600]) {
 // higher) it clears the timeline back-to-top button instead of covering it.
 for (const width of widths) {
   const page = await newPage({ width, height: 800 });
-  await page.goto(`${BASE}/timeline`, { waitUntil: 'networkidle' });
+  await navigate(page, `${BASE}/timeline`);
   const t = await page.evaluate(() => {
     const toast = document.createElement('div');
     toast.className = 'ui-toast';
@@ -257,7 +264,7 @@ for (const width of widths) {
 // ── Publish button armed state wraps inside the button (issue #53) ────
 {
   const page = await newPage({ width: 360, height: 800 });
-  await page.goto(`${BASE}/collections`, { waitUntil: 'networkidle' });
+  await navigate(page, `${BASE}/collections`);
   const t = await page.evaluate(() => {
     document.getElementById('coll-app').hidden = false;
     document.getElementById('coll-detail').hidden = false;
@@ -276,7 +283,7 @@ for (const width of widths) {
 // the global.css rule that keeps iOS from zooming on focus (issue #48).
 {
   const page = await newPage({ width: 375, height: 800 });
-  await page.goto(`${BASE}/collections`, { waitUntil: 'networkidle' });
+  await navigate(page, `${BASE}/collections`);
   const fs = await page.evaluate(() => getComputedStyle(document.getElementById('coll-create-name')).fontSize);
   log('collections create input 16px on touch', fs === '16px', fs);
   await page.close();
@@ -285,7 +292,7 @@ for (const width of widths) {
 // ── Search dropdown stays within the viewport ─────────────────────────
 for (const width of [375, 620]) {
   const page = await newPage({ width, height: 800 });
-  await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  await navigate(page, `${BASE}/`);
   await page.click('#nav-search-btn');
   await page.waitForSelector('.search-dropdown:not(.hidden)');
   const r = await page.evaluate(() => {
@@ -299,7 +306,7 @@ for (const width of [375, 620]) {
 // ── Typeahead: letters a/n/i must type, not run All/None/Invert ───────
 {
   const page = await newPage({ width: 1280, height: 800 });
-  await page.goto(`${BASE}/timeline`, { waitUntil: 'networkidle' });
+  await navigate(page, `${BASE}/timeline`);
   await page.keyboard.press('f');
   await page.waitForSelector('.palette-panel:not(.hidden)');
   await page.keyboard.type('lab');
@@ -318,7 +325,7 @@ for (const width of [375, 620]) {
 // ── Timeline mobile sort select: visible, sorts, syncs from URL ───────
 {
   const page = await newPage({ width: 375, height: 667 });
-  await page.goto(`${BASE}/timeline`, { waitUntil: 'networkidle' });
+  await navigate(page, `${BASE}/timeline`);
   const visible = await page.evaluate(() => {
     const el = document.querySelector('#sort-control');
     return el && getComputedStyle(el).display !== 'none';
@@ -341,7 +348,7 @@ for (const width of [375, 620]) {
   });
   log('active metric visible while metric-sorted @ 375px', !!metricShown);
 
-  await page.goto(`${BASE}/timeline?sort=citations`, { waitUntil: 'networkidle' });
+  await navigate(page, `${BASE}/timeline?sort=citations`);
   const synced = await page.evaluate(() => document.querySelector('#sort-select').value);
   log('sort select syncs from ?sort=citations', synced === 'citations', synced);
   await page.close();
@@ -353,7 +360,7 @@ for (const width of [375, 620]) {
 // scrollWidth checks can never catch it — assert containment directly.
 for (const width of [360, 375]) {
   const page = await newPage({ width, height: 740 });
-  await page.goto(`${BASE}/timeline`, { waitUntil: 'networkidle' });
+  await navigate(page, `${BASE}/timeline`);
   const t = await page.evaluate(() => {
     const toggle = document.querySelector('.view-toggle');
     const tr = toggle.getBoundingClientRect();
@@ -376,7 +383,7 @@ for (const width of [360, 375]) {
 // min-content; the 6-column model set must trigger the relaxations itself.
 for (const width of [1100, 1200]) {
   const page = await newPage({ width, height: 800 });
-  await page.goto(`${BASE}/timeline?type=model&sort=params`, { waitUntil: 'networkidle' });
+  await navigate(page, `${BASE}/timeline?type=model&sort=params`);
   await page.waitForFunction(() =>
     document.getElementById('timeline-table').dataset.colset === 'model');
   const t = await overflowAt(page);
@@ -387,7 +394,7 @@ for (const width of [1100, 1200]) {
 // ── Sorted model value visible in the stacked meta line @ 375px ───────
 {
   const page = await newPage({ width: 375, height: 667 });
-  await page.goto(`${BASE}/timeline?type=model&sort=params`, { waitUntil: 'networkidle' });
+  await navigate(page, `${BASE}/timeline?type=model&sort=params`);
   await page.waitForFunction(() =>
     document.getElementById('timeline-table').dataset.colset === 'model');
   const t = await page.evaluate(() => {
@@ -408,7 +415,7 @@ for (const width of [1100, 1200]) {
 {
   const viewport = { width: 360, height: 740 };
   const page = await newPage(viewport);
-  await page.goto(`${BASE}/timeline?type=model&arch=moe&sort=aparams`, { waitUntil: 'networkidle' });
+  await navigate(page, `${BASE}/timeline?type=model&arch=moe&sort=aparams`);
   await page.waitForTimeout(200);
   const t = await overflowAt(page);
   log('no h-overflow timeline scoped-filtered @ 360px', t.scrollW <= t.innerW, JSON.stringify(t));
@@ -418,11 +425,11 @@ for (const width of [1100, 1200]) {
 // ── Back-to-top appears on deep scroll (timeline @ phone width) ───────
 {
   const page = await newPage({ width: 375, height: 667 });
-  await page.goto(`${BASE}/timeline`, { waitUntil: 'networkidle' });
+  await navigate(page, `${BASE}/timeline`);
   const before = await page.evaluate(() =>
     getComputedStyle(document.querySelector('#back-to-top')).display);
   await page.evaluate(() => window.scrollTo(0, window.innerHeight * 3));
-  await page.waitForTimeout(150);
+  await page.locator('#back-to-top').waitFor({ state: 'visible', timeout: 5000 });
   const after = await page.evaluate(() =>
     getComputedStyle(document.querySelector('#back-to-top')).display);
   log('back-to-top hidden at top, shown after scroll', before === 'none' && after !== 'none',
@@ -433,7 +440,7 @@ for (const width of [1100, 1200]) {
 // ── Desktop regression guards ─────────────────────────────────────────
 {
   const page = await newPage({ width: 1280, height: 800 });
-  await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  await navigate(page, `${BASE}/`);
 
   // Sticky thead still pins to the viewport (no overflow wrapper crept in).
   await page.evaluate(() => window.scrollTo(0, 500));
