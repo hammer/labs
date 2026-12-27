@@ -1,0 +1,66 @@
+name: SenseNova-Decision-4B
+slug: sensenova-decision-4b
+lab: sensetime
+type: model
+date: 2026-12-22
+flagship: false
+sources:
+  - label: HuggingFace (BF16)
+    url: https://huggingface.co/sensenova/SenseNova-Decision-4B
+  - label: GitHub
+    url: https://github.com/OpenSenseNova/SenseNova-Decision
+  - label: HuggingFace (GGUF Q8)
+    url: https://huggingface.co/sensenova/SenseNova-Decision-4B-GGUF-Q8
+  - label: HuggingFace (GGUF Q4)
+    url: https://huggingface.co/sensenova/SenseNova-Decision-4B-GGUF-Q4
+description: >
+  <p>SenseTime's open-weight (<strong>Apache 2.0</strong>) 4B-parameter
+  multimodal <strong>decision model</strong>, released December 22&ndash;24,
+  2026 in BF16 Safetensors and quantized GGUF (Q8_0 at 4.50 GB, Q4_K_M at
+  2.76 GB) checkpoints. Built on Alibaba's
+  <a href="/outputs/alibaba/qwen3.5">Qwen3.5-4B</a> hybrid linear-attention
+  backbone (<code>sensenova_decision</code> with a 255-class typed-decision
+  head; cross-lab derivative, so top-level parameter count is omitted), it
+  supports text, image, and video inputs across a <strong>256K-token context
+  window</strong> in Chinese and English.</p>
+
+  <p>SenseNova-Decision-4B unifies typed structured prediction (option
+  probabilities, true/false verification, expected scores), spatial bounding-box
+  grounding, and video temporal grounding in a single lightweight JSON-output
+  model &mdash; joining the December 2026 wave of dedicated multimodal decision
+  models alongside <a href="/outputs/google/gemini-decision-2">Gemini Decision 2</a>,
+  <a href="/outputs/nvidia/nemotron-3.5-decision-8b">Nemotron 3.5 Decision 8B</a>,
+  and <a href="/outputs/shanghai-ai-lab/sage-decision-1.5">Sage-Decision-1.5</a>.
+  SenseTime reports Decision Index scores of <strong>79.02 on Vision
+  Public</strong> (#1 among 4B-scale models) and <strong>75.80 on Text
+  Public</strong>.</p>
+tags:
+  - multimodal
+  - decision-model
+  - vision
+  - video
+  - open-weight
+  - open-source
+  - efficiency
+model:
+  open_weights: true
+  architecture: dense
+  base_model: qwen3.5
+  context_window: 262144
+  license: Apache 2.0
+  benchmark_scores:
+    - benchmark: Decision Index (Vision Public)
+      score: "79.02"
+      mode: "#1 among 4B-scale models"
+    - benchmark: Decision Index (Text Public)
+      score: "75.80"
+  variants:
+    - name: SenseNova-Decision-4B (BF16)
+      notes: "4B, fine-tuned from Qwen3.5-4B; Safetensors; Apache 2.0"
+    - name: SenseNova-Decision-4B-GGUF-Q8 / Q4
+      notes: "Quantized GGUF checkpoints (4.50 GB Q8_0 / 2.76 GB Q4_K_M) + F16 vision projector"
+related:
+  - gemini-decision-2
+  - nemotron-3.5-decision-8b
+  - sage-decision-1.5
+  - qwen3.5

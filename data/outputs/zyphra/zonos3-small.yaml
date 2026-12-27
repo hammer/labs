@@ -1,0 +1,67 @@
+name: ZONOS3-Small
+slug: zonos3-small
+lab: zyphra
+type: model
+date: 2026-12-22
+flagship: true
+sources:
+  - label: Announcement (Zyphra blog)
+    url: https://www.zyphra.com/our-work/zonos3-small
+  - label: HuggingFace
+    url: https://huggingface.co/Zyphra/ZONOS3-Small
+  - label: GitHub (engine, Python SDK & Studio UI)
+    url: https://github.com/Zyphra/ZONOS3-Small
+  - label: HuggingFace (ZONOS3-dataset)
+    url: https://huggingface.co/datasets/Zyphra/ZONOS3-dataset
+  - label: HuggingFace (ZONOS3-Omni-Atlas)
+    url: https://huggingface.co/datasets/Zyphra/ZONOS3-Omni-Atlas
+description: >
+  <p>Zyphra's flagship open-source (<strong>Apache 2.0</strong>) omni
+  audio-language foundation model, released December 22, 2026 (weights posted
+  December 17) as a ~40&times; active-parameter scale-up of
+  <a href="/outputs/zyphra/zonos2">ZONOS3-Mini</a>. With <strong>61B total
+  parameters and 3.9B active per token</strong>, ZONOS3-Small uses a
+  <strong>48-layer hybrid Gated DeltaNet + global attention</strong> (3:1
+  ratio) <strong>latent-MoE</strong> backbone (256 routed experts, top-8
+  routing, latent dimension 640, hidden size 2,560, block Attention Residuals,
+  16,384 context) paired with the 15 fps, 10-codebook, 44.1 kHz
+  <strong>Zyphra Audio Codec 1 (ZAC 1)</strong>.</p>
+
+  <p>Trained on <strong>over 1 trillion tokens</strong> of internet text
+  jointly with speech and general audio objectives, ZONOS3-Small unifies
+  prompt-controlled <strong>text-to-speech (TTS)</strong>, zero-shot voice
+  cloning (up to 240 s of reference audio) and natural-language voice design,
+  <strong>automatic speech recognition (ASR)</strong> with descriptive
+  emotive/environment tagging, <strong>speech translation across 195 target
+  languages</strong> (100+ speech languages), <strong>audio understanding / QA
+  (Omni)</strong> with OpenAI-format tool use, and non-speech sound generation
+  and audio continuation in a single checkpoint. Zyphra released the open
+  training datasets (<code>Zyphra/ZONOS3-dataset</code> and
+  <code>Zyphra/ZONOS3-Omni-Atlas</code>), a native CuTe DSL
+  (<code>sm_90a</code>) inference engine (<code>zonos3-serve</code>), and
+  day-zero vLLM-Omni and SGLang support.</p>
+tags:
+  - speech
+  - audio
+  - tts
+  - asr
+  - multimodal
+  - moe
+  - linear-attention
+  - multilingual
+  - open-weight
+  - open-source
+model:
+  open_weights: true
+  architecture: moe
+  parameters: 61B
+  active_parameters: 3.9B
+  num_experts: 256
+  top_k: 8
+  context_window: 16384
+  training_tokens: "1T+"
+  license: Apache 2.0
+related:
+  - zonos2
+  - zaya1-74b
+  - zaya1

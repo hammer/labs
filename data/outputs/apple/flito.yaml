@@ -1,0 +1,66 @@
+name: "FLiTo: Fast High-Fidelity 3D Generation via Image Supervision"
+slug: flito
+lab: apple
+type: model
+date: 2026-12-17
+flagship: false
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.29504
+  - label: Project Page
+    url: https://apple-aiml-research.github.io/ml-flito/
+  - label: GitHub
+    url: https://github.com/apple-aiml-research/ml-flito
+  - label: HuggingFace
+    url: https://huggingface.co/apple/FLiTo
+description: >
+  <p>Apple's fast single-step image-to-3D generative model (accepted to
+  <strong>ICLR 2027</strong>; weights posted December 14, 2026, paper
+  <code>arXiv:2612.29504</code> December 17; 1,077 HuggingFace likes and 100K+
+  downloads within two weeks). Distilled from Apple's LiTo flow-matching
+  Surface Light Field Tokenization teacher via a variational objective combining
+  conditioning-image reconstruction, 3D teacher distribution matching, and 2D
+  supervision (feature distribution matching, semantic consistency, and human
+  preference), FLiTo generates LiTo latent tokens in <strong>one step</strong>
+  that decode into view-dependent 3D Gaussians or PBR/SDF meshes.</p>
+
+  <p>The primary 1-step generator (4.1 GB checkpoint) runs in <strong>0.2 s on
+  NVIDIA B200/H100</strong> and <strong>3.2 s locally on a MacBook with Apple
+  M5 Max</strong> via MLX (versus 5.1 s on B200 and 188 s on M5 Max for the
+  25-step flow-matching teacher). Apple released the 1-step and 4-step
+  generators, flow-matching and MeanFlow teachers, voxel/mesh tokenizer heads,
+  and inference code under the Apple Machine Learning Research Model License
+  (<code>apple-amlr</code>).</p>
+tags:
+  - multimodal
+  - 3d-generation
+  - distillation
+  - efficiency
+  - open-weight
+  - mlx
+  - research
+model:
+  open_weights: true
+  license: Apple Machine Learning Research License (apple-amlr)
+  variants:
+    - name: flito_1step.ckpt
+      notes: "1-step image-to-3D generator (4.1 GB): 0.2 s on B200/H100, 3.2 s on M5 Max"
+    - name: flito_4step_dmdinit / mfinit
+      notes: "4-step distilled generators (3.6–4.1 GB, 0.3–0.4 s on B200)"
+    - name: flito_teacher_fm / meanflow
+      notes: "25-step LiTo flow-matching & MeanFlow teacher checkpoints + LiTo voxel/O-Voxel heads"
+paper:
+  arxiv: "2612.29504"
+  venue: ICLR 2027
+  authors:
+    - Dorian Chan
+    - Niki Nezakati
+    - Muhammed Kocabas
+    - Vishwanath Saragadam
+    - Oncel Tuzel
+    - Jen-Hao Rick Chang
+  code_url: https://github.com/apple-aiml-research/ml-flito
+related:
+  - mlx
+  - flextok
+  - atoken

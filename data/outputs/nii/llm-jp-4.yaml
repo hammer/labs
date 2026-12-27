@@ -19,6 +19,10 @@ sources:
     url: https://huggingface.co/collections/llm-jp/llm-jp-41-models
   - label: LLM-jp-4.1 technical blog (Japanese)
     url: https://llm-jp.nii.ac.jp/blog/llm-jp-4-1/
+  - label: HuggingFace (LLM-jp-4.2 collection)
+    url: https://huggingface.co/collections/llm-jp/llm-jp-42-models
+  - label: LLM-jp-4.2-8B technical blog (Japanese)
+    url: https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/
 description: >
   <p>Latest generation with MoE and "thinking" variants. 32B/3.8B
   active MoE (128 routed experts, top-8, 32 layers, 2560 hidden, 40
@@ -59,6 +63,16 @@ description: >
   open-weight models at similar scale. <strong>The 33B dense results are
   explicitly deferred to a future revision</strong>, so this entry's 33B
   coverage still rests on the release material rather than the paper.</p>
+  <p><strong>LLM-jp-4.2</strong> launched December 22, 2026 starting with
+  <code>llm-jp-4.2-8b-thinking</code> (Apache 2.0, with GGUF, FP8, and Eagle3
+  speculative-decoding checkpoints, plus <code>sci-llm-jp-4-8b-thinking</code>
+  on December 27). Built on the same <code>llm-jp-4-8b-base</code>, it adds a
+  three-stage post-training pipeline &mdash; SFT (including agentic terminal and
+  SWE trajectories) + DPO, separate domain RL creating Math, Code, and SWE
+  experts, then Task Arithmetic merging and <strong>Multi-Teacher On-Policy
+  Distillation (MOPD)</strong> back into the DPO checkpoint &mdash; and updates
+  the chat template (v2.1.1) to <strong>interleaved tool-loop reasoning</strong>
+  so reasoning traces persist across multi-turn tool calls within a turn.</p>
 
 tags:
   - moe
@@ -84,5 +98,8 @@ model:
       notes: "Dense, 64 layers, hidden 5,120, 40 heads, 65K context; base and thinking models released August 14, 2026"
     - name: llm-jp-4.1 (8B / 32B-A3B / 33B thinking)
       notes: "September 15-16, 2026: post-training refresh of the same bases (larger STEM-heavy SFT, first tool calling, DPO, no RL); SFT and DPO data released"
+    - name: llm-jp-4.2-8b-thinking
+      parameters: 8B
+      notes: "December 22, 2026: SFT + DPO + Math/Code/SWE RL experts + Task Arithmetic + MOPD + interleaved tool-loop reasoning template; Apache 2.0 (BF16/GGUF/FP8/Eagle3)"
 related:
   - llm-jp-3

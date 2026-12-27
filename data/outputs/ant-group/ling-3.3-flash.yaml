@@ -1,0 +1,89 @@
+name: Ling-3.3-flash
+slug: ling-3.3-flash
+lab: ant-group
+type: model
+date: 2026-12-25
+flagship: true
+sources:
+  - label: HuggingFace
+    url: https://huggingface.co/inclusionAI/Ling-3.3-flash
+  - label: HuggingFace (DSpark drafter)
+    url: https://huggingface.co/inclusionAI/Ling-3.3-flash-dspark
+  - label: ModelScope
+    url: https://modelscope.cn/models/inclusionAI/Ling-3.3-flash
+  - label: SGLang Serving Cookbook
+    url: https://docs.sglang.io/cookbook/autoregressive/InclusionAI/Ling-3.3-flash
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/ling-3-3-flash
+description: >
+  <p>Ant Group's InclusionAI third-generation Flash update, released December
+  24&ndash;25, 2026 with <strong>MIT-licensed open weights</strong>
+  (<code>inclusionAI/Ling-3.3-flash</code>) alongside a companion
+  <strong>DSpark</strong> speculative-decoding draft model
+  (<code>inclusionAI/Ling-3.3-flash-dspark</code>) and day-zero SGLang and vLLM
+  recipes (8&times; H200/B200 TP8 or 4&times; GB300 TP4). It retains the same
+  <strong>560B total / 25B active</strong> native multimodal hybrid-linear MoE
+  architecture as <a href="/outputs/ant-group/ling-3.2-flash">Ling-3.2-flash</a>
+  (<code>bailing_moe_v3_vl</code>: 72 layers with 63 KDA + 9 CSA layers in a
+  7:1 ratio, 4 dense layers, 512 routed + 1 shared experts with top-8 routing,
+  32 indexer heads with 4&times; compression and top-2,048 selection, 64
+  attention heads, hidden size 4,096, 157,184 vocab, <strong>1M-token
+  context</strong>) with native text, image, and video inputs and thinking
+  enabled by default.</p>
+
+  <p>At the same parameter footprint as Ling-3.2-flash, Ling-3.3-flash delivers
+  an <strong>11-point jump on the Artificial Analysis Intelligence Index
+  v5.1.1</strong>, rising from 30 to <strong>41</strong> (41.10 unrounded).
+  InclusionAI highlights sharp gains across scientific reasoning, workflow
+  automation, document understanding, and factual reliability:
+  <strong>Terminal-Bench-Science 0.1 39.0%</strong> (up from 19.1%),
+  <strong>HLE Diamond 37.1</strong> (up from 18.5),
+  <strong>AutomationBench-AA 78.7</strong> (up from 64.4),
+  <strong>GDP.pdf 38.0% all-pass</strong> (up from 24.8%), and
+  <strong>AA-Omniscience 34.0% accuracy</strong> (up from 31.8%) with a
+  <strong>40% drop in hallucination rate</strong> (20.8% vs. 34.7%).</p>
+tags:
+  - frontier
+  - multimodal
+  - moe
+  - linear-attention
+  - long-context
+  - agentic
+  - reasoning
+  - open-weight
+model:
+  open_weights: true
+  architecture: moe
+  parameters: 560B
+  active_parameters: 25B
+  num_experts: 512
+  top_k: 8
+  context_window: 1048576
+  intelligence_index: 41
+  intelligence_index_version: "AA v5.1"
+  license: MIT
+  benchmark_scores:
+    - benchmark: Terminal-Bench-Science 0.1
+      score: "39.0%"
+    - benchmark: HLE Diamond
+      score: "37.1"
+    - benchmark: AutomationBench-AA
+      score: "78.7"
+    - benchmark: GDP.pdf (all-pass)
+      score: "38.0%"
+    - benchmark: AA-Omniscience (accuracy)
+      score: "34.0%"
+      mode: "20.8% hallucination rate"
+  variants:
+    - name: Ling-3.3-flash
+      parameters: 560B
+      active_parameters: 25B
+      notes: "Native multimodal hybrid-linear MoE (63 KDA + 9 CSA), 1M context, MIT"
+    - name: Ling-3.3-flash-dspark
+      notes: "Companion DSpark speculative-decoding draft model for SGLang/vLLM"
+related:
+  - ling-3.2-flash
+  - ling-3.2-air
+  - ling-3.1-flash
+  - deepseek-v4.1-flash-1214
+  - kimi-k3.2-flash

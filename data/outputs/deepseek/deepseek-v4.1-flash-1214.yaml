@@ -50,9 +50,9 @@ description: >
   MiniMax-M4 80.0, Kimi K3.1 Pro 79.6, and GPT-6.2 Sol 75.5), and
   <strong>THU-ResearchMath 65.7</strong> (vs. 42.7 for 1017, 44.3 for
   MiniMax-M4, and 53.9 for Kimi K3.1 Pro). On Artificial Analysis Intelligence
-  Index <strong>v5.1</strong> (max effort; AA reassigned the
+  Index <strong>v5.1.1</strong> (max effort; AA reassigned the
   <code>deepseek-v4-1-flash</code> page to the 1214 checkpoint), it scores
-  <strong>38</strong> (37.7 unrounded; 40.6 on v5.0.2 prior to AA's v5.1
+  <strong>40</strong> (38 on initial v5.1 and 40.6 on v5.0.2 prior to AA's v5.1
   recalibration, alongside <strong>49.0</strong> on the AA Coding Agent Index
   v2.1 in DeepSeek Harness).</p>
 tags:
@@ -74,8 +74,12 @@ model:
   top_k: 6
   context_window: 1048576
   training_hardware: "NVIDIA GPUs and Huawei Ascend 950DT (joint training)"
-  intelligence_index: 38
+  intelligence_index: 40
   intelligence_index_version: "AA v5.1"
+  intelligence_index_history:
+    - score: 38
+      version: "AA v5.1"
+      until: "2026-12-27"
   license: MIT
   benchmark_scores:
     - benchmark: Terminal-Bench 4.1

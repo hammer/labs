@@ -29,7 +29,8 @@ description: >
   launch discount through Dec 27).</p>
 
   <p>Independently evaluated by Artificial Analysis, SubQ Savant 1.5 scores
-  <strong>37 on the Artificial Analysis Intelligence Index v5.1</strong> and
+  <strong>38 on the Artificial Analysis Intelligence Index v5.1.1</strong> (37 at
+  initial v5.1 launch) and
   <strong>51.3 on the AA Coding Agent Index</strong> &mdash; ahead of similarly
   priced peers (Claude Haiku 5.5 at 29.6, GPT-6 Luna at 25.9) while ranking
   <strong>#1 overall on SWE-Atlas-QnA-AA (73.7%)</strong> for whole-codebase technical Q&amp;A. It
@@ -65,8 +66,12 @@ model:
   # been disclosed for Savant; flagged false per Lab Index provenance rules.
   pretrained_from_scratch: false
   context_window: 4194304
-  intelligence_index: 37
+  intelligence_index: 38
   intelligence_index_version: "AA v5.1"
+  intelligence_index_history:
+    - score: 37
+      version: "AA v5.1"
+      until: "2026-12-27"
   license: Proprietary (API)
   benchmark_scores:
     - benchmark: AA Coding Agent Index

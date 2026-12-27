@@ -9,6 +9,8 @@ sources:
     url: https://www.kimi.com/blog/kimi-k3-2-flash
   - label: Artificial Analysis
     url: https://artificialanalysis.ai/models/kimi-k3-2-flash
+  - label: OpenRouter
+    url: https://openrouter.ai/moonshotai/kimi-k3.2-flash
 description: >
   <p>Moonshot AI's first compact, speed- and cost-optimized Flash-series model,
   announced December 22, 2026 to complement the flagship
@@ -26,13 +28,12 @@ description: >
   count is undisclosed; Moonshot states that API rollout and open weights will
   follow in the coming weeks (marked proprietary until weights publish).</p>
 
-  <p>On Artificial Analysis Intelligence Index <strong>v5.1</strong>, Kimi K3.2
-  Flash scores <strong>43</strong> (42.9 unrounded; <strong>AA-Briefcase
+  <p>On Artificial Analysis Intelligence Index <strong>v5.1.1</strong>, Kimi K3.2
+  Flash scores <strong>44</strong> (43 at initial v5.1 launch; <strong>AA-Briefcase
   1,746.6 Elo</strong>, AA-Omniscience accuracy 35.8% / non-hallucination
-  69.2%) &mdash; virtually matching the much larger Kimi K3.1 Pro (43.1 on
-  v5.1) and sitting well ahead of
+  69.2%) &mdash; ahead of
   <a href="/outputs/deepseek/deepseek-v4.1-flash-1214">DeepSeek-V4.1-Flash-1214</a>
-  (38) and <a href="/outputs/mistral/mistral-5-flash">Mistral 5 Flash</a> (37).
+  (40) and <a href="/outputs/mistral/mistral-5-flash">Mistral 5 Flash</a> (37).
   Moonshot candidly notes current limitations in day-to-day use, including
   over-explaining and overthinking at Max reasoning effort (recommending Low or
   High for routine work).</p>
@@ -48,8 +49,12 @@ tags:
 model:
   open_weights: false
   context_window: 1048576
-  intelligence_index: 43
+  intelligence_index: 44
   intelligence_index_version: "AA v5.1"
+  intelligence_index_history:
+    - score: 43
+      version: "AA v5.1"
+      until: "2026-12-27"
   license: Proprietary (API; open weights announced for later release)
 related:
   - kimi-k3.1-pro

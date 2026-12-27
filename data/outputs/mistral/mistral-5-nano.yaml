@@ -42,9 +42,9 @@ description: >
   <strong>$0.105 / $0.30 per million</strong> input/output tokens ($0.0125
   cached).</p>
 
-  <p>On Artificial Analysis Intelligence Index <strong>v5.1</strong> (max
-  effort), Mistral 5 Nano Preview scores <strong>33</strong> (33.3 unrounded;
-  Mistral's launch card reported 35.7 on v5.0.2 prior to AA's v5.1 update,
+  <p>On Artificial Analysis Intelligence Index <strong>v5.1.1</strong> (max
+  effort), Mistral 5 Nano Preview scores <strong>34</strong> (33 at initial v5.1
+  launch; Mistral's launch card reported 35.7 on v5.0.2 prior to AA's v5.1 update,
   outperforming the 1T <a href="/outputs/mistral/mistral-large-4">Mistral Large
   4</a> while running over 15&times; faster). It scores <strong>31.1</strong>
   on the AA Coding Agent Index v2.1 in Mistral Vibe and <strong>64.4</strong>
@@ -72,8 +72,12 @@ model:
   top_k: 10
   context_window: 1048576
   training_hardware: "NVIDIA DSX AI Factory Platform (jointly pretrained with NVIDIA via Nemotron Coalition)"
-  intelligence_index: 33
+  intelligence_index: 34
   intelligence_index_version: "AA v5.1"
+  intelligence_index_history:
+    - score: 33
+      version: "AA v5.1"
+      until: "2026-12-27"
   license: Mistral 5 Ecosystem Open-Weight License (modified MIT)
   benchmark_scores:
     - benchmark: AA Coding Agent Index v2.1

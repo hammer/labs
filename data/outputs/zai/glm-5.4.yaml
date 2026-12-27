@@ -7,6 +7,12 @@ flagship: true
 sources:
   - label: "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer (Z.ai blog)"
     url: https://z.ai/blog/glm-5.4
+  - label: HuggingFace (MXFP8)
+    url: https://huggingface.co/zai-org/GLM-5.4
+  - label: HuggingFace (BF16)
+    url: https://huggingface.co/zai-org/GLM-5.4-BF16
+  - label: HuggingFace (FP8)
+    url: https://huggingface.co/zai-org/GLM-5.4-FP8
   - label: GLM Coding Plan docs (supported models and quota multipliers)
     url: https://docs.z.ai/devpack/overview
   - label: "智谱 GLM-5.4 模型发布，已上线 Coding Plan (IT Home)"
@@ -24,9 +30,13 @@ description: >
   $1.40/M input and $4.40/M output, 1M context). It succeeds
   <a href="/outputs/zai/glm-5.3">GLM-5.3</a> and adds vision input.
   Z.ai frames it as the start of "Generalized Coding": using code to make
-  videos, games, CAD models and 3D scenes, not only software. Z.ai says it will
-  "open-source the model weights responsibly after completing necessary safety
-  hardening". Artificial Analysis scores GLM-5.4 (Max) at <strong>42 on
+  videos, games, CAD models and 3D scenes, not only software. On December 23,
+  2026 Z.ai published the <strong>open weights</strong> on HuggingFace
+  (<code>zai-org/GLM-5.4</code> MXFP8, <code>GLM-5.4-BF16</code>, and
+  <code>GLM-5.4-FP8</code>, with SGLang, vLLM, TokenSpeed, and Transformers
+  <code>glm_loop</code> support) under the <strong>GLM-5.4 License</strong>
+  (permissive MIT-like terms, requiring Z.ai security review for MaaS operators
+  above $1B annual revenue). Artificial Analysis scores GLM-5.4 (Max) at <strong>42 on
   Intelligence Index v5.0.2</strong> (41.68 raw; Terminal-Bench 4.1 46.5%,
   Frontier Code 2.0 28.2%, CritPt Agentic Hard 52.0%, HLE Diamond 36.9%,
   MMMU-Pro 79.4%, Omniscience +17.2).</p>
@@ -75,8 +85,9 @@ tags:
   - agentic
   - reasoning
   - architecture
+  - open-weight
 model:
-  open_weights: false
+  open_weights: true
   architecture: moe
   parameters: 750B
   base_model: glm-5
@@ -87,7 +98,17 @@ model:
     - score: 42
       version: "AA v5.0.2"
       until: "2026-12-18"
-  license: "Unreleased (open weights promised after safety hardening)"
+  license: "GLM-5.4 License"
+  variants:
+    - name: GLM-5.4 (MXFP8)
+      parameters: 750B
+      notes: "Open weights published Dec 23, 2026 (zai-org/GLM-5.4)"
+    - name: GLM-5.4-BF16
+      parameters: 750B
+      notes: "Full BF16 weights (zai-org/GLM-5.4-BF16)"
+    - name: GLM-5.4-FP8
+      parameters: 750B
+      notes: "FP8 weights (zai-org/GLM-5.4-FP8)"
 related:
   - glm-5.3
   - glm-5

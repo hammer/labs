@@ -1,0 +1,79 @@
+name: Hy4.1 flash
+slug: hy4.1-flash
+lab: tencent
+type: model
+date: 2026-12-24
+flagship: false
+sources:
+  - label: HuggingFace (model card)
+    url: https://huggingface.co/tencent/Hy4.1-flash
+  - label: HuggingFace (INT4)
+    url: https://huggingface.co/tencent/Hy4.1-flash-INT4
+  - label: GitHub
+    url: https://github.com/Tencent-Hunyuan/Hy4.1-flash
+  - label: OpenRouter
+    url: https://openrouter.ai/tencent/hy4.1-flash
+  - label: Official Website (Tencent Hy)
+    url: https://hy.tencent.ai/research/hy4-flash
+description: >
+  <p>Tencent Hy Team's updated open-weight cost-efficient multimodal MoE model,
+  released December 22&ndash;24, 2026 on HuggingFace, ModelScope, AtomGit, and
+  OpenRouter (at unchanged Flash pricing: $0.035/$0.1405 per million
+  input/output tokens on OpenRouter, $0.0015 cached) in BF16 and INT4
+  checkpoints under the <strong>Tencent Hy License</strong>. Built on the same
+  <strong>220B total / 12B active</strong> architecture as
+  <a href="/outputs/tencent/hy4-flash">Hy4 flash</a> (155.5B language backbone
+  + 63.5B Engram n-gram embedding tables + 0.43B SigLIP2-So400m vision encoder
+  + 0.85B built-in <strong>DFly2.1</strong> 5-layer drafter; 42 layers with 1
+  dense + 41 LatentMoE layers activating 16 of 512 routed experts plus 1
+  shared, 1:3 IndexPool sparse and sliding-window hybrid attention, 4-stream
+  iHC residuals, <strong>1M-token context</strong>), Hy4.1 flash scales up
+  post-training by integrating Tencent's WorkBuddy Harness directly into the
+  RL loop and expanding everyday knowledge-work, frontend-development, and
+  computer-use training data.</p>
+
+  <p>On <strong>OSWorld 2.1</strong>, Hy4.1 flash reaches a <strong>74.9% task
+  success rate</strong>, up <strong>+6.8 points</strong> from Hy4 flash's
+  68.1%, alongside substantial improvements in slide/document/spreadsheet
+  editing and single-prompt frontend, SVG, 2D animation, and Code2Img
+  generation. The pretrained base (identical in scale and few-shot scores to
+  Hy4 flash Base: MMLU 88.7, MMLU-Pro 71.1, SuperGPQA 57.8, MMMU-Pro 52.0) is
+  served alongside an upgraded <strong>DFly2.1</strong> speculative drafter
+  that reuses the target model's KV cache and sparse indices for constant-cost
+  long-context drafting. Alongside Hy4.1 flash, Tencent also rolled out an API
+  update to flagship <a href="/outputs/tencent/hy4">Hy4</a> targeting reduced
+  overthinking and better token efficiency at unchanged pricing.</p>
+tags:
+  - moe
+  - open-weight
+  - multimodal
+  - efficiency
+  - long-context
+  - agentic
+  - computer-use
+model:
+  open_weights: true
+  architecture: moe
+  base_model: hy4-flash
+  active_parameters: 12B
+  num_experts: 512
+  top_k: 16
+  context_window: 1048576
+  license: Tencent Hy License
+  benchmark_scores:
+    - benchmark: OSWorld 2.1
+      score: "74.9%"
+      mode: "+6.8 pp vs Hy4 flash"
+  variants:
+    - name: Hy4.1-flash
+      active_parameters: 12B
+      notes: "220B total (incl. 63.5B Engram tables), 11.3B text + 0.43B vision active, BF16, built-in DFly2.1 drafter"
+    - name: Hy4.1-flash-INT4
+      active_parameters: 12B
+      notes: "INT4 quantized instruct checkpoint"
+related:
+  - hy4-flash
+  - hy4
+  - hy4-preview
+  - ling-3.3-flash
+  - deepseek-v4.1-flash-1214

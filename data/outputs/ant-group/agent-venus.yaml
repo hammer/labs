@@ -1,0 +1,109 @@
+name: Agent-Venus
+slug: agent-venus
+lab: ant-group
+type: model
+date: 2026-12-23
+flagship: false
+sources:
+  - label: Technical Report (arXiv)
+    url: https://arxiv.org/abs/2612.39625
+  - label: Project Page
+    url: https://www.inclusion-ai.org/Agent-Venus/
+  - label: GitHub
+    url: https://github.com/inclusionAI/Agent-Venus
+  - label: HuggingFace (125BA6B)
+    url: https://huggingface.co/inclusionAI/Agent-Venus-125BA6B
+  - label: HuggingFace (35BA3B)
+    url: https://huggingface.co/inclusionAI/Agent-Venus-35BA3B
+description: >
+  <p>Ant Group's Venus Team family of compact multimodal MoE agentic models
+  designed to advance both agent capability and execution safety without a
+  safety tax, released December 22&ndash;25, 2026 with technical report
+  <code>arXiv:2612.39625</code> and open weights in two sizes:
+  <strong>Agent-Venus-125BA6B</strong> (125B total / 6B active, post-trained
+  from Alibaba's <a href="/outputs/alibaba/qwen3.8-flash-next">Qwen3.8-Flash-Next</a>
+  under the Qwen Community License 1.0) and <strong>Agent-Venus-35BA3B</strong>
+  (35B total / 3B active, post-trained from
+  <a href="/outputs/alibaba/qwen4-35b-a3b">Qwen4-35B-A3B</a> under Apache 2.0;
+  both are cross-lab derivatives, so top-level parameter counts are omitted).
+  Training runs on a 256K-context multimodal stack on domestic AI accelerators
+  via a <strong>tri-engine recursive self-improvement loop</strong> that
+  co-evolves verifiable environments, execution harnesses, and process-audited
+  supervision, paired with counterfactual safety controls over intent, evidence,
+  and authorization boundaries consolidated in three-stage post-training (early
+  safety exposure, turn-level loss masking, and compact safety annealing).</p>
+
+  <p>Across 20 agentic capability benchmarks spanning tool use, terminal/file
+  operations, browser use, and computer use, <strong>Agent-Venus-125BA6B ranks
+  #1 outright on 17 of 20</strong> with a <strong>68.2% mean</strong> (ahead
+  of <a href="/outputs/deepseek/deepseek-v4.1-flash-1017">DeepSeek-V4.1-Flash-1017</a>
+  at 64.7%, GLM-5.3-Flash 61.3%, Qwen3.8-Flash-Next 61.0%, and Hy4-Flash
+  60.8%), including <strong>MCP-Atlas 89.8%</strong>, <strong>Terminal-Bench
+  2.1 88.8%</strong>, <strong>OSWorld-Verified 85.9%</strong>,
+  <strong>OSWorld 2.1 70.4%</strong>, <strong>WeaveBench 83.6%</strong>,
+  <strong>SaaS-Bench 81.5%</strong>, and <strong>Toolathlon-Verified
+  77.5%</strong>. The 35B model averages <strong>64.3%</strong> (beating its
+  Qwen4-35B-A3B base on 19 of 20 benchmarks, +7.0 pp mean). Across 10
+  behavioral safety benchmarks, 125BA6B scores <strong>85.6</strong> and
+  35BA3B scores <strong>81.6</strong> (vs. 80.5 best baseline), cutting
+  Agent-SafetyBench unsafe rate to 15.9% and MCPTox attack success rate to
+  7.9%.</p>
+tags:
+  - agents
+  - agentic
+  - multimodal
+  - moe
+  - computer-use
+  - safety
+  - self-improvement
+  - open-weight
+model:
+  open_weights: true
+  architecture: moe
+  pretrained_from_scratch: false # cross-lab derivatives of Qwen3.8-Flash-Next (125BA6B) and Qwen4-35B-A3B (35BA3B)
+  context_window: 262144
+  license: "Apache 2.0 (35BA3B) / Qwen Community License 1.0 (125BA6B)"
+  benchmark_scores:
+    - benchmark: MCP-Atlas
+      score: "89.8%"
+      mode: Agent-Venus-125BA6B
+    - benchmark: Terminal-Bench 2.1
+      score: "88.8%"
+      mode: Agent-Venus-125BA6B
+    - benchmark: OSWorld-Verified
+      score: "85.9%"
+      mode: Agent-Venus-125BA6B
+    - benchmark: OSWorld 2.1
+      score: "70.4%"
+      mode: Agent-Venus-125BA6B
+    - benchmark: Toolathlon-Verified
+      score: "77.5%"
+      mode: Agent-Venus-125BA6B
+    - benchmark: 20-Benchmark Agentic Mean
+      score: "68.2%"
+      mode: "Agent-Venus-125BA6B (35BA3B: 64.3%)"
+    - benchmark: 10-Benchmark Behavioral Safety Mean
+      score: "85.6"
+      mode: "Agent-Venus-125BA6B (35BA3B: 81.6)"
+  variants:
+    - name: Agent-Venus-125BA6B
+      notes: "125B total / 6B active MoE fine-tuned from Qwen3.8-Flash-Next; Qwen Community License 1.0"
+    - name: Agent-Venus-35BA3B
+      notes: "35B total / 3B active MoE fine-tuned from Qwen4-35B-A3B; Apache 2.0"
+paper:
+  arxiv: "2612.39625"
+  authors:
+    - Weizhi Chen
+    - Sunhao Dai
+    - Yong Deng
+    - Jigang Ding
+    - Changlong Gao
+    - Changhua Meng
+    - Weiqiang Wang
+  code_url: https://github.com/inclusionAI/Agent-Venus
+related:
+  - ui-venus-2
+  - realtime-venus
+  - qwen3.8-flash-next
+  - qwen4-35b-a3b
+  - deepseek-v4.1-flash-1017

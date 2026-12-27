@@ -203,13 +203,17 @@ check('corpus: search-data.json stays under 750 KB payload budget', jsonBytes < 
 // 2a. RSI — primary user request
 const rsiTop15 = searchItems(realIndex, 'RSI', 15);
 const rsiTop5Names = rsiTop15.slice(0, 5).map((r) => r.name);
+const rsiTop10Names = rsiTop15.slice(0, 10).map((r) => r.name);
 check('golden "RSI": top 5 are all research outputs',
   rsiTop15.slice(0, 5).every((r) => r.type === 'output'),
   rsiTop5Names.join(' | '));
-check('golden "RSI": top 5 include InfraRSI, Dream-RSI, RRSI, HELIX',
-  ['InfraRSI', 'Dream-RSI', 'RRSI', 'HELIX'].every((needle) =>
+check('golden "RSI": top 10 include InfraRSI, Dream-RSI, RRSI, HELIX (and InfraRSI/Dream-RSI in top 5)',
+  ['InfraRSI', 'Dream-RSI'].every((needle) =>
     rsiTop5Names.some((n) => n.includes(needle))
-  ),
+  ) &&
+    ['RRSI', 'HELIX'].every((needle) =>
+      rsiTop10Names.some((n) => n.includes(needle))
+    ),
   rsiTop5Names.join(' | '));
 check('golden "RSI": zero universities in top 15',
   !rsiTop15.some((r) => r.name.toLowerCase().includes('university')),

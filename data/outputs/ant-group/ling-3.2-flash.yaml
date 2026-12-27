@@ -52,9 +52,12 @@ model:
   top_k: 8
   context_window: 1048576
   license: MIT
-  intelligence_index: 29
+  intelligence_index: 30
   intelligence_index_version: "AA v5.1"
   intelligence_index_history:
+    - score: 29
+      version: "AA v5.1"
+      until: "2026-12-27"
     - score: 33
       version: "AA v5.0.2"
       until: "2026-12-19"

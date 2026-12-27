@@ -47,11 +47,13 @@ description: >
     <li><strong>Post-training:</strong> DPO followed by GRPO.</li>
   </ul>
   <p>On Zyphra's own TTS Capability Index it ranks first among open models, ahead
-  of Fish S2 Pro and MOSS TTS v1.5. Zyphra gives no numeric scores in the text,
-  and it has not announced a larger ZONOS3. The ZONOS3-Mini technical report
-  (Clark, Mejjoute, Close and Millidge) followed on arXiv on 2026-11-12, and
-  the ZAC-1 codec (44.1 kHz, 15 Hz dual encoding) was published as its own
-  PyTorch package with a ggml port the same day.</p>
+  of Fish S2 Pro and MOSS TTS v1.5. Zyphra gives no numeric scores in the text.
+  The ZONOS3-Mini technical report (Clark, Mejjoute, Close and Millidge)
+  followed on arXiv on 2026-11-12, the ZAC-1 codec (44.1 kHz, 15 Hz dual
+  encoding) was published as its own PyTorch package with a ggml port the same
+  day, and the larger 61B-A3.9B omni successor
+  <a href="/outputs/zyphra/zonos3-small">ZONOS3-Small</a> launched December 22,
+  2026.</p>
 tags:
   - speech
   - audio

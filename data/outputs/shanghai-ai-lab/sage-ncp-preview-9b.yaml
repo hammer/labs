@@ -1,0 +1,97 @@
+name: Sage-NCP-Preview-9B
+slug: sage-ncp-preview-9b
+lab: shanghai-ai-lab
+type: model
+date: 2026-12-23
+flagship: false
+sources:
+  - label: HuggingFace (Instruct)
+    url: https://huggingface.co/internlm/Sage-NCP-Preview-9B-Instruct
+  - label: HuggingFace (Base)
+    url: https://huggingface.co/internlm/Sage-NCP-Preview-9B-Base
+  - label: HuggingFace (Agent)
+    url: https://huggingface.co/internlm/Sage-NCP-Preview-9B-Agent
+  - label: HuggingFace (Full Collection)
+    url: https://huggingface.co/collections/internlm/sage-ncp-preview-9b-6b2b82c737ef6b5d09c34811
+description: >
+  <p>Shanghai AI Lab's <strong>8.90B-parameter dense Next Concept Prediction
+  (NCP)</strong> language model family, released December 22&ndash;24, 2026
+  under <strong>Apache 2.0</strong> as the 20-trillion-token follow-up to
+  <a href="/outputs/shanghai-ai-lab/ncp-archpreview">NCP-ArchPreview</a>.
+  Trained from scratch on <strong>20T tokens</strong> (plus math/code/science
+  mid-training and checkpoint averaging across steps 68K, 76K, and 92K), the
+  <code>sage_ncp</code> architecture splits 32 layers into an 8-layer
+  <strong>Token Encoder</strong>, a 16-layer <strong>Concept Predictor</strong>
+  that pools every 4 tokens into one concept (processing <strong>75% fewer
+  positions</strong> across the middle half of the network using 32 codebooks
+  &times; 128 vectors), and an 8-layer <strong>Token Decoder</strong> guided by
+  causally aligned concept predictions. Every 4-layer block interleaves 3
+  <strong>Gated DeltaNet</strong> layers with 1 <strong>Multi-head Latent
+  Attention (MLA)</strong> layer (hidden size 4,096, 248,320 vocab,
+  <strong>262,144-token context</strong> via 32&times; YaRN from 8K).</p>
+
+  <p>On a single NVIDIA H200 stress test (16 concurrent 192K-token requests),
+  Sage-NCP-Preview-9B-Base decodes <strong>2.60&times; faster than
+  Qwen3.5-9B-Base</strong> at 42.8 GiB peak GPU memory. Four checkpoints
+  shipped alongside intermediate pretraining steps: <strong>Base</strong>
+  (8K context), <strong>Instruct</strong> (an FP32-merged blend of four SFT runs
+  with <strong>zero RL</strong>), <strong>Agent</strong> (thinking enabled by
+  default for multi-step tool use), and <strong>Blender</strong> (3DCodeBench
+  scripting). Across 21 benchmarks, Instruct scores <strong>81.62 mean on
+  Math</strong> (AIME 2024 78.54, AIME 2026 76.88, HMMT Feb 2026 65.44,
+  MATH-500 96.60, GSM8K 95.30), <strong>65.33 on IFBench</strong> (above
+  Qwen3.5-9B's 64.50), <strong>81.15 on IFEval</strong>, and 66.91 mean on
+  Code &amp; Tools, with LMDeploy and vLLM support.</p>
+tags:
+  - architecture
+  - linear-attention
+  - long-context
+  - open-weight
+  - open-source
+  - reasoning
+  - agentic
+  - research
+model:
+  open_weights: true
+  architecture: dense
+  parameters: 8.9B
+  context_window: 262144
+  training_tokens: 20T
+  pretrained_from_scratch: true
+  license: Apache 2.0
+  benchmark_scores:
+    - benchmark: AIME 2024
+      score: "78.54"
+      mode: avg@32, Instruct (SFT-only)
+    - benchmark: AIME 2026
+      score: "76.88"
+      mode: avg@32, Instruct (SFT-only)
+    - benchmark: HMMT Feb 2026
+      score: "65.44"
+      mode: avg@32, Instruct (SFT-only)
+    - benchmark: MATH-500
+      score: "96.60"
+      mode: Instruct (SFT-only)
+    - benchmark: IFBench
+      score: "65.33"
+      mode: loose accuracy, Instruct
+    - benchmark: IFEval
+      score: "81.15"
+      mode: strict accuracy, Instruct
+  variants:
+    - name: Sage-NCP-Preview-9B-Base
+      parameters: 8.9B
+      notes: "20T-token base checkpoint (averaged steps 68K/76K/92K), 8K context; plus Base-Long, Base-Agentic, and intermediate pretrain steps"
+    - name: Sage-NCP-Preview-9B-Instruct
+      parameters: 8.9B
+      notes: "Weighted merge of 4 SFT runs (no RL), 262K context, optional thinking"
+    - name: Sage-NCP-Preview-9B-Agent
+      parameters: 8.9B
+      notes: "Multi-step tool-use checkpoint, 262K context, thinking enabled by default"
+    - name: Sage-NCP-Preview-9B-Blender
+      parameters: 8.9B
+      notes: "Specialized Blender 5.0 Python scripting checkpoint, 262K context"
+related:
+  - ncp-archpreview
+  - sage-s2.1-flash
+  - sage-decision-1.5
