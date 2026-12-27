@@ -275,12 +275,18 @@ const configJson = JSON.stringify({ mode, hotkey, dimensions });
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
     overflow: hidden;
     width: 320px;
-    max-height: min(60vh, 520px);
+    max-height: min(60vh, var(--panel-space, 520px), 520px);
     display: flex;
     flex-direction: column;
     animation: fb-slide 0.12s ease-out;
   }
   .filter-bar .palette-panel { width: 360px; }
+  /* Let the lists scroll inside the available height on short screens. */
+  .filter-bar .stage {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
 
   @keyframes fb-slide {
     from { opacity: 0; transform: translateY(-6px); }

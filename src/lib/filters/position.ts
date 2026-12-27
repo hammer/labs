@@ -6,6 +6,7 @@ const MARGIN = 8;
 export function placePanel(panel: HTMLElement): void {
   // Reset to default placement.
   panel.classList.remove('flip-x', 'flip-y');
+  panel.style.removeProperty('--panel-space');
   if (!panel.isConnected) return;
   // Force layout before measuring.
   const r = panel.getBoundingClientRect();
@@ -13,7 +14,17 @@ export function placePanel(panel: HTMLElement): void {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
   if (r.right > vw - MARGIN) panel.classList.add('flip-x');
-  if (r.bottom > vh - MARGIN) panel.classList.add('flip-y');
+  // On shorter screens the whole list may fit on neither side (e.g.
+  // with the historical score notice above the table). Pick the roomier
+  // side and constrain the scrollable list. Use the wrapper's coordinates
+  // to avoid measuring the panel mid-animation.
+  const wrap = panel.parentElement!.getBoundingClientRect();
+  const gap = panel.offsetTop - wrap.height;
+  const below = vh - MARGIN - wrap.bottom - gap;
+  const above = wrap.top - MARGIN - gap;
+  const flip = r.height > below && above > below;
+  panel.classList.toggle('flip-y', flip);
+  panel.style.setProperty('--panel-space', Math.floor(flip ? above : below) + 'px');
 }
 
 export function isMobile(): boolean {

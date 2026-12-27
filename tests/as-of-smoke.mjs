@@ -91,12 +91,30 @@ try {
   assert.equal(param(p, 'asc'), '1');
   assert.equal(await p.locator('.filter-chip').count(), 0);
   await input.fill(min);
+  // The pre-score notice pushes the Filter button down. A blind upward
+  // flip used to put Region and the search field above the viewport.
+  await p.setViewportSize({ width: 1280, height: 600 });
   await p.click('.palette-btn');
+  const panel = p.locator('.palette-panel');
+  async function checkPanel() {
+    await panel.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)));
+    assert.ok(await panel.evaluate(el => {
+      const r = el.getBoundingClientRect();
+      return r.height > 0 && r.top >= 0 && r.bottom <= innerHeight;
+    }));
+  }
+  await checkPanel();
   await p.click('.dim-item[data-dim-key=region]');
   const counts = await p.locator('.value-count').allTextContents();
   assert.equal(counts.reduce((sum, n) => sum + Number(n), 0), await rows(p).count());
+  await p.setViewportSize({ width: 720, height: 414 });
+  await p.waitForFunction(() => document.querySelector('.palette-panel').getBoundingClientRect().bottom <= innerHeight);
+  await checkPanel();
+  await panel.locator('.value-multi-label').last().click();
+  assert.equal(await p.locator('.filter-chip').count(), 1);
   await p.keyboard.press('Escape');
-  console.log('✓ Nine filters, zero matches, reload, independent resets and population counts');
+  await p.setViewportSize({ width: 1520, height: 800 });
+  console.log('✓ Nine filters, zero matches, reload, independent resets, short windows and population counts');
 
   await open(p, '?asof=2025-02-29&sort=name&asc=1&region=china');
   assert.equal(param(p, 'asof'), null);

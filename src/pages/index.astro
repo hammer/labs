@@ -98,7 +98,7 @@ const dimensions: FilterDimension[] = [
       </div>
       <div class="as-of">
         <label for="as-of">As of</label>
-        <input type="date" id="as-of" aria-describedby="date-warning" min={history.releases[0]} max={today} value={today} autocomplete="off" />
+        <input type="date" id="as-of" aria-describedby="date-warning" min={history.releases[0]} max={today} value={today} autocomplete="off" disabled />
         <button type="button" id="latest" disabled>Latest</button>
       </div>
     </div>
@@ -574,6 +574,9 @@ const dimensions: FilterDimension[] = [
   } else {
     showDay(requested);
   }
+  // A slow module download mustn't leave a working-looking date picker
+  // that lets the user change the field without updating the rankings.
+  dateInput.disabled = false;
   modal.classList.add('hidden');
 </script>
 
