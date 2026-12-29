@@ -1,0 +1,47 @@
+name: "ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models"
+slug: redapt
+lab:
+  - mit
+  - nvidia
+type: paper
+date: 2026-12-28
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.44397
+  - label: GitHub
+    url: https://github.com/jet-ai-projects/ReDAPT
+description: >
+  <p>Two-stage adaptation pipeline from MIT and NVIDIA (Yecheng Wu,
+  <a href="/people/song-han">Song Han</a>, Han Cai) that converts fully
+  post-trained, non-recurrent Transformers into <strong>3-pass looped reasoning
+  models</strong> without pretraining from scratch. First, supervised fine-tuning
+  (SFT) teaches the model to utilize three passes through its shared middle
+  layers; second, <strong>on-policy distillation (OPD)</strong> refines reasoning
+  using feedback on the model's own rollouts.</p>
+
+  <p>Applied across six models spanning the Qwen3, OLMo 3, and Ministral 3
+  families (from <strong>1.7B dense to 30B MoE</strong>), ReDAPT delivers
+  average gains of <strong>+13.4 percentage points</strong> on competition math
+  and <strong>+19.3 points</strong> on code generation across all six models,
+  plus <strong>+17.1 points</strong> on multi-turn tool use across the four Qwen3
+  models—outperforming non-recurrent controls trained with the identical SFT+OPD
+  recipe in all three domains. Analysis shows recurrence shifts OPD gains toward
+  harder math problems and that the same OPD update improves accuracy more in
+  later passes than in the first.</p>
+tags:
+  - architecture
+  - reasoning
+  - post-training
+  - on-policy-distillation
+  - efficiency
+paper:
+  arxiv: "2612.44397"
+  authors:
+    - Yecheng Wu
+    - Song Han
+    - Han Cai
+  code_url: https://github.com/jet-ai-projects/ReDAPT
+related:
+  - nemotron-labs-dory-2.0-4b
+  - omegaloop
+  - ouro

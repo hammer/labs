@@ -1,0 +1,53 @@
+name: "Asynchronous RL Done Right: Balance the Nodes Before Bounding Staleness"
+slug: async-rl-done-right
+lab: nvidia
+type: paper
+date: 2026-12-23
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.39594
+description: >
+  <p>Systems and scaling analysis from NVIDIA (including
+  <a href="/people/mohammad-shoeybi">Mohammad Shoeybi</a>) of disaggregated
+  <strong>asynchronous RL (Async RL)</strong> for LLM post-training, where
+  trainer and rollout workers run on separate GPU pools. Rather than relying
+  primarily on maximum weight staleness caps (<em>W</em><sub>max</sub>), the
+  authors formalize via a steady-state queueing model how the
+  <strong>train:rollout node ratio</strong> governs whether training sits in a
+  train-bound or rollout-bound regime, determining both step latency and actual
+  policy staleness.</p>
+
+  <p>Validated across <strong>59 reasoning RL runs</strong> (Qwen3-4B and
+  Qwen3-30B-A3B) and multi-turn agentic RL: balancing the node ratio over a
+  train-bound allocation increases steady-state update throughput by
+  <strong>1.80&ndash;2.15&times;</strong>, cuts 300-step wall-clock time by
+  <strong>1.70&ndash;2.11&times;</strong>, and accelerates time-to-target AIME
+  accuracy by <strong>1.47&ndash;2.24&times;</strong> at equal or higher final
+  accuracy (with staleness near 2&ndash;3 on the rollout-bound side). Every one
+  of the eight training collapses observed occurred under train-bound allocations
+  at staleness &gt;15; sample-level loss tolerates higher staleness than
+  token-level loss, and normalized train&ndash;rollout log-probability mismatch
+  anticipates all eight collapses before reward drops.</p>
+tags:
+  - rl-scaling
+  - post-training
+  - infrastructure
+  - reinforcement-learning
+  - systems
+paper:
+  arxiv: "2612.39594"
+  authors:
+    - Kazuki Fujii
+    - Hayate Iso
+    - Yueying Li
+    - Pavani Majety
+    - Pantea Zardoshti
+    - Zichao Yue
+    - Shreya Gupta
+    - Rahul Raman
+    - Mohammad Shoeybi
+    - Bita Darvish Rouhani
+related:
+  - prorl
+  - brorl
+  - nemotron-cascade-3

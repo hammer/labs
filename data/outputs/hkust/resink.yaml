@@ -1,0 +1,46 @@
+name: "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLMs"
+slug: resink
+lab: hkust
+type: paper
+date: 2026-12-19
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.32186
+description: >
+  <p>Mechanistic diagnosis and training-free serving fix from UTS, HKUST(GZ),
+  UWA, and HKUST explaining why <strong>hybrid linear-attention + softmax
+  attention LLMs</strong> collapse into severe repetition loops when historical
+  KV entries are evicted while valid recurrent states are retained (whereas
+  pure-attention controls remain stable). Across <strong>nine hybrid
+  families</strong>, the authors show that a zero initial linear state maps any
+  boundary token to a shared sink key and a non-zero sink value; carrying either
+  short-convolution or recurrent state across an eviction seam erases this
+  trigger and strips the boundary sink across layers, and zero-value virtual
+  sinks still induce downstream recurrent state drift.</p>
+
+  <p><strong>ReSink</strong> resolves the failure with a training-free rule that
+  evaluates only the boundary token from a zero linear state while passing true
+  prefix recurrent states to all subsequent tokens. Requiring no extra KV slots
+  or special tokens and avoiding RoPE drift on pinned sinks at <strong>&lt;0.7%
+  latency overhead</strong>, ReSink outperforms prior sink remedies across seven
+  KV eviction policies, three sparse routers, long-video QA, and mid-CoT
+  reasoning—maintaining loop-free generation up to <strong>1M tokens</strong> and
+  integrating directly into unmodified vLLM and SGLang.</p>
+tags:
+  - linear-attention
+  - hybrid-ssm
+  - long-context
+  - inference
+  - kv-cache
+  - architecture
+paper:
+  arxiv: "2612.32186"
+  authors:
+    - Mingfei Lu
+    - Xixuan Hao
+    - Zinuo Li
+    - Xichong Zhang
+    - Zhuo Cai
+related:
+  - dspine2
+  - nemotron-labs-dory-2.0-4b

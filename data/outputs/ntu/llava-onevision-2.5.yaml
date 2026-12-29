@@ -1,0 +1,77 @@
+name: LLaVA-OneVision-2.5
+slug: llava-onevision-2.5
+lab: ntu
+type: model
+date: 2026-12-23
+sources:
+  - label: Project Page
+    url: https://evolvinglmms-lab.github.io/LLaVA-OneVision-2.5
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.38897
+  - label: GitHub
+    url: https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5
+  - label: HuggingFace (4B)
+    url: https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2.5-4B-Instruct
+  - label: HuggingFace (9B)
+    url: https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2.5-9B-Instruct
+description: >
+  <p>Open-weight 4B and 9B multimodal models from LMMs-Lab (Glint Lab and MVP
+  Lab, continuing the <a href="/outputs/ntu/llava-onevision-2">LLaVA-OneVision</a>
+  series) unifying offline and <strong>full-frame-rate streaming video
+  understanding up to 30 fps</strong> with shared weights (built on Qwen3.5
+  text backbones). Rather than uniform frame sampling,
+  <strong>Adaptive Peak-Canvas (APC)</strong> reads coding costs directly from
+  the compressed video bitstream to select the most active block at each spatial
+  location across frames within a fixed visual token budget. For live streaming,
+  a <strong>fork-and-commit duplex inference</strong> architecture lets the
+  parent stream keep ingesting frames while a forked decoder generates a
+  response and commits it back to parent memory.</p>
+
+  <p>With codec-native tokenization, <strong>OV2.5-9B</strong> beats Qwen3.5-9B
+  with uniform frame sampling on <strong>22 of 23 offline video benchmarks</strong>
+  (matching or exceeding Qwen3.5-9B's best scores on 10 benchmarks with
+  <strong>2.3&ndash;24.1&times; fewer visual tokens</strong>). On streaming
+  video, OV2.5-9B scores <strong>72.0</strong> on OVO-Bench (vs. 70.2 for
+  MOSS-VL-11B) and <strong>61.4</strong> on RefSpatial-Bench (+21.4 points over
+  Qwen3.5-9B's 40.0). At 1 fps input, fork-and-commit cuts peak frame delay
+  during 2,048-token responses from 25.2 s to <strong>187 ms</strong>. Code,
+  streaming dataset, and 4B/9B weights released.</p>
+tags:
+  - multimodal
+  - vlm
+  - video
+  - streaming
+  - open-weight
+  - open-source
+model:
+  open_weights: true
+  base_model: qwen3.5
+  benchmark_scores:
+    - benchmark: OVO-Bench
+      score: "72.0"
+      mode: OV2.5-9B
+    - benchmark: RefSpatial-Bench
+      score: "61.4"
+      mode: OV2.5-9B
+  variants:
+    - name: LLaVA-OneVision-2.5-4B-Instruct
+      notes: 4B streaming/offline VLM (Qwen3.5 backbone)
+    - name: LLaVA-OneVision-2.5-9B-Instruct
+      notes: 9B streaming/offline VLM (Qwen3.5 backbone)
+paper:
+  arxiv: "2612.38897"
+  authors:
+    - Yin Xie
+    - Yunyao Yan
+    - Weisong Liu
+    - Feilong Tang
+    - Zijun Li
+    - Kaicheng Yang
+    - Yize Liu
+    - Weiyang Jin
+  code_url: https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5
+  huggingface_url: https://huggingface.co/collections/lmms-lab-encoder/llava-onevision-25
+related:
+  - llava-onevision-2
+  - llava-onevision-1.5
+  - llava-onevision

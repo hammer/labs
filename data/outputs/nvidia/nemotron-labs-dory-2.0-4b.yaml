@@ -14,36 +14,57 @@ sources:
     url: https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4
   - label: HuggingFace (GGUF)
     url: https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF
+  - label: HuggingFace (NVFP4-GGUF)
+    url: https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4-GGUF
 description: >
   <p>NVIDIA's second-generation <strong>4B-parameter looped language
-  model</strong>, released December 22, 2026 in BF16, NVFP4, and GGUF formats
-  under the <strong>OpenMDW-1.1</strong> license as the successor to
+  model</strong> ("A Looped Language Model That Teaches Itself"), released
+  December 22, 2026 in BF16, NVFP4, GGUF, and NVFP4-GGUF formats under the
+  <strong>OpenMDW-1.1</strong> license as the successor to
   <a href="/outputs/nvidia/nemotron-labs-dory-1.0-4b">Nemotron-Labs Dory 1.0
-  4B</a>. Upgrading Dory 1.0's normalized-GPT backbone to a <strong>hybrid
-  Gated DeltaProduct (GDP) and attention</strong> architecture trained with
-  <strong>Elastic Latent Recurrence</strong> (14-layer input block, 24-layer
-  shared recurrent block looped <em>K</em> = 1&ndash;4 times per request with
-  input reinjection and loop-budget conditioning, 14-layer output block;
-  <strong>256K context</strong>), Dory 2.0 scales latent computation per token
-  without adding parameters.</p>
+  4B</a>. Upgrading Dory 1.0's normalized-GPT backbone to a 52-layer
+  <strong>hybrid Gated DeltaProduct (GDP) and full-attention</strong>
+  architecture (23 GDP, 6 attention, 23 MLP layers split into a 14-layer input
+  block, a 24-layer shared recurrent block looped <em>K</em> = 1&ndash;4 times
+  for effective depth 28 + 24<em>k</em> up to 124 layers, and a 14-layer output
+  block; <strong>256K context</strong>), Dory 2.0 adds an
+  <strong>adaptive-delta loop update</strong>
+  (<em>s<sub>i</sub> = s<sub>i&minus;1</sub> + &beta;&#770;<sub>i</sub> &odot; (r<sub>i</sub> &minus; s<sub>i&minus;1</sub>)</em>)
+  and <strong>sinusoidal loop conditioning</strong> over progress
+  <em>&tau;<sub>i</sub> = i/k</em> and budget <em>&kappa; = k/K</em>.</p>
 
-  <p>It retains <strong>last-loop KV caching</strong> (keeping KV memory at the
-  1-loop footprint regardless of loop count) and introduces
-  <strong>self-speculative decoding</strong> where the same checkpoint drafts
-  tokens at <em>K</em> = 1 and verifies them at higher loop counts with no
-  separate draft model. Additional loops both raise accuracy and shorten
-  output traces, making <em>K</em> = 2 cheaper per solved task than
-  <em>K</em> = 1 on most benchmarks. On NVIDIA's evaluation table, scaling from
-  <em>K</em> = 1 to <em>K</em> = 4 lifts <strong>AIME25 from 74.8 to
-  94.6</strong>, <strong>AIME26 from 72.8 to 93.4</strong>,
-  <strong>IMO-AnswerBench from 59.2 to 82.8</strong>, <strong>SWE-bench
-  Verified from 47.1 to 65.5</strong>, <strong>GDPval from 651 to 943
-  Elo</strong>, <strong>&tau;&sup3;-Banking from 10.7 to 19.7</strong>
-  (20.0 at <em>K</em> = 3), <strong>Terminal-Bench 2.1 from 14.5 to
-  30.1</strong> (30.8 at <em>K</em> = 3), <strong>GPQA from 65.7 to
-  75.6</strong>, and <strong>LiveCodeBench v6 from 57.8 to 76.0+</strong>
-  &mdash; outperforming Qwen3.6-35B-A3B and Gemma 4 26B-A4B on AIME25/26,
-  IMO-AnswerBench, and &tau;&sup3;-Banking from a 4B footprint.</p>
+  <p>Pretrained on <strong>7T tokens</strong> from
+  <a href="/outputs/nvidia/nemotron-3-ultra">Nemotron 3 Ultra</a> (3.5T at
+  <em>K</em> = 1 followed by 3.5T delayed mixed-depth training with a rotating
+  10% one-loop rank override at ~1.31&times; 1-loop layer cost, plus 50B tokens
+  of 8K&rarr;256K context extension), then SFT'd on text-only Nemotron 3.5 Super
+  data and trained with 200 steps of async GRPO RLVR (4:1:1:1 loop split with a
+  difficulty-aware loop curriculum). Its headline post-training innovation is
+  <strong>depth distillation</strong>: an on-policy self-distillation ladder
+  where the same checkpoint at loop count <em>k' = k + 1</em> teaches
+  <em>k</em> &in; {1, 2, 3} (with <em>k'</em> = 4 frozen as anchor) on math and
+  code prompts only, lifting the 13-benchmark average by <strong>+12.5%</strong>
+  at 1 loop and <strong>+0.9%</strong> at 4 loops while narrowing the 1-to-4-loop
+  gap from 19.6 to 15.3 points.</p>
+
+  <p>For serving, Dory 2.0 retains <strong>last-loop KV caching</strong>
+  (keeping attention KV memory at the 1-loop size at ~1.4-point average accuracy
+  cost across 10 benchmarks) and introduces <strong>self-speculative
+  decoding</strong> (drafting 4 tokens at <em>K</em> = 1 and verifying in one
+  pass at <em>K</em> = 4 with shared input-block KV caches), reaching
+  <strong>1.73&times;</strong> decode throughput at 1K prompts and
+  <strong>1.78&times;</strong> at 8K prompts (batch 1; 1.29&times;/1.45&times;
+  at batch 64). Extra loops cut output tokens by 34% (<em>K</em> = 2) and 44%
+  (<em>K</em> = 4), lowering cost per solved task at <em>K</em> = 2 on 10 of 13
+  benchmarks. Across 13 benchmarks, average accuracy rises from 43.3 (<em>K</em>
+  = 1) to 55.0 / 57.8 / 58.6 (<em>K</em> = 2 / 3 / 4): <strong>AIME25 74.8
+  &rarr; 94.6</strong>, <strong>AIME26 72.8 &rarr; 93.4</strong>,
+  <strong>IMO-AnswerBench 59.2 &rarr; 82.8</strong>, <strong>SWE-bench Verified
+  47.1 &rarr; 65.5</strong>, <strong>GDPval 651 &rarr; 943 Elo</strong>,
+  <strong>&tau;&sup3;-Banking 10.7 &rarr; 19.7</strong> (20.0 at <em>K</em> = 3),
+  <strong>Terminal-Bench 2.1 14.5 &rarr; 30.1</strong> (30.8 at <em>K</em> = 3),
+  <strong>GPQA 65.7 &rarr; 75.6</strong>, and <strong>LiveCodeBench v6 57.8
+  &rarr; 76.0+</strong>.</p>
 tags:
   - open-weight
   - architecture
@@ -51,11 +72,13 @@ tags:
   - reasoning
   - efficiency
   - long-context
+  - on-policy-distillation
 model:
   open_weights: true
   architecture: dense
   parameters: 4B
   context_window: 262144
+  training_tokens: 7T
   license: OpenMDW-1.1
   benchmark_scores:
     - benchmark: AIME 2025
@@ -92,9 +115,23 @@ model:
     - name: NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF
       parameters: 4B
       notes: "GGUF quantized checkpoint for local inference; OpenMDW-1.1"
+    - name: NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4-GGUF
+      parameters: 4B
+      notes: "NVFP4 GGUF quantized checkpoint (Dec 28, 2026); OpenMDW-1.1"
 paper:
   arxiv: "2610.12582"
+  authors:
+    - Faisal Ladhak
+    - Shantanu Acharya
+    - Adi Renduchintala
+    - Brian Chmiel
+    - Santiago Akle Serano
+    - Simeng Sun
+    - Krishna C. Puvvada
+    - Boris Ginsburg
   huggingface_url: https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16
 related:
   - nemotron-labs-dory-1.0-4b
   - ouro
+  - redapt
+  - omegaloop

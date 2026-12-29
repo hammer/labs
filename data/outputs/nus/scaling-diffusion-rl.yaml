@@ -1,0 +1,54 @@
+name: "Supercharging Visual Generation: Observations, Insights, and Recipes for Scaling Diffusion Reinforcement Learning"
+slug: scaling-diffusion-rl
+lab:
+  - nus
+  - kuaishou
+  - hkust
+type: paper
+date: 2026-12-16
+sources:
+  - label: Blog Post
+    url: https://vanzll.github.io/blog/diffusion-rl/
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.26994
+  - label: GitHub (DiffusionART)
+    url: https://github.com/vanzll/DiffusionART
+description: >
+  <p>Large-scale empirical study and scaling guide for <strong>diffusion
+  reinforcement learning</strong> from NUS (<a href="/people/yang-you">Yang
+  You</a>), Kuaishou Kling AI (Pengfei Wan, Kun Gai), and HKUST. Viewing
+  diffusion RL through policy optimization in continuous time and space, the
+  paper maps the mechanisms, failure modes, and trade-offs across three major
+  paradigms—<strong>reverse-process</strong>, <strong>forward-process</strong>,
+  and <strong>mixed forward-reverse RL</strong>—starting from counterintuitive
+  stability and efficiency observations.</p>
+
+  <p>Guided by this analysis, the authors formalize
+  <strong>Flow-GRPO-Fast</strong> and introduce
+  <strong>DiffusionART-Flash</strong>, showing how optimizing over substantially
+  fewer denoising timesteps improves RL efficiency without sacrificing visual
+  generation quality, and distill actionable hyperparameter and large-scale
+  post-training recipes (including the training recipe behind MiniMax-H3). Code
+  released under DiffusionART.</p>
+tags:
+  - rl-scaling
+  - diffusion
+  - reinforcement-learning
+  - post-training
+  - generation
+paper:
+  arxiv: "2612.26994"
+  authors:
+    - Zhenglin Wan
+    - Jiayu Chen
+    - Weijia Mao
+    - Pengfei Zhou
+    - Wangbo Zhao
+    - Fangyuan Kong
+    - Pengfei Wan
+    - Kun Gai
+    - Yang You
+  code_url: https://github.com/vanzll/DiffusionART
+related:
+  - kling-4.0
+  - srpo

@@ -1,0 +1,75 @@
+name: LLaDA3.0-Live
+slug: llada3.0-live
+lab: ant-group
+type: model
+date: 2026-12-28
+flagship: true
+sources:
+  - label: Blog Post (Inclusion AI)
+    url: https://www.inclusion-ai.org/LLaDA-Research/blog/llada3-live/
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.44721
+  - label: GitHub
+    url: https://github.com/inclusionAI/LLaDA3.0-Live
+  - label: HuggingFace
+    url: https://huggingface.co/inclusionAI/LLaDA3.0-Live
+description: >
+  <p>Open-weight real-time <strong>full-duplex speech-to-speech</strong> model
+  from Ant Group's Inclusion AI, AntAfu, and Venus Team (including
+  <a href="/people/zhenzhong-lan">Zhenzhong Lan</a>), released under the
+  <strong>Apache 2.0</strong> license. LLaDA3.0-Live integrates a streaming
+  Whisper-style audio encoder, a <strong>7.9B-parameter MoE Thinker</strong>
+  backbone (<strong>1.3B active parameters</strong>), a delegation router, and an
+  expressive streaming audio decoder (<strong>Talker</strong>) aligned along a
+  unified causal timeline (400 ms chunks) to handle pauses, backchannels, and
+  live interruptions.</p>
+
+  <p>To cut generation latency while preserving dialogue quality, the Thinker
+  jointly optimizes <strong>autoregressive and block-diffusion objectives</strong>
+  in a shared backbone for self-speculative decoding, while the Talker achieves
+  <strong>~10 ms first-frame latency</strong> with fine-grained control over
+  prosody, emotion, dialects, and paralinguistics. For complex workflows such as
+  web search and computer-use agents, LLaDA3.0-Live decouples real-time voice
+  dialogue from background agent delegation and live steering. On benchmarks, it
+  scores <strong>94.3/100</strong> on Artificial Analysis Conversational Dynamics
+  (600 ms interruption and 990 ms resumption latency) and <strong>53</strong> on
+  Full-Duplex-Bench v3, while surpassing GPT-Realtime-2 in streaming speech
+  synthesis quality.</p>
+tags:
+  - open-weight
+  - moe
+  - diffusion-llm
+  - speech
+  - full-duplex
+  - audio
+  - multimodal
+model:
+  open_weights: true
+  architecture: moe
+  parameters: 7.9B
+  active_parameters: 1.3B
+  license: Apache 2.0
+  benchmark_scores:
+    - benchmark: AA Conversational Dynamics
+      score: "94.3"
+      mode: "600 ms interruption / 990 ms resumption"
+    - benchmark: Full-Duplex-Bench v3
+      score: "53"
+paper:
+  arxiv: "2612.44721"
+  authors:
+    - Haoxing Chen
+    - Kun Chen
+    - Xueyi Chen
+    - Zhiyu Cui
+    - Jinjie Gu
+    - Zhangxuan Gu
+    - Zhenzhong Lan
+    - Jianguo Li
+  code_url: https://github.com/inclusionAI/LLaDA3.0-Live
+  huggingface_url: https://huggingface.co/inclusionAI/LLaDA3.0-Live
+related:
+  - llada2.2-flash
+  - llada-2
+  - ming-flash-omni-2
+  - realtime-venus

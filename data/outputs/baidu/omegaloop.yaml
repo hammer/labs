@@ -1,0 +1,49 @@
+name: "OmegaLoop: Towards Scalable Deep Looping in Language Models"
+slug: omegaloop
+lab: baidu
+type: paper
+date: 2026-12-21
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.35519
+description: >
+  <p>Unified architecture, training, and decoding recipe from Baidu's Large Model
+  Frontier Research Department (including
+  <a href="/people/haifeng-wang">Haifeng Wang</a>) addressing why loop depth in
+  Looped Transformers has historically hit diminishing returns while decoding
+  latency grew linearly. OmegaLoop introduces <strong>Cross-Loop Residual
+  (CLR)</strong> updates—extending standard pre-norm residuals across loops via
+  an identity residual stream—paired with <strong>Stochastic Loop
+  Training</strong> that distributes supervision across all loop depths inside
+  each batch to encourage monotonic accuracy gains with depth.</p>
+
+  <p>Because CLR keeps cross-loop transitions lightweight and progressively
+  accurate, OmegaLoop reuses shallow loop states to accelerate serving via two
+  mechanisms: <strong>Aggressive Speculative Decoding (ASD)</strong>, where
+  shallow loops act as early verifiers guiding subsequent drafting, and
+  <strong>Shift-Residual Parallel (SRP)</strong> decoding, which combines CLR
+  with token-shifting parallelism to match sequential looping accuracy without
+  linear latency growth. Validated on a <strong>4.8B-total / 0.46B-active
+  MoE</strong> pretrained on 100B tokens with extensive architectural
+  ablations.</p>
+tags:
+  - architecture
+  - pretraining
+  - moe
+  - efficiency
+  - speculative-decoding
+paper:
+  arxiv: "2612.35519"
+  authors:
+    - Jingbo Zhou
+    - Huan Ma
+    - Xinjiang Lu
+    - Yihao Lv
+    - Zhenghai Chen
+    - Peixu Wang
+    - Hua Wu
+    - Haifeng Wang
+related:
+  - echo-self-recursion
+  - nemotron-labs-dory-2.0-4b
+  - redapt

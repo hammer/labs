@@ -1,0 +1,56 @@
+name: "CalibFlow & Uni-Merge: Self-Calibrated Spectral Flow for Training-Free Model Merging"
+slug: calibflow
+lab: ant-group
+type: paper
+date: 2026-12-23
+sources:
+  - label: Project Page (Uni-Merge)
+    url: https://www.inclusion-ai.org/Uni-merge/
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.38977
+  - label: GitHub (Uni-Merge)
+    url: https://github.com/inclusionAI/Uni-merge
+  - label: HuggingFace (Uni-Merge-Qwen4-35B-A3B-General-10in1)
+    url: https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1
+description: >
+  <p>Training-free specialist model-merging method and open-source toolkit
+  (<strong>Uni-Merge</strong>) from Ant Group, Renmin University, and Shanghai
+  Jiao Tong University. When merging 4&ndash;16 specialist models sharing a
+  pretrained checkpoint, weight-only averaging degrades under overlapping
+  high-norm domain updates while activation-only regressions drift along poorly
+  sampled directions. <strong>CalibFlow</strong> pairs a weight-based proxy with
+  prompt activations via alignment-adaptive mixing, treats the pretrained Base
+  as a zero-target boundary domain on unlabeled general prompts under
+  width-normalized finite-time spectral flow, and runs a restarted second pass
+  that upweights specialists with higher pilot errors.</p>
+
+  <p>Evaluated across five pretrained base models and two architecture families
+  (including a 16-baseline <strong>Gemma-4-12B-IT</strong> suite, 14-baseline
+  <strong>Qwen3.5-9B</strong> suites, and a four-scale 0.8B&ndash;9B Mix-16
+  stress test), CalibFlow outperforms merging baselines on both general retention
+  and specialist absorption without per-task retuning. Released alongside the
+  Apache 2.0 <strong>Uni-Merge-Qwen4-35B-A3B-General-10in1</strong> checkpoint
+  merging 10 Qwen4-35B-A3B specialists (including Agent-Venus-35BA3B) into one
+  MoE model.</p>
+tags:
+  - model-merging
+  - post-training
+  - moe
+  - open-source
+  - open-weight
+paper:
+  arxiv: "2612.38977"
+  authors:
+    - Yan Hong
+    - Ziheng Peng
+    - Yujie Zhou
+    - Zhihao Chen
+    - Jun Lan
+    - Huijia Zhu
+    - Weiqiang Wang
+    - Jianfu Zhang
+  code_url: https://github.com/inclusionAI/Uni-merge
+  huggingface_url: https://huggingface.co/collections/inclusionAI/uni-merge
+related:
+  - mix-merge
+  - agent-venus

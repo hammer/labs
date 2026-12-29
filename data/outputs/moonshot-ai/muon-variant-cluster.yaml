@@ -70,6 +70,14 @@ description: >
   (<a href="https://arxiv.org/abs/2609.02734">2609.02734</a>), and continual
   learning (<a href="https://arxiv.org/abs/2609.24678">2609.24678</a>).</p>
 
+  <p><strong>Later schedule and scaling variants (2026-12):</strong>
+  <em>Angle-Scheduled Muon (ASM)</em>
+  (<a href="https://arxiv.org/abs/2612.34357">2612.34357</a>, Alibaba Amap / UNSW
+  / CSIRO, ICLR 2027) diagnoses "implicit step decay" in Muon &mdash; growing
+  weight norms shrink the angular step even at constant learning rate &mdash;
+  and sets each orthogonalized update's length to an explicit fraction of the
+  current weight norm using only norm computations.</p>
+
   <p>Attach later Muon variants to this entry rather than filing them. None of
   the seventeen reports a frontier-scale pretraining run; the papers that would
   change practice are the mechanism and limits results, which is why they are

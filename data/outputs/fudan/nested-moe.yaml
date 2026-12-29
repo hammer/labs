@@ -1,0 +1,61 @@
+name: "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE"
+slug: nested-moe
+lab:
+  - fudan
+  - stepfun
+  - cuhk
+  - sii
+type: paper
+date: 2026-12-22
+sources:
+  - label: Project Page
+    url: https://transl9.github.io/Nested-MoE/
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.37744
+  - label: GitHub
+    url: https://github.com/Transl9/Nested-MoE
+  - label: HuggingFace Collection
+    url: https://huggingface.co/collections/Transl/nested-moe
+description: >
+  <p>Two-stage framework from Fudan University, StepFun, CUHK, and Shanghai
+  Innovation Institute that converts a single pretrained Mixture-of-Experts
+  checkpoint into a <strong>strictly nested family of intact-expert
+  sub-models</strong> serving multiple memory budgets without storing separate
+  checkpoints or distorting pretrained projections. First,
+  <strong>recalibrated backward expert ordering</strong> removes intact experts
+  across memory boundaries using signed cross-expert interactions, refreshed
+  layer inputs, and ending-position retention to preserve reasoning closure.
+  Second, <strong>verifier-protected joint distillation</strong> trains paired
+  sub-models on offline teacher responses while blocking the larger sub-model's
+  direct weight gradients on overlapping routed experts whenever the smaller
+  sub-model passes verification.</p>
+
+  <p>Evaluated across <strong>seven multimodal MoE backbones</strong> (Qwen, GLM,
+  and DeepSeek) and nine benchmarks, Nested-MoE beats static expert pruning
+  before recovery, exceeds width-sliced supernets by 10&ndash;36 points after
+  recovery, and outperforms Sandwich KD on six models. At half capacity,
+  <strong>Qwen3.5-35B-A3B</strong> retains <strong>97.1%</strong> of teacher
+  accuracy with <strong>45.9% less BF16 weight memory</strong>, and
+  <strong>DeepSeek-V4.1-Flash</strong> retains <strong>98.4%</strong> with
+  <strong>134.5 GiB (28.8%) less memory</strong>. Code and checkpoints are
+  publicly released.</p>
+tags:
+  - moe
+  - efficiency
+  - compression
+  - distillation
+  - open-source
+paper:
+  arxiv: "2612.37744"
+  authors:
+    - Chongjun Tu
+    - Wei Cheng
+    - Peng Ye
+    - Yicheng Rong
+    - Gang Yu
+    - Difan Zou
+    - Tao Chen
+  code_url: https://github.com/Transl9/Nested-MoE
+  huggingface_url: https://huggingface.co/collections/Transl/nested-moe
+related:
+  - deepseek-v4.1-flash-1214

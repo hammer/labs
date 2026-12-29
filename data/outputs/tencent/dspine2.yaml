@@ -1,0 +1,59 @@
+name: "DSpine2: Scaling Speculative Decoding with Hybrid Linear-Sparse Context and Layer-Wise Propagation"
+slug: dspine2
+lab: tencent
+type: paper
+date: 2026-12-25
+sources:
+  - label: Project Page
+    url: https://dspine-project.github.io
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.42290
+  - label: GitHub (DSpine)
+    url: https://github.com/Tencent/DSpine
+  - label: GitHub (AngelSpec)
+    url: https://github.com/Tencent/AngelSpec
+  - label: HuggingFace (Qwen4-35B-A3B-DSpine2)
+    url: https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8
+  - label: HuggingFace (DeepSeek-V4.1-Flash-DSpine2)
+    url: https://huggingface.co/tencent/DeepSeek-V4.1-Flash-1214-DSpine2-b8
+description: >
+  <p>Parallel block speculative decoding architecture and open-weight Apache 2.0
+  draft checkpoints from Tencent built specifically for <strong>hybrid
+  linear-sparse foundation models</strong> that combine sparse/windowed attention
+  KV caches with fixed-size recurrent linear states. DSpine2 introduces
+  <strong>Dual-Path Memory</strong>—pairing shared target attention caches for
+  direct prefix lookup with parallel continuation of target linear recurrent
+  states carrying query-resolved context—and <strong>Token Spine</strong>, which
+  propagates sparse token expectations in native embedding space before upper
+  feed-forward layers ahead of a Fused Readout.</p>
+
+  <p>Across Qwen4-35B-A3B, Qwen3.5-9B, and GLM-5.3-Flash, DSpine2 beats
+  sliding-window and shared-KV drafter baselines across every evaluated domain and
+  delivers up to <strong>3.65&times; end-to-end decoding speedup</strong> in
+  SGLang. Scaling drafter training to a <strong>261B-token, 128K-context
+  corpus</strong> raises Qwen4-35B-A3B Mean Accepted Length from 4.25 to
+  <strong>4.74 (+11.6%)</strong> and transfers cleanly to DeepSeek-V4.1-Flash-1214,
+  with released weights and the SpecDiag diagnostic framework.</p>
+tags:
+  - speculative-decoding
+  - efficiency
+  - inference
+  - linear-attention
+  - open-weight
+paper:
+  arxiv: "2612.42290"
+  authors:
+    - Haohui Zhang
+    - Keyu Chen
+    - Bo Ke
+    - Yuchen Shi
+    - Jianfeng He
+    - Dahu Feng
+    - Wei Wen
+    - Di Yin
+    - Ruizhi Qiao
+  code_url: https://github.com/Tencent/DSpine
+  huggingface_url: https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8
+related:
+  - hy4.1-flash
+  - deepseek-v4.1-flash-1214

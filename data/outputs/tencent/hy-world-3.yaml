@@ -1,0 +1,40 @@
+name: HY-World 3
+slug: hy-world-3
+lab: tencent
+type: model
+date: 2026-12-21
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.34622
+description: >
+  <p>Third-generation multimodal 3D world model from Tencent's Hy-World Team,
+  succeeding <a href="/outputs/tencent/hunyuanworld">HY-World 2.0</a> toward
+  high-resolution, large-scale, and editable 3D world generation. HY-World 3
+  unifies visual synthesis, metric spatial reconstruction, and goal-directed
+  scene manipulation across three coupled modules: a <strong>generator</strong>
+  producing panoramas and high-resolution novel views for expansive scene
+  exploration, a <strong>reconstructor</strong> yielding geometrically faithful
+  3D representations for downstream simulation, and a <strong>composer</strong>
+  using coding agents to decompose and edit reconstructed scenes and integrate
+  mesh assets.</p>
+
+  <p>The technical report covers 3D world generation, interactive exploration,
+  and agent-assisted 3D editing workflows for simulation environments. Model
+  parameter counts and weights are not publicly disclosed in the initial
+  report.</p>
+tags:
+  - world-model
+  - 3d
+  - multimodal
+  - generation
+  - embodied
+model:
+  open_weights: false
+paper:
+  arxiv: "2612.34622"
+  authors:
+    - Hy-World Team
+related:
+  - hunyuanworld
+  - worldcrafter
+  - worldclaw
