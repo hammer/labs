@@ -1,0 +1,60 @@
+name: "TetraBack: Identifying and Correcting Optimization Bias in Microscaled 4-bit Training"
+slug: tetraback
+lab:
+  - deepseek
+  - tsinghua
+type: paper
+date: 2026-12-29
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.45839
+description: >
+  <p>Low-precision pretraining numerics study from DeepSeek-AI (including
+  <a href="/people/zhenda-xie">Zhenda Xie</a>, Damai Dai, Wei Zhang, and Yixuan
+  Wei) and Tsinghua University showing that the accuracy degradation of
+  microscaled 4-bit weight-and-activation quantization (<strong>MXFP4 W4A4
+  QAT</strong>) stems partly from <strong>backward optimization bias</strong>
+  rather than forward representation error alone. Tracking routed-expert FFN
+  W4A4 training in MoE LLMs, the authors uncover persistent growth in activation
+  magnitudes and Pre-FFN RMSNorm weights—with MoE output RMS reaching
+  <strong>~7&times;</strong> the activation-unquantized baseline on MoE-3B—a
+  pathology absent when only weights are quantized. They trace this drift to the
+  standard straight-through estimator (STE) for activation quantization, which
+  drops the gradient through each group's input-dependent shared scale and
+  systematically biases gradients reaching the preceding RMSNorm.</p>
+
+  <p><strong>TetraBack</strong> restores the missing shared-scale gradient path
+  in the backward pass without altering forward computation or adding any
+  inference overhead. Evaluated across <strong>3B&ndash;94B MoE models</strong>
+  downscaled from <a href="/outputs/deepseek/deepseek-v4">DeepSeek-V4</a> and
+  <a href="/outputs/deepseek/deepseek-v4.1-flash">DeepSeek-V4.1-Flash</a> (10B,
+  21B, and 46B text-only MoEs trained on 60B&ndash;277B tokens plus a
+  <strong>94B multimodal MoE</strong> on 566B tokens with MXFP8 backward),
+  TetraBack eliminates abnormal activation and RMSNorm growth, reduces the
+  activation-quantization loss gap by up to <strong>41%</strong>, lowers
+  validation loss on all <strong>22 Pile subsets</strong>, and lifts the 94B
+  multimodal MoE average by <strong>+0.69 percentage points</strong> across 21
+  text and multimodal benchmarks (&gt;2&times; paired-bootstrap standard
+  error).</p>
+tags:
+  - quantization
+  - pretraining
+  - training-stability
+  - moe
+  - numerics
+  - efficiency
+paper:
+  arxiv: "2612.45839"
+  authors:
+    - Yuxiang Chen
+    - Pengle Zhang
+    - Weiyu Huang
+    - Damai Dai
+    - Zhenda Xie
+    - Wei Zhang
+    - Jianfei Chen
+    - Yixuan Wei
+related:
+  - deepseek-v4.1-flash
+  - deepseek-v4
+  - fp4-all-the-way
