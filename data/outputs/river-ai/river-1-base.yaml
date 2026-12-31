@@ -1,0 +1,125 @@
+name: River-1-Base
+slug: river-1-base
+lab: river-ai
+type: model
+date: 2026-12-31
+flagship: true
+sources:
+  - label: Announcement (River AI)
+    url: https://river.ai/river-1-base
+  - label: HuggingFace
+    url: https://huggingface.co/riverai-org/River-1-Base
+description: >
+  <p>Open-weight <strong>2.66-trillion-parameter</strong> pretrained Latent MoE
+  foundation model from <a href="/labs/river-ai">River AI</a> activating
+  <strong>52.8B parameters per token</strong> (<strong>50.4&times;
+  sparsity</strong>, the highest of any public autoregressive model; 53.10B
+  including gates/norms/short convs, 54.15B with untied 128,256-vocab LM head)
+  with a native <strong>1M-token context window</strong> (1,048,576 tokens).
+  All 62 layers use uniform sparse Latent MoE blocks (zero dense layers;
+  <em>H</em> = 8,192 compressed to a 4,096 latent bottleneck for expert
+  execution to halve NVLink dispatch traffic), routing to <strong>16 of 1,536
+  fine-grained SwiGLU experts</strong> (<em>d</em><sub>ff</sub> = 2,048) plus 2
+  full-width shared experts under auxiliary-loss-free global FP32 load-histogram
+  bias updates (with Layer 0's router kept in FP32). Attention interleaves 3:1
+  local sliding-window GQA (46 layers, <em>W</em> = 2,048, 64 Q / 16 KV heads,
+  half-RoPE + Exclusive Self-Attention) with 16 global <strong>Projected
+  MLA</strong> layers (<em>d</em><sub>c</sub> = 512, 576 B/token FP8 KV cache,
+  NoPE + Clipped 10th-root Scalable Softmax + XSA). A 4-stream
+  <strong>Doubly-Stochastic Hyper-Connections (DS-mHC)</strong> residual highway
+  (20-step FP32 Sinkhorn-Knopp) pairs with <strong>235B parameters of Engram
+  conditional memory</strong> tables at Layers 1 and 30 (hashed 2/3/4-grams
+  streamed from Grace host memory over NVLink-C2C).</p>
+
+  <p>Built end-to-end by a <strong>4-person team in ~60 days</strong> on
+  <strong>2,304 NVIDIA GB300 GPUs</strong> (~1.38M GPU-hours; ~$7.5M at
+  $5.45/hr, ~$6M at steady-state speed) using a custom Rust and CUDA pretraining
+  engine (<strong>Cork</strong>, static per-GPU CUDA graph replay with zero
+  Python in the training loop) and SM-budgeted collective library
+  (<strong>RuCCL</strong>, 1.30&times; faster cross-rack AllReduce and
+  1.92&times; lower latency than NCCL 2.29), plus a persistent Blackwell MoE
+  megakernel with dynamic expert replication (load skew 1.38&times; &rarr;
+  1.08&times;), per-row NVFP4/MXFP8 training, and ~500 ms 22.3 TB buddy-rack
+  memory snapshot reloads. The run sustained <strong>57.3% BF16-equivalent
+  MFU</strong> (57.7% peak at 262K) and <strong>97.7% rolling 24-hour
+  goodput</strong> across <strong>15.42T tokens</strong> (4.88 &times;
+  10<sup>24</sup> FLOPs: 14.05T at 16K, 1.19T at 262K, and 178B cooldown at 1M),
+  using zero-shot <strong>Hyperball &mu;P</strong> (MuonH / AdamH), 6-step
+  <strong>Polar Express</strong> per-head orthogonalization (cutting SwiGLU
+  dormancy 40&ndash;70&times;), and four waves of function-preserving
+  <strong>live neuron revival</strong> (269.6B parameters revived, final
+  dormancy 8.8%).</p>
+
+  <p>Scaling 5.4&times; in compute from River AI's earlier internal
+  <strong>River-0-Base</strong> (23.4B active, 6.50T tokens), River-1-Base
+  outperforms 33T-token DeepSeek-V4-Pro-Base at half the pretraining compute on
+  zero-contamination Dec 2026 code/arXiv BPB and greedy base-to-base capability
+  evals: <strong>59.91%</strong> on SWE-bench Verified Func (+15.52 pp; 57.14%
+  non-memorized), <strong>50.22%</strong> on Aider Polyglot,
+  <strong>43.17%</strong> on LiveCodeBench Base (46.04% Python prefill),
+  <strong>82.18%</strong> on MATH 4-shot (+10.94 pp), <strong>57.07%</strong> on
+  GPQA Diamond Base (+5.56 pp), <strong>74.34%</strong> on MMLU-Pro 5-shot,
+  <strong>30.17%</strong> on SuperGPQA CoT Hard, and <strong>50.50%</strong> on
+  LongBench-v2 256K (<strong>58.33%</strong> on &gt;256K documents, +12.50 pp).
+  Released in BF16 (254 safetensors shards, 4.96 TiB) under the permissive
+  <strong>River Open Model License</strong> (commercial use, fine-tuning, RL,
+  and redistribution allowed; distributed derivatives must retain "River" in
+  their name).</p>
+tags:
+  - frontier
+  - open-weight
+  - moe
+  - long-context
+  - pretraining
+  - efficiency
+  - architecture
+model:
+  open_weights: true
+  architecture: moe
+  parameters: 2.66T
+  active_parameters: 52.8B
+  num_experts: 1536
+  top_k: 16
+  context_window: 1048576
+  training_tokens: 15.42T
+  training_hardware: "2,304 NVIDIA GB300"
+  training_cost: "~$7.5M (1.38M GB300 GPU-hours)"
+  training_time: "~60 days (4-person team)"
+  optimizer: "Hyperball μP (MuonH / AdamH) + Polar Express"
+  license: River Open Model License
+  benchmark_scores:
+    - benchmark: SWE-bench Verified Func
+      score: "59.91%"
+      mode: "greedy base (57.14% non-memorized)"
+    - benchmark: Aider Polyglot
+      score: "50.22%"
+      mode: greedy base
+    - benchmark: LiveCodeBench Base
+      score: "43.17%"
+      mode: "raw (46.04% Python prefill)"
+    - benchmark: MATH
+      score: "82.18%"
+      mode: 4-shot Math-Verify
+    - benchmark: GPQA Diamond
+      score: "57.07%"
+      mode: greedy base
+    - benchmark: MMLU-Pro
+      score: "74.34%"
+      mode: 5-shot
+    - benchmark: SuperGPQA CoT Hard
+      score: "30.17%"
+      mode: greedy base
+    - benchmark: HumanEval+
+      score: "64.63%"
+      mode: "raw (78.66% 1-shot + BOS)"
+    - benchmark: MBPP+
+      score: "65.08%"
+      mode: "raw (77.51% 3-shot + BOS)"
+    - benchmark: LongBench-v2
+      score: "50.50%"
+      mode: "1-shot 256K (58.33% >256K docs)"
+related:
+  - deepseek-v4
+  - deepseek-engram
+  - mhc
+  - muon

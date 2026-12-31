@@ -1,0 +1,85 @@
+name: River AI
+slug: river-ai
+url: https://river.ai
+huggingface: https://huggingface.co/riverai-org
+github: https://github.com/riverai-org
+region: usa
+founded: "2026"
+type: private
+valuation:
+  amount: "$5B"
+  type: private
+  date: "2026-08"
+description: >
+  <p>US frontier AI lab and training-infrastructure company based in Palo Alto,
+  California (with an Austin office), co-founded in June 2026 by
+  <a href="/people/igor-babuschkin">Igor Babuschkin</a> (former co-founder and
+  chief engineer of <a href="/labs/spacexai">xAI</a>, and previously at OpenAI
+  and Google DeepMind) alongside engineers from xAI and Tesla. Built around a
+  "user-owned AI" thesis, River AI raised <strong>$1.1B across Series Seed and
+  Series A</strong> in August 2026 at a reported <strong>~$5B valuation</strong>,
+  co-led by General Catalyst and AMP PBC with strategic backing from NVIDIA, AMD
+  Ventures, Y Combinator, and Temasek. By December 2026, customer demand for
+  managed LoRA fine-tuning and asynchronous RL on the <strong>River API</strong>
+  pushed the company past <strong>$200M ARR</strong>, backed by
+  <strong>Kepler</strong>, its first self-built GPU datacenter constructed in 60
+  days.</p>
+
+  <p>On December 31, 2026, a four-person River AI team released
+  <a href="/outputs/river-ai/river-1-base">River-1-Base</a>, a
+  <strong>2.66-trillion-parameter</strong> open-weight Latent MoE base model
+  (<strong>52.8B active parameters</strong>, 50.4&times; sparsity, 1,536 experts
+  per layer, 235B Engram conditional memory, and native 1M-token context).
+  Trained on <strong>15.42T tokens</strong> across 2,304 NVIDIA GB300 GPUs in
+  ~60 days using a custom Rust and CUDA pretraining stack (<strong>Cork</strong>
+  and <strong>RuCCL</strong>), River-1-Base sustained <strong>57.3% BF16-eq
+  MFU</strong> and <strong>97.7% goodput</strong> (~$7.5M compute cost) and
+  outperformed 33T-token DeepSeek-V4-Pro-Base across coding, math, science, and
+  long-context benchmarks.</p>
+
+  <p>Alongside frontier open-weight pretraining, River AI develops the
+  <strong>River API</strong> (metered SFT, on-policy distillation, async RL, and
+  custom symbolic losses on River Cloud or self-hosted River Cluster), the
+  open-source multi-agent coding harness <strong>River Pilot</strong>, and
+  systems tools including <code>godel</code> and <code>rtok</code>.</p>
+people:
+  - name: Igor Babuschkin
+    url: https://babuschk.in/
+    role: Co-Founder & CEO
+    formerly: xAI (Co-founder & Chief Engineer, 2023–Aug 2025); Babuschkin Ventures (2025–2026); OpenAI; Google DeepMind (AlphaStar, AlphaCode)
+    urls:
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=_N2COeAAAAAJ
+      - label: OpenReview
+        url: https://openreview.net/profile?id=~Igor_Babuschkin1
+    description: >
+      <p>Co-founder and CEO of River AI (launched June 2026). Previously
+      co-founded xAI with Elon Musk (2023&ndash;August 2025), where he served as
+      chief engineer overseeing Grok model training and the Colossus cluster.
+      Earlier worked on large-scale training and reasoning at OpenAI and led
+      foundational projects including AlphaStar and AlphaCode at Google
+      DeepMind; co-author of Tensor Programs V (&mu;P).</p>
+news:
+  - title: "River AI Releases River-1-Base: 2.66T/52.8B (50.4x Sparsity) Open-Weight Native 1M-Context MoE Trained on 15.42T Tokens at 57.3% MFU on 2,304 GB300s"
+    url: https://river.ai/river-1-base
+    source: River AI
+    date: 2026-12-31
+  - title: "River AI Brings Online 'Kepler,' Its First Self-Built GPU Datacenter Built in 60 Days, as Annualized Revenue Surpasses $200M ARR"
+    url: https://river.ai/building-a-gpu-cluster-in-60-days
+    source: River AI
+    date: 2026-12-30
+  - title: "River AI Raises $1.1B Across Series Seed and Series A Led by General Catalyst and AMP PBC (With NVIDIA, AMD Ventures, YC, Temasek) at ~$5B Valuation"
+    url: https://river.ai/series-seed-series-a-funding
+    source: River AI
+    date: 2026-08-11
+  - title: "Igor Babuschkin Launches River AI to Build Full-Stack User-Owned Personal AI and Open-Weight Training Infrastructure"
+    url: https://river.ai/introducing-river-ai
+    source: River AI
+    date: 2026-06-10
+tags:
+  - frontier
+  - open-weight
+  - moe
+  - infrastructure
+  - pretraining
+  - reinforcement-learning
