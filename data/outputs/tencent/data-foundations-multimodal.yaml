@@ -1,0 +1,50 @@
+name: "The Data Foundations of Multimodal Intelligence (Parts 1 & 2)"
+slug: data-foundations-multimodal
+lab: tencent
+type: paper
+date: 2026-12-30
+sources:
+  - label: "Paper Part 1 — Text & Visual (arXiv)"
+    url: https://arxiv.org/abs/2612.39124
+  - label: "Paper Part 2 — Speech, Audio-Visual & Embodied (arXiv)"
+    url: https://arxiv.org/abs/2612.47699
+description: >
+  <p>Two-part monograph from Tencent systematizing <strong>pretraining and
+  mid-training data construction</strong> across all major foundation-model
+  modalities, including continued pretraining and annealing.
+  <strong>Part 1</strong> (<a href="https://arxiv.org/abs/2612.39124">arXiv:2612.39124</a>,
+  December 23) analyzes text and visual corpora—web pages, specialist documents,
+  books, code, synthetic corpora, multilingual alignment, long-context data,
+  interaction trajectories, interleaved documents, and video—reconstructing
+  processing pipelines and distinguishing source reuse from method reuse,
+  independent synthetic evidence, contamination exclusion, and redistribution
+  constraints.</p>
+
+  <p><strong>Part 2</strong> (<a href="https://arxiv.org/abs/2612.47699">arXiv:2612.47699</a>,
+  December 30) extends the framework to <strong>speech, audio-visual, and
+  embodied data</strong>, cataloging <strong>287 resource entries</strong> across
+  fifteen structured overview tables by what each sample preserves, what the
+  model predicts, and how supervision targets are verified, while tracing shared
+  underlying recordings and annotations across datasets to guide evaluation
+  splits and training-exposure accounting.</p>
+tags:
+  - pretraining
+  - data-curation
+  - multimodal
+  - dataset
+  - embodied
+  - speech
+paper:
+  arxiv: "2612.47699"
+  authors:
+    - Di Yin
+    - Junru Lu
+    - Xinyi Dai
+    - Lingfeng Qiao
+    - Yunjia Xi
+    - Qinglong Zhang
+    - Yun Liu
+    - Haoyu Cao
+related:
+  - agentic-data-engineering
+  - hy4

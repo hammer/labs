@@ -1,0 +1,122 @@
+name: Xing4.1-Flash
+slug: xing4.1-flash
+lab: china-telecom
+type: model
+date: 2026-12-30
+flagship: true
+sources:
+  - label: HuggingFace (Xing4.1-Flash)
+    url: https://huggingface.co/XingChen-AGI/Xing4.1-Flash
+  - label: "Paper (arXiv: TeleChat to Xing4)"
+    url: https://arxiv.org/abs/2611.22115
+  - label: GitHub
+    url: https://github.com/XingChen-AGI/Xing4.1-Flash
+  - label: HuggingFace (Xing4.1-Preview)
+    url: https://huggingface.co/XingChen-AGI/Xing4.1-Preview
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/xing4-1-flash
+description: >
+  <p>Open-weight <strong>285B-total / 17B-active</strong> sparse
+  Mixture-of-Experts language model from China Telecom's
+  <strong>TeleAI / XingChen AGI Lab</strong>, released December 30, 2026 under
+  the <strong>Apache 2.0</strong> license (following the November 25, 2026
+  <code>Xing4.1-Preview</code> release). Co-designed from the ground up for
+  domestic compute—trained end-to-end on <strong>8,192 Huawei Ascend 910C
+  chips</strong> with <strong>MindSpore HyperParallel</strong>—Xing4.1-Flash
+  uses a wide-and-shallow 45-layer architecture (3 dense + 42 MoE layers,
+  <em>H</em> = 4,096, dense FFN 18,432, <strong>256 routed experts top-8</strong>
+  plus 1 shared expert, 1 MTP prediction layer, and a 131,072-token vocabulary
+  customized for agents and code that raises token compression by 16% on agent
+  trajectories and 23% on code) to maximize Ascend Cube matrix utilization while
+  reducing sequential vector bottlenecks.</p>
+
+  <p>For native <strong>1M-token context</strong> (1,048,576 via YaRN),
+  Xing4.1-Flash combines <strong>Multi-head Latent Attention (MLA)</strong>,
+  <strong>DeepSeek Sparse Attention (DSA)</strong>, and
+  <strong>IndexShare</strong>—sharing one set of Top-K sparse indices across
+  every 4 layers to cut long-sequence Indexer compute by 75%. Training
+  introduces an <strong>Owner-based Muon</strong> distributed optimizer,
+  intra-super-pod sharding with three-fold communication overlap, fine-grained
+  selective recomputation, and the in-house <strong>TeleGym</strong>
+  asynchronous RL platform (bounded oversampling and partial rollouts across
+  agentic environments). Native MindSpore checkpoints are converted to PyTorch
+  safetensors for vLLM and SGLang serving.</p>
+
+  <p>Artificial Analysis scores Xing4.1-Flash <strong>33 on Intelligence Index
+  v5.1</strong> (above the open-weight 150B+ median). On TeleAI's evaluation
+  suite, it achieves <strong>50</strong> on Terminal-Bench 4.1,
+  <strong>65.6</strong> on SWE-Bench ProMax, <strong>56.3</strong> on
+  SWE-Bench Science, <strong>73.5</strong> on DeepSWE v1.1,
+  <strong>89.8</strong> on CyberGym, <strong>70</strong> on AutomationBench-AA,
+  <strong>78.09</strong> on Toolathlon, <strong>86.8</strong> on MMLU-Pro,
+  <strong>94</strong> on IMOAnswerBench-Verified, and <strong>80</strong> on
+  IFBench.</p>
+tags:
+  - frontier
+  - open-weight
+  - moe
+  - long-context
+  - coding
+  - agentic
+  - reasoning
+  - infrastructure
+model:
+  open_weights: true
+  architecture: moe
+  parameters: 285B
+  active_parameters: 17B
+  num_experts: 256
+  top_k: 8
+  context_window: 1048576
+  training_hardware: "8,192 Huawei Ascend 910C"
+  optimizer: "Owner-based Muon"
+  intelligence_index: 33
+  intelligence_index_version: "AA v5.1"
+  license: Apache 2.0
+  benchmark_scores:
+    - benchmark: Terminal-Bench 4.1
+      score: "50"
+    - benchmark: Terminal-Bench-Science 0.1
+      score: "32"
+    - benchmark: SWE-Bench ProMax
+      score: "65.6"
+    - benchmark: SWE-Bench Science
+      score: "56.3"
+    - benchmark: DeepSWE v1.1
+      score: "73.5"
+    - benchmark: CyberGym
+      score: "89.8"
+    - benchmark: AutomationBench-AA
+      score: "70"
+    - benchmark: Toolathlon
+      score: "78.09"
+    - benchmark: MMLU-Pro
+      score: "86.8"
+    - benchmark: IMOAnswerBench-Verified
+      score: "94"
+    - benchmark: IFBench
+      score: "80"
+  variants:
+    - name: Xing4.1-Flash
+      parameters: 285B
+      active_parameters: 17B
+      notes: "Released 2026-12-30; Apache 2.0; MLA + DSA + IndexShare; AAII v5.1: 33"
+    - name: Xing4.1-Preview
+      parameters: 285B
+      active_parameters: 17B
+      notes: "Released 2026-11-25; Apache 2.0; BF16, FP8, NVFP4, and MindSpore checkpoints"
+paper:
+  arxiv: "2611.22115"
+  authors:
+    - Xingchen AGI Lab
+    - Baotian Hu
+    - Bingkai Yang
+    - Boyang Wang
+    - Changzai Pan
+    - Chao Lyu
+    - Chao Wang
+  code_url: https://github.com/XingChen-AGI/Xing4.1-Flash
+  huggingface_url: https://huggingface.co/XingChen-AGI/Xing4.1-Flash
+related:
+  - cmhc
+  - deepseek-v4.1-flash-1214

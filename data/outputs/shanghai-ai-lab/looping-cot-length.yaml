@@ -1,0 +1,52 @@
+name: "Does Looping Really Reduce Chain-of-Thought Length in Reasoning LLMs?"
+slug: looping-cot-length
+lab:
+  - shanghai-ai-lab
+  - fudan
+  - sjtu
+type: paper
+date: 2026-12-29
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.45939
+description: >
+  <p>Controlled empirical study from Shanghai AI Lab, USTC, Shanghai Jiao Tong
+  University, and Fudan University isolating whether <strong>parameter
+  reuse</strong> in Looped Transformers is itself responsible for the accuracy
+  gains and shorter Chain-of-Thought (CoT) traces reported by looped reasoning
+  LLMs. Across <strong>six open-weight models</strong> under an identical
+  long-CoT SFT protocol, the authors compare weight-tied (Shared) pretrained
+  looped models against compute-matched untied (Expanded) counterparts, alongside
+  Vanilla, Shared-loop, and untied Growth controls on standard backbones.</p>
+
+  <p>When per-token compute is strictly matched, <strong>untied models beat
+  weight-tied looped models in accuracy across every comparison pair</strong>,
+  generate shorter overall responses, and match or exceed CoT shortening on
+  matched EOS-terminated common-correct traces. The authors show that CoT
+  shortening is primarily a byproduct of compute-driven accuracy gains (long
+  failed attempts flipping into shorter correct solutions), concluding that
+  parameter reuse adds no intrinsic reasoning benefit beyond parameter-memory
+  savings—framing looping as a memory-efficient compute-scaling mechanism rather
+  than a standalone inductive bias.</p>
+tags:
+  - architecture
+  - reasoning
+  - efficiency
+  - scaling
+  - research
+paper:
+  arxiv: "2612.45939"
+  authors:
+    - Xiaoyang Chen
+    - Zefeng He
+    - Xinyu Zhang
+    - Yunkai Chai
+    - Dehong Zheng
+    - Jingyi Yang
+    - Tong Zhu
+    - Yafu Li
+related:
+  - nemotron-labs-dory-2.0-4b
+  - omegaloop
+  - redapt
+  - grok-5

@@ -1,0 +1,67 @@
+name: China Telecom (TeleAI)
+slug: china-telecom
+url: https://www.teleai.com.cn
+wikipedia: https://en.wikipedia.org/wiki/China_Telecom
+huggingface: https://huggingface.co/XingChen-AGI
+github: https://github.com/XingChen-AGI
+region: china
+founded: "2000"
+type: public
+valuation:
+  amount: "$55B"
+  type: market-cap
+  ticker: "HKG: 0728"
+  date: "2026-12"
+description: >
+  <p><strong>TeleAI</strong> (Institute of Artificial Intelligence of China
+  Telecom) and its <strong>XingChen AGI Lab</strong> form the foundation-model
+  research arm of state-owned operator
+  <a href="https://en.wikipedia.org/wiki/China_Telecom">China Telecom</a>, led
+  by CTO and Chief Scientist
+  <a href="/people/xuelong-li">Xuelong Li</a>. TeleAI develops the open-weight
+  <strong>TeleChat</strong> and <strong>Xing (星辰)</strong> foundation-model
+  series across language, speech, and multimodal domains, publishing models and
+  code under both its primary
+  <a href="https://huggingface.co/XingChen-AGI">XingChen-AGI</a> and earlier
+  <a href="https://huggingface.co/Tele-AI">Tele-AI</a> HuggingFace and GitHub
+  organizations.</p>
+
+  <p>TeleAI specializes in hardware-software co-design on domestic Chinese AI
+  compute stacks. Its flagship open-weight MoE release,
+  <a href="/outputs/china-telecom/xing4.1-flash">Xing4.1-Flash</a> (285B total /
+  17B active, native 1M context, Apache 2.0), was trained end-to-end on
+  <strong>8,192 Huawei Ascend 910C chips</strong> with the
+  <strong>MindSpore</strong> framework and TeleGym asynchronous RL platform,
+  scoring <strong>33 on Artificial Analysis Intelligence Index v5.1</strong>
+  (above the open-weight 150B+ median). Beyond model releases, XingChen AGI Lab
+  contributes pretraining architecture work such as
+  <a href="/outputs/hkust/cmhc">cmHC</a> (geometric contraction for
+  Manifold-Constrained Hyper-Connections, scaled to 300B MoE on Ascend NPUs).</p>
+people:
+  - name: Xuelong Li (李学龙)
+    url: https://en.wikipedia.org/wiki/Xuelong_Li
+    role: CTO & Chief Scientist, China Telecom; Director of TeleAI
+    formerly: Northwestern Polytechnical University (Professor & Director, iOPEN); Chinese Academy of Sciences; Birkbeck, University of London; PhD USTC (2002)
+    description: >
+      <p>Chief Technology Officer and Chief Scientist of China Telecom (since
+      2023) and founding Director of TeleAI (Institute of Artificial
+      Intelligence of China Telecom), overseeing the TeleChat and Xing
+      foundation-model lines and domestic Ascend-cluster AI infrastructure.
+      Fellow of the IEEE, AAAI, ACM, and AAAS, and Member of the Academia
+      Europaea; BEng (1998) and PhD (2002) from USTC.</p>
+news:
+  - title: "China Telecom TeleAI Open-Sources Xing4.1-Flash (Apache 2.0, 285B-A17B MoE, 1M Context, Trained on 8,192 Ascend 910C + MindSpore), Scoring 33 on AA Intelligence Index v5.1"
+    url: https://huggingface.co/XingChen-AGI/Xing4.1-Flash
+    source: China Telecom TeleAI (HuggingFace)
+    date: 2026-12-30
+  - title: "China Telecom XingChen AGI Lab Releases Xing4.1-Preview and Technical Report (arXiv:2611.22115): Hardware-Software Co-Design and TeleGym RL on 8,192 Ascend 910C Chips"
+    url: https://arxiv.org/abs/2611.22115
+    source: arXiv
+    date: 2026-11-25
+tags:
+  - frontier
+  - open-weight
+  - moe
+  - agentic
+  - reasoning
+  - infrastructure

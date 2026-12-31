@@ -6,6 +6,8 @@ date: 2026-12-22
 sources:
   - label: Announcement (NVIDIA Research)
     url: https://research.nvidia.com/labs/nemotron/dory2.0/
+  - label: "Paper (arXiv: Dory2.0 4B)"
+    url: https://arxiv.org/abs/2612.47240
   - label: "Paper (arXiv: One Model to Loop Them All)"
     url: https://arxiv.org/abs/2610.12582
   - label: HuggingFace (BF16)
@@ -119,7 +121,7 @@ model:
       parameters: 4B
       notes: "NVFP4 GGUF quantized checkpoint (Dec 28, 2026); OpenMDW-1.1"
 paper:
-  arxiv: "2610.12582"
+  arxiv: "2612.47240"
   authors:
     - Faisal Ladhak
     - Shantanu Acharya
@@ -135,3 +137,5 @@ related:
   - ouro
   - redapt
   - omegaloop
+  - looping-cot-length
+  - grok-5

@@ -1,0 +1,82 @@
+name: LLaDA3.0-Air-Preview
+slug: llada3.0-air-preview
+lab: ant-group
+type: model
+date: 2026-12-30
+flagship: false
+sources:
+  - label: Tech Blog (Inclusion AI)
+    url: https://www.inclusion-ai.org/LLaDA3.0/
+  - label: HuggingFace
+    url: https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview
+description: >
+  <p>Open-weight vision-language block-diffusion MoE model from Ant Group's
+  Inclusion AI, released December 30, 2026 under the <strong>MIT
+  license</strong>. Continued-trained from
+  <a href="/outputs/ant-group/ling-3.2-air">Ling-3.2-air</a> (<strong>124B
+  total / 5.5B active parameters</strong>, 42 layers combining KDA linear
+  attention and Gated MLA with 512 routed experts top-8, <strong>256K
+  context</strong>), LLaDA3.0-Air-Preview jointly optimizes next-token
+  prediction and masked block reconstruction so the same checkpoint performs
+  <strong>self-speculative decoding (Self-Spec)</strong>—drafting tokens in
+  parallel via block diffusion and verifying them in a single autoregressive
+  pass with no separate draft model.</p>
+
+  <p>Key architectural additions include <strong>BiKDA</strong> (bidirectional
+  attention within each block while preserving causal order across blocks),
+  <strong>SOLDIFF</strong> (learning optimal masked-token reveal order), and a
+  lightweight <strong>correction head</strong> that rescores later draft tokens
+  without an extra backbone pass. In SGLang BF16 evaluations, Self-Spec delivers
+  end-to-end speedups of <strong>3.27&times;</strong> on general reasoning
+  (3.78&times; on AIME 2026, 3.86&times; on OlympiadBench),
+  <strong>2.44&times;</strong> per model step on agentic benchmarks, and
+  <strong>2.58&times;</strong> on vision-language tasks. Across 19 benchmarks it
+  scores <strong>93.33</strong> on AIME 2026, <strong>86.11</strong> on GPQA
+  Diamond, <strong>87.41</strong> on OlympiadBench, <strong>79.52</strong> on
+  LiveCodeBench v6, <strong>73.03</strong> on Terminal-Bench 2.1,
+  <strong>51.98</strong> on SWE-bench Pro, <strong>82.57</strong> on BrowseComp,
+  <strong>75.66</strong> on MMMU-Pro Vision, <strong>90.82</strong> on
+  OmniDocBench 1.5, and <strong>1496.90</strong> on GDPval-AA v2.1.</p>
+tags:
+  - open-weight
+  - moe
+  - diffusion-llm
+  - multimodal
+  - vlm
+  - speculative-decoding
+  - efficiency
+  - reasoning
+model:
+  open_weights: true
+  architecture: moe
+  base_model: ling-3.2-air
+  active_parameters: 5.5B
+  num_experts: 512
+  top_k: 8
+  context_window: 262144
+  license: MIT
+  benchmark_scores:
+    - benchmark: AIME 2026
+      score: "93.33"
+    - benchmark: GPQA Diamond
+      score: "86.11"
+    - benchmark: OlympiadBench
+      score: "87.41"
+    - benchmark: LiveCodeBench v6
+      score: "79.52"
+    - benchmark: Terminal-Bench 2.1
+      score: "73.03"
+    - benchmark: SWE-bench Pro
+      score: "51.98"
+    - benchmark: BrowseComp
+      score: "82.57"
+    - benchmark: OmniDocBench 1.5
+      score: "90.82"
+    - benchmark: MMMU-Pro Vision
+      score: "75.66"
+    - benchmark: GDPval-AA v2.1
+      score: "1496.90"
+related:
+  - ling-3.2-air
+  - llada3.0-live
+  - llada2.2-flash

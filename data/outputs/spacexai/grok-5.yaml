@@ -1,0 +1,120 @@
+name: Grok 5
+slug: grok-5
+lab: spacexai
+type: model
+date: 2026-12-31
+flagship: true
+sources:
+  - label: Announcement (SpaceX Super Intelligence)
+    url: https://spacexsi.com/news/grok-5
+  - label: Artificial Analysis
+    url: https://artificialanalysis.ai/models/grok-5
+description: >
+  <p>SpaceX Super Intelligence's next-generation frontier model, launched in
+  beta on December 31, 2026 for coding, engineering, science, and knowledge work
+  (replacing earlier Grok 4.8/4.9 roadmap labels). Grok 5 is a
+  <strong>1.8-trillion-parameter looped transformer MoE</strong> trained on
+  <strong>100 trillion tokens</strong> across <strong>220,000 NVIDIA GPUs in 11
+  days</strong>—the first model trained on SpaceXSI's new in-house C++
+  distributed training stack co-designed for NVIDIA GB300 NVL72 racks (running
+  at 86% median rated rack power, with a 10&times; faster data pipeline). Its
+  rewritten RL stack scales looped-model RL to tens of millions of rollouts (up
+  to millions of tokens each) with resumable VM-snapshot agentic rollouts across
+  real-world SpaceX and Tesla engineering environments. Served on a new pure
+  CUDA/inline-PTX inference engine with sub-microsecond in-place CUDA graph
+  patching, disaggregated RDMA prefill/decode, and 5&times; higher tokens per
+  GPU than <a href="/outputs/spacexai/grok-4.7">Grok 4.7</a>.</p>
+
+  <p>Artificial Analysis scores Grok 5 <strong>60 on Intelligence Index
+  v5.1</strong> at High and Max reasoning effort (57 Medium, 48 Low; 118 tok/s
+  at Max), a +26-point jump over Grok 4.7's 34. On SpaceXSI's launch scorecard
+  (Max effort), Grok 5 leads frontier peers on <strong>TeslaBench
+  (85.3%)</strong>, <strong>SpaceX GNC Eval (94.8% at High, vs. 33.1% for Grok
+  4.7)</strong>, <strong>SWE-Marathon v1.2 (85.0%)</strong>, <strong>FrontierSWE
+  V2 (71.9%)</strong>, <strong>APEX-Agents (84.0%)</strong>,
+  <strong>AA-Briefcase v1.1 (1822 Elo)</strong>, <strong>OfficeQA Pro V2
+  (78.9%)</strong>, <strong>DAYJOB: Finance (51.7%)</strong>, <strong>LatchBio
+  Suite (45.1%)</strong>, and <strong>DeepCVE (58.1%)</strong>, alongside
+  <strong>67.5%</strong> on CodeBench 4.1, <strong>67.7%</strong> on
+  Terminal-Bench 4.1, <strong>78.6%</strong> on Terminal-Bench-Science,
+  <strong>60.2%</strong> on HLE-Diamond, <strong>29.9%</strong> on GDPx 1.0, and
+  <strong>2186 Elo</strong> on Harvey LAB 2.0. Standard API pricing is
+  <strong>$2/$6 per million input/output tokens</strong> ($0.20 cached; 50% off
+  during beta), with 500K context during beta and 1M long context post-beta at
+  3&times; standard pricing. Proprietary.</p>
+tags:
+  - frontier
+  - proprietary
+  - moe
+  - reasoning
+  - coding
+  - agentic
+  - multimodal
+  - architecture
+model:
+  open_weights: false
+  architecture: moe
+  parameters: 1.8T
+  context_window: 500000
+  training_tokens: 100T
+  training_hardware: "220,000 NVIDIA GPUs (GB300 NVL72)"
+  training_time: "11 days"
+  intelligence_index: 60
+  intelligence_index_version: "AA v5.1"
+  license: Proprietary
+  benchmark_scores:
+    - benchmark: CodeBench 4.1
+      score: "67.5%"
+      mode: Max
+    - benchmark: TeslaBench
+      score: "85.3%"
+      mode: Max
+    - benchmark: SpaceX GNC Eval
+      score: "94.8%"
+      mode: High
+    - benchmark: SWE-Marathon v1.2
+      score: "85.0%"
+      mode: Max
+    - benchmark: Terminal-Bench 4.1
+      score: "67.7%"
+      mode: Max
+    - benchmark: FrontierSWE V2
+      score: "71.9%"
+      mode: Max
+    - benchmark: APEX-Agents
+      score: "84.0%"
+      mode: Max
+    - benchmark: AA-Briefcase v1.1
+      score: "1822 Elo"
+      mode: Max
+    - benchmark: OfficeQA Pro V2
+      score: "78.9%"
+      mode: Max
+    - benchmark: GDPx 1.0
+      score: "29.9%"
+      mode: Max
+    - benchmark: Terminal-Bench-Science
+      score: "78.6%"
+      mode: Max
+    - benchmark: HLE-Diamond
+      score: "60.2%"
+      mode: Max
+    - benchmark: DeepCVE
+      score: "58.1%"
+      mode: Max
+    - benchmark: Harvey LAB 2.0
+      score: "2186 Elo"
+      mode: Max
+  variants:
+    - name: Grok 5 (Max)
+      notes: "AAII v5.1: 60; 500K context (1M post-beta); $2/$6 per MTok ($1/$3 during beta)"
+    - name: Grok 5 (High)
+      notes: "AAII v5.1: 60"
+    - name: Grok 5 (Medium)
+      notes: "AAII v5.1: 57"
+    - name: Grok 5 (Low)
+      notes: "AAII v5.1: 48"
+related:
+  - grok-4.7
+  - grok-4.6
+  - nemotron-labs-dory-2.0-4b

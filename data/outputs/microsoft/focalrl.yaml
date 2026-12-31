@@ -1,0 +1,46 @@
+name: "FocalRL: Focal Credit Assignment for Ultra Long-Horizon Agentic Reinforcement Learning"
+slug: focalrl
+lab: microsoft
+type: paper
+date: 2026-12-22
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.37570
+description: >
+  <p>Long-horizon agentic RL post-training method from Microsoft addressing
+  trajectory-level credit assignment failure in outcome-based algorithms such as
+  GRPO. Through a policy-gradient analysis, the authors isolate two sources of
+  mismatch between trajectory-level advantage and true action-specific credit—
+  value shifts inherited from prior history and stochasticity in subsequent
+  interactions—and show empirically that sharp value changes concentrate on a
+  small fraction of actions.</p>
+
+  <p><strong>FocalRL</strong> repairs credit assignment locally: an LLM locator
+  identifies consequential mistakes inside failed trajectories and generates
+  correction rubrics; the environment state is then restored just before each
+  error to sample bounded local continuations graded against those rubrics.
+  Combining rubric-scored local groups with outcome-scored full-trajectory
+  groups outperforms GRPO and competing baselines under matched rollout budgets
+  on BrowseComp, GAIA, and SWE-bench Verified—lifting a <strong>Qwen3.5-9B</strong>
+  deep-research agent to <strong>57.9% on BrowseComp</strong> (a state-of-the-art
+  sub-10B result).</p>
+tags:
+  - rl-scaling
+  - reinforcement-learning
+  - post-training
+  - agentic
+  - credit-assignment
+paper:
+  arxiv: "2612.37570"
+  authors:
+    - Shengda Fan
+    - Zihao Tang
+    - Shengze Huang
+    - Murong Ma
+    - Haizhen Huang
+    - Weiwei Deng
+    - Yeyun Gong
+    - Jian Jiao
+related:
+  - horizon-length
+  - nesterov-policy-optimization

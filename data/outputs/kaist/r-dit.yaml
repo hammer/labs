@@ -1,0 +1,44 @@
+name: "R-DiT: Recursive Diffusion Transformers"
+slug: r-dit
+lab: kaist
+type: paper
+date: 2026-12-31
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.48479
+  - label: GitHub
+    url: https://github.com/cosmosjhj/R-DiT
+description: >
+  <p>Architectural scaling method from KAIST introducing <strong>recursion
+  depth</strong> as a third compute-scaling axis for Diffusion Transformers
+  alongside sampling steps and parameter count. R-DiT repeatedly refines hidden
+  representations through shared Transformer blocks, scaling within-step
+  computational depth without growing unique parameters. To make weight-shared
+  refinement effective across denoising noise levels, the authors propose
+  <strong>recursion modulation</strong> (jointly conditioning the denoiser on
+  diffusion time and recursion step) and <strong>time-adaptive recursion</strong>
+  (allocating more recursive passes where denoising benefits most under a fixed
+  FLOP budget).</p>
+
+  <p>On ImageNet 256&times;256, R-DiT reaches <strong>FID 2.25</strong> using
+  just <strong>one</strong> shared Transformer block and <strong>FID
+  1.65</strong> with three blocks. For text-to-image generation, scaling
+  recursion inside a single multimodal Transformer block lifts GenEval from
+  <strong>13.46 to 81.12</strong>. Gains transfer consistently across image,
+  language, and molecular diffusion models.</p>
+tags:
+  - architecture
+  - diffusion
+  - efficiency
+  - scaling
+  - generation
+paper:
+  arxiv: "2612.48479"
+  authors:
+    - Hojung Jung
+    - Youngrok Park
+    - Se-Young Yun
+  code_url: https://github.com/cosmosjhj/R-DiT
+related:
+  - mixture-of-recursions
+  - nemotron-labs-dory-2.0-4b

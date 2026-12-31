@@ -1,0 +1,61 @@
+name: HyperCLOVA X OMNI
+slug: hyperclova-x-omni
+lab: naver
+type: model
+date: 2026-12-24
+flagship: true
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.43893
+description: >
+  <p>NAVER Cloud's production multimodal MoE agent foundation model family,
+  succeeding the open-weight <a href="/outputs/naver/hcx-seed-omni">HyperCLOVA X
+  SEED Omni</a> (8B) and <a href="/outputs/naver/hcx-seed-think">HyperCLOVA X
+  SEED Think</a> (32B) releases. Taking text, images, video, and audio inputs
+  and emitting text and tool calls, HyperCLOVA X OMNI uses an efficient
+  <strong>Mixture-of-Experts</strong> backbone post-trained via
+  <strong>MoE RL with FP8 rollouts</strong>, distillation from six teachers, and
+  weight averaging with two agentic experts. Shipped alongside two compact
+  companion models: <strong>HyperCLOVA X Omni Edge</strong> (leading small open
+  models on spatial and embodied perception) and <strong>HyperCLOVA X Omni
+  Decisions</strong> (returning direct structured decisions without text
+  generation).</p>
+
+  <p>On K-OnlineWebArena (692 tasks across 24 live Korean websites), vision-based
+  HyperCLOVA X OMNI completes <strong>88.3%</strong> of tasks—within 3.9 points
+  of the top commercial API baseline—at <strong>$0.0046 per task</strong> (the
+  lowest cost among six measured models), and leads similar-class open models on
+  10 of 12 Korean and 6 of 10 tool-use benchmarks. The technical report also
+  introduces a system-level policy-adherence harness (lifting policy compliance
+  from 34.4% to <strong>47.2%</strong>) and documents practical post-training
+  lessons for production agents. Parameter count is undisclosed; deployed across
+  NAVER and NAVER Cloud services.</p>
+tags:
+  - multimodal
+  - moe
+  - agentic
+  - tool-use
+  - proprietary
+model:
+  open_weights: false
+  architecture: moe
+  license: Proprietary
+  benchmark_scores:
+    - benchmark: K-OnlineWebArena
+      score: "88.3%"
+      mode: vision-based ($0.0046/task)
+  variants:
+    - name: HyperCLOVA X OMNI
+      notes: Production multimodal MoE orchestrator model (text, image, video, audio)
+    - name: HyperCLOVA X Omni Edge
+      notes: Compact edge VLM for spatial and embodied perception
+    - name: HyperCLOVA X Omni Decisions
+      notes: Fast direct-decision variant of Omni Edge without text generation
+paper:
+  arxiv: "2612.43893"
+  authors:
+    - NAVER CLOUD HyperCLOVA X Team
+related:
+  - hcx-seed-omni
+  - hcx-seed-think
+  - hyperclovax
