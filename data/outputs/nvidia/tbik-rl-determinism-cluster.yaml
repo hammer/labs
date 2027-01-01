@@ -1,0 +1,104 @@
+name: "TBIK & RL Train–Inference Bitwise Consistency (NVIDIA, Google Zero-TIM, vLLM)"
+slug: tbik-rl-determinism-cluster
+lab:
+  - nvidia
+  - google
+type: paper
+date: 2025-11-21
+sources:
+  - label: Paper (arXiv — TBIK)
+    url: https://arxiv.org/abs/2511.17826
+  - label: Blog (vLLM / NVIDIA Bitwise-Consistent RL)
+    url: https://vllm-project.github.io/2026/10/14/train-inference-consistency.html
+  - label: Blog (Google Zero-TIM on TPU)
+    url: https://developers.googleblog.com/unlocking-stable-on-policy-rl-on-tpu-with-bitwise-zero-traininference-mismatch/
+  - label: GitHub (Inferact zero-mismatch-rl)
+    url: https://github.com/Inferact/zero-mismatch-rl
+  - label: GitHub (Google Tunix)
+    url: https://github.com/google/tunix
+description: >
+  <p>Originating paper and cluster entry tracking <strong>bitwise-zero
+  train&ndash;inference consistency for LLM reinforcement learning</strong>
+  following Thinking Machines Lab's
+  <a href="/outputs/thinking-machines/connectionism">batch_invariant_ops</a>
+  (Sep 2025). Anchored on <strong>TBIK</strong> (<em>Deterministic Inference
+  across Tensor Parallel Sizes That Eliminates Training&ndash;Inference
+  Mismatch</em>, <a href="https://arxiv.org/abs/2511.17826">arXiv:2511.17826</a>,
+  Nov 2025 / v2 May 2026, ICML 2026, by NVIDIA, Rice University, and the
+  University of Minnesota), which addresses the RL mismatch caused when rollout
+  engines use multi-GPU tensor parallelism (vLLM) while trainers use FSDP
+  (TP=1). TBIK implements <strong>Tree-Based Invariant Kernels</strong> in
+  Triton that enforce an identical hierarchical binary-tree reduction order
+  both within and across GPUs, achieving bitwise-identical outputs across TP
+  sizes and zero rollout&ndash;trainer probability divergence for true
+  on-policy RL.</p>
+
+  <p>Two late-2026 production RL engineering releases carry bitwise-zero
+  consistency to frontier MoE, hybrid-SSM, NVFP4, and TPU stacks:</p>
+
+  <ul>
+    <li><strong>vLLM / NVIDIA DevTech Bitwise-Consistent RL</strong>
+    (<a href="https://vllm-project.github.io/2026/10/14/train-inference-consistency.html">vLLM
+    Blog</a>, Oct 14, 2026, Yan Bai [NVIDIA DevTech] &amp; Ao Shen [Inferact];
+    <a href="https://github.com/Inferact/zero-mismatch-rl">code &amp; agent
+    skill</a>): has the training forward call modified vLLM inference kernels
+    directly and packages an agent workflow that localizes the first diverging
+    operator and fixes it. Over 100 steps on
+    <a href="/outputs/deepseek/deepseek-v4-flash">DeepSeek-V4-Flash</a>, it
+    holds <strong>diff = 0</strong> at every step at <strong>91.3%</strong> of
+    baseline rollout throughput (whereas the baseline's TIM KL climbs from
+    2&times;10<sup>&minus;3</sup> to 29.9). Carried over to
+    <strong>Nemotron-3.5</strong> (Mamba-2 hybrid + <strong>NVFP4</strong>),
+    the consistent run holds ~0.6 SWE-bench Pro while the mismatched baseline
+    drops from 0.56 to 0.22.</li>
+    <li><strong>Google Zero-TIM on TPU</strong>
+    (<a href="https://developers.googleblog.com/unlocking-stable-on-policy-rl-on-tpu-with-bitwise-zero-traininference-mismatch/">Google
+    Developers Blog</a>, Nov 16, 2026, Yuxuan Zhang, Lin Chai, Lance Wang,
+    Tianshu Bao, Weiren Yu; implemented in
+    <a href="https://github.com/google/tunix">Tunix</a>): achieves bitwise-zero
+    train&ndash;inference mismatch across <strong>64 TPU v5p chips
+    (DP8&times;TP8)</strong> without merging sampler and trainer, using a
+    three-path alignment contract (sampler decode vs. serving prefill vs.
+    trainer forward), locked within-shard kernel accumulation, and ordered
+    cross-shard reductions.</li>
+  </ul>
+
+  <p>Distinct standalone architectural lines in the same RL determinism wave:
+  <a href="/outputs/bytedance-seed/vexact">VeXact</a> (zero-mismatch RL
+  diagnostic reference in verl),
+  <a href="/outputs/google/detent">Detent</a> (offline-pinned kernel dispatch
+  at 1.03&ndash;1.17&times; stock speed),
+  <a href="/outputs/tencent/unimatch">Unimatch</a> (structural &amp;
+  fixed-point arithmetic elimination across arbitrary TP/CP/EP layouts),
+  <a href="/outputs/toronto/certisum">CertiSum</a> (exact certified MXFP4
+  summation across AMD MI350X and NVIDIA GB200), and
+  <a href="/outputs/microsoft/goyo">Goyo</a> (split-count emulation in
+  CUTLASS/DeepGEMM/FA3/MSCCL++ for FP8 GRPO).</p>
+tags:
+  - efficiency
+  - gpu-kernels
+  - rl-infrastructure
+  - training-stability
+  - fp4
+paper:
+  arxiv: "2511.17826"
+  venue: ICML 2026
+  authors:
+    - Ziyang Zhang
+    - Xinheng Ding
+    - Jiayi Yuan
+    - Rixin Liu
+    - Huizi Mao
+    - Jiarong Xing
+    - Zirui Liu
+  code_url: https://github.com/Inferact/zero-mismatch-rl
+related:
+  - connectionism
+  - goyo
+  - unimatch
+  - detent
+  - vexact
+  - certisum
+  - deepseek-v4-flash
+  - vllm-original
+  - verl

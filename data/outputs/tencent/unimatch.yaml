@@ -1,0 +1,64 @@
+name: "Different Parallelism, Same Bits: Bitwise-Consistent LLM Reinforcement Learning with Unimatch"
+slug: unimatch
+lab:
+  - tencent
+  - sjtu
+  - sii
+type: paper
+date: 2026-11-27
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2611.37869
+description: >
+  <p>Systems framework from Tencent, Shanghai Jiao Tong University (IPADS),
+  Xi'an Jiaotong University, and Shanghai Innovation Institute that achieves
+  <strong>bitwise-identical token probabilities</strong> between RL rollout and
+  training engines even when the two engines run under <strong>different
+  parallelism configurations</strong> (TP, CP, EP, and batch sizes). Standard
+  deterministic approaches force both engines to share a single agreed
+  floating-point reduction order &mdash; sacrificing up to 91% of training
+  throughput &mdash; while algorithmic TIM mitigations (such as TIS) add up to
+  47% step overhead and still leave numerical mismatch. <strong>Unimatch</strong>
+  instead eliminates the non-associative reductions inside parallelism via two
+  mechanisms: <strong>structural elimination</strong> (splitting computation so
+  each GPU produces complete outputs combined by a reduction-free gather) and
+  <strong>arithmetic elimination</strong> (converting reductions to associative
+  fixed-point integer addition).</p>
+
+  <p>Evaluated across <strong>64&times; NVIDIA H20 GPUs</strong> on
+  <strong>Qwen3-30B-A3B</strong> (MoE with standard attention),
+  <strong>Qwen3.6-35B-A3B</strong> (with Gated DeltaNet layers), and
+  <strong>Qwen3.5-4B</strong> (dense FFN), Unimatch delivers exact
+  <strong>0.0 rollout&ndash;trainer logprob discrepancy</strong> under each
+  engine's own native parallelism configuration while matching native step
+  speed at <strong>0.98&ndash;1.04&times;</strong> the unmodified engines' step
+  time. Across <strong>300 RL steps</strong> on Qwen3-30B-A3B, native engines
+  collapse around steps 224 and 244 both with and without standard algorithmic
+  TIM mitigations, whereas Unimatch sustains zero mismatch KL and continuous
+  AIME 2024 and reward improvement throughout.</p>
+tags:
+  - efficiency
+  - gpu-kernels
+  - rl-infrastructure
+  - training-stability
+  - moe
+paper:
+  arxiv: "2611.37869"
+  authors:
+    - Honglin Zhu
+    - Tong Xin
+    - Jingsheng Yan
+    - Yingming Mao
+    - Jiaping Cao
+    - Yongguang Lin
+    - Mingkai Dong
+    - Wenxi Zhu
+    - Haibo Chen
+related:
+  - goyo
+  - detent
+  - vexact
+  - certisum
+  - tbik-rl-determinism-cluster
+  - qwen3
+  - verl

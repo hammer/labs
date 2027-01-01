@@ -1,0 +1,56 @@
+name: "VeXact: Diagnosing Training-Inference Mismatch in LLM Reinforcement Learning via a Zero-Mismatch Reference"
+slug: vexact
+lab: bytedance-seed
+type: paper
+date: 2026-05-14
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2605.14220
+description: >
+  <p>Zero-mismatch diagnostic and rollout framework from ByteDance and the
+  University of Virginia (first submitted May 14, 2026; revised v2 Sep 29,
+  2026) that isolates <strong>Training&ndash;Inference Mismatch (TIM)</strong>
+  as a first-order systems confounder in LLM reinforcement learning. Because
+  production RL stacks decouple rollout inference (e.g., vLLM) from policy
+  training (e.g., FSDP2), subtle kernel and implementation differences produce
+  divergent token log-probabilities under identical weights &mdash; a failure
+  mode typically entangled with off-policy drift and reward instability.
+  <strong>VeXact</strong> integrates into <strong>verl</strong> (FSDP2) by
+  unifying rollout and trainer model definitions and executing batch-invariant
+  kernels with aligned tiling and reduction orders to provide an exact
+  zero-mismatch baseline.</p>
+
+  <p>Evaluated across 8&ndash;64&times; H100 GPUs on dense
+  <strong>Qwen3-1.7B</strong>, <strong>Llama 3.2</strong>, and MoE
+  <strong>Qwen3-30B-A3B</strong> under REINFORCE and GRPO (DAPO / AIME 2024),
+  VeXact demonstrates that small token-level numerical disagreements alone can
+  independently trigger sudden training collapse across random seeds. The study
+  analyzes how TIM alters the effective optimization objective, explains why
+  common workarounds such as trainer-side logprob recomputation and
+  rollout-side bypass fail to fully remove its effect, and benchmarks
+  post-hoc algorithmic remedies (such as sequence-level KL/ratio rejection)
+  directly against the exact zero-mismatch reference.</p>
+tags:
+  - rl
+  - rl-infrastructure
+  - training-stability
+  - post-training
+paper:
+  arxiv: "2605.14220"
+  authors:
+    - Tianle Zhong
+    - Neiwen Ling
+    - Yifan Pi
+    - Zijun Wei
+    - Tianshu Yu
+    - Geoffrey Fox
+    - Peng Wu
+    - Xiao Yu
+related:
+  - goyo
+  - unimatch
+  - detent
+  - certisum
+  - tbik-rl-determinism-cluster
+  - verl
+  - qwen3

@@ -1,0 +1,59 @@
+name: "CertiSum: Bitwise-Identical MXFP4 Training Across Platforms and Parallelism Layouts"
+slug: certisum
+lab:
+  - toronto
+  - nvidia
+type: paper
+date: 2026-11-16
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2611.21584
+description: >
+  <p>Low-precision numerical determinism framework from the University of
+  Toronto, Vector Institute, and NVIDIA that makes <strong>MXFP4</strong>
+  4-bit microscaled training <strong>bitwise-identical across runs, parallelism
+  layouts, and GPU vendors</strong>. Standard MXFP4 training diverges across
+  hardware and parallelism degrees due to floating-point summation
+  non-associativity, complicating debugging, training audits, and RL
+  train&ndash;inference matching. <strong>CertiSum</strong> exploits the
+  observation that native FP32 accumulation of MXFP4 products is frequently
+  already exact for every summation order: it collects range statistics during
+  quantization to <strong>certify</strong> native GEMM outputs, recomputes only
+  uncertified tiles with exact kernels, fixes quantization block boundaries
+  across layouts, and merges partial sums without rounding in both attention and
+  weight-gradient computation.</p>
+
+  <p>In 200-step <strong>Qwen3-8B-Base</strong> training runs on FineWeb-Edu,
+  CertiSum preserves training states <strong>bit for bit across AMD Instinct
+  MI350X and NVIDIA GB200 GPUs</strong> and across data-, tensor-, and
+  context-parallelism layout changes (DP/TP/CP) on MI350X. Across
+  <strong>Qwen3-8B-Base</strong>, <strong>Qwen3-14B-Base</strong>, and
+  <strong>Llama-3.1-8B</strong> on MI350X, CertiSum adds
+  <strong>11.8%&ndash;60.5%</strong> step latency over non-exact MXFP4 at
+  larger input shapes while still delivering up to <strong>1.24&times;</strong>
+  speedups over BF16 and <strong>1.70&times;</strong> speedups over
+  deterministic BF16 &mdash; enabling cross-vendor reproducibility and
+  zero-mismatch 4-bit RL execution.</p>
+tags:
+  - efficiency
+  - quantization
+  - fp4
+  - gpu-kernels
+  - rl-infrastructure
+  - training-stability
+paper:
+  arxiv: "2611.21584"
+  authors:
+    - Steve Rhyner
+    - Yubo Gao
+    - Stefan de Lasa
+    - Sankeerth Durvasula
+    - Nandita Vijaykumar
+related:
+  - goyo
+  - unimatch
+  - detent
+  - vexact
+  - tbik-rl-determinism-cluster
+  - qwen3
+  - llama-3.1

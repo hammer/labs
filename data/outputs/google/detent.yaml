@@ -1,0 +1,60 @@
+name: "Detent: Batch-Invariant LLM Serving and RL Rollouts at Near-Stock Speed"
+slug: detent
+lab:
+  - google
+  - princeton
+type: paper
+date: 2026-11-07
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2611.10611
+description: >
+  <p>Serving and RL-rollout determinism framework from researchers at Boston
+  University, Google, RadixArk, Princeton University, and Georgia Tech that
+  achieves <strong>batch-invariant inference at near-stock speed</strong>
+  without discarding fast GPU kernels. Even when individual operators are
+  batch-invariant, engines such as vLLM and SGLang still choose kernels and
+  tiling parameters from the runtime batch shape, and deterministic modes pay
+  <strong>1.67&ndash;10.3&times;</strong> higher latency by locking every
+  operator to a single conservative kernel. <strong>Detent</strong> expresses
+  kernel selection as an executable program (<code>SelIR</code>), solves for
+  the minimal set of batch-dependent dispatch parameters that must be pinned,
+  and tunes those commitment tuples offline for the target workload.</p>
+
+  <p>Evaluated on 4&times; H100 GPUs (TP4, BF16, with FlashAttention-3, CUDA
+  graphs, prefix caching, and chunked prefill) on dense
+  <strong>Llama-3.1-70B-Instruct</strong> and MoE
+  <strong>Qwen3-30B-A3B</strong> in both <strong>vLLM</strong> and
+  <strong>SGLang</strong>, Detent preserves full batch invariance at
+  <strong>1.04&ndash;1.17&times;</strong> stock latency per output token (vs.
+  1.67&ndash;10.3&times; for built-in deterministic modes) while matching
+  SGLang deterministic GSM8K accuracy (where stock SGLang flips answers on 33
+  of 1,319 problems under load changes). For RL post-training, seeded rollouts
+  up to Llama-3.1-70B replay bit for bit across differing batches and cache
+  splits; a trainer sharing Detent's kernels and commitment tuple matches every
+  rollout token logprob bit for bit (<strong>0.0 KL divergence</strong>) at
+  <strong>1.03&times;</strong> stock rollout time per token, keeping BF16 GRPO
+  stable where stock runs collapse.</p>
+tags:
+  - efficiency
+  - inference
+  - gpu-kernels
+  - rl-infrastructure
+  - training-stability
+paper:
+  arxiv: "2611.10611"
+  authors:
+    - Peixu Xin
+    - Runchuan Feng
+    - Jiazhen Guo
+    - Kan Wu
+    - Ming Yin
+related:
+  - goyo
+  - unimatch
+  - vexact
+  - certisum
+  - tbik-rl-determinism-cluster
+  - vllm-original
+  - llama-3.1
+  - qwen3
