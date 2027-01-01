@@ -1,0 +1,75 @@
+name: "Goyo: Batch-Invariant LLM Serving by Fixing the Reduction Order in GPU Kernels"
+slug: goyo
+lab:
+  - microsoft
+  - snu
+type: paper
+date: 2026-12-25
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.41668
+description: >
+  <p>Batch-invariant GPU kernel and LLM serving system from Microsoft Research
+  and Seoul National University that eliminates floating-point
+  non-associativity discrepancies across batch sizes and batch positions with
+  minimal throughput overhead. Standard serving engines adapt Split-K,
+  Split-KV, and collective reduction trees to the runtime batch size, changing
+  floating-point reduction orders so that even greedy decoding in vLLM produces
+  different final answers on <strong>14%&ndash;53%</strong> of prompts across
+  batch sizes (48%&ndash;53% on GPQA-Diamond) and <strong>10%&ndash;73%</strong>
+  across positions within a single batch of 64. Rather than forcing slow
+  non-split kernels (vLLM-BI) or token-level verification (LLM-42),
+  <strong>Goyo</strong> runs an offline profiling phase to find the maximum
+  reduction-split count needed by small batch sizes and then <strong>emulates
+  that exact split count</strong> inside large-batch kernels using shared memory
+  and registers, paired with a column-split 2-Phase AllReduce that prevents
+  cross-position mixing.</p>
+
+  <p>Implemented in Python, C++, and CUDA on <strong>vLLM v0.24</strong> by
+  extending <strong>CUTLASS v4.5.2</strong> (BF16 GeMM),
+  <strong>DeepGEMM v2.8.2</strong> (block-scaled FP8 GeMM),
+  <strong>FlashAttention-3</strong> (prefill, decode, and mixed batches), and
+  <strong>MSCCL++ v0.10</strong> (AllReduce), Goyo is evaluated on 8&times;
+  NVIDIA H200 GPUs with dense <strong>Qwen3-32B</strong> (TP4) and MoE
+  <strong>Qwen3-30B-A3B</strong> (TP4/EP4). Relative to batch-variant baselines,
+  kernel normalized runtimes are <strong>0.93&ndash;1.12&times;</strong> (BF16
+  GeMM), <strong>0.94&ndash;1.07&times;</strong> (FP8 GeMM), up to
+  <strong>1.26&times;</strong> prefill / <strong>0.70&ndash;1.22&times;</strong>
+  decode (Attention), and within <strong>5.5%</strong> of MSCCL++ (AllReduce,
+  vs. 1.77&ndash;11.7&times; for NCCL batch-invariant mode). End-to-end, Goyo
+  produces <strong>bitwise-identical token sequences</strong> (0% answer
+  disagreement) while retaining <strong>94%&ndash;100%</strong> of vLLM's
+  prefill throughput and <strong>89%&ndash;98%</strong> of its decode
+  throughput (vs. 23%&ndash;50% for vLLM-BI and 12%&ndash;42% decode for
+  LLM-42).</p>
+
+  <p>Crucially for frontier post-training, Goyo resolves <strong>FP8 RL
+  rollout&ndash;trainer numerical mismatch</strong>: across 100 GRPO steps on
+  SWE-smith with <strong>Qwen3-Coder-30B-A3B-Instruct</strong> (verl, TP4/EP4),
+  Goyo FP8 maintains <strong>0.0 rollout&ndash;trainer KL divergence</strong>
+  (bitwise-identical token log-probabilities) and raises SWE-bench Verified
+  pass@1 from <strong>34.3% to 38.7%</strong> (near BF16's 39.5%) while running
+  <strong>3.1% faster than BF16</strong> (4.1% slower than batch-variant FP8),
+  whereas batch-variant FP8 accumulates 28.4&times;10<sup>&minus;3</sup>
+  mismatch KL and collapses from <strong>34.3% down to 8.9%</strong>.</p>
+tags:
+  - efficiency
+  - inference
+  - gpu-kernels
+  - fp8
+  - rl-infrastructure
+  - training-stability
+paper:
+  arxiv: "2612.41668"
+  authors:
+    - Seongyeon Park
+    - Sebastian Burckhardt
+    - Tyler Sorensen
+    - Jinho Lee
+    - Abhinav Jangda
+related:
+  - flashattention-3
+  - deepgemm
+  - verl
+  - vllm-original
+  - qwen3-coder
