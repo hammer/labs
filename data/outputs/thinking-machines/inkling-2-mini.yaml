@@ -91,6 +91,14 @@ tags:
   - on-device
   - safety
 model:
+  stage: post-trained
+  pretraining_index: 0.543
+  pretraining_index_version: "PTI v0"
+  pretraining_index_kind: post
+  uncheatable_eval:
+    overall: 0.608
+    split: "Oct 2026 (PTI v0)"
+    source: https://eliebak.com/pretraining-index
   open_weights: true
   architecture: moe
   parameters: "26.4B"

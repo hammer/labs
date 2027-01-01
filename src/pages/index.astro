@@ -5,7 +5,7 @@ import FilterBar from '../components/FilterBar.astro';
 import SavedViews from '../components/SavedViews.astro';
 import { getAllLabs, getAllOutputsChronological } from '../data/loader.js';
 import { buildHomeHistory } from '../data/home-history.js';
-import { countThrough, estimateTitle, labAt, legacyTitle, scoreTitle } from '../lib/as-of.js';
+import { countThrough, estimateTitle, labAt, legacyTitle, postPtiTitle, pretrainTitle, scoreTitle } from '../lib/as-of.js';
 import type { FilterDimension } from '../lib/filters/types.js';
 
 const today = new Date().toISOString().slice(0, 10);
@@ -83,6 +83,8 @@ const dimensions: FilterDimension[] = [
     excludeMissing: true, format: 'paramsB' },
   { key: 'intelligence', label: 'Intelligence', kind: 'range', rowAttr: 'intelligence',
     excludeMissing: true },
+  { key: 'pretrain', label: 'Pretrain (BPB)', kind: 'range', rowAttr: 'pretrain', unit: 'bpb',
+    excludeMissing: true, format: 'bpb' },
   { key: 'openness', label: 'Openness', kind: 'range', rowAttr: 'openness',
     excludeMissing: true, format: 'score100' },
   { key: 'outputs', label: 'Outputs', kind: 'range', rowAttr: 'outputs' },
@@ -131,13 +133,14 @@ const dimensions: FilterDimension[] = [
         <th class="col-largest sortable" data-sort="largest">Scale</th>
         <th class="col-intelligence sortable" data-sort="intelligence"><span class="th-full">Intelligence</span><span class="th-short">Intel</span></th>
         <th class="col-intel-open sortable" data-sort="intelopen"><span class="th-full">Intel (open)</span><span class="th-short">Intel (o)</span></th>
+        <th class="col-pretrain sortable" data-sort="pretrain" title="Pre-training Index bits per byte (lower is better; pt marks a post-trained checkpoint)"><span class="th-full">Pretrain</span><span class="th-short">BPB</span></th>
         <th class="col-inteldate sortable" data-sort="inteldate"><span class="th-full">Intel Date</span><span class="th-short">Date</span></th>
         <th class="col-outputs sortable" data-sort="outputs"><span class="th-full">Outputs</span><span class="th-short">Out</span></th>
       </tr>
     </thead>
     <tbody>
       {labs.map((lab, i) => {
-        const { exists, type, count, ipo, valuation, largest, intel, data } = latest.get(lab.slug)!;
+        const { exists, type, count, ipo, valuation, largest, intel, pretrain, data } = latest.get(lab.slug)!;
         const founded = lab.founded?.slice(0, 4) ?? '—';
         return (
           <tr class="lab-row" data-href={`/labs/${lab.slug}`} data-slug={lab.slug} data-index={i}
@@ -146,6 +149,7 @@ const dimensions: FilterDimension[] = [
               data-valuation={data.valuation} data-largest={data.largest}
               data-intelligence={data.intelligence} data-intelligence-tier={data.intelligenceTier}
               data-intelopen={data.intelopen} data-intelopen-tier={data.intelopenTier}
+              data-pretrain={data.pretrain} data-pretrain-kind={data.pretrainKind}
               data-inteldate={data.inteldate} data-openness={data.openness} data-outputs={data.outputs}
               style={exists ? undefined : 'display:none'} data-absent={exists ? undefined : 'true'}>
             <td class="col-rank"></td>
@@ -196,6 +200,13 @@ const dimensions: FilterDimension[] = [
                 </a>
               ) : '—'}
             </td>
+            <td class="col-pretrain">
+              {pretrain ? (
+                <a href={`/outputs/${pretrain.labSlug}/${pretrain.slug}`} class="col-link" title={pretrainTitle(pretrain)}>
+                  {pretrain.kind === 'post' && <span class="pti-post-marker" title={postPtiTitle}>pt</span>}{pretrain.score.toFixed(3)}
+                </a>
+              ) : '—'}
+            </td>
             <td class="col-inteldate" title={intel ? scoreTitle(intel) : ''}>{intel?.date.slice(0, 7) ?? '—'}</td>
             <td class="col-outputs">{count}</td>
           </tr>
@@ -220,6 +231,7 @@ const dimensions: FilterDimension[] = [
             <div><dt><kbd>g</kbd> then <kbd>g</kbd></dt><dd>Go to top</dd></div>
             <div><dt><kbd>G</kbd></dt><dd>Go to bottom</dd></div>
             <div><dt><kbd>g</kbd> then <kbd>h</kbd></dt><dd>Go home</dd></div>
+            <div><dt><kbd>g</kbd> then <kbd>p</kbd></dt><dd>Go to pretraining</dd></div>
             <div><dt><kbd>g</kbd> then <kbd>t</kbd></dt><dd>Go to timeline</dd></div>
           </dl>
         </div>
@@ -429,7 +441,7 @@ const dimensions: FilterDimension[] = [
   const sort = params.get('sort');
   let currentSort = sort && [...headers].some(h => h.dataset.sort === sort) ? sort : 'intelligence';
   let sortAsc = params.get('asc') === '1';
-  const numeric = new Set(['founded', 'ipo', 'valuation', 'largest', 'intelligence', 'intelopen', 'outputs']);
+  const numeric = new Set(['founded', 'ipo', 'valuation', 'largest', 'intelligence', 'intelopen', 'pretrain', 'outputs']);
 
   // A saved desktop sort can be on a column trimmed at this width. Keep
   // its name and direction visible and reversible without adding a column.
@@ -465,6 +477,23 @@ const dimensions: FilterDimension[] = [
     const sorted = [...allRows].sort((a, b) => {
       const av = a.dataset[key] ?? '';
       const bv = b.dataset[key] ?? '';
+      // For lower-is-better BPB (`pretrain`), missing rows ALWAYS sink to the
+      // bottom regardless of sort direction so unscored labs never float above 0.392.
+      if (key === 'pretrain') {
+        const an = parseFloat(av);
+        const bn = parseFloat(bv);
+        const aMissing = !Number.isFinite(an) || an <= 0;
+        const bMissing = !Number.isFinite(bn) || bn <= 0;
+        if (aMissing && bMissing) {
+          return Number(b.dataset.outputs) - Number(a.dataset.outputs)
+            || (a.dataset.slug! < b.dataset.slug! ? -1 : a.dataset.slug! > b.dataset.slug! ? 1 : 0);
+        }
+        if (aMissing) return 1;
+        if (bMissing) return -1;
+        const pd = an - bn;
+        if (pd) return sortAsc ? pd : -pd;
+        return Number(b.dataset.outputs) - Number(a.dataset.outputs);
+      }
       // AA tiers precede raw scores. Keep Intel Date lexical (full ISO day).
       const diff = (tier && Number(a.dataset[tier]) - Number(b.dataset[tier]))
         || (numeric.has(key) ? (parseFloat(av) || 0) - (parseFloat(bv) || 0) : av.localeCompare(bv));
@@ -483,7 +512,7 @@ const dimensions: FilterDimension[] = [
   headers.forEach(th => {
     th.addEventListener('click', () => {
       const key = th.dataset.sort!;
-      sortAsc = currentSort === key ? !sortAsc : ['name', 'type', 'region'].includes(key);
+      sortAsc = currentSort === key ? !sortAsc : ['name', 'type', 'region', 'pretrain'].includes(key);
       currentSort = key;
       applySort();
       syncUrl();
@@ -907,6 +936,7 @@ const dimensions: FilterDimension[] = [
   .col-largest,
   .col-intelligence,
   .col-intel-open,
+  .col-pretrain,
   .col-outputs {
     text-align: right;
     white-space: nowrap;
@@ -920,6 +950,7 @@ const dimensions: FilterDimension[] = [
   th.col-largest,
   th.col-intelligence,
   th.col-intel-open,
+  th.col-pretrain,
   th.col-outputs {
     text-align: right;
   }
@@ -949,7 +980,8 @@ const dimensions: FilterDimension[] = [
 
   /* A lab whose best AAII score is still on v4.3.2 (not yet rescored on v5).
      Different scale from v5, so it is marked and sorted below every v5 score. */
-  .lab-table :global(.aaii-legacy-marker) {
+  .lab-table :global(.aaii-legacy-marker),
+  .lab-table :global(.pti-post-marker) {
     font-size: 0.7em;
     color: var(--text-muted);
     opacity: 0.75;
@@ -990,18 +1022,21 @@ const dimensions: FilterDimension[] = [
      1333px scrollWidth) and is clean from 1370 up. The tier is set at 1399 to
      keep ~30px of headroom, since lab-name and score growth have moved these
      boundaries before. Re-measure when adding a column. */
-  /* Twelve columns since the Openness column was dropped, and the trim points
-     moved with it. Measured after the change: all twelve are clean from 1400px
-     (they needed 1600 with thirteen), and eleven — Intel Date hidden — from
-     1220. Tiers sit ~29px above each, matching the headroom the rest of this
-     file carries, so Intel Date returns at 1430 and Intelligence (open) at
-     1250, roughly 150px earlier than before. Intel Date still drops first: it
-     is provenance for the Intelligence cell, while Intelligence (open) is a
-     figure in its own right. Re-measure with `npm run test:mobile` whenever a
-     column is added OR removed — this band only shrank because something
-     left. */
-  @media (max-width: 1429px) {
+  /* Thirteen columns now that Pretrain (BPB) sits alongside Intelligence.
+     Measured 2027-01-01 (Playwright): all 13 columns need 1567px (tier at
+     1599 -> 32px headroom); 12 columns (Intel Date hidden) need 1374px (tier
+     at 1419 -> 45px headroom); 11 columns (Pretrain also hidden) fit from
+     1220px (tier at 1249 -> 29px headroom). Intel Date drops first, then
+     Pretrain, then Intelligence (open). Re-measure with `npm run test:mobile`
+     whenever a column is added OR removed. */
+  @media (max-width: 1599px) {
     th.col-inteldate, td.col-inteldate {
+      display: none;
+    }
+  }
+
+  @media (max-width: 1419px) {
+    th.col-pretrain, td.col-pretrain {
       display: none;
     }
   }

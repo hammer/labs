@@ -116,6 +116,34 @@ const ModelDetailsSchema = z.object({
   // same AA model entry whose intelligence_index we recorded, not the family max.
   openness_index: z.number().optional(),
   openness_index_version: z.string().optional(),
+  // Training stage of this checkpoint / release:
+  //   - `base`: raw pretrained checkpoint only (e.g. River-1-Base, Neo-Flash-Base, INTELLECT-5-mini)
+  //   - `post-trained`: instruction/chat/RL-tuned model only (e.g. Claude, GPT-6, Grok 5)
+  //   - `both`: release ships both base and post-trained checkpoints in one entry
+  // Unset means unknown/unbackfilled (tri-state, like open_weights).
+  stage: z.enum(['base', 'post-trained', 'both']).optional(),
+  // Standardized cross-lab pretraining quality in bits per byte (BPB, LOWER IS BETTER),
+  // sourced from Elie Bakouch's Pre-training Index (https://eliebak.com/pretraining-index).
+  pretraining_index: z.number().positive().optional(),
+  pretraining_index_version: z.string().optional(),
+  // Whether the Pre-training Index score was measured on the raw `base`
+  // checkpoint or on a `post`-trained checkpoint (post-training generally
+  // shifts/degrades BPB relative to the base checkpoint).
+  pretraining_index_kind: z.enum(['base', 'post']).optional(),
+  pretraining_index_history: z.array(z.object({
+    score: z.number().positive(),
+    version: z.string().optional(),
+    until: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Date must be YYYY-MM-DD'),
+  })).optional(),
+  // Standardized UncheatableEval BPB (lower is better) for base models reporting
+  // UncheatableEval before Pre-training Index pickup. Kept strictly separate
+  // from pretraining_index because the corpora differ.
+  uncheatable_eval: z.object({
+    overall: z.number().positive().optional(),
+    code: z.number().positive().optional(),
+    split: z.string().optional(),
+    source: z.string().url().optional(),
+  }).optional(),
   training_tokens: z.string().optional(),
   base_model: z.string().optional(),
   // Set to false when the model was NOT pretrained from scratch by the

@@ -22,6 +22,8 @@ export function formatValue(token: FormatToken | undefined, n: number): string {
       return `$${trimNum(n)}B`;
     case 'score100':
       return `${Math.round(n)}/100`;
+    case 'bpb':
+      return `${n.toFixed(3)} bpb`;
     case 'compact':
       if (n >= 1_000_000) return `${trimNum(n / 1_000_000)}M`;
       if (n >= 1_000) return `${trimNum(n / 1_000)}K`;

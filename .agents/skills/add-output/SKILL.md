@@ -175,14 +175,23 @@ description: >
 tags:
   - relevant-tags              # indexed by site search (`src/lib/search.ts`); use canonical tags like `recursive-self-improvement`, `self-improvement`, `rl-scaling`, `on-policy-distillation`, `moe`, `vlm`, `hybrid-ssm`, `asr`, `tts` when applicable
 model:
+  stage: base                  # base | post-trained | both (omit only if genuinely unknown)
   architecture: moe            # dense or moe
   parameters: 675B
   active_parameters: 41B       # MoE only
   num_experts: 256             # MoE: total expert count
   top_k: 8                     # MoE: experts active per token
   context_window: 256000
-  intelligence_index: 23       # from Artificial Analysis
+  intelligence_index: 23       # from Artificial Analysis (post-trained capability, higher is better)
   intelligence_index_version: "AA v4.1"   # always record the AA index version
+  pretraining_index: 0.427     # from eliebak.com/pretraining-index (BPB, LOWER IS BETTER)
+  pretraining_index_version: "PTI v0"
+  pretraining_index_kind: base # base | post (whether PTI scored raw base or post-trained checkpoint)
+  uncheatable_eval:            # OPTIONAL — standalone UncheatableEval BPB (kept separate from PTI)
+    overall: 0.554
+    code: 0.3485
+    split: "Oct 2026 filtered"
+    source: https://www.primeintellect.ai/pretraining
   parameters_estimated:        # OPTIONAL — only for closed models with third-party estimates (e.g., IKP paper)
     value: "1.6T"
     source: https://arxiv.org/abs/2604.24827

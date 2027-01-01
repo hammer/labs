@@ -42,6 +42,7 @@ tags:
   - long-context
   - efficiency
 model:
+  stage: base
   open_weights: true
   open_weights_date: 2027-01-01
   architecture: moe

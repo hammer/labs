@@ -1,6 +1,6 @@
 // Shared by the static home page and its date control. Only the change points
 // go to the browser, never the catalog, Git data, or a snapshot per day.
-import type { LargestModel, TopIntelligence } from '../data/loader';
+import type { LargestModel, TopIntelligence, TopPretraining } from '../data/loader';
 
 export type Changes<T> = [day: string, value: T][];
 
@@ -12,6 +12,7 @@ export interface LabHistory {
   releases: string[];
   scale: Changes<LargestModel | null>;
   intel: Changes<TopIntelligence | null>;
+  pretrain: Changes<TopPretraining | null>;
 }
 
 export interface HomeHistory {
@@ -46,17 +47,21 @@ export function labAt(lab: LabHistory, day: string) {
   const valuation = at(lab.valuations, day);
   const largest = at(lab.scale, day);
   const intel = at(lab.intel, day);
+  const pretrain = at(lab.pretrain ?? [], day);
   const count = countThrough(lab.releases, day);
   const type = lab.type === 'public' && lab.ipo && !listed ? 'private' : lab.type;
   const ipo = listed ? lab.ipo!.slice(0, 4) : '';
   return {
-    exists: day >= lab.founded, type, ipo, valuation, largest, intel, count,
+    exists: day >= lab.founded, type, ipo, valuation, largest, intel, pretrain, count,
     data: {
       type, ipo: ipo || '0', ipoStatus: ipo ? 'public' : 'private',
       valuation: String(billions(valuation?.amount)), largest: String(largest?.paramsB ?? 0),
       intelligence: String(intel?.score ?? 0), intelligenceTier: String(intel?.tier ?? 0),
       intelopen: String(intel?.open?.score ?? 0), intelopenTier: String(intel?.open?.tier ?? 0),
-      inteldate: intel?.date ?? '', openness: String(intel?.openness ?? 0), outputs: String(count),
+      inteldate: intel?.date ?? '', openness: String(intel?.openness ?? 0),
+      pretrain: pretrain ? String(pretrain.score) : '',
+      pretrainKind: pretrain?.kind ?? '',
+      outputs: String(count),
     },
   };
 }
@@ -68,4 +73,11 @@ export function estimateTitle(estimate: LargestModel['estimate']) {
 
 export function scoreTitle(intel: Pick<TopIntelligence, 'name' | 'date'>, open = false) {
   return `${intel.name} (${intel.date}) holds this lab's top ${open ? 'open-weights ' : ''}AAII score`;
+}
+
+export const postPtiTitle = 'Measured on a post-trained checkpoint (no raw base checkpoint scored on Pre-training Index). Post-training typically shifts BPB relative to base.';
+export function pretrainTitle(p: Pick<TopPretraining, 'name' | 'date' | 'version' | 'kind' | 'score'>) {
+  const ver = p.version ?? 'Pre-training Index';
+  const kind = p.kind === 'post' ? ' (post-trained checkpoint)' : p.kind === 'base' ? ' (base checkpoint)' : '';
+  return `${p.name} (${p.date}): ${p.score.toFixed(3)} bpb on ${ver}${kind} — lower is better`;
 }

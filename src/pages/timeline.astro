@@ -23,7 +23,7 @@ const evalFacetsByItem = new Map<unknown, { questions: number; tasks: number } |
 // shown as hints in the scoped filter panels so sparse facets (a tokens
 // filter reaches ~9% of model rows) are a visible tradeoff, not a surprise.
 let modelRowCount = 0;
-const facetCoverage = { arch: 0, params: 0, aparams: 0, tokens: 0, ctx: 0, intel: 0, openness: 0, openWeights: 0 };
+const facetCoverage = { arch: 0, stage: 0, params: 0, aparams: 0, tokens: 0, ctx: 0, intel: 0, pretrain: 0, openness: 0, openWeights: 0 };
 
 items.forEach(item => {
   if (item._kind === 'output') {
@@ -39,12 +39,14 @@ items.forEach(item => {
       modelRowCount++;
       if (facets) {
         if (facets.arch) facetCoverage.arch++;
+        if (facets.stage) facetCoverage.stage++;
         if (facets.openWeights) facetCoverage.openWeights++;
         if (facets.paramsB > 0) facetCoverage.params++;
         if (facets.aparamsB > 0) facetCoverage.aparams++;
         if (facets.tokensT > 0) facetCoverage.tokens++;
         if (facets.ctx > 0) facetCoverage.ctx++;
         if (facets.intel > 0) facetCoverage.intel++;
+        if (facets.pretrain > 0) facetCoverage.pretrain++;
         if (facets.openness > 0) facetCoverage.openness++;
       }
     }
@@ -58,10 +60,13 @@ const types = [...typeCounts.keys()].sort();
 const tags = [...tagCounts.keys()].sort();
 
 const archCounts = { dense: 0, moe: 0 };
+const stageCounts = { base: 0, 'post-trained': 0 };
 const weightCounts = { open: 0, closed: 0 };
 for (const f of facetsByItem.values()) {
   if (f?.arch.includes('dense')) archCounts.dense++;
   if (f?.arch.includes('moe')) archCounts.moe++;
+  if (f?.stage.includes('base')) stageCounts.base++;
+  if (f?.stage.includes('post-trained')) stageCounts['post-trained']++;
   // Containment, so a mixed family counts toward both — same as arch.
   if (f?.openWeights.includes('open')) weightCounts.open++;
   if (f?.openWeights.includes('closed')) weightCounts.closed++;
@@ -102,6 +107,14 @@ const dimensions: FilterDimension[] = [
   // Model-scoped dimensions — visible only while Type is narrowed to model.
   // Containment semantics: a row matches if the release contains a model
   // with the value (union/max across grouped sub-outputs and variants).
+  {
+    key: 'stage', label: 'Stage', kind: 'multi', rowAttr: 'stage',
+    visibleWhen: modelScope, hint: hint(facetCoverage.stage),
+    options: [
+      { slug: 'base', label: 'Base (pretrained)', count: stageCounts.base },
+      { slug: 'post-trained', label: 'Post-trained', count: stageCounts['post-trained'] },
+    ],
+  },
   {
     key: 'arch', label: 'Architecture', kind: 'multi', rowAttr: 'arch',
     visibleWhen: modelScope, hint: hint(facetCoverage.arch),
@@ -146,6 +159,11 @@ const dimensions: FilterDimension[] = [
     hint: `${hint(facetCoverage.intel)} (AA v5 scores; v4.3.2 where AA has not rescored yet, marked v4)`,
   },
   {
+    key: 'pretrain', label: 'Pretrain (BPB)', kind: 'range', rowAttr: 'pretrain',
+    unit: 'bpb', format: 'bpb', excludeMissing: true, visibleWhen: modelScope,
+    hint: `${hint(facetCoverage.pretrain)} (Pre-training Index v0 bits per byte; lower is better)`,
+  },
+  {
     key: 'openness', label: 'Openness', kind: 'range', rowAttr: 'openness',
     format: 'score100', excludeMissing: true,
     visibleWhen: modelScope, hint: hint(facetCoverage.openness),
@@ -174,13 +192,14 @@ const COLUMNS: MetricColumn[] = [
   { key: 'tokens', label: 'Tokens', format: 'tokensT', title: 'Training tokens' },
   { key: 'ctx', label: 'Context', format: 'compact', title: 'Context window in tokens' },
   { key: 'intel', label: 'Intel', format: 'plain', title: 'Artificial Analysis Intelligence Index — v5 scores; a (v4) mark is a v4.3.2 score not yet rescored on v5, sorted below every v5 score' },
+  { key: 'pretrain', label: 'BPB', format: 'bpb', title: 'Pre-training Index bits per byte (lower is better); (pt) marks a score measured on a post-trained checkpoint' },
   { key: 'questions', label: 'Questions', format: 'compact', title: 'Benchmark questions/examples in the scored eval set' },
   { key: 'tasks', label: 'Tasks', format: 'plain', title: 'Benchmark tasks/subtasks (the paper’s own decomposition)' },
 ];
 
 const COLSETS: Record<string, string[]> = {
   general: ['stars', 'downloads', 'citations'],
-  model: ['params', 'aparams', 'tokens', 'ctx', 'intel'],
+  model: ['params', 'aparams', 'tokens', 'ctx', 'intel', 'pretrain'],
   paper: ['citations', 'stars'],
   eval: ['questions', 'tasks', 'citations'],
   library: ['stars', 'citations'],
@@ -220,7 +239,7 @@ ${showSelectors} {
    previous tier carried, since column content grows. Keeps the actively-sorted
    column either way, and stays banded so it can't fight the <=768px tier's
    specificity. Re-measure with the Playwright sweep when the colset changes. */
-@media (min-width: 769px) and (max-width: 859px) {
+@media (min-width: 769px) and (max-width: 929px) {
   .timeline-table[data-colset="model"] .col-tokens,
   .timeline-table[data-colset="model"] .col-ctx {
     display: none;
@@ -268,11 +287,12 @@ function cellText(
     tokens: f?.tokensT,
     ctx: f?.ctx,
     intel: f?.intel,
+    pretrain: f?.pretrain,
     questions: ev?.questions,
     tasks: ev?.tasks,
   }[key];
   if (!v) return '';
-  let text = formatValue(format, v);
+  let text = key === 'pretrain' ? v.toFixed(3) : formatValue(format, v);
   // Provenance markers keep the anchoring convention honest: a displayed
   // number that matches no top-level field is self-explaining.
   const src = key === 'params' ? f?.paramsSrc : key === 'aparams' ? f?.aparamsSrc : '';
@@ -280,6 +300,7 @@ function cellText(
   else if (src === 'variant') text = `${text} (max)`;
   // A v4.3.2 score not yet rescored on v5 is on a different scale; say so.
   if (key === 'intel' && f?.intelTier === 1) text = `${text} (v4)`;
+  if (key === 'pretrain' && f?.pretrainKind === 'post') text = `${text} (pt)`;
   return text;
 }
 ---
@@ -384,6 +405,7 @@ function cellText(
             data-downloads={m?.hf_downloads ?? ''}
             data-citations={m?.citations ?? ''}
             data-arch={f?.arch || undefined}
+            data-stage={f?.stage || undefined}
             data-open-weights={f?.openWeights || undefined}
             data-params={f && f.paramsB > 0 ? f.paramsB : undefined}
             data-params-src={f?.paramsSrc || undefined}
@@ -393,6 +415,8 @@ function cellText(
             data-ctx={f && f.ctx > 0 ? f.ctx : undefined}
             data-intel={f && f.intel > 0 ? f.intel : undefined}
             data-intel-tier={f && f.intel > 0 ? f.intelTier : undefined}
+            data-pretrain={f && f.pretrain > 0 ? f.pretrain : undefined}
+            data-pretrain-kind={f && f.pretrain > 0 ? f.pretrainKind : undefined}
             data-openness={f && f.openness > 0 ? f.openness : undefined}
             data-questions={ev && ev.questions > 0 ? ev.questions : undefined}
             data-tasks={ev && ev.tasks > 0 ? ev.tasks : undefined}
@@ -490,10 +514,11 @@ function cellText(
 
   // Sort state
   type SortColumn = 'date' | 'stars' | 'downloads' | 'citations'
-    | 'params' | 'aparams' | 'tokens' | 'ctx' | 'intel'
+    | 'params' | 'aparams' | 'tokens' | 'ctx' | 'intel' | 'pretrain'
     | 'questions' | 'tasks';
   let currentSort: SortColumn = 'date';
   let sortDesc = true;
+  const ascDefaultCols = new Set<SortColumn>(['pretrain']);
 
   // ─── Type-driven column sets ─────────────────────────────────────────
   // The visible metric columns follow the Type filter: narrowed to one
@@ -667,7 +692,7 @@ function cellText(
 
   sortSelect.addEventListener('change', () => {
     const v = sortSelect.value as SortColumn;
-    if (validSortKeys.includes(v)) sortRows(v, true);
+    if (validSortKeys.includes(v)) sortRows(v, !ascDefaultCols.has(v));
   });
 
   sortHeaders.forEach(th => {
@@ -677,7 +702,7 @@ function cellText(
       if (col === currentSort) {
         sortRows(col, !sortDesc);
       } else {
-        sortRows(col, true);
+        sortRows(col, !ascDefaultCols.has(col));
       }
     });
   });
@@ -687,7 +712,7 @@ function cellText(
     const cycle: SortColumn[] = ['date', ...(COLSETS[currentColset] ?? []) as SortColumn[]];
     const idx = cycle.indexOf(currentSort);
     const next = cycle[(idx + 1) % cycle.length]!;
-    sortRows(next, true);
+    sortRows(next, !ascDefaultCols.has(next));
   }
 
   // ─── Visibility ──────────────────────────────────────────────────────

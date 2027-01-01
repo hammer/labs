@@ -49,6 +49,7 @@ tags:
   - pretraining
   - efficiency
 model:
+  stage: base
   open_weights: true
   architecture: moe
   parameters: 72.6B

@@ -80,6 +80,14 @@ description: >
   not a security boundary."</p>
 tags: [frontier, moe, open-weight, multimodal, reasoning, agentic, coding]
 model:
+  stage: post-trained
+  pretraining_index: 0.536
+  pretraining_index_version: "PTI v0"
+  pretraining_index_kind: post
+  uncheatable_eval:
+    overall: 0.627
+    split: "Oct 2026 (PTI v0)"
+    source: https://eliebak.com/pretraining-index
   open_weights: true
   architecture: moe
   parameters: 125B

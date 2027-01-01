@@ -54,6 +54,7 @@ tags:
   - formal-math
   - open-weight
 model:
+  stage: base
   open_weights: true
   architecture: moe
   parameters: 265B

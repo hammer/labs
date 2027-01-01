@@ -76,6 +76,14 @@ tags:
   - reasoning
   - efficiency
 model:
+  stage: both
+  pretraining_index: 0.493
+  pretraining_index_version: "PTI v0"
+  pretraining_index_kind: base
+  uncheatable_eval:
+    overall: 0.562
+    split: "Oct 2026 (PTI v0)"
+    source: https://eliebak.com/pretraining-index
   open_weights: true
   architecture: moe
   parameters: 120B

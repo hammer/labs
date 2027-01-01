@@ -151,6 +151,17 @@ export interface ModelFacets {
   /** Max openness_index across units (all values are AAOI v1.0). */
   openness: number;
   /**
+   * Union of training stages across model units, as a sorted comma-joined set
+   * of `base` and/or `post-trained`. A unit with `stage: 'both'` contributes
+   * both tokens so filtering by `base` surfaces both base-only and combined
+   * base+post releases. Empty when unset (unknown).
+   */
+  stage: string;
+  /** Best (lowest) Pre-training Index BPB across units. 0 when unscored. */
+  pretrain: number;
+  /** Whether `pretrain` was measured on a `base` or `post` checkpoint. */
+  pretrainKind: '' | 'base' | 'post';
+  /**
    * Union of weight availability across model units, as a sorted
    * comma-joined set — `open`, `closed`, or `closed,open`. Same containment
    * semantics as `arch`: the question is "does this release CONTAIN a model
@@ -207,6 +218,9 @@ export function getModelFacets(output: Output): ModelFacets | null {
   let intel = 0;
   let intelTier = 0;
   let openness = 0;
+  const stageSet = new Set<string>();
+  let pretrain = 0;
+  let pretrainKind: ModelFacets['pretrainKind'] = '';
   const weightSet = new Set<string>();
 
   function considerParams(value: string | undefined, src: ModelFacets['paramsSrc']) {
@@ -236,6 +250,16 @@ export function getModelFacets(output: Output): ModelFacets | null {
       intelTier = tier;
     }
     openness = Math.max(openness, m.openness_index ?? 0);
+    if (m.stage === 'base') stageSet.add('base');
+    else if (m.stage === 'post-trained') stageSet.add('post-trained');
+    else if (m.stage === 'both') { stageSet.add('base'); stageSet.add('post-trained'); }
+    if (m.pretraining_index && m.pretraining_index > 0) {
+      if (pretrain === 0 || m.pretraining_index < pretrain ||
+          (m.pretraining_index === pretrain && m.pretraining_index_kind === 'base' && pretrainKind === 'post')) {
+        pretrain = m.pretraining_index;
+        pretrainKind = m.pretraining_index_kind ?? '';
+      }
+    }
     // Strictly boolean: an unset field means unknown and must not be read as
     // either value, or every unbackfilled model would silently join a filter.
     if (m.open_weights === true) weightSet.add('open');
@@ -245,6 +269,8 @@ export function getModelFacets(output: Output): ModelFacets | null {
   return {
     arch: [...archSet].sort().join(','),
     paramsB, paramsSrc, aparamsB, aparamsSrc, tokensT, ctx, intel, intelTier, openness,
+    stage: [...stageSet].sort().join(','),
+    pretrain, pretrainKind,
     openWeights: [...weightSet].sort().join(','),
   };
 }
@@ -529,6 +555,61 @@ export function topIntelligence(models: HomeModel[]): TopIntelligence | null {
     opennessVersion: topWithOpenness?.opennessVersion,
     open: topOpen ?? undefined,
   };
+}
+
+export interface TopPretraining {
+  /** Lowest (best) Pre-training Index bits-per-byte score for this lab. */
+  score: number;
+  version?: string;
+  /** Whether measured on a raw `base` checkpoint or a `post`-trained fallback. */
+  kind?: 'base' | 'post';
+  name: string;
+  slug: string;
+  labSlug: string;
+  date: string;
+}
+
+/**
+ * Filter to models pretrained from scratch by `labSlug` that carry a
+ * Pre-training Index reading — exact same provenance gate as rankableModels so
+ * external-base fine-tunes never claim another lab's pretraining BPB.
+ */
+export function rankablePretrainingModels(labSlug: string, models: HomeModel[]): HomeModel[] {
+  return models.filter(({ model }) => {
+    if (!model.pretraining_index || model.pretraining_index <= 0 || model.pretrained_from_scratch === false) return false;
+    if (!model.base_model) return true;
+    const base = resolveBaseModel(model.base_model, [labSlug]);
+    return !!base && !base.hasExternalAncestor && base.labSlugs.includes(labSlug);
+  });
+}
+
+export function topPretraining(models: HomeModel[]): TopPretraining | null {
+  let best: TopPretraining | null = null;
+  for (const { model, name, slug, labSlug, date } of models) {
+    const score = model.pretraining_index;
+    if (!score || score <= 0) continue;
+    const kind = model.pretraining_index_kind;
+    if (
+      !best ||
+      score < best.score ||
+      (score === best.score && kind === 'base' && best.kind === 'post')
+    ) {
+      best = {
+        score,
+        version: model.pretraining_index_version,
+        kind,
+        name,
+        slug,
+        labSlug,
+        date,
+      };
+    }
+  }
+  return best;
+}
+
+export function getTopPretraining(labSlug: string): TopPretraining | null {
+  return topPretraining(rankablePretrainingModels(labSlug, homeModels(getOutputsForLab(labSlug))));
 }
 
 export function getAllNewsChronological(): NewsItem[] {

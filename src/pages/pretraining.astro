@@ -1,0 +1,674 @@
+---
+import Layout from '../components/Layout.astro';
+import {
+  aaiiTier, getAllOutputsChronological, getLabBySlug, isGrouped,
+} from '../data/loader.js';
+import { parseScaleToBillions, parseScaleToTrillions } from '../lib/scale.js';
+import { formatValue } from '../lib/filters/format.js';
+
+interface PretrainingRow {
+  name: string;
+  slug: string;
+  labSlug: string;
+  labName: string;
+  date: string;
+  stage: 'base' | 'both' | 'post-trained' | 'unknown';
+  openWeights: boolean | undefined;
+  paramsB: number;
+  paramsStr: string;
+  activeB: number;
+  activeStr: string;
+  tokensT: number;
+  tokensStr: string;
+  pti: number | null;
+  ptiVersion: string;
+  ptiKind: 'base' | 'post' | '';
+  ueOverall: number | null;
+  ueCode: number | null;
+  ueSplit: string;
+  ueSource: string;
+  intel: number | null;
+  intelTier: number;
+}
+
+const rows: PretrainingRow[] = [];
+for (const output of getAllOutputsChronological()) {
+  const units = isGrouped(output) ? output.outputs : [output];
+  for (const sub of units) {
+    if (!sub.model) continue;
+    const m = sub.model;
+    const include =
+      m.stage === 'base' ||
+      m.stage === 'both' ||
+      (m.pretraining_index != null && m.pretraining_index > 0) ||
+      Boolean(m.uncheatable_eval?.overall || m.uncheatable_eval?.code);
+    if (!include) continue;
+    const labSlug = output._labSlug;
+    const labName = getLabBySlug(labSlug)?.name ?? labSlug;
+    const paramsB = parseScaleToBillions(m.parameters) || parseScaleToBillions(m.parameters_estimated?.value);
+    const activeB = parseScaleToBillions(m.active_parameters);
+    const tokensT = parseScaleToTrillions(m.training_tokens);
+    const tier = aaiiTier(m.intelligence_index_version);
+    rows.push({
+      name: isGrouped(output) ? sub.name : output.name,
+      slug: output.slug,
+      labSlug,
+      labName,
+      date: sub.date ?? output.date,
+      stage: m.stage ?? 'unknown',
+      openWeights: m.open_weights,
+      paramsB,
+      paramsStr: m.parameters ?? (m.parameters_estimated ? `~${m.parameters_estimated.value}` : ''),
+      activeB,
+      activeStr: m.active_parameters ?? '',
+      tokensT,
+      tokensStr: m.training_tokens ?? '',
+      pti: m.pretraining_index ?? null,
+      ptiVersion: m.pretraining_index_version ?? 'PTI v0',
+      ptiKind: m.pretraining_index_kind ?? '',
+      ueOverall: m.uncheatable_eval?.overall ?? null,
+      ueCode: m.uncheatable_eval?.code ?? null,
+      ueSplit: m.uncheatable_eval?.split ?? '',
+      ueSource: m.uncheatable_eval?.source ?? '',
+      intel: tier > 0 && m.intelligence_index ? m.intelligence_index : null,
+      intelTier: tier,
+    });
+  }
+}
+
+// Default ordering:
+//   1. PTI-scored models ascending (lowest BPB = best)
+//   2. UncheatableEval-scored models without PTI ascending
+//   3. Remaining base-only models by newest release date, then scale descending
+rows.sort((a, b) => {
+  const aBucket = a.pti != null ? 0 : a.ueOverall != null ? 1 : 2;
+  const bBucket = b.pti != null ? 0 : b.ueOverall != null ? 1 : 2;
+  if (aBucket !== bBucket) return aBucket - bBucket;
+  if (aBucket === 0) return a.pti! - b.pti! || b.date.localeCompare(a.date);
+  if (aBucket === 1) return a.ueOverall! - b.ueOverall! || b.date.localeCompare(a.date);
+  return b.date.localeCompare(a.date) || b.paramsB - a.paramsB;
+});
+
+const baseOnlyCount = rows.filter(r => r.stage === 'base').length;
+const baseOrBothCount = rows.filter(r => r.stage === 'base' || r.stage === 'both').length;
+const ptiCount = rows.filter(r => r.pti != null).length;
+
+const stageLabels: Record<PretrainingRow['stage'], string> = {
+  base: 'Base',
+  both: 'Base + Post',
+  'post-trained': 'Post',
+  unknown: '—',
+};
+---
+
+<Layout title="Pretraining & Base Models">
+  <header class="page-header">
+    <h1>Pretraining &amp; Base Models</h1>
+    <p class="subtitle">
+      <span id="pti-totals" aria-live="polite">
+        {rows.length} models ({baseOrBothCount} with base checkpoints, {baseOnlyCount} base-only, {ptiCount} scored on Pre-training Index v0)
+      </span>
+    </p>
+    <p class="explainer">
+      Separates raw <strong>base (pretrained)</strong> models from post-trained elicitation, following
+      <a href="https://openai.com/index/perplexity-and-intelligence/" target="_blank" rel="noopener">OpenAI</a>,
+      <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">Anthropic</a>, and Elie Bakouch's
+      <a href="https://eliebak.com/pretraining-index" target="_blank" rel="noopener">Pre-training Index</a>.
+      <strong>Bits per byte (BPB)</strong> is tokenizer-independent and <strong>lower is better</strong>.
+      Pre-training Index v0 (50% curated sources + 50% UncheatableEval) and standalone UncheatableEval are kept in separate columns because their corpora differ; <code>pt</code> marks a score measured on a post-trained checkpoint.
+    </p>
+  </header>
+
+  <div class="pti-controls">
+    <div class="pill-group" role="group" aria-label="Filter by stage">
+      <button type="button" class="pill active" data-filter="all">All ({rows.length})</button>
+      <button type="button" class="pill" data-filter="has-base">Has Base ({baseOrBothCount})</button>
+      <button type="button" class="pill" data-filter="base-only">Base only ({baseOnlyCount})</button>
+      <button type="button" class="pill" data-filter="pti-only">PTI scored ({ptiCount})</button>
+    </div>
+    <input
+      type="search"
+      id="pti-search"
+      class="pti-search"
+      placeholder="Filter model or lab…"
+      aria-label="Filter base models by name or lab"
+      autocomplete="off"
+    />
+  </div>
+
+  <table class="pti-table" id="pti-table">
+    <thead>
+      <tr>
+        <th class="col-rank">#</th>
+        <th class="col-model sortable" data-sort="name">Model</th>
+        <th class="col-stage sortable" data-sort="stage">Stage</th>
+        <th class="col-pti sortable sort-asc" data-sort="pti" aria-sort="ascending" title="Pre-training Index v0 bits per byte (lower is better; pt = post-trained checkpoint)">
+          <span class="th-full">PTI (BPB)</span><span class="th-short">PTI</span>
+        </th>
+        <th class="col-ue sortable" data-sort="ue" title="UncheatableEval Oct 2026 bits per byte (lower is better)">
+          <span class="th-full">Uncheatable</span><span class="th-short">Unch</span>
+        </th>
+        <th class="col-params sortable" data-sort="params">Scale</th>
+        <th class="col-tokens sortable" data-sort="tokens">Tokens</th>
+        <th class="col-intel sortable" data-sort="intel" title="Artificial Analysis Intelligence Index (post-trained capability — higher is better)">
+          <span class="th-full">AA Intel</span><span class="th-short">AAII</span>
+        </th>
+        <th class="col-date sortable" data-sort="date">Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr
+          class="pti-row"
+          data-href={`/outputs/${r.labSlug}/${r.slug}`}
+          data-name={r.name}
+          data-lab={r.labName}
+          data-stage={r.stage}
+          data-pti={r.pti != null ? String(r.pti) : ''}
+          data-ue={r.ueOverall != null ? String(r.ueOverall) : ''}
+          data-params={r.paramsB > 0 ? String(r.paramsB) : ''}
+          data-tokens={r.tokensT > 0 ? String(r.tokensT) : ''}
+          data-intel={r.intel != null ? String(r.intel) : ''}
+          data-intel-tier={String(r.intelTier)}
+          data-date={r.date}
+        >
+          <td class="col-rank"></td>
+          <td class="col-model">
+            <div class="model-cell">
+              <img src={`/logos/${r.labSlug}.png`} alt="" class="lab-logo" width="18" height="18" loading="lazy" />
+              <div class="model-text">
+                <a href={`/outputs/${r.labSlug}/${r.slug}`} class="model-link">{r.name}</a>
+                <a href={`/labs/${r.labSlug}`} class="lab-sub">{r.labName}</a>
+              </div>
+            </div>
+          </td>
+          <td class="col-stage">
+            <span class={`stage-pill stage-${r.stage}`}>{stageLabels[r.stage]}</span>
+          </td>
+          <td class="col-pti" title={r.pti != null ? `${r.pti.toFixed(3)} bpb (${r.ptiVersion}${r.ptiKind ? `, ${r.ptiKind}` : ''})` : 'Not yet scored on Pre-training Index v0'}>
+            {r.pti != null ? (
+              <>
+                {r.ptiKind === 'post' && <span class="pt-mark" title="Measured on post-trained checkpoint">pt</span>}
+                {r.pti.toFixed(3)}
+              </>
+            ) : '—'}
+          </td>
+          <td class="col-ue" title={r.ueSplit || ''}>
+            {r.ueOverall != null ? (
+              <>
+                <span>{r.ueOverall.toFixed(3)}</span>
+                {r.ueCode != null && <span class="ue-sub">code {r.ueCode.toFixed(3)}</span>}
+              </>
+            ) : '—'}
+          </td>
+          <td class="col-params">
+            {r.paramsStr || (r.paramsB > 0 ? formatValue('paramsB', r.paramsB) : '—')}
+            {r.activeStr && <span class="active-sub">/{r.activeStr}</span>}
+          </td>
+          <td class="col-tokens">{r.tokensStr || (r.tokensT > 0 ? formatValue('tokensT', r.tokensT) : '—')}</td>
+          <td class="col-intel">
+            {r.intel != null ? (
+              <>
+                {r.intelTier === 1 && <span class="v4-mark">v4</span>}
+                {r.intel}
+              </>
+            ) : '—'}
+          </td>
+          <td class="col-date">{r.date.slice(0, 7)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p id="pti-empty" hidden>No models match this filter.</p>
+</Layout>
+
+<script>
+  const tbody = document.querySelector<HTMLTableSectionElement>('#pti-table tbody')!;
+  const allRows = Array.from(tbody.querySelectorAll<HTMLTableRowElement>('.pti-row'));
+  const headers = Array.from(document.querySelectorAll<HTMLTableCellElement>('#pti-table th.sortable'));
+  const pills = Array.from(document.querySelectorAll<HTMLButtonElement>('.pill'));
+  const searchInput = document.getElementById('pti-search') as HTMLInputElement;
+  const emptyMsg = document.getElementById('pti-empty')!;
+  const totalsEl = document.getElementById('pti-totals')!;
+
+  let activeFilter: 'all' | 'has-base' | 'base-only' | 'pti-only' = 'all';
+  let currentSort = 'pti';
+  let sortAsc = true;
+
+  const ascDefault = new Set(['pti', 'ue', 'name', 'stage']);
+  const numericCols = new Set(['pti', 'ue', 'params', 'tokens', 'intel']);
+
+  function rerank() {
+    let n = 1;
+    let visible = 0;
+    for (const row of Array.from(tbody.children) as HTMLTableRowElement[]) {
+      const hidden = row.style.display === 'none';
+      const rankCell = row.querySelector('.col-rank');
+      if (rankCell) rankCell.textContent = hidden ? '' : String(n++);
+      if (!hidden) visible++;
+    }
+    emptyMsg.hidden = visible !== 0;
+    totalsEl.textContent = `${visible} of ${allRows.length} models shown`;
+  }
+
+  function applyFilters() {
+    const q = searchInput.value.trim().toLowerCase();
+    for (const row of allRows) {
+      const stage = row.dataset.stage ?? '';
+      const hasPti = Boolean(row.dataset.pti);
+      let ok = true;
+      if (activeFilter === 'has-base') ok = stage === 'base' || stage === 'both';
+      else if (activeFilter === 'base-only') ok = stage === 'base';
+      else if (activeFilter === 'pti-only') ok = hasPti;
+      if (ok && q) {
+        const hay = `${row.dataset.name ?? ''} ${row.dataset.lab ?? ''}`.toLowerCase();
+        ok = hay.includes(q);
+      }
+      row.style.display = ok ? '' : 'none';
+    }
+    rerank();
+  }
+
+  function applySort() {
+    headers.forEach(h => {
+      h.classList.remove('sort-asc', 'sort-desc');
+      h.removeAttribute('aria-sort');
+      if (h.dataset.sort === currentSort) {
+        h.classList.add(sortAsc ? 'sort-asc' : 'sort-desc');
+        h.setAttribute('aria-sort', sortAsc ? 'ascending' : 'descending');
+      }
+    });
+
+    const sorted = [...allRows].sort((a, b) => {
+      const av = a.dataset[currentSort] ?? '';
+      const bv = b.dataset[currentSort] ?? '';
+      if (numericCols.has(currentSort)) {
+        const an = parseFloat(av);
+        const bn = parseFloat(bv);
+        const am = !Number.isFinite(an) || an <= 0;
+        const bm = !Number.isFinite(bn) || bn <= 0;
+        if (am && bm) {
+          // Tie-break missing PTI rows by UncheatableEval BPB, then newest date.
+          const aue = parseFloat(a.dataset.ue ?? '');
+          const bue = parseFloat(b.dataset.ue ?? '');
+          const auValid = Number.isFinite(aue) && aue > 0;
+          const buValid = Number.isFinite(bue) && bue > 0;
+          if (currentSort === 'pti' && (auValid || buValid)) {
+            if (!auValid) return 1;
+            if (!buValid) return -1;
+            if (aue !== bue) return aue - bue;
+          }
+          return (b.dataset.date ?? '').localeCompare(a.dataset.date ?? '');
+        }
+        if (am) return 1;
+        if (bm) return -1;
+        if (currentSort === 'intel') {
+          const td = Number(a.dataset.intelTier ?? 0) - Number(b.dataset.intelTier ?? 0);
+          if (td !== 0) return sortAsc ? td : -td;
+        }
+        const d = an - bn;
+        if (d !== 0) return sortAsc ? d : -d;
+      } else {
+        const d = av.localeCompare(bv);
+        if (d !== 0) return sortAsc ? d : -d;
+      }
+      return (b.dataset.date ?? '').localeCompare(a.dataset.date ?? '');
+    });
+    tbody.append(...sorted);
+    rerank();
+  }
+
+  headers.forEach(th => {
+    th.addEventListener('click', () => {
+      const col = th.dataset.sort!;
+      if (col === currentSort) sortAsc = !sortAsc;
+      else {
+        currentSort = col;
+        sortAsc = ascDefault.has(col);
+      }
+      applySort();
+    });
+  });
+
+  pills.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeFilter = btn.dataset.filter as typeof activeFilter;
+      pills.forEach(b => b.classList.toggle('active', b === btn));
+      applyFilters();
+    });
+  });
+
+  searchInput.addEventListener('input', applyFilters);
+
+  allRows.forEach(row => {
+    row.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) return;
+      const href = row.dataset.href;
+      if (href) window.location.href = href;
+    });
+  });
+
+  rerank();
+</script>
+
+<style>
+  .page-header {
+    margin-bottom: 1.25rem;
+  }
+
+  .page-header h1 {
+    font-size: 1.75rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .explainer {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    max-width: 78ch;
+  }
+
+  .explainer code {
+    font-size: 0.8em;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.05em 0.3em;
+  }
+
+  .pti-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .pill {
+    appearance: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+
+  .pill:hover {
+    color: var(--text);
+    border-color: var(--text-muted);
+  }
+
+  .pill.active {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+    font-weight: 600;
+  }
+
+  .pti-search {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.875rem;
+    color: var(--text);
+    min-width: 210px;
+  }
+
+  @media (pointer: coarse) {
+    .pti-search {
+      font-size: 16px;
+    }
+  }
+
+  .pti-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  .pti-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--bg);
+    text-align: left;
+    padding: 0.6rem 0.65rem;
+    border-bottom: 2px solid var(--border);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .pti-table th.sortable {
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .pti-table th.sortable:hover {
+    color: var(--text);
+  }
+
+  .pti-table th.sort-asc::after {
+    content: ' ▲';
+    font-size: 0.65em;
+  }
+
+  .pti-table th.sort-desc::after {
+    content: ' ▼';
+    font-size: 0.65em;
+  }
+
+  .pti-row {
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+
+  .pti-row:hover {
+    background: var(--surface);
+  }
+
+  .pti-row td {
+    padding: 0.6rem 0.65rem;
+    vertical-align: middle;
+  }
+
+  .col-rank {
+    width: 2rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  .model-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+  }
+
+  .lab-logo {
+    border-radius: 4px;
+    flex-shrink: 0;
+    object-fit: contain;
+  }
+
+  .model-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .model-link {
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .model-link:hover {
+    text-decoration: underline;
+  }
+
+  .lab-sub {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  .lab-sub:hover {
+    text-decoration: underline;
+  }
+
+  .stage-pill {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.15rem 0.45rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .stage-base {
+    background: rgba(3, 105, 161, 0.12);
+    color: #0369a1;
+  }
+
+  .stage-both {
+    background: rgba(21, 128, 61, 0.12);
+    color: #15803d;
+  }
+
+  .stage-post-trained {
+    background: var(--surface);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+
+  .col-pti,
+  .col-ue,
+  .col-params,
+  .col-tokens,
+  .col-intel,
+  .col-date {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .pti-table th.col-pti,
+  .pti-table th.col-ue,
+  .pti-table th.col-params,
+  .pti-table th.col-tokens,
+  .pti-table th.col-intel,
+  .pti-table th.col-date {
+    text-align: right;
+  }
+
+  .col-pti {
+    font-weight: 600;
+  }
+
+  .pt-mark,
+  .v4-mark {
+    font-size: 0.7em;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-right: 0.25em;
+    vertical-align: 0.12em;
+  }
+
+  .ue-sub,
+  .active-sub {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+
+  .active-sub {
+    display: inline;
+  }
+
+  .th-short {
+    display: none;
+  }
+
+  /* Progressive responsive column trimming down to 320px */
+  @media (max-width: 960px) {
+    .col-date { display: none; }
+  }
+
+  @media (max-width: 820px) {
+    .col-tokens { display: none; }
+  }
+
+  @media (max-width: 700px) {
+    .col-ue,
+    .col-intel { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .col-rank,
+    .col-stage { display: none; }
+
+    .pti-table thead th {
+      top: 49px;
+      padding: 0.5rem 0.35rem;
+    }
+
+    .pti-row td {
+      padding: 0.5rem 0.35rem;
+    }
+
+    .th-full { display: none; }
+    .th-short { display: inline; }
+
+    .pti-search {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .model-link {
+      max-width: 150px;
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .pti-table thead th,
+    .pti-row td {
+      padding-left: 0.25rem;
+      padding-right: 0.25rem;
+    }
+    .model-link {
+      max-width: 112px;
+    }
+    .active-sub {
+      display: none;
+    }
+    .lab-logo {
+      width: 15px;
+      height: 15px;
+    }
+  }
+</style>

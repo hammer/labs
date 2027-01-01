@@ -74,6 +74,7 @@ tags:
   - efficiency
   - architecture
 model:
+  stage: base
   open_weights: true
   architecture: moe
   parameters: 2.66T

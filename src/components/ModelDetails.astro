@@ -52,10 +52,22 @@ if (model.pretrained_from_scratch === false) {
   pretrainingTitle = 'Pretrained from scratch by this lab.';
   pretrainingKind = 'scratch';
 }
+const stageLabels: Record<string, string> = {
+  base: 'Base (pretrained)',
+  'post-trained': 'Post-trained',
+  both: 'Base + Post-trained',
+};
+const stageLabel = model.stage ? stageLabels[model.stage] : null;
 ---
 
 <div class="model-details">
   <div class="specs">
+    {stageLabel && (
+      <div class="spec">
+        <span class="spec-label">Stage</span>
+        <span class={`spec-value stage-${model.stage}`}>{stageLabel}</span>
+      </div>
+    )}
     {model.architecture && (
       <div class="spec">
         <span class="spec-label">Architecture</span>
@@ -126,6 +138,49 @@ if (model.pretrained_from_scratch === false) {
             >
               was {model.intelligence_index_history![0].score}{model.intelligence_index_history![0].version ? ` on ${model.intelligence_index_history![0].version.replace(/^AA /, '')}` : ''}
             </span>
+          )}
+        </span>
+      </div>
+    )}
+    {model.pretraining_index && (
+      <div class="spec">
+        <span class="spec-label">Pre-training Index</span>
+        <span class="spec-value">
+          <a
+            href="https://eliebak.com/pretraining-index"
+            target="_blank"
+            rel="noopener"
+            class="pti-link"
+            title="Lower bits per byte (BPB) is better — standardized cross-lab compression on eliebak.com/pretraining-index"
+          >
+            {model.pretraining_index.toFixed(3)} bpb
+          </a>
+          {(model.pretraining_index_version || model.pretraining_index_kind) && (
+            <span
+              class="score-history"
+              title={model.pretraining_index_kind === 'post'
+                ? 'Measured on a post-trained checkpoint; post-training typically shifts BPB relative to raw base.'
+                : 'Measured on the raw pretrained base checkpoint.'}
+            >
+              {[model.pretraining_index_version, model.pretraining_index_kind].filter(Boolean).join(' · ')}
+            </span>
+          )}
+        </span>
+      </div>
+    )}
+    {model.uncheatable_eval && (model.uncheatable_eval.overall || model.uncheatable_eval.code) && (
+      <div class="spec">
+        <span class="spec-label">UncheatableEval</span>
+        <span class="spec-value" title={model.uncheatable_eval.split ? `Split: ${model.uncheatable_eval.split} (lower BPB is better)` : 'Lower BPB is better'}>
+          {model.uncheatable_eval.source ? (
+            <a href={model.uncheatable_eval.source} target="_blank" rel="noopener" class="pti-link">
+              {model.uncheatable_eval.overall ? `${model.uncheatable_eval.overall.toFixed(3)} bpb` : `code ${model.uncheatable_eval.code!.toFixed(3)}`}
+            </a>
+          ) : (
+            model.uncheatable_eval.overall ? `${model.uncheatable_eval.overall.toFixed(3)} bpb` : `code ${model.uncheatable_eval.code!.toFixed(3)}`
+          )}
+          {model.uncheatable_eval.overall && model.uncheatable_eval.code && (
+            <span class="score-history">code {model.uncheatable_eval.code.toFixed(3)}</span>
           )}
         </span>
       </div>
@@ -395,6 +450,27 @@ if (model.pretrained_from_scratch === false) {
 
   .pretraining-external {
     color: #b45309;
+  }
+
+  .stage-base {
+    color: #0369a1;
+  }
+
+  .stage-both {
+    color: #15803d;
+  }
+
+  .stage-post-trained {
+    color: var(--text);
+  }
+
+  .pti-link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .pti-link:hover {
+    text-decoration: underline;
   }
 
   .base-lab-tag {

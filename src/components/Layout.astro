@@ -23,6 +23,7 @@ const { title } = Astro.props;
         <a href="/" class="nav-brand">AI Lab Tracker</a>
         <div class="nav-links">
           <a href="/">Labs</a>
+          <a href="/pretraining">Pretraining</a>
           <a href="/timeline">Timeline</a>
           <a href="/whats-new">What's New</a>
           <button id="nav-menu-btn" class="nav-menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu-panel">
@@ -45,6 +46,7 @@ const { title } = Astro.props;
     <div id="nav-menu-backdrop" class="nav-menu-backdrop" hidden></div>
     <nav id="nav-menu-panel" class="nav-menu-panel" hidden aria-label="Site menu">
       <a href="/">Labs</a>
+      <a href="/pretraining">Pretraining</a>
       <a href="/timeline">Timeline</a>
       <a href="/whats-new">What's New</a>
       <hr class="nav-menu-sep" />
@@ -149,6 +151,9 @@ const { title } = Astro.props;
       if (e.key === 'h') {
         e.preventDefault();
         if (window.location.pathname !== '/') window.location.href = '/';
+      } else if (e.key === 'p') {
+        e.preventDefault();
+        if (window.location.pathname !== '/pretraining') window.location.href = '/pretraining';
       } else if (e.key === 't') {
         e.preventDefault();
         if (window.location.pathname !== '/timeline') window.location.href = '/timeline';
@@ -283,6 +288,20 @@ const { title } = Astro.props;
 
   main {
     padding-bottom: 3rem;
+  }
+
+  /* Narrow tablet band (601–740px): tighten nav spacing so adding the
+     Pretraining link never overflows even when signed in (Collections visible). */
+  @media (min-width: 601px) and (max-width: 740px) {
+    .nav-links {
+      gap: 0.75rem;
+    }
+    .nav-links a {
+      font-size: 0.8125rem;
+    }
+    .nav-account {
+      padding: 0.2rem 0.5rem;
+    }
   }
 
   /* Phones (≤600px): keep the bar sticky and collapse everything but the brand,

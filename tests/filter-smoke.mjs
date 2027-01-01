@@ -258,12 +258,13 @@ function log(name, ok, detail = '') {
   const t = await page.evaluate(() => ({
     dims: Array.from(document.querySelectorAll('.dim-item .dim-item-label')).map(e => e.textContent),
   }));
-  // 12 since the Weights dimension landed (open/closed weights, model-scoped).
+  // 14 since Stage and Pretrain (BPB) landed alongside Weights (all model-scoped).
   // The count is asserted deliberately: a scoped dimension that silently stops
   // appearing is invisible otherwise, so this fails loudly when the list
   // changes in either direction.
-  const ok = t.dims.length === 12 && t.dims.includes('Architecture')
-    && t.dims.includes('Active params') && t.dims.includes('Weights');
+  const ok = t.dims.length === 14 && t.dims.includes('Architecture')
+    && t.dims.includes('Active params') && t.dims.includes('Weights')
+    && t.dims.includes('Stage') && t.dims.includes('Pretrain (BPB)');
   log('timeline: type=model reveals scoped dims', ok, JSON.stringify(t.dims));
   await page.close();
 }

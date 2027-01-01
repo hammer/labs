@@ -32,6 +32,9 @@ check('fmtValue: repo-PDF paper block → pdf url', fmtValue({ pdf_url: 'https:/
 check('fmtValue: variant → name', fmtValue({ name: 'Foo 7B', parameters: '7B' }) === 'Foo 7B');
 check('fmtValue: valuation → amount', fmtValue({ amount: '$24.5B', type: 'private', date: '2026-09' }) === '$24.5B');
 check('fmtValue: parameters_estimated → value', fmtValue({ value: '1.4T', source: 'https://arxiv' }) === '1.4T');
+check('fmtValue: uncheatable_eval → readable BPB string',
+  fmtValue({ overall: 0.554, code: 0.349, split: 'Oct 2026' }) === '0.554 bpb · code 0.349',
+  fmtValue({ overall: 0.554, code: 0.349, split: 'Oct 2026' }));
 check('fmtValue: benchmark row → generic key: value', fmtValue({ benchmark: 'GPQA Diamond', score: '90.9' }) === 'benchmark: GPQA Diamond');
 check('fmtValue: eval block → generic key: value', /^scoring_method: /.test(fmtValue({ num_tasks: 507, scoring_method: 'repeated-success' })));
 // Changed deliberately 2026-10-16. This previously asserted that a scalar-only

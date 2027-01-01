@@ -6,7 +6,7 @@ export type DimKind = 'multi' | 'range' | 'tristate' | 'single';
 // Serializable format token for range values. Dimension config crosses the
 // SSR→client boundary as JSON (FilterBar.astro), so this must be plain data,
 // not a function. Resolved by formatValue() in runtime.ts.
-export type FormatToken = 'plain' | 'paramsB' | 'tokensT' | 'usdB' | 'score100' | 'compact';
+export type FormatToken = 'plain' | 'paramsB' | 'tokensT' | 'usdB' | 'score100' | 'compact' | 'bpb';
 
 export interface MultiOption {
   slug: string;

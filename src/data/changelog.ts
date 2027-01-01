@@ -127,8 +127,9 @@ const OUTPUT_FIELD_ALLOWLIST = new Set([
 
 // Model spec fields surfaced at any depth (for grouped + simple outputs).
 const MODEL_FIELD_ALLOWLIST = new Set([
-  'parameters', 'parameters_estimated', 'active_parameters',
+  'stage', 'parameters', 'parameters_estimated', 'active_parameters',
   'architecture', 'context_window', 'intelligence_index',
+  'pretraining_index', 'uncheatable_eval',
   'training_tokens', 'training_hardware', 'training_cost', 'license',
   'num_experts', 'top_k',
 ]);
@@ -198,6 +199,13 @@ export function fmtValue(v: unknown): string {
     // paper: blocks are keyed by arxiv / pdf_url.
     if (typeof o.arxiv === 'string') return `arXiv ${o.arxiv}`;
     if (typeof o.pdf_url === 'string') return o.pdf_url;
+    // uncheatable_eval: { overall?, code?, split? }
+    if (typeof o.overall === 'number' || typeof o.code === 'number') {
+      const parts: string[] = [];
+      if (typeof o.overall === 'number') parts.push(`${o.overall.toFixed(3)} bpb`);
+      if (typeof o.code === 'number') parts.push(`code ${o.code.toFixed(3)}`);
+      return parts.join(' · ');
+    }
     // Generic fallback: the first short string field, as key: value, so no
     // object shape ever renders as an opaque placeholder.
     for (const [k, val] of Object.entries(o)) {

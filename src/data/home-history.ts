@@ -1,6 +1,6 @@
 import { isGrouped, type Lab } from '../schema.js';
 import {
-  homeModels, largestModel, rankableModels, topIntelligence,
+  homeModels, largestModel, rankableModels, rankablePretrainingModels, topIntelligence, topPretraining,
   type HomeModel, type OutputWithMeta,
 } from './loader.js';
 import { getObservations, readingKey, type Observations } from './observations.js';
@@ -58,6 +58,31 @@ function intelligenceHistory(models: HomeModel[], obs: Observations, today: stri
       } });
     }
     return topIntelligence(eligible);
+  });
+}
+
+function pretrainingHistory(models: HomeModel[]) {
+  const days: string[] = [];
+  for (const unit of models) {
+    days.push(unit.date);
+    for (const h of unit.model.pretraining_index_history ?? []) days.push(h.until);
+  }
+  return changes(days, day => {
+    const eligible: HomeModel[] = [];
+    for (const unit of models) {
+      if (unit.date > day) continue;
+      const history = unit.model.pretraining_index_history ?? [];
+      const reading = history.findLast(h => h.until > day);
+      eligible.push({
+        ...unit,
+        model: {
+          ...unit.model,
+          pretraining_index: reading ? reading.score : unit.model.pretraining_index,
+          pretraining_index_version: reading ? reading.version : unit.model.pretraining_index_version,
+        },
+      });
+    }
+    return topPretraining(eligible);
   });
 }
 
@@ -119,6 +144,7 @@ export function buildHomeHistory(
       releases,
       scale: changes(scaleDays, day => largestModel(models, day)),
       intel: intelligenceHistory(rankableModels(lab.slug, models), obs, today),
+      pretrain: pretrainingHistory(rankablePretrainingModels(lab.slug, models)),
     };
   }
   return result;

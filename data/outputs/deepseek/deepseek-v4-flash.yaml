@@ -35,6 +35,14 @@ tags:
   - open-weight
   - agentic
 model:
+  stage: both
+  pretraining_index: 0.457
+  pretraining_index_version: "PTI v0"
+  pretraining_index_kind: base
+  uncheatable_eval:
+    overall: 0.533
+    split: "Oct 2026 (PTI v0)"
+    source: https://eliebak.com/pretraining-index
   open_weights: true
   architecture: moe
   intelligence_index: 34

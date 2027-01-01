@@ -103,6 +103,14 @@ tags:
   - coding
   - safety
 model:
+  stage: post-trained
+  pretraining_index: 0.447
+  pretraining_index_version: "PTI v0"
+  pretraining_index_kind: post
+  uncheatable_eval:
+    overall: 0.513
+    split: "Oct 2026 (PTI v0)"
+    source: https://eliebak.com/pretraining-index
   open_weights: true
   open_weights_date: 2026-11-12
   architecture: moe

@@ -75,6 +75,7 @@ tags:
   - pretraining
   - proprietary
 model:
+  stage: base
   open_weights: false
   architecture: moe
   parameters: 2.8T

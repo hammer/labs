@@ -48,6 +48,14 @@ tags:
   - pretraining
   - infrastructure
 model:
+  stage: both
+  pretraining_index: 0.581
+  pretraining_index_version: "PTI v0"
+  pretraining_index_kind: base
+  uncheatable_eval:
+    overall: 0.657
+    split: "Oct 2026 (PTI v0)"
+    source: https://eliebak.com/pretraining-index
   open_weights: true
   architecture: dense
   parameters: "32B"
