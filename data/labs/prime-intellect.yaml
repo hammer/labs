@@ -40,6 +40,14 @@ description: >
   106B/12B MoE RL post-trained on GLM-4.5-Air with AA Openness Index 72.2,
   updated via INTELLECT-3.1 in early 2026).</p>
 
+  <p>In December 2026 Prime Intellect released
+  <a href="/outputs/prime-intellect/intellect-4">INTELLECT-4</a> (284B-A13B
+  native Recursive Language Model post-trained from DeepSeek-V4-Flash-Base,
+  MIT) and returned to full-stack pretraining from scratch with
+  <a href="/outputs/prime-intellect/intellect-5-mini">INTELLECT-5-mini</a>
+  (87B-A3.6B MoE trained on 5.5T tokens in 5.5 days on 1,024 H100s at 91.6%
+  goodput via agent-automated pretraining research and cluster operations).</p>
+
   <p>Its open-source training and agent stack has gained wide adoption across
   the open-weights community:
   <a href="/outputs/prime-intellect/prime-rl">prime-rl</a> (2.3K+ stars, async
@@ -126,6 +134,10 @@ people:
       - label: Google Scholar
         url: https://scholar.google.com/citations?user=tnimPrsAAAAJ
 news:
+  - title: "Prime Intellect Unveils INTELLECT-5-mini (87B-A3.6B From-Scratch MoE, 5.5T Tokens in 5.5 Days on 1,024 H100s at 91.6% Goodput With Agent-Automated Pretraining)"
+    url: https://www.primeintellect.ai/pretraining
+    source: Prime Intellect
+    date: 2026-12-22
   - title: "Prime Intellect Releases INTELLECT-4 (284B-A13B MoE, MIT, 1M Context): Native Recursive Language Model Post-Trained From DeepSeek-V4-Flash-Base for Prime Agent"
     url: https://www.primeintellect.ai/blog/intellect-4
     source: Prime Intellect

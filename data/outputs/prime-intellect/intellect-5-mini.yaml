@@ -1,0 +1,72 @@
+name: INTELLECT-5-mini
+slug: intellect-5-mini
+lab: prime-intellect
+type: model
+date: 2026-12-22
+flagship: true
+sources:
+  - label: Announcement (Prime Intellect)
+    url: https://www.primeintellect.ai/pretraining
+description: >
+  <p>First model in <a href="/labs/prime-intellect">Prime Intellect</a>'s
+  <strong>INTELLECT-5</strong> family &mdash; marking the lab's move back to
+  full-stack <strong>pretraining from scratch</strong> after post-training
+  third-party bases for INTELLECT-2/3/4. <strong>INTELLECT-5-mini</strong> is an
+  <strong>87B-parameter Mixture-of-Experts (MoE)</strong> model activating
+  <strong>3.6B parameters per token</strong>, pretrained from scratch on
+  <strong>5.5 trillion tokens</strong> (1,528 tokens per active parameter, with
+  learning-rate decay over the final 1.1T tokens from 4.4T to 5.5T;
+  ~1.19&times;10<sup>23</sup> estimated FLOPs) in <strong>5.5 days on 1,024
+  NVIDIA H100 GPUs</strong> by a three-person pretraining team (Elie Bakouch,
+  Sebastian M&uuml;ller, Garrett Goon) formed less than two months earlier.</p>
+
+  <p>The run showcases <strong>agent-automated pretraining research and cluster
+  operations</strong>: autonomous AI agents implemented hypotheses, tuned
+  baselines across a multidimensional scaling ladder, wrote and optimized most
+  of the custom GPU training kernels, and operated the 1,024-H100 cluster
+  continuously for 5.5 days &mdash; achieving <strong>91.6% goodput</strong>
+  without a single human infrastructure intervention.</p>
+
+  <p>Evaluated across 82 checkpoints and 28 open base models on
+  <strong>UncheatableEval</strong> (conservatively filtered to 5,525 of 7,500
+  documents via corpus-overlap matching and a &ge;5% step-drop memorization
+  filter), INTELLECT-5-mini reaches the <strong>Pareto frontier of loss vs.
+  pretraining compute</strong> at <strong>0.5540 bits per byte (bpb)</strong>
+  overall and <strong>0.3485 bpb on code</strong> (nine of the ten models with
+  lower overall loss used &gt;12&times; estimated compute). Observed EMA code
+  compute multipliers reach <strong>88.1&times;</strong> vs.
+  <a href="/outputs/deepseek/deepseek-v4-pro">DeepSeek-V4 Pro</a>,
+  <strong>55.5&times;</strong> vs.
+  <a href="/outputs/deepseek/deepseek-v4-flash">DeepSeek-V4 Flash</a>,
+  <strong>38.5&times;</strong> vs.
+  <a href="/outputs/open-athena/marin-mochi">Marin Mochi</a> (matched at 3.02T
+  tokens = 2.6% of Marin Mochi's compute), <strong>61.6&times;</strong> vs.
+  Step 3.5 Flash, and <strong>317&times;</strong> vs. Laguna M.1. On Prime
+  Intellect's 28-model internal code benchmark (private repositories plus recent
+  public edits), INTELLECT-5-mini scores <strong>0.3467 bpb</strong> (#10
+  overall, ahead of Nemotron 3.5 Super VL, Nemotron 3 Super, Ling 3.0 Flash,
+  GLM-4.5-Air, Step 3.5 Flash, Gemma 4 31B, Laguna M.1, Qwen3-Coder-Next,
+  Gemma 4 26B-A4B, and Qwen3.5 35B-A3B). Base weights and the full technical
+  report are not yet published; pretraining of the larger
+  <strong>INTELLECT-5</strong> model is underway.</p>
+tags:
+  - moe
+  - frontier
+  - pretraining
+  - coding
+  - efficiency
+  - agentic
+model:
+  open_weights: false
+  architecture: moe
+  parameters: 87B
+  active_parameters: 3.6B
+  training_tokens: 5.5T
+  training_hardware: "1,024 NVIDIA H100"
+  training_time: "5.5 days"
+related:
+  - intellect-4
+  - intellect-1
+  - deepseek-v4-flash
+  - marin-mochi
+  - prime-agent
