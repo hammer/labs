@@ -24,7 +24,7 @@
 import {
   harvestAuthors, trackedArxivIds, parseAuthorListing, untracked, yymmFloor, searchUrl,
   isRetryable, backoffMs, personKey, distinctPeople, shouldAbort, rerunSlugs, END_MARKER,
-  isCorroborated,
+  isCorroborated, cleanAuthorName, outputsForLab,
 } from '../scripts/sweep-authors';
 
 let failures = 0;
@@ -84,6 +84,32 @@ check('search URL quotes the author name',
   searchUrl('Eric Xing').includes('au%3A%22Eric+Xing%22'), searchUrl('Eric Xing'));
 check('search URL asks newest-first',
   searchUrl('x').includes('sortBy=submittedDate') && searchUrl('x').includes('sortOrder=descending'));
+check('search URL supports lastUpdatedDate for v2+ revision sweeps',
+  searchUrl('x', 'lastUpdatedDate').includes('sortBy=lastUpdatedDate'));
+
+// Regression (2027-01-01, BoundaryEvo arXiv:2610.13285):
+// 1) `people:` names carrying parenthetical CJK text broke arXiv `au:` queries
+//    and failed to merge with `paper.authors` ("Dahua Lin (林达华)" vs "Dahua Lin").
+check('cleanAuthorName strips parenthetical CJK annotations',
+  cleanAuthorName('Dahua Lin (林达华)') === 'Dahua Lin', String(cleanAuthorName('Dahua Lin (林达华)')));
+const pjlabCleaned = harvestAuthors(
+  { people: [{ name: 'Dahua Lin (林达华)' }] },
+  [{ paper: { authors: ['Dahua Lin'] } }],
+  4,
+);
+check('cleaned people: entry merges with paper.authors count',
+  pjlabCleaned.length === 1 && pjlabCleaned[0].name === 'Dahua Lin' && pjlabCleaned[0].papers === 1 && pjlabCleaned[0].listed);
+
+// 2) Multi-lab outputs filed under a collaborator directory (`fudan/nested-moe.yaml`
+//    with `lab: [fudan, stepfun, cuhk, sii]`) must contribute their `paper.authors`
+//    (Peng Ye) to every participating lab, not just the first lab's folder.
+const crossLabOutputs = [
+  { slug: 'nested-moe', lab: ['fudan', 'stepfun', 'cuhk', 'sii'], paper: { authors: ['Peng Ye'] } },
+  { slug: 'other', lab: 'fudan', paper: { authors: ['Someone Else'] } },
+];
+const cuhkOuts = outputsForLab(crossLabOutputs, 'cuhk');
+check('outputsForLab includes multi-lab outputs attributed to secondary labs',
+  cuhkOuts.length === 1 && harvestAuthors({}, cuhkOuts, 6).some((a) => a.name === 'Peng Ye'));
 
 // -------------------------------------------------------------- tracked ids
 
@@ -148,6 +174,7 @@ check('parser rejoins a wrapped title',
 check('parser reads the category', emo?.categories.join(',') === 'cs.LG', emo?.categories.join(','));
 check('parser dedupes repeated categories', emo?.categories.length === 1);
 check('parser prefers <published> over <updated>', emo?.submitted === '2026-05-13', emo?.submitted);
+check('parser records <updated> separately for --updated sweeps', emo?.updated === '2026-05-14', emo?.updated);
 check('parser unescapes XML entities',
   entries[0].title === 'Something regarding transfer & weight decay', entries[0].title);
 check('parser does not leak the neighbouring title into a block',
@@ -191,6 +218,26 @@ check('EMO disappears once tracked', !afterFiling.some((e) => e.id === '2605.132
 
 check('--since filters out older papers',
   untracked(via('Eric Xing'), new Set<string>(), yymmFloor('2026-06')).length === 0);
+
+// Regression (2027-01-01): BoundaryEvo (2610.13285) was submitted 2026-10-09
+// and expanded substantially in v2 on 2026-12-30. `--updated` surfaces major
+// revisions whose <updated> timestamp clears `--since` even when their arXiv
+// ID prefix is from an earlier month.
+const boundaryEvoV2 = [{
+  author: 'Peng Ye',
+  entry: {
+    id: '2610.13285',
+    title: 'BoundaryEvo: Data-Model Co-Evolution at the Capability Boundary for Long-Chain Reasoning Distillation',
+    categories: ['cs.AI', 'cs.CL'],
+    submitted: '2026-10-09',
+    updated: '2026-12-30',
+  },
+}];
+check('--updated surfaces v2 revision of earlier-month arXiv ID',
+  untracked(boundaryEvoV2, new Set<string>(), yymmFloor('2026-12'), { useUpdated: true, sinceMonth: '2026-12' })
+    .some((e) => e.id === '2610.13285'));
+check('default submitted mode still filters older arXiv ID prefix',
+  untracked(boundaryEvoV2, new Set<string>(), yymmFloor('2026-12')).length === 0);
 
 // Two authors on the same paper is one candidate, not two — and the attribution
 // keeps both names, because that is what tells a reader the hit is not a

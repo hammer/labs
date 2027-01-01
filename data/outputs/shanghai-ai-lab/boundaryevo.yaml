@@ -1,0 +1,80 @@
+name: "BoundaryEvo: Data-Model Co-Evolution at the Capability Boundary for Long-Chain Reasoning Distillation"
+slug: boundaryevo
+lab:
+  - shanghai-ai-lab
+  - cuhk
+type: paper
+date: 2026-10-09
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2610.13285
+description: >
+  <p>Two-stage <strong>data&ndash;model co-evolution</strong> framework from
+  Shanghai AI Laboratory (PJLab), CUHK, Nanjing University, and Tongji
+  University (first submitted Oct 9, 2026; expanded v2 Dec 30, 2026) for
+  long-chain reasoning distillation under tight supervision budgets. Rather than
+  distilling from a static pre-filtered corpus, BoundaryEvo uses only
+  <strong>1,000 total training examples</strong> (100 in Stage 1 plus 300 per
+  turn across three Stage 2 turns, drawn from a cleaned subset of NVIDIA's
+  Nemotron-Cascade-2-SFT-Data with trajectories re-distilled from
+  <strong>DeepSeek-V3.2-Speciale</strong>). In <strong>Stage 1 (Judge-Free
+  Capability Priming)</strong>, the student trains directly via LoRA SFT on 100
+  unfiltered teacher trajectories &mdash; preserving exploration and
+  self-correction traces (43% reach a correct answer after a failed attempt or
+  self-correction vs. 21% under answer-verified filtering, which drops final
+  Math/General averages by 3.3/3.5 pp). In <strong>Stage 2 (Dynamic
+  Capability-Boundary Co-Evolution)</strong>, the evolving student and a fixed
+  expert (<strong>GPT-5.1</strong>) roll out candidate questions while an
+  analyzer (<strong>Gemini 3.5 Flash</strong>) scores capability-boundary
+  matching, quality, and validity to select problems the expert solves reliably
+  but the student has not mastered, paired with experience replay (removing
+  replay drops IMO-AnswerBench from 75.3% to 71.1%).</p>
+
+  <p>On <strong>Qwen3.5-4B</strong> across 11 reasoning benchmarks (4-completion
+  / 4-seed means), BoundaryEvo raises the 8-benchmark Math average from
+  <strong>63.2% to 76.4% (+13.2 pp)</strong> &mdash; reaching
+  <strong>92.5%</strong> on AIME25 (+12.5), <strong>93.3%</strong> on AIME26
+  (+9.1), <strong>90.0%</strong> on HMMT25 (+15.8), <strong>82.6%</strong> on
+  HMMT26 (+13.7), <strong>95.8%</strong> on BruMO25 (+12.5),
+  <strong>75.3%</strong> on IMO-AnswerBench (+12.4, ahead of
+  Qwen3-235B-A22B-Thinking's 70.5%), <strong>46.0%</strong> on AMO-Bench (+19.0,
+  and +19.5 pp over 448K-example DASD-4B-Thinking), and <strong>35.9%</strong>
+  on ArxivMath (+10.7). Despite training solely on mathematics, it transfers to
+  general reasoning (<strong>73.8% &rarr; 77.4%</strong>: ZebraLogicBench
+  <strong>96.0%</strong>, GPQA-Diamond <strong>81.3%</strong>, SuperGPQA
+  <strong>55.0%</strong>), cuts median reasoning-trajectory length by
+  <strong>7.4%&ndash;52.9%</strong> across seven benchmarks, and outperforms
+  random selection (+8.5 Math), fixed-pool LLM2LLM (+6.4), difficulty curriculum
+  (+6.7), RS-SFT (+6.4), and static full-data SFT (+5.8 pp on IMO-AnswerBench),
+  with gains holding under full-parameter fine-tuning.</p>
+
+  <p>Across model sizes and architectures (8-benchmark suite), the same 1,000-example
+  budget lifts <strong>Qwen3.5-2B</strong> from 29.4% to <strong>41.9%</strong>
+  Math and 47.5% to <strong>61.1%</strong> General at Turn 2 (saturating at Turn
+  3), <strong>Gemma-4-E4B-it</strong> from 39.8% to <strong>70.4%</strong> Math
+  (+30.6) and 64.0% to <strong>80.5%</strong> General (+16.5), and
+  <strong>Qwen3.5-9B</strong> from 82.4% to <strong>90.9%</strong> Math (+8.5)
+  and 88.5% to <strong>91.7%</strong> General (+3.2). Code, processed data, and
+  question-ID manifests are announced as forthcoming.</p>
+tags:
+  - reasoning
+  - distillation
+  - post-training
+  - synthetic-data
+  - curriculum
+  - data-efficiency
+paper:
+  arxiv: "2610.13285"
+  authors:
+    - Jiaming Su
+    - Suorong Yang
+    - Xudong Li
+    - Tengchao Yang
+    - Fangchen Yu
+    - Peng Ye
+related:
+  - qwen3.5
+  - gemma-4
+  - deepseek-v3.2
+  - nemotron-cascade-2
+  - limo

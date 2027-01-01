@@ -45,6 +45,7 @@ import { parse } from 'yaml';
 //        npm run sweep-authors -- --plan                     # authors + URLs, no network
 //        npm run sweep-authors -- --since 2026-09 --limit 3  # every lab, 3 authors each
 //        npm run sweep-authors -- --since 2026-09 --all      # include uncorroborated hits
+//        npm run sweep-authors -- --since 2026-12 --updated  # catch major v2+ revisions of older IDs
 //
 // By default the report lists only CORROBORATED hits — two or more distinct
 // people from the lab on the same paper. The uncorroborated tail is where the
@@ -91,6 +92,7 @@ export interface Entry {
   title: string;
   categories: string[];
   submitted: string;
+  updated?: string;
 }
 
 export interface Author {
@@ -110,12 +112,37 @@ export function trackedArxivIds(texts: string[]): Set<string> {
   return ids;
 }
 
+/**
+ * Strip trailing parenthetical native-script or alias annotations such as
+ * "Dahua Lin (林达华)" -> "Dahua Lin" so `people:` entries produce valid arXiv
+ * `au:` queries and merge cleanly with `paper.authors`.
+ */
+export function cleanAuthorName(raw: string): string | null {
+  const cleaned = raw.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+  return cleaned || null;
+}
+
 function authorName(a: unknown): string | null {
-  if (typeof a === 'string') return a.trim() || null;
+  if (typeof a === 'string') return cleanAuthorName(a);
   if (a && typeof a === 'object' && typeof (a as { name?: unknown }).name === 'string') {
-    return (a as { name: string }).name.trim() || null;
+    return cleanAuthorName((a as { name: string }).name);
   }
   return null;
+}
+
+/**
+ * Select every output attributed to `slug`, including multi-lab outputs filed
+ * under a collaborating lab's directory (`lab: [fudan, stepfun, cuhk, sii]`).
+ * Without this, cross-lab authors (such as Peng Ye on fudan/nested-moe.yaml)
+ * vanish from secondary labs' author indices (cuhk).
+ */
+export function outputsForLab(allOutputs: unknown[], slug: string): unknown[] {
+  return allOutputs.filter((out) => {
+    const lab = (out as { lab?: unknown })?.lab;
+    if (typeof lab === 'string') return lab === slug;
+    if (Array.isArray(lab)) return lab.includes(slug);
+    return false;
+  });
 }
 
 /**
@@ -201,12 +228,14 @@ export function isCorroborated(via: string[]): boolean {
   return distinctPeople(via) > 1;
 }
 
-export function searchUrl(name: string): string {
+export function searchUrl(
+  name: string, sortBy: 'submittedDate' | 'lastUpdatedDate' = 'submittedDate',
+): string {
   const q = new URLSearchParams({
     search_query: `au:"${name}"`,
     start: '0',
     max_results: String(PAGE),
-    sortBy: 'submittedDate',
+    sortBy,
     sortOrder: 'descending',
   });
   return `${API}?${q}`;
@@ -230,7 +259,8 @@ export function parseAuthorListing(xml: string): Entry[] {
       .map((m) => m[1])
       .filter((c, i, a) => a.indexOf(c) === i);
     const submitted = block.match(/<published>(\d{4}-\d{2}-\d{2})/)?.[1] ?? '';
-    out.push({ id, title, categories, submitted });
+    const updated = block.match(/<updated>(\d{4}-\d{2}-\d{2})/)?.[1] ?? submitted;
+    out.push({ id, title, categories, submitted, updated });
   }
   return out;
 }
@@ -287,12 +317,20 @@ export function yymmFloor(since: string): number {
  * a frequent author of this lab's papers is worth reading.
  */
 export function untracked(
-  found: { author: string; entry: Entry }[], tracked: Set<string>, floor: number,
+  found: { author: string; entry: Entry }[],
+  tracked: Set<string>,
+  floor: number,
+  opts: { useUpdated?: boolean; sinceMonth?: string } = {},
 ): (Entry & { via: string[] })[] {
   const byId = new Map<string, Entry & { via: string[] }>();
   for (const { author, entry } of found) {
     if (tracked.has(entry.id)) continue;
-    if (Number(entry.id.slice(0, 4)) < floor) continue;
+    if (opts.useUpdated && opts.sinceMonth) {
+      const stamp = (entry.updated || entry.submitted || '').slice(0, 7);
+      if (!stamp || stamp < opts.sinceMonth) continue;
+    } else if (Number(entry.id.slice(0, 4)) < floor) {
+      continue;
+    }
     const seen = byId.get(entry.id);
     if (seen) {
       if (!seen.via.includes(author)) seen.via.push(author);
@@ -305,13 +343,15 @@ export function untracked(
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-async function fetchListing(name: string): Promise<Entry[]> {
+async function fetchListing(
+  name: string, sortBy: 'submittedDate' | 'lastUpdatedDate' = 'submittedDate',
+): Promise<Entry[]> {
   let last = '';
   for (let attempt = 0; attempt <= RETRIES; attempt++) {
     if (attempt) await sleep(backoffMs(attempt - 1, last));
     let res: Response;
     try {
-      res = await fetch(searchUrl(name), { headers: { 'User-Agent': UA } });
+      res = await fetch(searchUrl(name, sortBy), { headers: { 'User-Agent': UA } });
     } catch (err) {
       last = '';
       if (attempt === RETRIES) throw err;
@@ -333,6 +373,8 @@ async function main() {
   };
   const plan = argv.includes('--plan');
   const all = argv.includes('--all');
+  const useUpdated = argv.includes('--updated');
+  const sortBy = useUpdated ? 'lastUpdatedDate' : 'submittedDate';
   const since = flag('--since') ?? '2026-01';
   const limit = Number(flag('--limit') ?? 6);
   const floor = yymmFloor(since);
@@ -340,7 +382,16 @@ async function main() {
 
   const tracked = trackedArxivIds(
     (await glob('data/**/*.yaml')).map((f) => readFileSync(f, 'utf-8')));
-  console.log(`${tracked.size} arXiv ids already tracked; looking for papers since ${since}\n`);
+  console.log(
+    `${tracked.size} arXiv ids already tracked; looking for papers ` +
+    `${useUpdated ? 'updated' : 'submitted'} since ${since}\n`,
+  );
+
+  // Read every output once so multi-lab papers (`lab: [fudan, cuhk, ...]`)
+  // populate author indices for every participating lab, not only the primary
+  // lab's directory.
+  const allOutputs = (await glob('data/outputs/*/*.yaml'))
+    .map((f) => parse(readFileSync(f, 'utf-8')) ?? {});
 
   const labFiles = (await glob('data/labs/*.yaml')).sort();
   const plans: { slug: string; authors: Author[] }[] = [];
@@ -349,8 +400,7 @@ async function main() {
     const slug = basename(labFile, '.yaml');
     if (only.size && !only.has(slug)) continue;
     const lab = parse(readFileSync(labFile, 'utf-8')) ?? {};
-    const outputs = (await glob(`data/outputs/${slug}/*.yaml`))
-      .map((f) => parse(readFileSync(f, 'utf-8')) ?? {});
+    const outputs = outputsForLab(allOutputs, slug);
     const authors = harvestAuthors(lab, outputs, limit);
     if (authors.length) plans.push({ slug, authors });
   }
@@ -362,7 +412,7 @@ async function main() {
         const why = [a.listed ? 'people:' : null, a.papers ? `${a.papers} papers` : null]
           .filter(Boolean).join(', ');
         console.log(`  ${a.name.padEnd(28)} ${why}`);
-        console.log(`    ${searchUrl(a.name)}`);
+        console.log(`    ${searchUrl(a.name, sortBy)}`);
       }
     }
     const calls = plans.reduce((n, p) => n + p.authors.length, 0);
@@ -381,7 +431,7 @@ async function main() {
   let aborted = 0;
   for (const [i, name] of queue.entries()) {
     try {
-      listings.set(name, await fetchListing(name));
+      listings.set(name, await fetchListing(name, sortBy));
       streak = 0;
     } catch (err) {
       console.error(`  ! ${name}: ${(err as Error).message}`);
@@ -416,7 +466,7 @@ async function main() {
     const strong = new Set(authors.filter((a) => a.listed || a.papers > 1).map((a) => a.name));
     const found = untracked(
       authors.flatMap((a) => (listings.get(a.name) ?? []).map((entry) => ({ author: a.name, entry }))),
-      tracked, floor);
+      tracked, floor, { useUpdated, sinceMonth: since });
     total += found.length;
     // Corroborated-only by default. The tail is counted above either way, so
     // coverage and the candidate total stay honest while the printed list stays
