@@ -422,6 +422,29 @@ for (const width of [1100, 1200]) {
   await page.close();
 }
 
+// ── /pretraining metric switcher @ 320px & 375px (all 3 metrics fit, active col visible) ──
+for (const width of [320, 375]) {
+  const page = await newPage({ width, height: 720 });
+  for (const metric of ['pti', 'ue', 'ue-code']) {
+    await navigate(page, `${BASE}/pretraining?metric=${metric}`);
+    const t = await page.evaluate((m) => {
+      const colCls = m === 'pti' ? '.col-pti' : m === 'ue' ? '.col-ue' : '.col-ue-code';
+      const th = document.querySelector(`#pti-table thead th${colCls}`);
+      const visible = th ? getComputedStyle(th).display !== 'none' : false;
+      const firstRow = document.querySelector('#pti-table tbody tr.pti-row');
+      return {
+        scrollW: document.documentElement.scrollWidth,
+        innerW: window.innerWidth,
+        activeColVisible: visible,
+        first: firstRow?.dataset.name ?? '',
+      };
+    }, metric);
+    log(`no h-overflow /pretraining?metric=${metric} @ ${width}px`,
+      t.scrollW <= t.innerW && t.activeColVisible, JSON.stringify(t));
+  }
+  await page.close();
+}
+
 // ── Back-to-top appears on deep scroll (timeline @ phone width) ───────
 {
   const page = await newPage({ width: 375, height: 667 });

@@ -171,16 +171,38 @@ const stageLabel = model.stage ? stageLabels[model.stage] : null;
     {model.uncheatable_eval && (model.uncheatable_eval.overall || model.uncheatable_eval.code) && (
       <div class="spec">
         <span class="spec-label">UncheatableEval</span>
-        <span class="spec-value" title={model.uncheatable_eval.split ? `Split: ${model.uncheatable_eval.split} (lower BPB is better)` : 'Lower BPB is better'}>
-          {model.uncheatable_eval.source ? (
-            <a href={model.uncheatable_eval.source} target="_blank" rel="noopener" class="pti-link">
-              {model.uncheatable_eval.overall ? `${model.uncheatable_eval.overall.toFixed(3)} bpb` : `code ${model.uncheatable_eval.code!.toFixed(3)}`}
-            </a>
-          ) : (
-            model.uncheatable_eval.overall ? `${model.uncheatable_eval.overall.toFixed(3)} bpb` : `code ${model.uncheatable_eval.code!.toFixed(3)}`
-          )}
+        <span
+          class="spec-value"
+          title={[
+            model.uncheatable_eval.split ? `Split: ${model.uncheatable_eval.split}` : null,
+            model.uncheatable_eval.provenance ?? null,
+            model.uncheatable_eval.precision === 'chart-digitized' ? 'chart-digitized (~±0.001 bpb)' : null,
+            model.uncheatable_eval.harness_delta != null
+              ? `harness offset vs. PTI anchors: ${model.uncheatable_eval.harness_delta >= 0 ? '+' : ''}${model.uncheatable_eval.harness_delta.toFixed(3)} bpb`
+              : null,
+            'lower BPB is better',
+          ].filter(Boolean).join(' · ')}
+        >
+          {(() => {
+            const ue = model.uncheatable_eval!;
+            const approx = ue.precision === 'chart-digitized' ? '~' : '';
+            const primary = ue.overall
+              ? `${approx}${ue.overall.toFixed(3)} bpb`
+              : `code ${approx}${ue.code!.toFixed(3)} bpb`;
+            return ue.source ? (
+              <a href={ue.source} target="_blank" rel="noopener" class="pti-link">{primary}</a>
+            ) : primary;
+          })()}
           {model.uncheatable_eval.overall && model.uncheatable_eval.code && (
-            <span class="score-history">code {model.uncheatable_eval.code.toFixed(3)}</span>
+            <span class="score-history">
+              code {model.uncheatable_eval.precision === 'chart-digitized' ? '~' : ''}{model.uncheatable_eval.code.toFixed(3)}
+            </span>
+          )}
+          {model.uncheatable_eval.provenance && model.uncheatable_eval.provenance !== 'independent' && (
+            <span class="score-history">
+              {model.uncheatable_eval.provenance}
+              {model.uncheatable_eval.precision === 'chart-digitized' ? ' · chart' : ''}
+            </span>
           )}
         </span>
       </div>
@@ -250,6 +272,54 @@ const stageLabel = model.stage ? stageLabels[model.stage] : null;
       </div>
     )}
   </div>
+
+  {model.heldout_bpb && model.heldout_bpb.length > 0 && (
+    <div class="benchmarks heldout-bpb">
+      <h4>Held-Out Pretraining BPB (Paired Comparisons)</h4>
+      <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Held-out Corpus</th>
+            <th>BPB &darr;</th>
+            <th>Paired Anchors (same harness)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {model.heldout_bpb.map((h) => (
+            <tr>
+              <td>
+                {h.source ? (
+                  <a href={h.source} target="_blank" rel="noopener">{h.corpus}</a>
+                ) : h.corpus}
+                <span class="mode"> ({[h.provenance, h.checkpoint].filter(Boolean).join(', ')})</span>
+              </td>
+              <td class="score">{h.bpb.toFixed(4)}</td>
+              <td class="anchors-cell">
+                {(h.anchors && h.anchors.length > 0) ? (
+                  h.anchors.map((a, idx) => {
+                    const delta = h.bpb - a.bpb;
+                    return (
+                      <>
+                        {idx > 0 && <span class="anchor-sep"> · </span>}
+                        <span class="anchor-item" title={`${a.label}${a.checkpoint ? ` (${a.checkpoint})` : ''}: ${a.bpb.toFixed(4)} bpb`}>
+                          <span class={delta < 0 ? 'delta-lead' : 'delta-trail'}>
+                            {delta < 0 ? '−' : '+'}{Math.abs(delta).toFixed(4)}
+                          </span>{' '}
+                          vs {a.label} ({a.bpb.toFixed(4)})
+                        </span>
+                      </>
+                    );
+                  })
+                ) : '—'}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      </div>
+    </div>
+  )}
 
   {model.benchmark_scores && model.benchmark_scores.length > 0 && (
     <div class="benchmarks">
@@ -479,5 +549,25 @@ const stageLabel = model.stage ? stageLabels[model.stage] : null;
     font-weight: 400;
     font-size: 0.75rem;
     color: var(--text-muted);
+  }
+
+  .heldout-bpb .anchors-cell {
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  .heldout-bpb .anchor-sep {
+    color: var(--text-muted);
+  }
+
+  .heldout-bpb .delta-lead {
+    color: #15803d;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .heldout-bpb .delta-trail {
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
   }
 </style>

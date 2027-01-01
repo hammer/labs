@@ -43,6 +43,12 @@ tags:
   - efficiency
 model:
   stage: base
+  uncheatable_eval:
+    code: 0.276
+    split: "2026-10"
+    provenance: self-reported
+    precision: chart-digitized
+    source: https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base
   open_weights: true
   open_weights_date: 2027-01-01
   architecture: moe

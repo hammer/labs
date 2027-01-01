@@ -35,6 +35,12 @@ check('fmtValue: parameters_estimated → value', fmtValue({ value: '1.4T', sour
 check('fmtValue: uncheatable_eval → readable BPB string',
   fmtValue({ overall: 0.554, code: 0.349, split: 'Oct 2026' }) === '0.554 bpb · code 0.349',
   fmtValue({ overall: 0.554, code: 0.349, split: 'Oct 2026' }));
+check('fmtValue: uncheatable_eval chart-digitized code-only → prefixed BPB',
+  fmtValue({ code: 0.259, precision: 'chart-digitized', provenance: 'self-reported' }) === 'code ~0.259',
+  fmtValue({ code: 0.259, precision: 'chart-digitized', provenance: 'self-reported' }));
+check('fmtValue: heldout_bpb item → readable BPB + corpus',
+  fmtValue({ corpus: 'Reflection 3-set', bpb: 0.3823, provenance: 'self-reported' }) === '0.382 bpb (Reflection 3-set)',
+  fmtValue({ corpus: 'Reflection 3-set', bpb: 0.3823, provenance: 'self-reported' }));
 check('fmtValue: benchmark row → generic key: value', fmtValue({ benchmark: 'GPQA Diamond', score: '90.9' }) === 'benchmark: GPQA Diamond');
 check('fmtValue: eval block → generic key: value', /^scoring_method: /.test(fmtValue({ num_tasks: 507, scoring_method: 'repeated-success' })));
 // Changed deliberately 2026-10-16. This previously asserted that a scalar-only

@@ -21,6 +21,14 @@ tags:
   - open-weight
   - agentic
 model:
+  stage: both
+  uncheatable_eval:
+    overall: 0.541
+    code: 0.283
+    split: "2026-10"
+    provenance: third-party
+    precision: exact
+    source: https://huggingface.co/nex-agi/Nex-N3-266B-Base
   open_weights: true
   architecture: moe
   parameters: "310B"

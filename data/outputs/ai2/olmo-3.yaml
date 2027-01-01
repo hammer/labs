@@ -39,6 +39,9 @@ model:
   pretraining_index_kind: base
   uncheatable_eval:
     overall: 0.651
+    code: 0.41
+    provenance: independent
+    precision: exact
     split: "Oct 2026 (PTI v0)"
     source: https://eliebak.com/pretraining-index
   open_weights: true

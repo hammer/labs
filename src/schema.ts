@@ -135,15 +135,39 @@ const ModelDetailsSchema = z.object({
     version: z.string().optional(),
     until: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Date must be YYYY-MM-DD'),
   })).optional(),
-  // Standardized UncheatableEval BPB (lower is better) for base models reporting
-  // UncheatableEval before Pre-training Index pickup. Kept strictly separate
-  // from pretraining_index because the corpora differ.
+  // Standardized UncheatableEval BPB (lower is better), either from the
+  // independent Pre-training Index (`unch-*` groups) or self-reported /
+  // third-party aligned runs on the shared UncheatableEval corpus. Kept
+  // strictly separate from pretraining_index because PTI mixes 50% curated
+  // sources with 50% UncheatableEval.
   uncheatable_eval: z.object({
     overall: z.number().positive().optional(),
     code: z.number().positive().optional(),
     split: z.string().optional(),
+    provenance: z.enum(['independent', 'self-reported', 'third-party']).optional(),
+    precision: z.enum(['exact', 'chart-digitized']).optional(),
+    // Measured mean BPB offset vs. PTI on shared anchor models (e.g. +0.002).
+    harness_delta: z.number().optional(),
     source: z.string().url().optional(),
   }).optional(),
+  // Tier-3 private held-out BPB evaluations paired against shared open anchor
+  // models (e.g., Reflection Beam 2.0 3-set, River-1 Private Dec 2026 Set).
+  // Never mixed into PTI/UE numeric sort columns; surfaced as paired anchor
+  // deltas on /pretraining and in full on the model detail page.
+  heldout_bpb: z.array(z.object({
+    corpus: z.string(),
+    domain: z.enum(['overall', 'code', 'papers', 'web', 'math']).optional(),
+    bpb: z.number().positive(),
+    checkpoint: z.enum(['base', 'base-recovered', 'post-trained']).optional(),
+    provenance: z.enum(['independent', 'self-reported', 'third-party']),
+    source: z.string().url().optional(),
+    anchors: z.array(z.object({
+      model: z.string(),
+      label: z.string(),
+      checkpoint: z.enum(['base', 'base-recovered', 'post-trained']).optional(),
+      bpb: z.number().positive(),
+    })).optional(),
+  })).optional(),
   training_tokens: z.string().optional(),
   base_model: z.string().optional(),
   // Set to false when the model was NOT pretrained from scratch by the

@@ -65,6 +65,46 @@ tags:
   - agentic
   - reasoning
 model:
+  stage: post-trained
+  heldout_bpb:
+    - corpus: "Reflection 3-set (Private Code + arXiv >Nov 2026 + Web >Oct 2026)"
+      domain: overall
+      bpb: 0.3895
+      checkpoint: base-recovered
+      provenance: third-party
+      source: https://reflection.ai/blog/pretraining-beam2
+      anchors:
+        - model: reflection-ai/beam-2
+          label: "Beam 2 Base"
+          checkpoint: base
+          bpb: 0.3823
+        - model: moonshot-ai/kimi-k3.1-pro
+          label: "Kimi K3.1*"
+          checkpoint: base-recovered
+          bpb: 0.3864
+        - model: deepseek/deepseek-v4-pro
+          label: "DSv4 Pro"
+          checkpoint: base
+          bpb: 0.4124
+    - corpus: "Reflection Private Code (5 private repos)"
+      domain: code
+      bpb: 0.2219
+      checkpoint: base-recovered
+      provenance: third-party
+      source: https://reflection.ai/blog/pretraining-beam2
+      anchors:
+        - model: reflection-ai/beam-2
+          label: "Beam 2 Base"
+          checkpoint: base
+          bpb: 0.2229
+        - model: moonshot-ai/kimi-k3.1-pro
+          label: "Kimi K3.1*"
+          checkpoint: base-recovered
+          bpb: 0.2233
+        - model: deepseek/deepseek-v4-pro
+          label: "DSv4 Pro"
+          checkpoint: base
+          bpb: 0.2451
   open_weights: true
   architecture: moe
   parameters: 1.1T

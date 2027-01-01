@@ -55,6 +55,13 @@ tags:
   - open-weight
 model:
   stage: base
+  uncheatable_eval:
+    overall: 0.559
+    code: 0.271
+    split: "2026-10"
+    provenance: self-reported
+    precision: exact
+    source: https://huggingface.co/nex-agi/Nex-N3-266B-Base
   open_weights: true
   architecture: moe
   parameters: 265B

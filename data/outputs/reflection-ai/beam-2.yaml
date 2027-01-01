@@ -52,6 +52,58 @@ tags:
   - agentic
   - coding
 model:
+  stage: base
+  heldout_bpb:
+    - corpus: "Reflection 3-set (Private Code + arXiv >Nov 2026 + Web >Oct 2026)"
+      domain: overall
+      bpb: 0.3823
+      checkpoint: base
+      provenance: self-reported
+      source: https://reflection.ai/blog/pretraining-beam2
+      anchors:
+        - model: moonshot-ai/kimi-k3.1-pro
+          label: "Kimi K3.1*"
+          checkpoint: base-recovered
+          bpb: 0.3864
+        - model: amazon/ergo
+          label: "Amazon Ergo*"
+          checkpoint: base-recovered
+          bpb: 0.3895
+        - model: reflection-ai/beam
+          label: "Beam 1.0"
+          checkpoint: base
+          bpb: 0.399
+        - model: thinking-machines/inkling-2-small
+          label: "Inkling 2*"
+          checkpoint: base-recovered
+          bpb: 0.4029
+        - model: deepseek/deepseek-v4-pro
+          label: "DSv4 Pro"
+          checkpoint: base
+          bpb: 0.4124
+        - model: nvidia/nemotron-3-ultra
+          label: "Nemotron 3 Ultra"
+          checkpoint: base
+          bpb: 0.4144
+    - corpus: "Reflection Private Code (5 private repos)"
+      domain: code
+      bpb: 0.2229
+      checkpoint: base
+      provenance: self-reported
+      source: https://reflection.ai/blog/pretraining-beam2
+      anchors:
+        - model: amazon/ergo
+          label: "Amazon Ergo*"
+          checkpoint: base-recovered
+          bpb: 0.2219
+        - model: moonshot-ai/kimi-k3.1-pro
+          label: "Kimi K3.1*"
+          checkpoint: base-recovered
+          bpb: 0.2233
+        - model: deepseek/deepseek-v4-pro
+          label: "DSv4 Pro"
+          checkpoint: base
+          bpb: 0.2451
   open_weights: false
   architecture: moe
   parameters: 839B

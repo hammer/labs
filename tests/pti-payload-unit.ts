@@ -53,9 +53,9 @@ check('computePtiScores preserves base vs post kind',
 // Weights: code = 12.5, unch-code = 10 -> (12.5 * 0.32 + 10 * 0.50) / 22.5 = 9.0 / 22.5 = 0.400
 check('computePtiScores applies drop[2] and exact W0 pillar weighting',
   scores[0].indexBpb === 0.4, `got ${scores[0].indexBpb}`);
-check('computePtiScores computes UncheatableEval & Code pillars separately',
-  scores[0].uncheatableBpb === 0.5 && scores[0].codeBpb === 0.32,
-  `unch=${scores[0].uncheatableBpb}, code=${scores[0].codeBpb}`);
+check('computePtiScores computes UncheatableEval, unch-code, & curated Code pillars separately',
+  scores[0].uncheatableBpb === 0.5 && scores[0].uncheatableCodeBpb === 0.5 && scores[0].codeBpb === 0.32,
+  `unch=${scores[0].uncheatableBpb}, unchCode=${scores[0].uncheatableCodeBpb}, code=${scores[0].codeBpb}`);
 
 console.log(failures ? `\n${failures} failing` : '\nall passing');
 process.exit(failures ? 1 : 0);

@@ -61,7 +61,9 @@ model:
   uncheatable_eval:
     overall: 0.554
     code: 0.3485
-    split: "Oct 2026 filtered (5,525/7,500 docs)"
+    split: "2026-10-filtered-5525"
+    provenance: self-reported
+    precision: exact
     source: https://www.primeintellect.ai/pretraining
   open_weights: false
   architecture: moe

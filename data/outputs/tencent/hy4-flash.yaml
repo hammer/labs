@@ -83,6 +83,14 @@ tags:
   - long-context
   - agentic
 model:
+  stage: both
+  uncheatable_eval:
+    overall: 0.517
+    code: 0.249
+    split: "2026-10"
+    provenance: third-party
+    precision: exact
+    source: https://huggingface.co/nex-agi/Nex-N3-266B-Base
   open_weights: true
   architecture: moe
   parameters: 220B

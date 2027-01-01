@@ -75,6 +75,48 @@ tags:
   - architecture
 model:
   stage: base
+  uncheatable_eval:
+    code: 0.2028
+    split: "2026-10 (Track A 4K/2K)"
+    provenance: self-reported
+    precision: exact
+    harness_delta: 0.002
+    source: https://river.ai/river-1-base
+  heldout_bpb:
+    - corpus: "River Private Eval Set (Dec 2026 OSS NewFiles)"
+      domain: code
+      bpb: 0.1856
+      checkpoint: base
+      provenance: self-reported
+      source: https://river.ai/river-1-base
+      anchors:
+        - model: moonshot-ai/kimi-k3.1-pro
+          label: "Kimi K3.1*"
+          checkpoint: post-trained
+          bpb: 0.2071
+        - model: thinking-machines/inkling-2-small
+          label: "Inkling 2*"
+          checkpoint: post-trained
+          bpb: 0.2208
+        - model: deepseek/deepseek-v4-pro
+          label: "DSv4 Pro"
+          checkpoint: base
+          bpb: 0.2413
+    - corpus: "River Private Eval Set (Dec 2026 arXiv LaTeX)"
+      domain: papers
+      bpb: 0.3924
+      checkpoint: base
+      provenance: self-reported
+      source: https://river.ai/river-1-base
+      anchors:
+        - model: moonshot-ai/kimi-k3.1-pro
+          label: "Kimi K3.1*"
+          checkpoint: post-trained
+          bpb: 0.4037
+        - model: deepseek/deepseek-v4-pro
+          label: "DSv4 Pro"
+          checkpoint: base
+          bpb: 0.4439
   open_weights: true
   architecture: moe
   parameters: 2.66T

@@ -73,9 +73,11 @@ export interface PtiScore {
   activeB: number | null;
   /** Default Pre-training Index composite BPB (lower is better), rounded to 3 decimals. */
   indexBpb: number;
-  /** Uncheatable Eval pillar BPB (lower is better), rounded to 3 decimals. */
+  /** Uncheatable Eval 5-domain pillar BPB (lower is better), rounded to 3 decimals. */
   uncheatableBpb: number | null;
-  /** Code pillar BPB (lower is better), rounded to 3 decimals. */
+  /** Uncheatable Eval Code (`unch-code` GitHub subset) BPB, rounded to 3 decimals. */
+  uncheatableCodeBpb: number | null;
+  /** PTI curated Code pillar BPB (code + ml-systems-code + formal-math + creative), rounded to 3 decimals. */
   codeBpb: number | null;
 }
 
@@ -165,6 +167,8 @@ export function computePtiScores(D: PtiRawPayload): PtiScore[] {
 
     if (totalDen <= 0) continue;
     const round3 = (x: number) => Math.round(x * 1000) / 1000;
+    const uchCodeGi = GIDX['unch-code'];
+    const uchCode = uchCodeGi != null && d[uchCodeGi] > 0 ? round3(n[uchCodeGi] / d[uchCodeGi]) : null;
     results.push({
       id: m.id,
       repo: m.repo,
@@ -176,6 +180,7 @@ export function computePtiScores(D: PtiRawPayload): PtiScore[] {
       activeB: m.active,
       indexBpb: round3(totalNum / totalDen),
       uncheatableBpb: pillarScores.uncheatable != null ? round3(pillarScores.uncheatable) : null,
+      uncheatableCodeBpb: uchCode,
       codeBpb: pillarScores.code != null ? round3(pillarScores.code) : null,
     });
   }
@@ -185,16 +190,22 @@ export function computePtiScores(D: PtiRawPayload): PtiScore[] {
 
 async function main() {
   const discover = process.argv.includes('--discover');
+  const asJson = process.argv.includes('--json');
   const res = await fetch(PTI_URL, { headers: { 'User-Agent': UA } });
   if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${PTI_URL}`);
   const html = await res.text();
   const payload = extractPtiPayload(html);
   const scores = computePtiScores(payload);
 
+  if (asJson) {
+    console.log(JSON.stringify({ meta: payload.meta, scores }, null, 2));
+    return;
+  }
+
   console.log(`Pre-training Index v0 (built ${payload.meta.built}, cutoff ${payload.meta.cutoff}) — ${scores.length} models\n`);
   for (const s of scores) {
     console.log(
-      `  ${s.indexBpb.toFixed(3)} bpb  [${s.kind.padEnd(4)}]  unch=${s.uncheatableBpb?.toFixed(3) ?? '  —  '}  code=${s.codeBpb?.toFixed(3) ?? '  —  '}  ${s.repo.padEnd(50)}  ${s.label}`,
+      `  ${s.indexBpb.toFixed(3)} bpb  [${s.kind.padEnd(4)}]  unch=${s.uncheatableBpb?.toFixed(3) ?? '  —  '}  unch-code=${s.uncheatableCodeBpb?.toFixed(3) ?? '  —  '}  curated-code=${s.codeBpb?.toFixed(3) ?? '  —  '}  ${s.repo.padEnd(50)}  ${s.label}`,
     );
   }
 

@@ -184,14 +184,29 @@ model:
   context_window: 256000
   intelligence_index: 23       # from Artificial Analysis (post-trained capability, higher is better)
   intelligence_index_version: "AA v4.1"   # always record the AA index version
-  pretraining_index: 0.427     # from eliebak.com/pretraining-index (BPB, LOWER IS BETTER)
+  pretraining_index: 0.427     # from eliebak.com/pretraining-index (BPB, LOWER IS BETTER; Tier 1 independent only)
   pretraining_index_version: "PTI v0"
   pretraining_index_kind: base # base | post (whether PTI scored raw base or post-trained checkpoint)
-  uncheatable_eval:            # OPTIONAL — standalone UncheatableEval BPB (kept separate from PTI)
-    overall: 0.554
-    code: 0.3485
-    split: "Oct 2026 filtered"
-    source: https://www.primeintellect.ai/pretraining
+  uncheatable_eval:            # OPTIONAL — Tier 2 shared UncheatableEval BPB (independent PTI unch-* or self-reported / third-party)
+    overall: 0.559
+    code: 0.271
+    split: "2026-10"           # e.g. "2026-10", "2026-10-filtered-5525"
+    provenance: self-reported  # independent | self-reported | third-party
+    precision: exact           # exact | chart-digitized (renders ~ prefix)
+    harness_delta: 0.002       # optional mean offset vs. PTI on shared anchors
+    source: https://huggingface.co/nex-agi/Nex-N3-266B-Base
+  heldout_bpb:                 # OPTIONAL — Tier 3 private held-out BPB paired against shared open anchors (never mixed into PTI/UE sort; exclude Tier 4 unanchored internal-only BPB like Grok 5)
+    - corpus: "Reflection 3-set (Private Code + arXiv >Nov 2026 + Web >Oct 2026)"
+      domain: overall          # overall | code | papers | web | math
+      bpb: 0.3823
+      checkpoint: base         # base | base-recovered | post-trained
+      provenance: self-reported
+      source: https://reflection.ai/blog/pretraining-beam2
+      anchors:
+        - model: deepseek/deepseek-v4-pro
+          label: "DSv4 Pro"
+          checkpoint: base
+          bpb: 0.4124
   parameters_estimated:        # OPTIONAL — only for closed models with third-party estimates (e.g., IKP paper)
     value: "1.6T"
     source: https://arxiv.org/abs/2604.24827
