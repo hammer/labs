@@ -35,6 +35,15 @@ description: >
   the most widely-used open-source model merging toolkit, and DistillKit
   for knowledge distillation.</p>
 
+  <p>In January 2027 Arcee launched its second-generation open-weight
+  <strong>Neo</strong> family under OpenMDW-1.1:
+  <a href="/outputs/arcee/neo-flash-base">Neo-Flash-Base</a> (426B / 7.04B
+  single-pass, 13.19B looped active MoE, 576 experts, 3&times; middle-layer
+  looping to 96 effective layers, 18T tokens on 2,016 GB300s in &lt;19 days)
+  and <a href="/outputs/arcee/neo-lite-base">Neo-Lite-Base</a> (206B / 4.07B
+  active MoE, 512 experts, <strong>65T tokens</strong> &mdash; the largest
+  publicly reported training token budget for an open-weight LLM).</p>
+
   <p>In July 2026 Arcee partnered with the US <strong>Department of Energy</strong>
   under its <strong>Genesis Mission</strong> to build
   <a href="/outputs/arcee/genesis-science-1">Genesis-Science-1</a>, a
@@ -53,6 +62,10 @@ people:
   - name: Jacob Solawetz
     role: Co-founder & Advisor (former CTO)
 news:
+  - title: "Arcee AI Launches Second-Generation Neo Open-Weight Base Models: Neo-Flash-Base (426B Looped MoE, 144× Sparsity) and Neo-Lite-Base (206B MoE, 65T Tokens)"
+    url: https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base
+    source: Arcee AI Blog
+    date: 2027-01-01
   - title: "Arcee AI Raises a Series B Led by Vista, Cambium, and Emergence at a Valuation Above $1B; Says Its 2025 Lineup Including Trinity Large Was Built for ~$20M"
     url: https://www.arcee.ai/blog/arcee-ai-raises-series-b-to-build-the-future-of-american-open-models
     source: Arcee AI

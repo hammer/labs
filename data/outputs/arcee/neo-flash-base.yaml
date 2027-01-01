@@ -1,0 +1,75 @@
+name: Neo-Flash-Base
+slug: neo-flash-base
+lab: arcee
+type: model
+date: 2027-01-01
+flagship: true
+sources:
+  - label: Announcement (Arcee Blog)
+    url: https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base
+  - label: HuggingFace
+    url: https://huggingface.co/arcee-ai/Neo-Flash-Base
+description: >
+  <p>Second-generation flagship base model from <a href="/labs/arcee">Arcee AI</a>
+  &mdash; a <strong>426B-parameter ultra-sparse looped Mixture-of-Experts
+  (MoE)</strong> pretrained from scratch under the <strong>OpenMDW-1.1</strong>
+  license. It activates <strong>7.04B parameters per single pass</strong>
+  (<strong>13.19B weight activations per token</strong> when counting layer
+  looping) across <strong>576 routed experts + 1 shared expert</strong> (top-4
+  routing, <strong>144&times; sparsity</strong>), doubling effective depth from
+  <strong>48 physical layers (2 dense, 46 MoE) to 96 layers</strong> by running
+  the middle 24 layers three times with a GLM-5.4-style zero-initialized
+  tokenwise residual write gate. Uses <code>LoopedAfmoe2ForCausalLM</code>
+  (hidden dim 2,304, GQA 48Q/8KV, 7:1 512-token sliding-window to global NoPE
+  attention with biased Scalable-Softmax and Mistral Large 4 per-head query
+  scaling, 200K vocabulary, muP, and Aleph Alpha's <strong>Exact Quantile
+  Balancing (EQB)</strong>).</p>
+
+  <p>Trained in <strong>under 19 days</strong> on <strong>18T tokens</strong>
+  across <strong>2,016 NVIDIA GB300 GPUs</strong> (28 NVL72 racks, 72-way EP
+  with custom MXFP8/NVFP4 MoE megakernels, Grace offloading, and Arcee's
+  autonomous fault-recovery agent <em>Astromech</em>, which self-repaired 252 of
+  274 outages and cut MTTR from 15 min to 2 min). Pretrained natively at
+  <strong>64K context</strong> for 15T tokens &mdash; switching on 3&times;
+  layer looping at 10.5T tokens (retaining 94% of median throughput) &mdash;
+  followed by <strong>3T tokens of 512K mid-training</strong> (retaining 89% of
+  looped 64K throughput). Roughly <strong>40% of pretraining tokens are
+  code</strong>, combining repo-packed code with pull requests, walkthroughs,
+  Q&amp;A, unit tests, and claim-ledger-audited synthetic megadocs.</p>
+
+  <p>On the October split of <strong>Uncheatable Eval</strong> code loss,
+  Neo-Flash-Base reaches the Pareto frontier, with Arcee's looped scaling ladder
+  matching <a href="/outputs/arcee/trinity-large">Trinity Large</a>'s code loss
+  at <strong>156&times; less training compute</strong>. On Arcee's base-model
+  code evaluation suite (HumanEval+, MBPP+, MultiPL-E, DS-1000, CRUXEval-O),
+  Neo-Flash-Base outperforms Trinity Large by <strong>+5.16 points</strong>
+  using ~24% less training compute. Released as BF16 (852 GB) and prepacked EP4
+  (340 GB) base weights; post-trained Neo checkpoints and a technical report are
+  announced as forthcoming.</p>
+tags:
+  - moe
+  - open-weight
+  - frontier
+  - architecture
+  - looped-transformer
+  - coding
+  - long-context
+model:
+  open_weights: true
+  open_weights_date: 2027-01-01
+  architecture: moe
+  parameters: 426B
+  active_parameters: 7.04B
+  num_experts: 576
+  top_k: 4
+  context_window: 524288
+  training_tokens: 18T
+  training_hardware: "2,016 NVIDIA GB300 (28 NVL72 racks)"
+  training_time: "19 days"
+  license: OpenMDW-1.1
+related:
+  - neo-lite-base
+  - trinity-large
+  - trinity-large-thinking
+  - glm-5.4
+  - mistral-large-4

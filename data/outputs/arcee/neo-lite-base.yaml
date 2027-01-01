@@ -1,0 +1,58 @@
+name: Neo-Lite-Base
+slug: neo-lite-base
+lab: arcee
+type: model
+date: 2027-01-01
+flagship: true
+sources:
+  - label: Announcement (Arcee Blog)
+    url: https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base
+  - label: HuggingFace
+    url: https://huggingface.co/arcee-ai/Neo-Lite-Base
+description: >
+  <p>Ultra-sparse, extreme-token-horizon base model from
+  <a href="/labs/arcee">Arcee AI</a> launching the second-generation
+  <strong>Arcee Neo</strong> family alongside
+  <a href="/outputs/arcee/neo-flash-base">Neo-Flash-Base</a> under the
+  <strong>OpenMDW-1.1</strong> license. <strong>Neo-Lite-Base</strong> is a
+  <strong>206B-parameter</strong> sparse Mixture-of-Experts model activating
+  only <strong>4.07B parameters per token</strong> across <strong>512 routed
+  experts + 1 shared expert</strong> (top-4 routing, <strong>128&times; expert
+  sparsity</strong> &mdash; double Trinity Large's 256 routed experts) with
+  <strong>SMEBU</strong> (Soft-clamped Momentum Expert Bias Updates) load
+  balancing.</p>
+
+  <p>Trained from scratch on <strong>65 trillion tokens</strong> &mdash; to
+  Arcee's knowledge the largest publicly reported training token budget for an
+  open-weight language model, nearly 4&times; Trinity Large's 17T tokens &mdash;
+  scaling corpus size via claim-ledger-audited source-faithful synthetic
+  rephrasing, synthetic megadocs, and repo-packed code augmentations. Built on
+  <code>AfmoeForCausalLM</code> with <strong>40 layers</strong> (4 dense, 36
+  MoE), hidden dimension 1,920, GQA (32 query heads, 8 KV heads), 7:1
+  128-token sliding-window to global NoPE attention with biased
+  Scalable-Softmax, muP, 200K vocabulary, and a native <strong>512K context
+  window</strong>. Outperforms <a href="/outputs/arcee/trinity-large">Trinity
+  Large</a> on Uncheatable Eval October code loss. Released in BF16 (413 GB)
+  and prepacked EP4 (215 GB) weights; post-trained Neo checkpoints and a
+  technical report are announced as forthcoming.</p>
+tags:
+  - moe
+  - open-weight
+  - frontier
+  - long-context
+  - efficiency
+model:
+  open_weights: true
+  open_weights_date: 2027-01-01
+  architecture: moe
+  parameters: 206B
+  active_parameters: 4.07B
+  num_experts: 512
+  top_k: 4
+  context_window: 524288
+  training_tokens: 65T
+  license: OpenMDW-1.1
+related:
+  - neo-flash-base
+  - trinity-large
+  - trinity-mini
