@@ -339,7 +339,7 @@ const dates = rows.map((r) => r.values.date).sort();
   #empty {
     padding: 1rem 0;
   }
-  /* Both axes scroll here. Header and identity stick to this same viewport. */
+  /* Both axes scroll here. Header and model name stick to this same viewport. */
   #grid {
     max-height: clamp(265px, 65dvh, 900px);
     overflow: auto;
@@ -421,27 +421,14 @@ const dates = rows.map((r) => r.values.date).sort();
   table :global(tr:hover td) {
     background: #f7faff;
   }
-  table :global(.identity) {
-    display: flex;
-    gap: 0.45rem;
-    align-items: baseline;
+  table :global(td:first-child a) {
+    color: var(--text);
     font-weight: 600;
-    line-height: 1.35;
   }
-  table :global(.identity span) {
-    font-size: 0.7rem;
-    color: var(--text-muted);
-    font-weight: 400;
-  }
-  table :global(.identity small) {
-    display: block;
-    font-size: 0.74rem;
-    margin-top: 0.2rem;
-    font-weight: 400;
-  }
-  table :global(.identity a) { color: var(--text); }
-  table :global(.identity small a) {
-    color: var(--text-muted);
+  th.col-lab,
+  table :global(td.lab) {
+    text-align: left;
+    max-width: 10rem;
   }
   table :global(td button) {
     background: none;
@@ -645,8 +632,9 @@ const dates = rows.map((r) => r.values.date).sort();
     table :global(td) {
       padding-inline: 0.48rem;
     }
-    table :global(.identity) {
-      gap: 0.25rem;
+    th.col-lab,
+    table :global(td.lab) {
+      max-width: 8rem;
     }
     dialog {
       padding: 0.75rem;

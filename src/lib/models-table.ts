@@ -2,9 +2,10 @@ import type { Key, ModelRow } from '../data/models';
 import { parse, rowMatches } from './filters/state';
 import type { FilterChangeDetail, FilterDimension } from './filters/types';
 
-const overview: Key[] = ['name', 'stage', 'date', 'intel', 'progress', 'total', 'active', 'arch', 'context'];
+const overview: Key[] = ['name', 'lab', 'stage', 'date', 'intel', 'progress', 'total', 'active', 'arch', 'context'];
 const training: Key[] = [
   'name',
+  'lab',
   'pti',
   'ue',
   'code',
@@ -35,8 +36,9 @@ const numeric = new Set([
 const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
 
 export function compareRows(a: ModelRow, b: ModelRow, key: Key, asc: boolean) {
-  const x = a.data[key],
-    y = b.data[key];
+  // Lab filters and links use slugs. Sort by the displayed lab name.
+  const x = key === 'lab' ? a.values.lab : a.data[key],
+    y = key === 'lab' ? b.values.lab : b.data[key];
   const missing = (v: string) => !v || v === 'unknown';
   if (missing(x) || missing(y)) return Number(missing(x)) - Number(missing(y));
   const cmp =
@@ -149,7 +151,7 @@ export function initModels() {
     info.showModal();
   }
   id('guide').onclick = () => explain();
-  function makeRow(row: ModelRow, index: number, cols: Key[]) {
+  function makeRow(row: ModelRow, cols: Key[]) {
     const tr = el('tr');
     tr.className = 'pti-row';
     Object.assign(tr.dataset, row.data);
@@ -162,22 +164,10 @@ export function initModels() {
         td.className = 'missing';
         td.textContent = '—';
       } else if (key === 'name') {
-        const identity = el('div');
-        identity.className = 'identity';
-        const box = el('div'),
-          lab = el('small');
-        lab.append(link('/labs/' + row.data.lab, row.values.lab));
-        box.append(link(row.href, row.values.name), lab);
-        // In the overview both AA columns can be blank for a measured base model.
-        // Show its qualifying result without changing custom column selections.
-        if (!pre && row.values.intel == null && row.values.progress == null &&
-            cols.length === overview.length && cols.every(k => overview.includes(k))) {
-          const metric = metrics.find(k => row.values[k] != null);
-          const caption = metric ? headers.get(metric)!.textContent!.trim() : 'Held-out BPB';
-          lab.append(' · ' + caption + (metric ? ' ' + row.values[metric] : ''));
-        }
-        identity.append(el('span', index + 1), box);
-        td.append(identity);
+        td.append(link(row.href, row.values.name));
+      } else if (key === 'lab') {
+        td.className = 'lab';
+        td.append(link('/labs/' + row.data.lab, row.values.lab));
       } else if (key === 'stage') {
         const label = el('span', v + (row.inferred ? '*' : ''));
         label.className = 'stage-label';
@@ -217,7 +207,7 @@ export function initModels() {
       .sort((a, b) => compareRows(a, b, sort, asc));
     const cols = keys.filter((k) => visible.has(k));
     if (pre) {
-      const priority = ['name', metric, ...metrics.filter((k) => k !== metric), 'paired'];
+      const priority = ['name', metric, 'lab', ...metrics.filter((k) => k !== metric), 'paired'];
       const rank = (key: Key) => (priority.includes(key) ? priority.indexOf(key) : priority.length);
       cols.sort((a, b) => rank(a) - rank(b));
     }
@@ -230,7 +220,7 @@ export function initModels() {
     const count = matching.length;
     const start = page * size,
       end = Math.min(count, start + size);
-    body.replaceChildren(...matching.slice(start, end).map((r, i) => makeRow(r, start + i, cols)));
+    body.replaceChildren(...matching.slice(start, end).map((r) => makeRow(r, cols)));
     grid.scrollTop = 0;
     id('results').textContent = count.toLocaleString('en-US') + (count === 1 ? ' scored model' : ' scored models');
     id('empty').hidden = !!count;

@@ -6,9 +6,10 @@ import type { SimpleOutput } from '../schema';
 
 type Model = NonNullable<SimpleOutput['model']>;
 
-// The pinned name column includes the primary lab. Keep column IDs stable for saved URLs.
+// Keep column IDs stable for saved URLs.
 export const columns = {
   name: 'Model',
+  lab: 'Lab',
   stage: 'Stage',
   date: 'Released',
   intel: 'AAII',
@@ -18,7 +19,6 @@ export const columns = {
   arch: 'Architecture',
   context: 'Context',
   weights: 'Weights',
-  lab: 'Lab',
   region: 'Region',
   type: 'Lab type',
   license: 'License',

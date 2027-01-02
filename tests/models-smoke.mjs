@@ -29,15 +29,24 @@ try {
     await go('/models');
     assert.equal(await rows.count(), 100);
     await noOverflow();
+    assert.equal(await p.locator('thead th').nth(1).getAttribute('data-key'), 'lab');
+    const checkLinks = async () => assert(await rows.evaluateAll(rs => rs.every(r => {
+      const [model, lab] = r.cells;
+      return model.textContent === r.dataset.name &&
+        model.querySelector('a')?.pathname.startsWith('/outputs/') &&
+        lab.querySelector('a')?.pathname === '/labs/' + r.dataset.lab &&
+        lab.textContent.trim().length > 0;
+    })));
+    await checkLinks();
     if (width === 1280) {
       let seen = 0;
       for (;;) {
         const checks = await rows.evaluateAll(rs => rs.map(r => {
           const { intel, progress, pti, ue, code, paired } = r.dataset;
-          if (intel || progress) return true;
-          return !!(pti || ue || code || paired) && /PTI|UE Overall|UE Code|Held-out BPB/.test(r.innerText);
+          return !!(intel || progress || pti || ue || code || paired);
         }));
-        assert(checks.every(Boolean), 'Every overview row shows a qualifying result');
+        assert(checks.every(Boolean), 'Every overview row has a qualifying result');
+        await checkLinks();
         seen += checks.length;
         if (await p.isDisabled('#next')) break;
         await p.click('#next');
@@ -46,7 +55,12 @@ try {
       await go('/models');
     }
     await p.click('#next');
-    assert.equal(await rows.first().locator('.identity span').textContent(), '101');
+    assert.match(await p.innerText('#range'), /^101–/);
+    await checkLinks();
+    await p.selectOption('#sort', 'lab');
+    const labs = await rows.locator('td.lab a').allTextContents();
+    const byName = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
+    assert.deepEqual(labs, [...labs].sort(byName.compare));
     await p.click('#columns');
     await p.click('[data-preset=all]');
     await p.click('[value=apply]');
@@ -117,7 +131,11 @@ try {
     await p.fill('#to', '2026-04-22');
     assert.equal(await rows.count(), 0);
     assert(await p.isVisible('#empty'));
+    await go('/models?cols=name,date');
+    assert.equal(await p.locator('td.lab').count(), 0);
+    assert.equal(await rows.first().locator('td').first().innerText(), await rows.first().getAttribute('data-name'));
     await go('/pretraining?metric=ue-code');
+    assert(await rows.first().locator('td.lab a').isVisible());
     assert.equal(await p.inputValue('#sort'), 'code');
     await p.check('#independent');
     assert((await rows.count()) > 0);
