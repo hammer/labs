@@ -58,6 +58,7 @@ tags:
   - self-improvement
   - open-weight
 model:
+  stage: post-trained
   open_weights: true
   architecture: moe
   pretrained_from_scratch: false # cross-lab derivatives of Qwen3.8-Flash-Next (125BA6B) and Qwen4-35B-A3B (35BA3B)

@@ -47,6 +47,7 @@ tags:
   - long-context
   - proprietary
 model:
+  stage: post-trained
   open_weights: false
   context_window: 1048576
   intelligence_index: 44

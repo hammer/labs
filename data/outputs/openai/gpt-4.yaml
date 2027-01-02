@@ -27,6 +27,7 @@ tags:
   - multimodal
   - reasoning
 model:
+  stage: post-trained
   open_weights: false
   architecture: dense
   context_window: 128000

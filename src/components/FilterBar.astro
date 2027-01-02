@@ -35,6 +35,7 @@ const configJson = JSON.stringify({ mode, hotkey, dimensions });
           <div class="stage-value-header">
             <button type="button" class="stage-back" aria-label="Back">&larr;</button>
             <span class="stage-value-title"></span>
+            <button type="button" class="stage-done">Done</button>
           </div>
           <div class="stage-value-body"></div>
         </div>
@@ -389,6 +390,8 @@ const configJson = JSON.stringify({ mode, hotkey, dimensions });
   .stage-back:hover, .value-stage-close:hover { color: var(--text); }
   .stage-value-title, .value-stage-title { font-weight: 600; font-size: 0.875rem; }
 
+  .stage-done { margin-left:auto; background:none; border:none; cursor:pointer; color:var(--color-blog); font:inherit; }
+  @media (pointer: coarse) { .stage-done { min-height:44px; min-width:44px; } }
   .stage-value-body { flex: 1 1 auto; overflow: auto; }
 
   .palette-footer {

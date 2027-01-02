@@ -57,6 +57,7 @@ tags:
   - diffusion
   - open-weight
 model:
+  stage: both
   open_weights: true
   architecture: dense
   parameters: 5B

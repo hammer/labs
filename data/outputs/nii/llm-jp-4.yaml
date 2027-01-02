@@ -81,6 +81,7 @@ tags:
   - reasoning
   - multilingual
 model:
+  stage: both
   open_weights: true
   architecture: moe
   parameters: 32B

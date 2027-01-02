@@ -64,7 +64,7 @@ const outputHref = await discover.evaluate(() =>
     .find(h => h && h.startsWith('/outputs/')) ?? null);
 await discover.close();
 
-const pages = ['/', '/pretraining', '/timeline', labHref, '/whats-new'];
+const pages = ['/', '/models', '/pretraining', '/timeline', labHref, '/whats-new'];
 if (outputHref) pages.push(outputHref);
 // The one historically-broken output page (long raw URL in notes); keep it
 // in the matrix while it exists.
@@ -435,7 +435,7 @@ for (const width of [320, 375]) {
       return {
         scrollW: document.documentElement.scrollWidth,
         innerW: window.innerWidth,
-        activeColVisible: visible,
+        activeColVisible: visible && th.getBoundingClientRect().right <= innerWidth && !!firstRow,
         first: firstRow?.dataset.name ?? '',
       };
     }, metric);

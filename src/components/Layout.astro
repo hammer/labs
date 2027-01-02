@@ -23,7 +23,7 @@ const { title } = Astro.props;
         <a href="/" class="nav-brand">AI Lab Tracker</a>
         <div class="nav-links">
           <a href="/">Labs</a>
-          <a href="/pretraining">Pretraining</a>
+          <a href="/models">Models</a>
           <a href="/timeline">Timeline</a>
           <a href="/whats-new">What's New</a>
           <button id="nav-menu-btn" class="nav-menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu-panel">
@@ -46,7 +46,7 @@ const { title } = Astro.props;
     <div id="nav-menu-backdrop" class="nav-menu-backdrop" hidden></div>
     <nav id="nav-menu-panel" class="nav-menu-panel" hidden aria-label="Site menu">
       <a href="/">Labs</a>
-      <a href="/pretraining">Pretraining</a>
+      <a href="/models">Models</a>
       <a href="/timeline">Timeline</a>
       <a href="/whats-new">What's New</a>
       <hr class="nav-menu-sep" />
@@ -134,7 +134,7 @@ const { title } = Astro.props;
   window.addEventListener('open-global-search', closeMenu); // opening search closes the menu
 
   document.addEventListener('keydown', (e) => {
-    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement || document.querySelector('dialog[open]')) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
 
     if (e.key === 'g') {
@@ -151,9 +151,9 @@ const { title } = Astro.props;
       if (e.key === 'h') {
         e.preventDefault();
         if (window.location.pathname !== '/') window.location.href = '/';
-      } else if (e.key === 'p') {
+      } else if (e.key === 'p' || e.key === 'm') {
         e.preventDefault();
-        if (window.location.pathname !== '/pretraining') window.location.href = '/pretraining';
+        if (window.location.pathname !== '/models') window.location.href = '/models';
       } else if (e.key === 't') {
         e.preventDefault();
         if (window.location.pathname !== '/timeline') window.location.href = '/timeline';
@@ -291,7 +291,7 @@ const { title } = Astro.props;
   }
 
   /* Narrow tablet band (601–740px): tighten nav spacing so adding the
-     Pretraining link never overflows even when signed in (Collections visible). */
+     Models link never overflows even when signed in (Collections visible). */
   @media (min-width: 601px) and (max-width: 740px) {
     .nav-links {
       gap: 0.75rem;

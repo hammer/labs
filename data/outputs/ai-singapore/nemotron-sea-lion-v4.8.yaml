@@ -52,6 +52,7 @@ tags:
   - moe
   - reasoning
 model:
+  stage: both
   open_weights: true
   architecture: moe
   parameters: 120B

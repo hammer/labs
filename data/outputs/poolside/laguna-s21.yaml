@@ -36,6 +36,7 @@ tags:
   - agentic
   - moe
 model:
+  stage: both
   open_weights: true
   architecture: moe
   parameters: 118B

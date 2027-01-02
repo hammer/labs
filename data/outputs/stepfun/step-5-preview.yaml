@@ -65,6 +65,7 @@ tags:
   - multimodal
   - proprietary
 model:
+  stage: post-trained
   open_weights: true
   open_weights_date: 2026-10-15
   architecture: moe

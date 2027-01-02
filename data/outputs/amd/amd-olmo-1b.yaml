@@ -27,6 +27,7 @@ tags:
   - efficiency
   - hardware
 model:
+  stage: both
   open_weights: true
   architecture: dense
   parameters: 1.2B

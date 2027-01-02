@@ -37,6 +37,7 @@ tags:
   - reasoning
   - efficiency
 model:
+  stage: post-trained
   open_weights: true
   architecture: moe
   parameters: "276B"

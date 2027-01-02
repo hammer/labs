@@ -81,6 +81,7 @@ outputs:
       it beats GPT-5.4 xHigh and Gemini-3.1-Pro high), GPQA Diamond 88.27,
       ARC-AGI-V2 66.18. MIT licensed.
     model:
+      stage: post-trained
       open_weights: true
       architecture: moe
       parameters: 1T

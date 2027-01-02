@@ -58,6 +58,7 @@ description: >
   architecture preview.</p>
 tags: [frontier, moe, open-weight, reasoning, agentic, coding]
 model:
+  stage: post-trained
   open_weights: true
   open_weights_date: 2026-08-12
   architecture: moe

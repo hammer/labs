@@ -33,6 +33,7 @@ tags:
   - reasoning
   - frontier
 model:
+  stage: post-trained
   open_weights: true
   architecture: dense
   parameters: 70B

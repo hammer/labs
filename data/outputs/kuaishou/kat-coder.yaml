@@ -38,6 +38,7 @@ outputs:
       Designed for agentic coding with parallel tool calls to reduce interaction
       latency. Served via the StreamLake API as KAT-Coder-Pro V1.
     model:
+      stage: post-trained
       open_weights: true
       architecture: moe
       active_parameters: 72B

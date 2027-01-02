@@ -33,6 +33,7 @@ tags:
   - open-weight
   - agentic
 model:
+  stage: post-trained
   open_weights: true
   architecture: dense
   parameters: 32B

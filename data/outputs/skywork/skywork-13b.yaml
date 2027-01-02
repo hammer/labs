@@ -17,6 +17,7 @@ tags:
   - open-weight
   - multilingual
 model:
+  stage: both
   open_weights: true
   architecture: dense
   parameters: 13B

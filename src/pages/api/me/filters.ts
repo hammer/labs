@@ -25,7 +25,9 @@ export const POST: APIRoute = async (context) => {
   try { body = await context.request.json(); } catch { return jsonNoStore({ error: 'bad_json' }, 400); }
   const name = String(body?.name ?? '').trim().slice(0, 120);
   const page = String(body?.page ?? '').trim().slice(0, 120);
-  const query = String(body?.query ?? '').replace(/^\?/, '').slice(0, 2000);
+  const query = String(body?.query ?? '').replace(/^\?/, '');
+  // A partial query changes the saved comparison. Reject oversize URLs intact.
+  if (query.length > 16384) return jsonNoStore({ error: 'query_too_long' }, 400);
   if (!name || !page) return jsonNoStore({ error: 'name_and_page_required' }, 400);
   const row = await getEnv(context).DB
     .prepare(`INSERT INTO saved_filters (user_id, name, page, query) VALUES (?, ?, ?, ?) RETURNING id, name, page, query, created_at`)

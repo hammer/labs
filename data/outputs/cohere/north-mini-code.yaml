@@ -42,6 +42,7 @@ tags:
   - open-weight
   - moe
 model:
+  stage: post-trained
   open_weights: true
   architecture: moe
   parameters: 30B

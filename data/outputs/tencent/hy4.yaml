@@ -99,6 +99,7 @@ tags:
   - open-weight
   - long-context
 model:
+  stage: both
   open_weights: true
   open_weights_date: 2026-11-20
   architecture: moe

@@ -23,6 +23,7 @@ tags:
   - open-weight
   - frontier
 model:
+  stage: both
   open_weights: true
   architecture: dense
   parameters: 70B

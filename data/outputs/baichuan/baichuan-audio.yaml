@@ -49,6 +49,7 @@ outputs:
       Open-source end-to-end speech interaction model with Base and Instruct
       variants for bilingual Chinese-English audio dialogue.
     model:
+      stage: both
       open_weights: true
       architecture: dense
       parameters: 10B

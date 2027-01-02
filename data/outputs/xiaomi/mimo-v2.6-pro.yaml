@@ -89,6 +89,7 @@ tags:
   - rl
   - rl-scaling
 model:
+  stage: post-trained
   open_weights: true
   architecture: moe
   parameters: 1.02T

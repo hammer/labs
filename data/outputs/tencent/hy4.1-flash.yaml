@@ -52,6 +52,7 @@ tags:
   - agentic
   - computer-use
 model:
+  stage: post-trained
   open_weights: true
   architecture: moe
   base_model: hy4-flash

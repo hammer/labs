@@ -23,6 +23,7 @@ tags:
   - coding
   - agents
 model:
+  stage: post-trained
   open_weights: false
   context_window: 1000000
   intelligence_index: 27

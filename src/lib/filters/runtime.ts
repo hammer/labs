@@ -324,6 +324,7 @@ export function initFilterBar(config: InitConfig): InitResult {
     // and the panel closes the same tick it opened — symptom the user sees
     // as "page scrolls down but nothing pops up."
     if (!isMobile()) paletteInput?.focus();
+    else if (stageValue?.contains(document.activeElement)) paletteBtn?.focus({ preventScroll: true });
   }
 
   function showValueStage(d: FilterDimension): void {
@@ -921,6 +922,10 @@ export function initFilterBar(config: InitConfig): InitResult {
     });
     paletteInput?.addEventListener('keydown', onPaletteInputKeydown);
     stageBack?.addEventListener('click', showDimStage);
+    palettePanel?.querySelector('.stage-done')?.addEventListener('click', () => {
+      closeOpenPanel();
+      paletteBtn?.focus({ preventScroll: true });
+    });
   }
 
   clearAllBtn?.addEventListener('click', () => {

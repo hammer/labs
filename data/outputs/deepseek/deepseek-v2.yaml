@@ -26,6 +26,7 @@ outputs:
       - label: HuggingFace
         url: https://huggingface.co/deepseek-ai/DeepSeek-V2
     model:
+      stage: both
       open_weights: true
       architecture: moe
       intelligence_index: 6

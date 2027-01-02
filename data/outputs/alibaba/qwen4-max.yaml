@@ -104,6 +104,7 @@ tags:
   - long-context
   - proprietary
 model:
+  stage: post-trained
   open_weights: false
   architecture: moe
   parameters: 2.4T

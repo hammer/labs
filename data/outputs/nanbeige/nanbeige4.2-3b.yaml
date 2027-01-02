@@ -58,6 +58,7 @@ tags:
   - coding
   - open-weight
 model:
+  stage: both
   open_weights: true
   architecture: dense
   parameters: 4B

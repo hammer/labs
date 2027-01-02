@@ -75,6 +75,7 @@ tags:
   - open-weight
   - on-policy-distillation
 model:
+  stage: post-trained
   open_weights: true
   architecture: dense
   base_model: nanbeige4.2-3b

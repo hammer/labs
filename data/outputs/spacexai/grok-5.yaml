@@ -52,6 +52,7 @@ tags:
   - multimodal
   - architecture
 model:
+  stage: post-trained
   open_weights: false
   architecture: moe
   parameters: 1.8T

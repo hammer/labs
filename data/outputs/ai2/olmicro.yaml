@@ -64,6 +64,7 @@ tags:
   - long-context
   - research
 model:
+  stage: base
   open_weights: true
   architecture: dense
   parameters: 2.7B

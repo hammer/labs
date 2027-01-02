@@ -22,6 +22,7 @@ tags:
   - reasoning
   - multimodal
 model:
+  stage: post-trained
   open_weights: false
   architecture: moe
   context_window: 1000000

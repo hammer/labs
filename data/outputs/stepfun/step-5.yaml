@@ -44,6 +44,7 @@ tags:
   - multimodal
   - proprietary
 model:
+  stage: post-trained
   open_weights: false
   architecture: moe
   base_model: step-5-preview

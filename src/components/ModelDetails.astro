@@ -1,14 +1,17 @@
 ---
-import type { Output, MetricsEntry } from '../schema.js';
+import type { SimpleOutput, MetricsEntry } from '../schema.js';
 import { aaiiTier, resolveBaseModel } from '../data/loader.js';
 
+import { observed, version, source, type Progress } from '../data/progress';
+
 interface Props {
-  model: NonNullable<Output['model']>;
+  progress?: Progress;
+  model: NonNullable<SimpleOutput['model']>;
   metrics?: MetricsEntry;
   labSlugs?: string[];
 }
 
-const { model, metrics, labSlugs = [] } = Astro.props;
+const { model, progress, metrics, labSlugs = [] } = Astro.props;
 const baseInfo = model.base_model ? resolveBaseModel(model.base_model, labSlugs) : null;
 const isSameLabBase = Boolean(
   baseInfo && labSlugs.length > 0 && baseInfo.labSlugs.some((s) => labSlugs.includes(s))
@@ -119,7 +122,15 @@ const stageLabel = model.stage ? stageLabels[model.stage] : null;
         <span class="spec-value">{model.training_tokens}</span>
       </div>
     )}
-    {model.intelligence_index && (
+    {progress && (
+      <div class="spec">
+        <a class="spec-label" href={source}>AA Progress {version}</a>
+        <span class="spec-value">{progress.score}
+          <span class="score-history"> {progress.name} · {observed}</span>
+        </span>
+      </div>
+    )}
+    {model.intelligence_index != null && (
       <div class="spec">
         <span class="spec-label">AA Intelligence</span>
         <span class="spec-value">

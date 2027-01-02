@@ -63,6 +63,7 @@ tags:
   - coding
   - long-context
 model:
+  stage: post-trained
   open_weights: true
   open_weights_date: 2026-11-23
   architecture: moe

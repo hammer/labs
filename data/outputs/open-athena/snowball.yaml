@@ -96,6 +96,7 @@ tags:
   - pretraining
   - long-context
 model:
+  stage: both
   open_weights: true
   architecture: moe
   parameters: 67B

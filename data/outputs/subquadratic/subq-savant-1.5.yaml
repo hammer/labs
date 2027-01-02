@@ -59,6 +59,7 @@ tags:
   - multimodal
   - proprietary
 model:
+  stage: post-trained
   open_weights: false
   # Parameter count and donor/base lineage are undisclosed. Subquadratic's
   # SubQ-1.1-Small technical report converted an unnamed open-weight donor

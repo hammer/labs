@@ -33,6 +33,7 @@ tags:
   - multimodal
   - open-weight
 model:
+  stage: post-trained
   open_weights: true
   architecture: dense
   parameters: 128B

@@ -37,6 +37,7 @@ tags:
   - tool-use
   - proprietary
 model:
+  stage: post-trained
   open_weights: false
   architecture: moe
   license: Proprietary

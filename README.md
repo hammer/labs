@@ -14,6 +14,8 @@ The [timeline](https://labindex.ai/timeline) interleaves research outputs with i
 
 Use **As of** on the [labs table](https://labindex.ai/) to compare labs on any day from the first tracked output through the latest build. Your filters and sort stay in place as you change dates. Copy the URL to share a [dated view](https://labindex.ai/?asof=2026-06-15) or choose **Latest** to follow new releases again.
 
+Compare releases on [Models](https://labindex.ai/models). Choose columns, filter by release date and lab, or switch to [Pretraining](https://labindex.ai/models?view=pretraining) for BPB metrics. Select an AAII score for its dated history. Share the URL or save it to your account.
+
 ## Accounts (optional)
 
 Signing in with GitHub unlocks a private, personal layer over the index — everything is scoped to your account and never shared:
@@ -58,6 +60,14 @@ The account API routes (`/api/*`) need Cloudflare bindings — a [D1](https://de
 
 **Static-first with a thin dynamic layer.** Every lab/output/person page is prerendered to static, user-agnostic HTML — fast, cacheable, and the bulk of the site. A handful of on-demand server routes (`/api/*`, marked `prerender = false`) run on the Cloudflare adapter and back the optional account features. User-specific state is always fetched client-side, so cached page HTML never contains anyone's private data.
 
+### Model comparisons
+
+Each model unit has one row. Group members use their own release dates and scores. Variants stay on their parent page. Stage comes from `model.stage` where available. The table marks inferences from checkpoint names and evaluation modes with an asterisk. Leave ambiguous releases unclassified. Total and active counts refer to the same unit.
+
+[AA Progress Index](https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index) v1 readings are stored separately in `data/aa-progress.json`. Review the AA checkpoint, date and release ID against the model sources before adding a match keyed by `lab/slug` or `lab/slug#member name`. Run `npm run fetch-aa-progress` to compare scores and `npm run fetch-aa-progress -- --write` after review. A changed release ID requires a fresh match. Never transfer a score across siblings. This snapshot is independent of versioned AAII readings and their history.
+
+Run `npm run test:models` for data checks and `npm run test:models-ui` against a preview for interactions. Set `BASE_URL` to the preview origin and `BROWSER=firefox` for Firefox.
+
 ### Historical rankings
 
 The home page reconstructs the current catalog through the selected day, including backfilled releases. A group counts once from its earliest recorded date. Each model becomes eligible on its own date. Undated variants and estimates follow the model. Names, affiliations, provenance and links reflect the current catalog.
@@ -68,7 +78,7 @@ When recording data, set `model.open_weights_date` if weights arrived after laun
 
 ### Data layout
 
-All content lives in YAML, validated against TypeScript/Zod schemas at build time. Account data lives in Cloudflare D1 (SQLite), one migration per feature.
+Lab profiles and research outputs live in YAML, validated against TypeScript/Zod schemas at build time. Account data lives in Cloudflare D1 (SQLite), one migration per feature.
 
 ```
 data/labs/*.yaml            one file per lab (profile, people, news)

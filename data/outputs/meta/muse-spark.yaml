@@ -39,6 +39,7 @@ tags:
   - multimodal
   - reasoning
 model:
+  stage: post-trained
   open_weights: false
   context_window: 260000
   intelligence_index: 31

@@ -1,0 +1,669 @@
+---
+import Layout from '../components/Layout.astro';
+import FilterBar from '../components/FilterBar.astro';
+import SavedViews from '../components/SavedViews.astro';
+import { columns, modelRows, modelFilters } from '../data/models';
+import { observed, source, version } from '../data/progress';
+
+const rows = modelRows();
+const dimensions = modelFilters(rows);
+const entries = Object.entries(columns);
+const coverage = (key: string) => rows.filter((r) => r.data[key] && r.data[key] !== 'unknown').length;
+const dates = rows.map((r) => r.values.date).sort();
+---
+
+<Layout title="Models">
+  <section class="catalog">
+    <header>
+      <h1>Models</h1>
+      <span id="results" role="status">
+        {rows.length.toLocaleString('en-US')} models
+      </span>
+      <button id="guide" aria-haspopup="dialog" class="quiet">
+        Table guide
+      </button>
+    </header>
+    <div class="tools">
+      <div class="modes" role="group" aria-label="Model view">
+        <button id="all" aria-pressed="true">
+          All models
+        </button>
+        <button id="pretraining" aria-pressed="false">
+          Pretraining
+        </button>
+      </div>
+      <input type="search" id="query" aria-label="Search model or lab" placeholder="Search…" />
+      <button id="dates-toggle" aria-expanded="false" aria-controls="dates">
+        Dates
+      </button>
+      <div class="dates" id="dates" role="group" aria-label="Release dates">
+        <input
+          id="from"
+          title="Released from"
+          aria-label="Released from"
+          type="date"
+          min={dates[0]}
+          max={dates.at(-1)}
+        />
+        <span>–</span>
+        <input
+          id="to"
+          title="Released through"
+          aria-label="Released through"
+          type="date"
+          min={dates[0]}
+          max={dates.at(-1)}
+        />
+      </div>
+      <button id="columns" aria-haspopup="dialog">
+        Columns
+      </button>
+      <SavedViews page="models" basePath="/models" />
+    </div>
+    <div class="actions">
+      <FilterBar dimensions={dimensions} mode="palette" />
+      <div class="order">
+        <label for="sort">Sort</label>
+        <select id="sort">
+          {entries
+            .filter(([k]) => k !== 'paired')
+            .map(([k, label]) => (
+              <option value={k}>{label}</option>
+            ))}
+        </select>
+        <button id="direction" aria-label="Reverse sort direction">
+          ↓
+        </button>
+      </div>
+      <a href="/models" id="reset">
+        Reset
+      </a>
+    </div>
+    <div id="training" hidden role="group" aria-label="Pretraining metrics">
+      <button data-metric="pti">PTI v0</button>
+      <button data-metric="ue">UE Overall</button>
+      <button data-metric="code">UE Code</button>
+      <label>
+        <input id="independent" type="checkbox" /> Independent only
+      </label>
+      <span>Lower BPB is better</span>
+    </div>
+    <div id="scroll-hint" hidden>
+      Scroll sideways for more columns →
+    </div>
+    <p id="empty" role="status" hidden></p>
+    <div id="grid" tabindex="0" role="region" aria-label="Models comparison, scroll for more columns">
+      <table id="pti-table" aria-label="Model comparison">
+        <thead>
+          <tr>
+            {entries.map(([key, label]) => (
+              <th scope="col" data-key={key} class={'col-' + (key === 'code' ? 'ue-code' : key)}>
+                {key === 'paired' ? label : <button data-sort={key}>{label}</button>}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <footer>
+      <span id="range"></span>
+      <button id="prev">Previous</button>
+      <button id="next">Next</button>
+    </footer>
+    <noscript>
+      Enable JavaScript to explore the comparison table.{' '}
+      <a href="/timeline?type=model">Browse the model timeline</a>.
+    </noscript>
+
+    <dialog id="choose" aria-labelledby="choose-title">
+      <form method="dialog">
+        <header>
+          <h2 id="choose-title">Columns</h2>
+          <button value="cancel">Cancel</button>
+        </header>
+        <div class="presets">
+          <button type="button" data-preset="default">
+            Overview
+          </button>
+          <button type="button" data-preset="training">
+            Pretraining
+          </button>
+          <button type="button" data-preset="all">
+            Show all
+          </button>
+          <button type="button" data-preset="none">
+            Clear
+          </button>
+        </div>
+        <p class="tip">Counts show models with data across all releases.</p>
+        <div class="options">
+          {entries.map(([key, label]) => (
+            <label>
+              <input type="checkbox" value={key} disabled={key === 'name'} /> {label}{' '}
+              <small>{coverage(key)}</small>
+            </label>
+          ))}
+        </div>
+        <footer>
+          <button value="apply">Apply columns</button>
+        </footer>
+      </form>
+    </dialog>
+    <dialog id="info" aria-labelledby="info-heading">
+      <form method="dialog">
+        <header>
+          <h2 id="info-heading">Reading the table</h2>
+          <button>Close</button>
+        </header>
+      </form>
+      <div id="readings"></div>
+      <div id="method">
+        <p>
+          Each row represents a tracked model release or a named model in a group. Open the model for its
+          variants. Lab, region and type refer to the primary lab today. Dates filter releases inclusively.
+        </p>
+        <p>
+          <b>Base</b> is a pretrained checkpoint. <b>Final</b> indicates post-training, including instruction
+          tuning. <b>Both</b> means the release includes both. * marks a stage inferred from a checkpoint name
+          or evaluation mode. Unknown means the stage is unverified.
+        </p>
+        <p>
+          <b>Total</b> counts all parameters. ~ links to an estimate. <b>Active</b> counts parameters used per
+          token when reported. A dash means no recorded value. Context is in tokens.
+        </p>
+        <p>
+          Select an <b>AAII</b> score for its version and history. V5 ranks above v4, then older scores.
+          Filters use raw scores. <b>AAOI</b> measures openness.
+        </p>
+        <p id="progress-guide">
+          <a href={source}>AA Progress Index {version}</a> compares capability across evaluations. Snapshot
+          from {observed} covering {rows.filter((r) => r.values.progress != null).length} matched releases.
+          Select a score to see the evaluated variant.
+        </p>
+        <p>
+          <a href="https://eliebak.com/pretraining-index">Pre-training Index (PTI)</a> and UncheatableEval
+          (UE) report bits per byte. Lower is better. PTI is independent. UE marks self-reports (self), third
+          parties (3rd), filtered splits (filt), chart estimates (~) and post-trained measurements (pt).
+          Independent only applies to the selected metric. Paired differences compare models on the same
+          corpus only.
+        </p>
+      </div>
+    </dialog>
+  </section>
+  <script
+    is:inline
+    type="application/json"
+    id="model-data"
+    set:html={JSON.stringify(rows).replaceAll('<', '\\u003c')}
+  ></script>
+</Layout>
+
+<script>
+  import { initModels } from '../lib/models-table';
+  initModels();
+</script>
+<style>
+  #scroll-hint {
+    text-align: right;
+    font-size: 0.76rem;
+    color: #556681;
+    margin-bottom: 0.3rem;
+  }
+  #dates-toggle {
+    display: none;
+  }
+  :global(body:has(.catalog) .nav) {
+    margin-bottom: 0.6rem;
+  }
+  .catalog {
+    padding: 0.5rem 0;
+    font-size: 0.88rem;
+  }
+  header,
+  .tools,
+  .actions,
+  footer,
+  #training:not([hidden]),
+  .presets {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  h1 {
+    font-size: 1.6rem;
+    letter-spacing: -0.04em;
+  }
+  h2 {
+    font-size: 1.08rem;
+    overflow-wrap: anywhere;
+    flex: 1;
+  }
+  header {
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  #results,
+  #range,
+  .order label,
+  #training span {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+  button,
+  input:not([type='checkbox']),
+  select {
+    background: white;
+    color: inherit;
+    font: inherit;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.38rem 0.55rem;
+    min-width: 0;
+    min-height: 34px;
+  }
+  button,
+  select {
+    cursor: pointer;
+  }
+  button:hover {
+    border-color: #94a3b8;
+  }
+  button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  #guide {
+    margin-left: auto;
+    color: var(--color-blog);
+    border: 0;
+    background: none;
+    padding: 0;
+  }
+  .modes,
+  .dates,
+  .order {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .modes {
+    gap: 0;
+  }
+  .modes button:first-child {
+    border-radius: 6px 0 0 6px;
+  }
+  .modes button:last-child {
+    border-radius: 0 6px 6px 0;
+  }
+  [aria-pressed='true'],
+  button[value='apply'] {
+    color: white;
+    background: #25395a;
+    border-color: #25395a;
+  }
+  #query {
+    flex: 1 1 155px;
+  }
+  .dates input {
+    width: 146px;
+  }
+  .actions {
+    margin: 0.55rem 0;
+  }
+  .actions :global(.filter-bar) {
+    min-width: 0;
+    margin: 0;
+    flex: 1 1 auto;
+  }
+  .catalog :global(.saved-views:not([hidden])) {
+    margin: 0;
+  }
+  .catalog :global(.sv-menu) {
+    right: 0;
+    width: min(280px, calc(100vw - 2rem));
+    overflow-wrap: anywhere;
+    max-height: 55dvh;
+    overflow: auto;
+  }
+  .catalog :global(.sv-toggle) {
+    min-height: 34px;
+    background: white;
+  }
+  #sort {
+    max-width: 130px;
+  }
+  #training {
+    padding-bottom: 0.65rem;
+  }
+  #training label {
+    display: flex;
+    gap: 0.35rem;
+    align-items: center;
+    min-height: 36px;
+  }
+  #empty {
+    padding: 1rem 0;
+  }
+  /* Both axes scroll here. Header and identity stick to this same viewport. */
+  #grid {
+    max-height: clamp(265px, 65dvh, 900px);
+    overflow: auto;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    isolation: isolate;
+    scroll-padding: 44px 0 0 var(--pin);
+    --pin: 212px;
+  }
+  table {
+    border-spacing: 0;
+    width: max-content;
+    min-width: 100%;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.83rem;
+  }
+  th,
+  table :global(td) {
+    padding: 0.44rem 0.7rem;
+    border-bottom: 1px solid var(--border);
+    background: white;
+    max-width: 290px;
+    overflow-wrap: anywhere;
+  }
+  th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #f3f5f9;
+    white-space: nowrap;
+    padding: 0 0.7rem;
+    font-size: 0.78rem;
+    color: #465368;
+  }
+  th button {
+    border: none;
+    background: none;
+    padding: 0;
+    min-height: 42px;
+    font-weight: 600;
+  }
+  th button:after {
+    content: '↕';
+    padding-left: 0.3rem;
+    color: #a2aabe;
+  }
+  th[aria-sort] button {
+    color: #174fc2;
+  }
+  th[aria-sort='ascending'] button:after {
+    content: '↑';
+    color: inherit;
+  }
+  th[aria-sort='descending'] button:after {
+    content: '↓';
+    color: inherit;
+  }
+  th:first-child,
+  table :global(td:first-child) {
+    position: sticky;
+    left: 0;
+    text-align: left;
+    min-width: var(--pin);
+    max-width: var(--pin);
+    width: var(--pin);
+    box-shadow: 1px 0 var(--border);
+    z-index: 1;
+  }
+  th:first-child {
+    z-index: 3;
+  }
+  table :global(tr:hover td) {
+    background: #f7faff;
+  }
+  table :global(.identity) {
+    display: flex;
+    gap: 0.45rem;
+    align-items: baseline;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  table :global(.identity span) {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+  table :global(.identity small) {
+    display: block;
+    font-size: 0.74rem;
+    margin-top: 0.2rem;
+    font-weight: 400;
+  }
+  table :global(.identity small a) {
+    color: #56647a;
+  }
+  table :global(td button) {
+    background: none;
+    color: var(--color-blog);
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+    padding: 0.5rem 0;
+  }
+  table :global(.missing) {
+    color: #99a3b2;
+  }
+  table :global(.stage-label) {
+    background: #eef2ff;
+    color: #4338a1;
+    border-radius: 4px;
+    padding: 0.2rem 0.38rem;
+    font-size: 0.75rem;
+  }
+  table :global([data-stage='base'] .stage-label) {
+    color: #05665b;
+    background: #def7ec;
+  }
+  table :global([data-stage='unknown'] .stage-label) {
+    color: #666;
+    background: #f4f4f4;
+  }
+  footer {
+    justify-content: flex-end;
+    margin-top: 0.6rem;
+  }
+  #range {
+    margin-right: auto;
+  }
+  dialog {
+    margin: auto;
+    width: min(510px, 94vw);
+    max-height: 85dvh;
+    padding: 1rem;
+    color: inherit;
+    border: 0;
+    border-radius: 12px;
+  }
+  dialog::backdrop {
+    background: #14233960;
+  }
+  :global(body:has(.catalog dialog[open])) {
+    overflow: hidden;
+  }
+  #choose form {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(85dvh - 2rem);
+  }
+  .options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: auto;
+    gap: 0.12rem 0.4rem;
+    margin-top: 0.6rem;
+  }
+  .options label {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 35px;
+    cursor: pointer;
+  }
+  .tip,
+  .options small {
+    color: var(--text-muted);
+    font-size: 0.73rem;
+  }
+  .tip {
+    margin-top: 0.55rem;
+  }
+  .options small {
+    margin-left: auto;
+  }
+  .options label {
+    padding-right: 0.3rem;
+    overflow-wrap: anywhere;
+  }
+  .options label:hover {
+    background: #f4f7ff;
+  }
+  input[type='checkbox'] {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+  #info p,
+  #info :global(li) {
+    margin-top: 0.65rem;
+    overflow-wrap: anywhere;
+  }
+  #info :global(ul) {
+    padding-left: 1.25rem;
+  }
+  @media (pointer: coarse) {
+    input:not([type='checkbox']),
+    select {
+      font-size: 16px;
+    }
+    button,
+    .options label,
+    .catalog :global(.palette-btn),
+    .catalog :global(.sv-toggle),
+    input:not([type='checkbox']),
+    select {
+      min-height: 44px;
+    }
+  }
+  @media (max-width: 600px) {
+    .catalog {
+      padding-top: 0.45rem;
+    }
+    header {
+      gap: 0.4rem;
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      font-size: 1.25rem;
+    }
+    .tools,
+    .actions,
+    .presets {
+      gap: 0.35rem;
+    }
+    .tools {
+      position: relative;
+    }
+    #query {
+      flex: 1 1 100px;
+      order: -2;
+    }
+    #columns,
+    #dates-toggle {
+      order: -1;
+    }
+    #dates-toggle {
+      display: inline-block;
+    }
+    #dates-toggle[aria-expanded='false'] + .dates {
+      display: none;
+    }
+    .modes {
+      flex: 1;
+    }
+    .modes button {
+      flex: 1;
+      padding: 0.3rem 0.25rem;
+      white-space: nowrap;
+    }
+    .catalog :global(.sv-toggle) {
+      padding-inline: 0.35rem;
+      font-size: 0.78rem;
+    }
+    .order label {
+      display: none;
+    }
+    .catalog :global(.sv-menu) {
+      top: 100%;
+    }
+    #training {
+      gap: 0.32rem;
+    }
+    #training button {
+      padding-inline: 0.45rem;
+    }
+    #training span {
+      margin-left: auto;
+    }
+    .options label {
+      font-size: 0.8rem;
+      gap: 0.28rem;
+    }
+    #results {
+      font-size: 0.74rem;
+    }
+    .dates {
+      flex-basis: 100%;
+      order: 2;
+    }
+    .dates input {
+      flex: 1;
+      width: 0;
+      padding: 0.2rem;
+      font-size: 16px;
+    }
+    .catalog :global(.saved-views:not([hidden])) {
+      position: static;
+    }
+    .catalog :global(.sv-menu) {
+      left: 0;
+      right: auto;
+    }
+    .order {
+      margin-left: auto;
+    }
+    #sort {
+      max-width: 104px;
+    }
+    #grid {
+      --pin: min(43vw, 168px);
+    }
+    th,
+    table :global(td) {
+      padding-inline: 0.48rem;
+    }
+    table :global(.identity) {
+      gap: 0.25rem;
+    }
+    dialog {
+      padding: 0.75rem;
+    }
+    .presets button {
+      font-size: 0.78rem;
+      padding: 0.2rem 0.3rem;
+    }
+  }
+</style>

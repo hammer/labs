@@ -16,6 +16,7 @@ tags:
   - open-weight
   - moe
 model:
+  stage: both
   open_weights: true
   intelligence_index: 6
   intelligence_index_version: "AA v4.3.2"

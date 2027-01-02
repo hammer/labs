@@ -38,6 +38,7 @@ outputs:
     description: >
       Small Japanese LLM family with base + instruct variants at 0.5B, 1B, 3B. MIT.
     model:
+      stage: both
       open_weights: true
       architecture: dense
       parameters: 3B

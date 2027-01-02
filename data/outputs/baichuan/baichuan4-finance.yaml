@@ -40,4 +40,5 @@ outputs:
       Finance-optimized proprietary model with base and chat variants for
       financial certification questions and real-world scenario applications.
     model:
+      stage: both
       open_weights: false

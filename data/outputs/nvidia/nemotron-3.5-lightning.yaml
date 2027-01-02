@@ -81,6 +81,7 @@ tags:
   - efficiency
   - hybrid-architecture
 model:
+  stage: both
   open_weights: true
   architecture: moe
   parameters: 30B

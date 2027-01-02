@@ -34,6 +34,7 @@ tags:
   - reasoning
   - efficiency
 model:
+  stage: both
   open_weights: true
   architecture: moe
   parameters: 48B

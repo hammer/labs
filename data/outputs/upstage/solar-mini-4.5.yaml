@@ -38,6 +38,7 @@ tags:
   - efficiency
   - moe
 model:
+  stage: post-trained
   open_weights: false
   # Upstage documents 35B total / 3B active MoE without disclosing whether it
   # was pretrained from scratch or derived from an external checkpoint (matching

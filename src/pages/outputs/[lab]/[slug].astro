@@ -5,6 +5,7 @@ import CollectionControl from '../../../components/CollectionControl.astro';
 import NotesPanel from '../../../components/NotesPanel.astro';
 import TypeBadge from '../../../components/TypeBadge.astro';
 import TagList from '../../../components/TagList.astro';
+import { progressFor } from '../../../data/progress';
 import ModelDetails from '../../../components/ModelDetails.astro';
 import PaperDetails from '../../../components/PaperDetails.astro';
 import EvalDetails from '../../../components/EvalDetails.astro';
@@ -75,7 +76,7 @@ const tagTarget = `output:${output._labSlug}/${output.slug}`;
   {!grouped && 'model' in output && output.model && (
     <section class="section">
       <h2>Model Details</h2>
-      <ModelDetails model={output.model} metrics={output._metrics} labSlugs={labs} />
+      <ModelDetails progress={progressFor(output._labSlug, output.slug)} model={output.model} metrics={output._metrics} labSlugs={labs} />
     </section>
   )}
 
@@ -112,7 +113,7 @@ const tagTarget = `output:${output._labSlug}/${output.slug}`;
     <section class="sub-outputs">
       <h2>Outputs <span class="sub-count">{output.outputs.length}</span></h2>
       {output.outputs.map((sub, i) => (
-        <div class="sub-output" data-index={i}>
+        <div class="sub-output" id={`unit-${i}`} data-index={i}>
           <div class="sub-header">
             <h3>{sub.name}</h3>
             <TypeBadge type={sub.type} />
@@ -129,7 +130,7 @@ const tagTarget = `output:${output._labSlug}/${output.slug}`;
             </div>
           )}
 
-          {sub.model && <ModelDetails model={sub.model} metrics={output._metrics} labSlugs={labs} />}
+          {sub.model && <ModelDetails progress={progressFor(output._labSlug, output.slug, sub.name)} model={sub.model} metrics={output._metrics} labSlugs={labs} />}
           {sub.paper && <PaperDetails paper={sub.paper} metrics={output._metrics} />}
           {sub.eval && <EvalDetails eval={sub.eval} />}
           {sub.library && <LibraryDetails library={sub.library} metrics={output._metrics} />}

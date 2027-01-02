@@ -24,6 +24,7 @@ tags:
   - open-weight
   - training
 model:
+  stage: post-trained
   open_weights: true
   architecture: moe
   intelligence_index: 13

@@ -25,6 +25,7 @@ tags:
   - architecture
   - efficiency
 model:
+  stage: base
   open_weights: true
   architecture: dense
   parameters: 56B

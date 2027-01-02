@@ -26,6 +26,7 @@ tags:
   - reasoning
   - architecture
 model:
+  stage: post-trained
   open_weights: true
   architecture: dense
   parameters: 7B

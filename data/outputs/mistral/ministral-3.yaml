@@ -25,6 +25,7 @@ tags:
   - efficiency
   - open-weight
 model:
+  stage: both
   open_weights: true
   architecture: dense
   intelligence_index: 5

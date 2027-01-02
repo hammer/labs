@@ -34,6 +34,7 @@ tags:
   - moe
   - frontier
 model:
+  stage: post-trained
   open_weights: false
   architecture: moe
   parameters: 236B

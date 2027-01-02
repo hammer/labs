@@ -27,6 +27,7 @@ outputs:
       - label: GitHub
         url: https://github.com/qwenlm/qwen2.5
     model:
+      stage: both
       open_weights: true
       architecture: dense
       intelligence_index: 8

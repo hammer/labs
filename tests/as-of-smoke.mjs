@@ -28,7 +28,7 @@ async function snapshot(page) {
 }
 
 try {
-  const p = await pageFor(1520, 'America/Los_Angeles', false);
+  const p = await pageFor(1680, 'America/Los_Angeles', false);
   await open(p);
   const input = p.locator('#as-of');
   const min = await input.getAttribute('min');
@@ -61,6 +61,10 @@ try {
         if (i === 0) return true;
         const prev = rs[i - 1].dataset;
         const curr = r.dataset;
+        // BPB always places unscored labs after measured ones, in either direction.
+        if (key === 'pretrain' && (!(Number(prev[key]) > 0) || !(Number(curr[key]) > 0))) {
+          return !(Number(curr[key]) > 0);
+        }
         const tier = key + 'Tier';
         const cmp = (Number(curr[tier]) - Number(prev[tier])) ||
           (['name', 'region', 'type', 'inteldate'].includes(key)
@@ -118,7 +122,7 @@ try {
   await panel.locator('.value-multi-label').last().click();
   assert.equal(await p.locator('.filter-chip').count(), 1);
   await p.keyboard.press('Escape');
-  await p.setViewportSize({ width: 1520, height: 800 });
+  await p.setViewportSize({ width: 1680, height: 800 });
   console.log('✓ Nine filters, zero matches, reload, independent resets, short windows and population counts');
 
   await open(p, '?asof=2025-02-29&sort=name&asc=1&region=china');

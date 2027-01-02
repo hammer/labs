@@ -65,6 +65,7 @@ tags:
   - safety
   - proprietary
 model:
+  stage: post-trained
   open_weights: false
   context_window: 1050000
   intelligence_index: 61

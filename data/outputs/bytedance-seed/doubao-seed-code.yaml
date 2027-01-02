@@ -27,6 +27,7 @@ tags:
   - coding
   - agentic
 model:
+  stage: post-trained
   open_weights: false
   context_window: 256000
   intelligence_index: 17

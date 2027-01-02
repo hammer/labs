@@ -18,6 +18,7 @@ description: >
   tokens; parameter count is undisclosed.</p>
 tags: [multimodal, proprietary, efficient, agentic]
 model:
+  stage: post-trained
   open_weights: false
   context_window: 1000000
   intelligence_index: 12

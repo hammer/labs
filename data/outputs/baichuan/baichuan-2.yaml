@@ -44,6 +44,7 @@ outputs:
       7-billion-parameter variant of the Baichuan 2 series with both base
       and chat-aligned versions.
     model:
+      stage: both
       open_weights: true
       architecture: dense
       parameters: 7B
@@ -60,6 +61,7 @@ outputs:
       13-billion-parameter variant of the Baichuan 2 series with both base
       and chat-aligned versions.
     model:
+      stage: both
       open_weights: true
       architecture: dense
       parameters: 13B

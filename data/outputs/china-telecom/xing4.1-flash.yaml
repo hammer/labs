@@ -61,6 +61,7 @@ tags:
   - reasoning
   - infrastructure
 model:
+  stage: post-trained
   open_weights: true
   architecture: moe
   parameters: 285B

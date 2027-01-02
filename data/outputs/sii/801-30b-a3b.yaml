@@ -79,6 +79,7 @@ tags:
   - agentic
   - research
 model:
+  stage: base
   open_weights: false
   architecture: moe
   parameters: 30B
