@@ -1,0 +1,66 @@
+name: "RLCC: Teaching LLMs to Know What They Don't Know Before They Try"
+slug: rlcc
+lab: amazon
+type: paper
+date: 2026-12-31
+flagship: false
+sources:
+  - label: Paper (arXiv)
+    url: https://arxiv.org/abs/2612.50123
+description: >
+  <p>Post-training method from <strong>Amazon Web Services (AWS)</strong>
+  introducing <strong>Reinforcement Learning with Confidence Calibration
+  (RLCC)</strong>, an extension of GRPO / RLVR that trains LLMs to emit
+  well-calibrated verbalized confidence scores <em>before</em> generating a
+  reasoning trace or answer (Before-Answer, <strong>BA</strong>), decoupling
+  confidence estimation from full solution generation so models can support
+  pre-generation query routing, cascading, and selective abstention.</p>
+
+  <p>RLCC adds a <strong>group-level L1 confidence reward</strong>
+  <code>R_confidence = &minus;|p&#770; &minus; y_c|</code> to standard
+  correctness and format rewards (<code>R = R_correct + R_format +
+  R_confidence</code>), where <code>p&#770;</code> is the empirical accuracy
+  across the <em>N</em>=8 GRPO rollouts for a prompt rather than per-sample
+  binary correctness. The paper proves via binomial median bounds (Theorem 1)
+  that this group-level L1 objective is a <strong>proper scoring rule</strong>
+  (asymptotically strictly proper as <em>N</em> grows), while providing
+  constant-magnitude gradients that yield steadier RL optimization than Brier
+  score rewards.</p>
+
+  <p>Trained on DeepMath-16K using SimpleRL-reason on 8&times; H200 GPUs and
+  evaluated across six in-domain and OOD benchmarks (DeepMath-500, MATH-500,
+  GSM8K, OlympiadBench, GPQA, CommonsenseQA) and four backbones
+  (Qwen2.5-1.5B/7B/32B-Instruct and Llama-3.1-8B-Instruct), RLCC simultaneously
+  improves reasoning and calibration where standard RLVR worsens overconfidence
+  (e.g., Llama-3.1-8B ECE degrades from 0.32 to 0.49 under RLVR). On
+  <strong>Qwen2.5-7B-Instruct</strong>, <strong>RLCC-L1 (BA &rarr;
+  BA)</strong> cuts Expected Calibration Error to <strong>0.18</strong>
+  (<strong>&minus;65%</strong> vs. Base AA's 0.52 and <strong>&minus;51%</strong>
+  vs. RLVR AA's 0.37) with <strong>AUROC 0.63</strong> and <strong>57.2%
+  Pass@1</strong> (vs. Base AA 45.8%), while <strong>RLCC-L1 (AA &rarr;
+  AA)</strong> reaches <strong>61.1% Pass@1</strong>, <strong>ECE 0.21</strong>,
+  and <strong>AUROC 0.70</strong> (competitive with RLCR-Brier's 0.18 ECE /
+  0.71 AUROC). A 2&times;2 placement ablation shows BA and AA learn distinct,
+  non-transferable representations (swapping BA &rarr; AA drops AUROC to 0.50),
+  and BA avoids the small-model capacity collapse seen in AA at 1.5B (GSM8K
+  56.5% &rarr; 20.3% under AA vs. preserved accuracy and lowest ECE 0.27 under
+  BA). At 32B, RLCC-L1 cuts ECE from 0.58 to 0.32 (BA) and 0.30 to 0.19 with
+  69.5% Pass@1 / 0.65 AUROC (AA).</p>
+tags:
+  - rl
+  - rlvr
+  - grpo
+  - calibration
+  - post-training
+  - reasoning
+paper:
+  arxiv: "2612.50123"
+  authors:
+    - Chuang Zhang
+    - Yihao Wei
+    - Zhiming Ma
+    - Henan Wang
+    - Junyi Liu
+related:
+  - wmrl
+  - ergo
