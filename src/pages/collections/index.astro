@@ -8,8 +8,8 @@ import Layout from '../../components/Layout.astro';
 // deferred-DELETE undo, selected collection in ?c=, honest load-failure state.
 ---
 <Layout title="Collections">
-  <main class="collections">
-    <h1>Collections</h1>
+  <section class="collections">
+    <header class="section-header"><h1>Collections</h1></header>
     <div id="coll-loading">Loading…</div>
     <p id="coll-signedout" hidden>Please <a href="/account">sign in</a> to create collections.</p>
     <p id="coll-failed" hidden>Failed to load. <button id="coll-retry" type="button">Retry</button></p>
@@ -45,7 +45,7 @@ import Layout from '../../components/Layout.astro';
         </section>
       </div>
     </div>
-  </main>
+  </section>
 
   <script>
     import { showToast, armUndo } from '../../lib/ui/toast';
@@ -277,7 +277,7 @@ import Layout from '../../components/Layout.astro';
   <style is:global>
     /* is:global: the list/detail DOM is created at runtime, which Astro's
        scoping attribute never reaches. Classes are coll-/cs- prefixed. */
-    .collections { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+    .collections { max-width: 800px; margin: 0 auto; }
     #coll-create { display: flex; gap: 0.4rem; margin: 1rem 0; }
     #coll-create input { flex: 1; border: 1px solid var(--border, #ddd); border-radius: 6px; padding: 0.4rem 0.6rem; min-width: 0; }
     #coll-create button, #coll-delete, #coll-retry { border: 1px solid var(--border, #ddd); border-radius: 6px; background: transparent; cursor: pointer; padding: 0.4rem 0.8rem; }

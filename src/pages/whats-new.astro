@@ -77,7 +77,7 @@ const olderTotal = olderMonthBuckets.reduce((s, b) => s + b.events.length, 0);
 ---
 
 <Layout title="What's New">
-  <header class="page-header">
+  <header class="section-header">
     <h1>What's New</h1>
     <p class="subtitle">
       {recentTotal} change{recentTotal === 1 ? '' : 's'} in the last {RECENT_DAYS} days · {events.length} total in window
@@ -174,20 +174,6 @@ const olderTotal = olderMonthBuckets.reduce((s, b) => s + b.events.length, 0);
 </Layout>
 
 <style>
-  .page-header {
-    margin-bottom: 1.5rem;
-  }
-
-  .page-header h1 {
-    font-size: 1.5rem;
-    margin-bottom: 0.25rem;
-  }
-
-  .subtitle {
-    color: var(--text-muted);
-    font-size: 0.875rem;
-  }
-
   .empty {
     color: var(--text-muted);
     font-size: 0.9rem;

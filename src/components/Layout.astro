@@ -7,6 +7,14 @@ interface Props {
 }
 
 const { title } = Astro.props;
+const tabs = [
+  ['/', 'Labs'],
+  ['/models', 'Models'],
+  ['/timeline', 'Timeline'],
+  ['/whats-new', "What's New"],
+];
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const current = (href: string) => path === href ? 'page' : undefined;
 ---
 
 <!doctype html>
@@ -17,26 +25,23 @@ const { title } = Astro.props;
     <title>{title} | Lab Index</title>
     <slot name="head" />
   </head>
-  <body>
+  <body class:list={{ "tab-page": tabs.some(([href]) => href === path) }}>
     <nav class="nav">
       <div class="container nav-inner">
-        <a href="/" class="nav-brand">AI Lab Tracker</a>
+        <a href="/" class="nav-brand">Lab Index</a>
         <div class="nav-links">
-          <a href="/">Labs</a>
-          <a href="/models">Models</a>
-          <a href="/timeline">Timeline</a>
-          <a href="/whats-new">What's New</a>
+          {tabs.map(([href, label]) => <a href={href} aria-current={current(href)}>{label}</a>)}
           <button id="nav-menu-btn" class="nav-menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu-panel">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
           </button>
-          <a href="/collections" id="nav-collections" class="nav-collections" hidden>Collections</a>
+          <a href="/collections" aria-current={current('/collections')} id="nav-collections" class="nav-collections" hidden>Collections</a>
           <div class="search-container">
             <button id="nav-search-btn" class="nav-search-btn" title="Search (/)" aria-label="Search">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
             </button>
             <SearchDropdown />
           </div>
-          <a href="/account" id="nav-account" class="nav-account">Sign in</a>
+          <a href="/account" aria-current={current('/account')} id="nav-account" class="nav-account">Sign in</a>
         </div>
       </div>
     </nav>
@@ -45,10 +50,7 @@ const { title } = Astro.props;
          FilterBar sheet. (issue #48) -->
     <div id="nav-menu-backdrop" class="nav-menu-backdrop" hidden></div>
     <nav id="nav-menu-panel" class="nav-menu-panel" hidden aria-label="Site menu">
-      <a href="/">Labs</a>
-      <a href="/models">Models</a>
-      <a href="/timeline">Timeline</a>
-      <a href="/whats-new">What's New</a>
+      {tabs.map(([href, label]) => <a href={href} aria-current={current(href)}>{label}</a>)}
       <hr class="nav-menu-sep" />
       <div id="nav-menu-auth" class="nav-menu-auth"></div>
     </nav>
@@ -78,7 +80,9 @@ const { title } = Astro.props;
     menuAuth.innerHTML = '';
     const link = (label: string, href: string) => {
       const a = document.createElement('a');
-      a.textContent = label; a.href = href; return a;
+      a.textContent = label; a.href = href;
+      if (location.pathname.replace(/\/$/, '') === href) a.setAttribute('aria-current', 'page');
+      return a;
     };
     if (user) {
       menuAuth.append(link('@' + user.login, '/account'), link('Collections', '/collections'));
@@ -166,11 +170,14 @@ const { title } = Astro.props;
 </script>
 
 <style>
+  /* Fit the widest Labs column set and align navigation with every tab. */
+  .tab-page { --max-width: 1440px; }
+
   .nav {
     background: var(--surface);
     border-bottom: 1px solid var(--border);
     padding: 0.75rem 0;
-    margin-bottom: 2rem;
+    margin-bottom: 1.25rem;
   }
 
   .nav-inner {
@@ -270,8 +277,8 @@ const { title } = Astro.props;
     flex-direction: column;
   }
   .nav-menu-panel[hidden] { display: none; }
-  .nav-menu-panel a,
-  .nav-menu-panel button {
+  .nav-menu-panel :global(a),
+  .nav-menu-panel :global(button) {
     all: unset;
     display: flex;
     align-items: center;
@@ -283,6 +290,14 @@ const { title } = Astro.props;
   }
   .nav-menu-panel a:hover,
   .nav-menu-panel button:hover { color: var(--text-muted); }
+  .nav-links > a[aria-current],
+  .nav-menu-panel :global(a[aria-current]) {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+  .nav-menu-panel :global(a:focus-visible) { outline: 2px solid var(--accent); }
   .nav-menu-sep { border: none; border-top: 1px solid var(--border); margin: 0.3rem 0; }
   body.nav-menu-open { overflow: hidden; }
 
@@ -311,6 +326,7 @@ const { title } = Astro.props;
      Single breakpoint → no non-monotonic overflow (issue #48, measured). */
   @media (max-width: 600px) {
     .nav {
+      margin-bottom: 1rem;
       position: sticky;
       top: 0;
       z-index: 100;

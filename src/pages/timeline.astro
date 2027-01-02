@@ -306,7 +306,7 @@ function cellText(
 ---
 
 <Layout title="Timeline">
-  <header class="page-header">
+  <header class="section-header">
     <h1>Timeline</h1>
     <p class="subtitle">{outputCount} outputs, {newsCount} news<span class="kbd-only"> &middot; <button class="shortcut-hint" id="shortcut-hint">Keyboard shortcuts <kbd>?</kbd></button></span></p>
   </header>
@@ -918,20 +918,6 @@ function cellText(
 </script>
 
 <style>
-  .page-header {
-    margin-bottom: 1.25rem;
-  }
-
-  .page-header h1 {
-    font-size: 1.5rem;
-    margin-bottom: 0.25rem;
-  }
-
-  .subtitle {
-    color: var(--text-muted);
-    font-size: 0.875rem;
-  }
-
   .shortcut-hint {
     all: unset;
     cursor: pointer;
@@ -965,8 +951,8 @@ function cellText(
 
   /* Sort control — the narrow-width alternative to the column headers
      (hidden below 768px except the active sort; the model set also trims
-     Tokens/Context/Open in the 769-900px band, so the select stays up to
-     900px or those sorts would have no pointer affordance there). On
+     Tokens/Context/Open in the 769-929px band, so the select stays up to
+     929px or those sorts would have no pointer affordance there). On
      desktop, clicking column headers is the sort affordance. Option labels
      are deliberately short — at 360px the view bar has zero slack and a
      wide select silently clips the view-toggle buttons (overflow:hidden,
@@ -979,12 +965,16 @@ function cellText(
     color: var(--text-muted);
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 929px) {
     .sort-control {
       display: inline-flex;
     }
   }
 
+  .view-btn, .flagship-toggle, .sort-control select { min-height: 34px; }
+  @media (pointer: coarse) {
+    .view-btn, .flagship-toggle, .sort-control select { min-height: 44px; }
+  }
   .sort-control select {
     font-family: inherit;
     font-size: 0.85rem;
@@ -1031,7 +1021,7 @@ function cellText(
     color: var(--text);
   }
   .view-btn.active {
-    background: #2563eb;
+    background: var(--accent);
     color: #fff;
   }
 
@@ -1117,8 +1107,9 @@ function cellText(
     cursor: pointer;
   }
 
+  th:has(.sort-arrow.active-desc), th:has(.sort-arrow.active-asc),
   th.sortable:hover {
-    color: var(--text);
+    color: var(--accent);
   }
 
   .sort-arrow {
@@ -1130,8 +1121,8 @@ function cellText(
 
   .sort-arrow.active-desc,
   .sort-arrow.active-asc {
+    color: inherit;
     opacity: 1;
-    color: #2563eb;
   }
 
   .tl-row {
@@ -1194,15 +1185,14 @@ function cellText(
     white-space: nowrap;
     color: var(--text-muted);
     font-variant-numeric: tabular-nums;
-    width: 7rem;
   }
 
   td.col-name {
+    overflow-wrap: anywhere;
     font-weight: 600;
   }
 
   .col-lab {
-    white-space: nowrap;
     color: var(--text-muted);
   }
 
@@ -1212,10 +1202,6 @@ function cellText(
 
   .lab-link:hover {
     color: var(--text);
-  }
-
-  td.col-type {
-    white-space: nowrap;
   }
 
   td.col-type > :global(*) {
@@ -1248,20 +1234,6 @@ function cellText(
     opacity: 0.3;
   }
 
-  /* The 6-column model set pushes the table's min-content past the
-     viewport in the 1081–1240px band; apply the rigid-column relaxations
-     (normally gated at 1080px below) whenever that set is active. */
-  .timeline-table[data-colset="model"] .col-date {
-    width: auto;
-  }
-  .timeline-table[data-colset="model"] .col-lab,
-  .timeline-table[data-colset="model"] td.col-type {
-    white-space: normal;
-  }
-  .timeline-table[data-colset="model"] td.col-name {
-    overflow-wrap: anywhere;
-  }
-
   .no-data {
     opacity: 0.3;
   }
@@ -1288,22 +1260,10 @@ function cellText(
     vertical-align: middle;
   }
 
-  /* Let rigid columns compress before the container does: the fixed 7rem
-     date column and nowrap lab/type cells push min-content past the
-     viewport on anything below ~1094px. */
-  @media (max-width: 1080px) {
-    .col-date {
-      width: auto;
-    }
-    .col-lab,
-    td.col-type {
-      white-space: normal;
-    }
-    /* Long unbreakable model names set the column's min-content;
-       let them break rather than the page. */
-    td.col-name {
-      overflow-wrap: anywhere;
-    }
+  /* Allow the active sort column to stay visible at the tablet boundary
+     even when it brings back a normally hidden metric. */
+  @media (min-width: 601px) and (max-width: 1080px) {
+    .timeline-table th, .tl-row td { padding-inline: 0.28rem; }
   }
 
   /* ≤768px and ≤600px metric-column behavior (hide all except the active

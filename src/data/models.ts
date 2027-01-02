@@ -86,6 +86,19 @@ function heldout(m: Model) {
   return [primary.corpus, primary.provenance, primary.bpb.toFixed(4), ...deltas].join(' · ');
 }
 
+// Keep eligibility and the Has score filter on the same checkpoint and measurements.
+export function scoreCoverage(m: Model, progress?: number) {
+  const readings = {
+    pti: m.pretraining_index,
+    ue: m.uncheatable_eval?.overall,
+    code: m.uncheatable_eval?.code,
+    paired: m.heldout_bpb?.[0]?.bpb,
+    intel: m.intelligence_index,
+    progress,
+  };
+  return Object.entries(readings).filter(([, n]) => Number.isFinite(n)).map(([key]) => key);
+}
+
 export function modelRows() {
   return getAllOutputsChronological().flatMap((output) => {
     const slug = output._labSlug;
@@ -96,6 +109,9 @@ export function modelRows() {
       const grouped = isGrouped(output);
       const name = unit.name;
       const progress = progressFor(slug, output.slug, grouped ? name : undefined);
+      const coverage = scoreCoverage(m, progress?.score);
+      if (!coverage.length) return [];
+      if (m.intelligence_index_history?.length) coverage.push('history');
       const stage = stageFor(
         m,
         name,
@@ -172,17 +188,7 @@ export function modelRows() {
         code: ue?.code,
         license: m.license?.replaceAll(',', '，'),
         provenance,
-        coverage: [
-          m.pretraining_index && 'pti',
-          ue?.overall && 'ue',
-          ue?.code && 'code',
-          values.paired && 'paired',
-          m.intelligence_index != null && 'intel',
-          progress && 'progress',
-          m.intelligence_index_history?.length && 'history',
-        ]
-          .filter(Boolean)
-          .join(','),
+        coverage: coverage.join(','),
       };
       const data: Record<string, string> = Object.fromEntries(
         Object.entries(raw)

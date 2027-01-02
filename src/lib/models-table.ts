@@ -168,6 +168,14 @@ export function initModels() {
           lab = el('small');
         lab.append(link('/labs/' + row.data.lab, row.values.lab));
         box.append(link(row.href, row.values.name), lab);
+        // In the overview both AA columns can be blank for a measured base model.
+        // Show its qualifying result without changing custom column selections.
+        if (!pre && row.values.intel == null && row.values.progress == null &&
+            cols.length === overview.length && cols.every(k => overview.includes(k))) {
+          const metric = metrics.find(k => row.values[k] != null);
+          const caption = metric ? headers.get(metric)!.textContent!.trim() : 'Held-out BPB';
+          lab.append(' · ' + caption + (metric ? ' ' + row.values[metric] : ''));
+        }
         identity.append(el('span', index + 1), box);
         td.append(identity);
       } else if (key === 'stage') {
@@ -224,7 +232,7 @@ export function initModels() {
       end = Math.min(count, start + size);
     body.replaceChildren(...matching.slice(start, end).map((r, i) => makeRow(r, start + i, cols)));
     grid.scrollTop = 0;
-    id('results').textContent = count.toLocaleString('en-US') + (count === 1 ? ' model' : ' models');
+    id('results').textContent = count.toLocaleString('en-US') + (count === 1 ? ' scored model' : ' scored models');
     id('empty').hidden = !!count;
     id('empty').textContent =
       to.value && from.value > to.value

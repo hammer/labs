@@ -55,6 +55,9 @@ async function goVisit(page, viewport, url) {
 // ── Discover representative pages dynamically ─────────────────────────
 const discover = await newPage({ width: 1280, height: 800 });
 await navigate(discover, `${BASE}/`);
+log('home opens Labs', await discover.locator('#lab-table').isVisible() &&
+  await discover.locator('.nav-links [aria-current="page"]').textContent() === 'Labs' &&
+  await discover.locator('h1').innerText() === 'Labs');
 const labHref = await discover.evaluate(() =>
   document.querySelector('.lab-row')?.dataset.href ?? '/labs/anthropic');
 await navigate(discover, `${BASE}/timeline`);
@@ -62,6 +65,15 @@ const outputHref = await discover.evaluate(() =>
   Array.from(document.querySelectorAll('.tl-row'))
     .map(r => r.dataset.href)
     .find(h => h && h.startsWith('/outputs/')) ?? null);
+for (const path of ['/timeline', '/timeline?type=model&sort=ctx', '/timeline?type=model&sort=tokens']) {
+  if (path !== '/timeline') await navigate(discover, BASE + path);
+  for (const width of [769, 929, 930, 1081, 1280]) {
+    await discover.setViewportSize({ width, height: 800 });
+    const fits = await discover.evaluate(() =>
+      document.querySelector('#timeline-table').clientWidth <= document.querySelector('main').clientWidth - 32);
+    log('timeline fits content ' + path + ' @ ' + width, fits);
+  }
+}
 await discover.close();
 
 const pages = ['/', '/models', '/pretraining', '/timeline', labHref, '/whats-new'];
@@ -79,6 +91,16 @@ for (const width of widths) {
   let page = await newPage(viewport);
   for (const path of pages) {
     page = await goVisit(page, viewport, `${BASE}${path}`);
+    if ([375, 800].includes(width) && ['/', '/models', '/pretraining', '/timeline', '/whats-new'].includes(path)) {
+      const expected = path === '/pretraining' ? '/models' : path;
+      const menu = width === 375 ? '#nav-menu-panel' : '.nav-links';
+      if (width === 375) await page.click('#nav-menu-btn');
+      const current = page.locator(menu + ' [aria-current="page"]');
+      log('current tab ' + path + ' @ ' + width, await current.count() === 1 &&
+        await current.isVisible() && await current.getAttribute('href') === expected &&
+        await current.innerText() === await page.locator('h1').innerText());
+      if (width === 375) await page.keyboard.press('Escape');
+    }
     const t = await overflowAt(page);
     log(`no h-overflow ${path} @ ${width}px`, t.scrollW <= t.innerW, JSON.stringify(t));
   }

@@ -29,6 +29,22 @@ try {
     await go('/models');
     assert.equal(await rows.count(), 100);
     await noOverflow();
+    if (width === 1280) {
+      let seen = 0;
+      for (;;) {
+        const checks = await rows.evaluateAll(rs => rs.map(r => {
+          const { intel, progress, pti, ue, code, paired } = r.dataset;
+          if (intel || progress) return true;
+          return !!(pti || ue || code || paired) && /PTI|UE Overall|UE Code|Held-out BPB/.test(r.innerText);
+        }));
+        assert(checks.every(Boolean), 'Every overview row shows a qualifying result');
+        seen += checks.length;
+        if (await p.isDisabled('#next')) break;
+        await p.click('#next');
+      }
+      assert.equal(await p.innerText('#results'), seen.toLocaleString('en-US') + ' scored models');
+      await go('/models');
+    }
     await p.click('#next');
     assert.equal(await rows.first().locator('.identity span').textContent(), '101');
     await p.click('#columns');

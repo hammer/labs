@@ -1,21 +1,34 @@
 import assert from 'node:assert/strict';
-import { modelRows, modelFilters, columns, type Key } from '../src/data/models';
+import { scoreCoverage, modelRows, modelFilters, columns, type Key } from '../src/data/models';
 import { compareRows } from '../src/lib/models-table';
 import { parse, rowMatches } from '../src/lib/filters/state';
 import { getAllOutputsChronological, isGrouped } from '../src/data/loader';
 import snapshot from '../data/aa-progress.json';
 
+assert.deepEqual(scoreCoverage({ stage: 'base', openness_index: 50, uncheatable_eval: { split: 'test' } }), []);
+assert.deepEqual(scoreCoverage({ intelligence_index: 0 }), ['intel']);
+assert.deepEqual(scoreCoverage({}, 0), ['progress']);
+assert.deepEqual(scoreCoverage({ uncheatable_eval: { code: 0.4 } }), ['code']);
+assert.deepEqual(scoreCoverage({ pretraining_index: 0.6 }), ['pti']);
 const rows = modelRows();
 const dims = modelFilters(rows);
 const units = getAllOutputsChronological().flatMap((o) =>
   (isGrouped(o) ? o.outputs : [o])
-    .filter((u) => u.type === 'model')
+    .filter((u) => {
+      if (u.type !== 'model') return false;
+      const m = u.model;
+      const key = o._labSlug + '/' + o.slug + (isGrouped(o) ? '#' + u.name : '');
+      return m?.intelligence_index != null || m?.pretraining_index != null ||
+        m?.uncheatable_eval?.overall != null || m?.uncheatable_eval?.code != null ||
+        !!m?.heldout_bpb?.length || Object.hasOwn(snapshot.models, key);
+    })
     .map((u) => ({ name: u.name, date: u.date ?? o.date, model: u.model })),
 );
 assert.equal(rows.length, units.length);
 assert.equal(new Set(rows.map((r) => r.href)).size, rows.length);
 rows.forEach((r, i) => {
   const u = units[i];
+  assert.ok(r.data.coverage.split(',').some(k => ['pti', 'ue', 'code', 'paired', 'intel', 'progress'].includes(k)));
   assert.equal(r.values.name, u.name);
   assert.equal(r.values.date, u.date);
   assert.equal(r.values.active, u.model?.active_parameters);

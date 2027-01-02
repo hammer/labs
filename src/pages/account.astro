@@ -4,8 +4,8 @@ import Layout from '../components/Layout.astro';
 // client-side from /api/me so nothing user-specific is ever cached in the page.
 ---
 <Layout title="Account">
-  <main class="account">
-    <h1>Account</h1>
+  <section class="account">
+    <header class="section-header"><h1>Account</h1></header>
 
     <div id="account-loading">Loading…</div>
 
@@ -35,7 +35,7 @@ import Layout from '../components/Layout.astro';
         <div id="account-tags-body"></div>
       </section>
     </section>
-  </main>
+  </section>
 
   <script>
     import { loadNameMap, targetName, targetUrl } from '../lib/ui/names';
@@ -111,7 +111,7 @@ import Layout from '../components/Layout.astro';
   <style is:global>
     /* is:global: the tags overview DOM is created at runtime, which Astro's
        scoping attribute never reaches. Classes are account-/at- prefixed. */
-    .account { max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
+    .account { max-width: 640px; margin: 0 auto; }
     .btn-github { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem;
       border-radius: 8px; background: #24292f; color: #fff; text-decoration: none; font-weight: 600; }
     .account-user { display: flex; align-items: center; gap: 0.75rem; margin: 1rem 0; }

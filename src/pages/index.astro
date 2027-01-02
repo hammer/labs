@@ -92,10 +92,10 @@ const dimensions: FilterDimension[] = [
 ---
 
 <Layout title="Labs">
-  <header class="page-header">
+  <header class="section-header">
     <div class="heading-row">
       <div>
-        <h1>Lab Index</h1>
+        <h1>Labs</h1>
         <p class="subtitle"><span id="table-totals" aria-live="polite">{labCount} labs, {totalOutputs} outputs</span><span class="kbd-only"> &middot; <button class="shortcut-hint" id="shortcut-hint">Keyboard shortcuts <kbd>?</kbd></button></span></p>
       </div>
       <div class="as-of">
@@ -610,10 +610,6 @@ const dimensions: FilterDimension[] = [
 </script>
 
 <style>
-  .page-header {
-    margin-bottom: 1.25rem;
-  }
-
   .heading-row, .as-of {
     display: flex;
     align-items: center;
@@ -741,23 +737,12 @@ const dimensions: FilterDimension[] = [
   }
 
   @media (max-width: 600px) {
-    .page-header { margin-bottom: 0.5rem; }
     .table-tools { margin-bottom: 0.5rem; }
     /* At phone widths the account menus can be wider than the space
        to the right of their triggers. Anchor them to the tools row. */
     .table-tools :global(.mytag-filter),
     .table-tools :global(.saved-views:not([hidden])) { position: static; }
     .table-tools :global(.ui-menu) { left: 0; width: 100%; max-width: 100%; }
-  }
-
-  .page-header h1 {
-    font-size: 1.5rem;
-    margin-bottom: 0.25rem;
-  }
-
-  .subtitle {
-    color: var(--text-muted);
-    font-size: 0.875rem;
   }
 
   .shortcut-hint {
@@ -813,8 +798,9 @@ const dimensions: FilterDimension[] = [
     cursor: pointer;
   }
 
-  th.sortable:hover {
-    color: var(--text);
+  .lab-table th.sort-asc, .lab-table th.sort-desc,
+  .lab-table th.sortable:hover {
+    color: var(--accent);
   }
 
   /* Sort-arrow space is reserved only on the actively-sorted column, at all

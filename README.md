@@ -62,7 +62,7 @@ The account API routes (`/api/*`) need Cloudflare bindings — a [D1](https://de
 
 ### Model comparisons
 
-Each model unit has one row. Group members use their own release dates and scores. Variants stay on their parent page. Stage comes from `model.stage` where available. The table marks inferences from checkpoint names and evaluation modes with an asterisk. Leave ambiguous releases unclassified. Total and active counts refer to the same unit.
+Models lists only releases with a PTI, UE Overall, UE Code, held-out BPB, AA Intelligence or AA Progress reading. Timeline retains the full catalog. Group members use their own release dates and scores. Variants stay on their parent page. Stage comes from `model.stage` where available. The table marks inferences from checkpoint names and evaluation modes with an asterisk. Leave ambiguous releases unclassified. Total and active counts refer to the same unit.
 
 [AA Progress Index](https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index) v1 readings are stored separately in `data/aa-progress.json`. Review the AA checkpoint, date and release ID against the model sources before adding a match keyed by `lab/slug` or `lab/slug#member name`. Run `npm run fetch-aa-progress` to compare scores and `npm run fetch-aa-progress -- --write` after review. A changed release ID requires a fresh match. Never transfer a score across siblings. This snapshot is independent of versioned AAII readings and their history.
 

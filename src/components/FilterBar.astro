@@ -129,6 +129,7 @@ const configJson = JSON.stringify({ mode, hotkey, dimensions });
 
   .filter-bar .dim-btn,
   .filter-bar .palette-btn {
+    min-height: 34px;
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
@@ -141,6 +142,9 @@ const configJson = JSON.stringify({ mode, hotkey, dimensions });
     font-family: inherit;
     cursor: pointer;
     transition: border-color 0.12s, color 0.12s;
+  }
+  @media (pointer: coarse) {
+    .filter-bar .palette-btn { min-height: 44px; }
   }
   .filter-bar .dim-btn:hover,
   .filter-bar .palette-btn:hover {
